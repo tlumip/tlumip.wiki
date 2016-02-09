@@ -10,7 +10,6 @@ To create a new model scenario:
 
 ## Adjusting Scenario Attributes
 
-You could create a new scenario by copying another scenario’s entire directory and renaming it, then going through and deleting t20+ year output folders, as they will be re-created in the new scenario. 
 Scenario-Specific Modifications
 If there are code updates or other structural changes to the model, then the files in the scenario’s /model/... directories may need to be changed. In general, the files which are changed to make a scenario unique are contained in the scenario’s /inputs/... directories. The /inputs/parameters/ and /inputs/t[year]/ directories contain various files that can be used to customize a scenario, and the descriptions of these files can be found in SWIM_file_descriptions.xlsx.
 Also in the scenario’s /inputs/ directory are properties files which are used to specify various things about a model run. The main model properties are specified in the /inputs/globalTemplate.properties file as described in SWIM_properties.xlsx. This file is “templated” with keywords that are replaced during the model build process and the “detemplified” file is saved in various (module-specific) properties files in the scenario’s /outputs/t[year]/ folders. The available template keywords are as follows:
