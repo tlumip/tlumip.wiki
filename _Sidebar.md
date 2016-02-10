@@ -1,6 +1,6 @@
 ## SWIM Guide
 
-  1. [Creating scenarios](https://github.com/pbsag/tlumip/wiki/Running-Scenarios)
+  1. [Running Scenarios](https://github.com/pbsag/tlumip/wiki/Running-Scenarios)
   2. SI 
   3. NED
   4. ALD 
