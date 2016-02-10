@@ -3,7 +3,7 @@
 To create a new model scenario:
 
   1. Pull recent changes from the git repository.
-  2. Make a copy of the `scenario` folder, and name it something meaningful to the Scenario.
+  2. Make a copy of the `scenario` folder, and name it something meaningful to the Scenario, for example `my_scenario`.
   3. Ensure the model files in [`tlumip/root/model/`](https://github.com/pbsag/tlumip/tree/master/root/model) are unpacked. See the `tlumip/root/model/` README file for instructions.
   4. Make all scenario specific changes (editing network and land use in Visum, ALD and AA inputs in `parameters`,...)
   5. Ensure the [`tsteps.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/config/tsteps.csv) file is configured to run the modules and years that are intended for the new scenario.
@@ -13,7 +13,7 @@ To create a new model scenario:
 ## Restarting a failed model run
 
 To restart a failed model run, you 
-  1. Copy `model/code/model_runner/model_runner_batch.bat` into the scenario directory.
+  1. Copy `model/code/model_runner/model_runner_batch.bat` into the `my_scenario` directory.
   2. Delete all commands after the java startup prior to the fail point.
   3. Run the edited script.
 
@@ -36,7 +36,7 @@ IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
 # Adjusting Scenario Attributes
 
 Scenario-Specific Modifications
-If there are code updates or other structural changes to the model, then the files in the scenario’s /model/... directories may need to be changed. In general, the files which are changed to make a scenario unique are contained in the scenario’s /inputs/... directories. The /inputs/parameters/ and /inputs/t[year]/ directories contain various files that can be used to customize a scenario, and the descriptions of these files can be found in SWIM_file_descriptions.xlsx.
+If there are code updates or other structural changes to the model, then the files in the `my_scenario/model/` directories may need to be changed. In general, the files which are changed to make a scenario unique are contained in the `my_scenario/inputs/` directory. The `my_scenario/inputs/parameters/` and `my_scenario/inputs/t[year]/` directories contain various files that can be used to customize a scenario, and the descriptions of these files can be found in SWIM_file_descriptions.xlsx.
 Also in the scenario’s /inputs/ directory are properties files which are used to specify various things about a model run. The main model properties are specified in the /inputs/globalTemplate.properties file as described in SWIM_properties.xlsx. This file is “templated” with keywords that are replaced during the model build process and the “detemplified” file is saved in various (module-specific) properties files in the scenario’s /outputs/t[year]/ folders. The available template keywords are as follows:
 •	@ROOT.DIR@ - the model install directory
 •	@CURRENT.INTERVAL@ - the current “t” year
