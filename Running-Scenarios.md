@@ -13,7 +13,7 @@ To create a new model scenario:
 ## Restarting a failed model run
 
 To restart a failed model run, you 
-  1. Copy `model/code/model_runner/model_runner_batch.bat` into the `my_scenario` directory.
+  1. Copy `model/code/model_runner/model_runner_batch.bat` into the `scenario_name` directory.
   2. Delete all commands after the java startup prior to the fail point.
   3. Run the edited script.
 
@@ -36,7 +36,17 @@ IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
 # Adjusting Scenario Attributes
 
 Scenario-Specific Modifications
-If there are code updates or other structural changes to the model, then the files in the `scenario_name/model/` directories may need to be changed. In general, the files which are changed to make a scenario unique are contained in the `scenario_name/inputs/` directory. The `scenario_name/inputs/parameters/` and `scenario_name/inputs/t[year]/` directories contain various files that can be used to customize a scenario, and the descriptions of these files can be found in each of the specific module sections, for instance input files for NED are described in NED.  Below is a list of general model inputs that are not module specific.
+If there are code updates or other structural changes to the model, then the files in the `scenario_name/model/` directories may need to be changed. In general, the files which are changed to make a scenario unique are contained in the `scenario_name/inputs/` directory. The `scenario_name/inputs/parameters/` and `scenario_name/inputs/t[year]/` directories contain various files that can be used to customize a scenario, and the descriptions of these files can be found in each of the specific module sections, for instance input files for NED are described in NED.  Below is a list of general model inputs locations that are not module specific.  Each of the folders below contains a readme with more specific instructions on all of the individual files that are contained in each folder:
+
+  - [`scenario_name/inputs`](https://github.com/pbsag/tlumip/tree/master/root/scenario/inputs)
+  - [`scenario_name/inputs/parameters`](https://github.com/pbsag/tlumip/tree/master/root/scenario/inputs/parameters)
+
+### Global Template Update Properties 
+
+SWIM runs through time.  There are some inputs that are constant through-out the model run, and some that are only used for starting years.  There are also inputs that need to change over the course of a ~30 year SWIM run.  For example, the network that is modeled might change in future years, as new projects are added or removed, at future analysis years.  The `globalTemplateUpdate.properties` file is the way a user can specify specific inputs that change in future years.  The [`globalTemplate.properties`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties) file sets a large number of pointers and single value parameters for all of the modules in SWIM.  To change any of those pointers or parameters, a user creates a new t* folder.  As an example, if a user wanted 2013 highway projects to be used for years 2013 and beyond, the user would have SWIM used the updated 2013 network, by:
+  - creating a `scenario_name/inputs/t23` folder,
+  - adding a new `globalTemplateUpdate.properties` text file to that new folder
+  - in that new file adding the text `
 
 | Location and File Name | Description |
 |------------------------|-------------|
