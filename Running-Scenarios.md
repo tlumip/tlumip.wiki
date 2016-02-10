@@ -3,7 +3,7 @@
 To create a new model scenario:
 
   1. Pull recent changes from the git repository.
-  2. Make a copy of the `scenario` folder, and name it something meaningful to the Scenario, for example `my_scenario`.
+  2. Make a copy of the `scenario` folder, and name it something meaningful to the Scenario, for example `scenario_name`.
   3. Ensure the model files in [`tlumip/root/model/`](https://github.com/pbsag/tlumip/tree/master/root/model) are unpacked. See the `tlumip/root/model/` README file for instructions.
   4. Make all scenario specific changes (editing network and land use in Visum, ALD and AA inputs in `parameters`,...)
   5. Ensure the [`tsteps.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/config/tsteps.csv) file is configured to run the modules and years that are intended for the new scenario.
@@ -36,11 +36,11 @@ IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
 # Adjusting Scenario Attributes
 
 Scenario-Specific Modifications
-If there are code updates or other structural changes to the model, then the files in the `my_scenario/model/` directories may need to be changed. In general, the files which are changed to make a scenario unique are contained in the `my_scenario/inputs/` directory. The `my_scenario/inputs/parameters/` and `my_scenario/inputs/t[year]/` directories contain various files that can be used to customize a scenario, and the descriptions of these files can be found in SWIM_file_descriptions.xlsx.
+If there are code updates or other structural changes to the model, then the files in the `scenario_name/model/` directories may need to be changed. In general, the files which are changed to make a scenario unique are contained in the `scenario_name/inputs/` directory. The `scenario_name/inputs/parameters/` and `scenario_name/inputs/t[year]/` directories contain various files that can be used to customize a scenario, and the descriptions of these files can be found in each of the specific module sections, for instance input files for NED are described in NED.  Below is a list of general model inputs that are not module specific.
 
-| Location                               | File Name                        | Description                                                                                                                                                  |
-|----------------------------------------|----------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| \scenario_name\inputs                  | GlobalTemplate.properties        | Template containing each module’s properties                                                                                                                 |
+| Location and File Name | Description |
+|------------------------|-------------|
+|`\scenario_name\inputs\GlobalTemplate.properties` | Template containing each module’s properties |
 | \scenario_name\inputs\t*               | globalTemplateUpdate.properties  | Properties file for changes (i.e., future year networks)                                                                                                     |
 | \scenario_name\model\code              | commons-codec-1.3.jar            | Java dependency                                                                                                                                              |
 | \scenario_name\model\code              | tlumip.jar                       | SWIM2 java code                                                                                                                                              |
