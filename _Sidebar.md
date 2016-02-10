@@ -1,12 +1,13 @@
 ## SWIM Guide
 
-  1. [Running Scenarios](https://github.com/pbsag/tlumip/wiki/Running-Scenarios)
-  2. SI 
-  3. NED
-  4. ALD 
-  5. AA 
-  6. PT 
-  7. CT 
-  8. Assignment
-  9. Swim-small 
-  10. SWIM-VIZ/swimr
+  1. [running scenarios](https://github.com/pbsag/tlumip/wiki/running-scenarios)
+  1. [SI](https://github.com/pbsag/tlumip/wiki/SI)
+  1. [NED](https://github.com/pbsag/tlumip/wiki/NED)
+  1. [ALD](https://github.com/pbsag/tlumip/wiki/ALD)
+  1. [AA](https://github.com/pbsag/tlumip/wiki/AA)
+  1. [PT](https://github.com/pbsag/tlumip/wiki/PT)
+  1. [CT](https://github.com/pbsag/tlumip/wiki/CT)
+  1. [Assignment](https://github.com/pbsag/tlumip/wiki/Assignment)
+  1. [Swim-small](https://github.com/pbsag/tlumip/wiki/Swim-Small)
+  1. [SWIM-VIZ](https://github.com/pbsag/tlumip/wiki/SWIM-VIZ)
+  1. [swimr](https://github.com/pbsag/tlumip/wiki/swimr)
