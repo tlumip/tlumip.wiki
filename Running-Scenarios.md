@@ -40,35 +40,11 @@ If there are code updates or other structural changes to the model, then the fil
 
   - [`scenario_name/inputs`](https://github.com/pbsag/tlumip/tree/master/root/scenario/inputs)
   - [`scenario_name/inputs/parameters`](https://github.com/pbsag/tlumip/tree/master/root/scenario/inputs/parameters)
-
-| Location and File Name | Description |
-|------------------------|-------------|
-|`\scenario_name\inputs\GlobalTemplate.properties` | Template containing each module’s properties |
-| \scenario_name\inputs\t*               | globalTemplateUpdate.properties  | Properties file for changes (i.e., future year networks)                                                                                                     |
-| \scenario_name\model\code              | commons-codec-1.3.jar            | Java dependency                                                                                                                                              |
-| \scenario_name\model\code              | tlumip.jar                       | SWIM2 java code                                                                                                                                              |
-| \scenario_name\model\code              | xmlrpc-2.0.jar                   | Java dependency                                                                                                                                              |
-| \scenario_name\model\code              | Info_log4j.xml.for_matrix_viewer | XML - Logging files                                                                                                                                          |
-| \scenario_name\model\code\model_runner | build_daf_setup.py               | Python script used to build DAF configuration files for a   model run                                                                                        |
-| \scenario_name\model\code\model_runner | build_log4j_config.py            | Python script used to build log4j configuration files for a   model run                                                                                      |
-| \scenario_name\model\code\model_runner | build_run.py                     | Python script used to build the necessary inputs, directories,   and programs for a model run                                                                |
-| \scenario_name\model\code\model_runner | module_commands.py               | Python script holding the information on what   programs/commands/processes need to be executed to run a model module                                        |
-| \scenario_name\model\code\model_runner | properties.py                    | Python script used to parse properties files                                                                                                                 |
-| \scenario_name\model\code\model_runner | properties_file_creator.py       | Python script used to build a “de-templified” property file   for a specific model module run                                                                |
-| \scenario_name\model\code\model_runner | run_model.py                     | Python script used to run the model steps (in “Python” mode)   output by build_run.py                                                                        |
-| \scenario_name\model\code\model_runner | save_run_history.bat             | Batch file program used to save the state of a run after it   has finished                                                                                   |
-| \scenario_name\model\code\model_runner | setup_run.bat                    | Batch program that sets up the inputs and programs for a model   run based on tsteps.csv                                                                     |
-| \scenario_name\model\code              | countRmse.py                     | Python script used to compare assignment results with known   traffic counts                                                                                 |
-| \scenario_name\model\code              | Hard_coded_paths.txt             | Text file that lists places in the model where paths are   hard-coded                                                                                        |
-| \scenario_name\model\code              | Make_base_scenario.py            | Produces a complete set of files describing the baseline   economic scenario for SWIM2                                                                       |
-| \scenario_name\model\code              | Properties.py                    | Python script used to parse properties files                                                                                                                 |
-| \scenario_name\model\code              | Report.bat                       | Batch program used to build timestamped report logs                                                                                                          |
-| \scenario_name\model\code              | Stop_java.bat                    | Batch program which will stop all Java processes running on a   computer                                                                                     |
-| \scenario_name\model\code              | Stop_run.bat                     | Batch program which will stop a model run (by stopping Java,   Python, and R processes)                                                                      |
-| scenario_name \inputs\t0               | swimNetworkAttributes.ver        | SWIM zones and multi-year highway and transit networks; Exports alpha2beta.csv, ActivityConstraintsI.csv,   LandSQFTxZoning.csv, and FloorspaceInventory.csv |
-
-
-### Global Template Update Properties 
+  - [`scenario_name/inputs/t0`](https://github.com/pbsag/tlumip/tree/master/root/scenario/inputs/t0)
+  - [`scenario_name/mode/code`](https://github.com/pbsag/tlumip/tree/master/root/scenario/model/code)
+  - [`scenario_name/mode/config`](https://github.com/pbsag/tlumip/tree/master/root/scenario/model/config)
+                                                                                                  |
+### Global Template Update Properties (/inputs/t*)
 
 SWIM runs through time.  There are some inputs that are constant through-out the model run, and some that are only used for starting years.  In addition to those, more static inputs, there are also inputs that need to change over the course of a ~30 year SWIM run.  For example, the network that is modeled might change in future years as new projects are added or removed for future analysis years.  Another example (that can be seen in the git repository) is where the first year conditions (year t19) are slightly different than all other future years. The `globalTemplateUpdate.properties` file is the way a user can specify specific inputs that change in future years.  
 
