@@ -1,3 +1,5 @@
+# Creating a New Scenario
+
 To create a new model scenario:
 
   1. Pull recent changes from the git repository.
@@ -8,7 +10,30 @@ To create a new model scenario:
   6. Build the run_model files by running [`build_run.bat`](https://github.com/pbsag/tlumip/blob/master/root/scenario/build_run.bat), this creates `run_model.bat`
   7. Run the model using the `run_model.bat` that the `build_run.bat` creates
 
-## Adjusting Scenario Attributes
+## Restarting a failed model run
+
+To restart a failed model run, you 
+  1. Copy `model/code/model_runner/model_runner_batch.bat` into the scenario directory.
+  2. Delete all commands after the java startup prior to the fail point.
+  3. Run the edited script.
+
+For example, if you wanted to start the model in TA for year 23, your edited `model_runner_batch.bat` file would look like this:
+
+```sh
+@ECHO OFF
+echo. 2>"E:\tlumip\root\transit_fix\model_report.txt"
+cmd /C ""E:\tlumip\root\transit_fix\model\code\report.bat" *****Model run started*****>>"E:\tlumip\root\transit_fix\model_report.txt" 2>&1"
+cmd /C ""E:\tlumip\root\transit_fix\model\code\report.bat" Starting file monitor>>"E:\tlumip\root\transit_fix\model_report.txt" 2>&1"
+start "" "E:\tlumip\root\model\lib\java7\jre\bin\java.exe" -cp "E:\tlumip\root\transit_fix\model\code\tlumip.jar;E:\tlumip\root\transit_fix\model\code\xmlrpc-2.0.jar;E:\tlumip\root\transit_fix\model\code\commons-codec-1.3.jar;E:\tlumip\root\transit_fix\model\code;E:\tlumip\root\transit_fix\model\config" "-Dlog4j.configuration=info_log4j_fileMonitor.xml" -server com.pb.common.daf.admin.FileMonitor "E:/tlumip/root/transit_fix/model/config/commandFile.txt" "E:/tlumip/root/transit_fix/model/config/startnode0.properties"
+cmd /C "ping 127.0.0.1 -n 31 > NUL"
+IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
+# deleted lines #
+cmd /C ""E:\tlumip\root\transit_fix\model\code\report.bat" Starting TA in year 23>>"E:\tlumip\root\transit_fix\model_report.txt" 2>&1"
+"E:\tlumip\root\model\lib\java7\jre\bin\java.exe" -cp "E:\tlumip\root\transit_fix\model\code\tlumip.jar;E:\tlumip\root\transit_fix\model\code\xmlrpc-2.0.jar;E:\tlumip\root\transit_fix\model\code\commons-codec-1.3.jar;E:\tlumip\root\transit_fix\model\code;E:\tlumip\root\transit_fix\model\config" -Xmx3000m "-Dlog4j.configuration=info_log4j.xml" -server com.pb.tlumip.ao.ModelEntry NED "property_file=E:/tlumip/root/transit_fix/outputs/t22/ned.properties"
+IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
+```
+
+# Adjusting Scenario Attributes
 
 Scenario-Specific Modifications
 If there are code updates or other structural changes to the model, then the files in the scenario’s /model/... directories may need to be changed. In general, the files which are changed to make a scenario unique are contained in the scenario’s /inputs/... directories. The /inputs/parameters/ and /inputs/t[year]/ directories contain various files that can be used to customize a scenario, and the descriptions of these files can be found in SWIM_file_descriptions.xlsx.
