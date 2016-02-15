@@ -5,6 +5,7 @@
   1. [NED](https://github.com/pbsag/tlumip/wiki/NED)
   1. [ALD](https://github.com/pbsag/tlumip/wiki/ALD)
   1. [AA](https://github.com/pbsag/tlumip/wiki/AA)
+  1. [SPG](https://github.com/pbsag/tlumip/wiki/SPG)
   1. [PT](https://github.com/pbsag/tlumip/wiki/PT)
   1. [CT](https://github.com/pbsag/tlumip/wiki/CT)
   1. [Assignment](https://github.com/pbsag/tlumip/wiki/Assignment)
