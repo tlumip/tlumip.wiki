@@ -1,4 +1,6 @@
-# Creating a New Scenario
+# Running SWIM Scenarios
+
+## Creating a New Scenario
 
 To create a new model scenario:
 
@@ -12,7 +14,7 @@ To create a new model scenario:
 
 ## Restarting a failed model run
 
-To restart a failed model run, you 
+To restart a failed model run, you
   1. Copy `model/code/model_runner/model_runner_batch.bat` into the `scenario_name` directory.
   2. Delete all commands after the java startup prior to the fail point.
   3. Run the edited script.
@@ -33,7 +35,7 @@ cmd /C ""E:\tlumip\root\transit_fix\model\code\report.bat" Starting TA in year 2
 IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
 ```
 
-# Adjusting Scenario Attributes
+## Adjusting Scenario Attributes
 
 Scenario-Specific Modifications
 If there are code updates or other structural changes to the model, then the files in the `scenario_name/model/` directories may need to be changed. In general, the files which are changed to make a scenario unique are contained in the `scenario_name/inputs/` directory. The `scenario_name/inputs/parameters/` and `scenario_name/inputs/t[year]/` directories contain various files that can be used to customize a scenario, and the descriptions of these files can be found in each of the specific module sections, for instance input files for NED are described in NED.  Below is a list of general model inputs locations that are not module specific.  Each of the folders below contains a readme with more specific instructions on all of the individual files that are contained in each folder:
@@ -46,32 +48,32 @@ If there are code updates or other structural changes to the model, then the fil
 
 The `/outputs/` folder also has inputs (ironically) for `t18` and `t19`.  These inputs feed AA, PT, and CT and are discussed in more detail in those sections.
 
-## Scenario Properties
+### Scenario Properties
 
-SWIM runs through time.  There are some inputs that are constant through-out the model run, and some that are only used for starting years.  The [`globalTemplate.properties`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties) file sets a large number of pointers and single value parameters for all of the modules in SWIM.  In addition to those, more static inputs, there are also inputs that need to change over the course of a ~30 year SWIM run.  For example, the network that is modeled might change in future years as new projects are added or removed for future analysis years.  Another example (that can be seen in the git repository) is where the first year conditions (year t19) are slightly different than all other future years. The `globalTemplateUpdate.properties` file is the way a user can specify specific inputs that change in future years. 
+SWIM runs through time.  There are some inputs that are constant through-out the model run, and some that are only used for starting years.  The [`globalTemplate.properties`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties) file sets a large number of pointers and single value parameters for all of the modules in SWIM.  In addition to those, more static inputs, there are also inputs that need to change over the course of a ~30 year SWIM run.  For example, the network that is modeled might change in future years as new projects are added or removed for future analysis years.  Another example (that can be seen in the git repository) is where the first year conditions (year t19) are slightly different than all other future years. The `globalTemplateUpdate.properties` file is the way a user can specify specific inputs that change in future years.
 
-### Global Template Update Properties (/inputs/t*)
+#### Global Template Update Properties (/inputs/t*)
 
 As stated above, the [`globalTemplate.properties`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties) file sets a large number of pointers and single value parameters for all of the modules in SWIM.  To change any of those pointers or parameters, a user creates a new t* folder and then creates a `globalTemplateUpdate.properties` text file in that new folder to update specific parameters and file points in the properties files used by the model (it's important to know that while the model runs, module specific properties files are created in the outputs folder for each year, example - `scenario_name/outputs/t20/ned.properties`).  Therefore, the properties that the model ultimately uses for any given year are a mix of what exists in `/inputs/globalTemplate.properties` and all the changes that are represented in the `globalTemplateUpdate.properties` files up through year x-1.  
 
 As an example from the git repository, if the scenario needed different parameters for the initial year, t19 (t19 is 1990 + 19 = 2009), from the following modeled years (which is required for SWIM runs), then the scenario would have an `scenario_name/inputs/t19` folder with a `globalTemplateUpdate.properties` specifying what changes past t19. Again, taking the git repository as an example, the initial model year (t19) runs with the properties as specified in [`globalTemplate.properties`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties).  However, when t20 starts to run, the model runner process looks for t20-1 folders (t19 and below) and adds those changes to the `globalTemplate.properties` in sequential order (t19, t20...).  So for the git repository code, t19 uses the properties as specified in [`globalTemplate.properties`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties).  The run for t20 (2010) uses all the properties in `globalTemplate.properties`, but with the edits found in [`t19/globalTemplateUpdate.properties`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/t19/globalTemplateUpdate.properties), see following code block:
 
 ```py
-# Changes to AA running past the bootstrap year. 
-# The Global properties file sets these values to FALSE because the files do not exist in the intial year. 
-# This changes the settings so that in future years, AA will pull the files that NED and SPG create. 
-aa.readHouseholdsByHHCategory=true 
+# Changes to AA running past the bootstrap year.
+# The Global properties file sets these values to FALSE because the files do not exist in the intial year.
+# This changes the settings so that in future years, AA will pull the files that NED and SPG create.
+aa.readHouseholdsByHHCategory=true
 aa.updateImportsAndExports=true
 
-#copy over the new t19 activity locations to t18 (can only do this after AA was run in t19, so at SI in t20) 
-ald.copyToPreviousYear = true 
+#copy over the new t19 activity locations to t18 (can only do this after AA was run in t19, so at SI in t20)
+ald.copyToPreviousYear = true
  
 ```
 And finally, year t21 (2011) and beyond use `globalTemplate.properties`, plus changes in `t19/globalTemplateUpdate.properties`, plus changes from `t20/globalTemplateUpdate.properties`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/t20/globalTemplateUpdate.properties), see t20 edit in following code block (notice that this change overwrites a t19 setting from above:
 
 ```py
-#Only copy t19 skims to t18 (so turn it off for all other years) 
-ald.copyToPreviousYear = false 
+#Only copy t19 skims to t18 (so turn it off for all other years)
+ald.copyToPreviousYear = false
 ```
  
 Another example of an input the user will likely want to update in a scenario is the zoning attribution or network configuration housed in the Visum version file `/inputs/t0`. As an example, the git repository will soon have a 2016 highway projects network to be used for years 2016 and beyond.  When this is added the repo will get a t25 folder, and a new `swimNetworkAttributes.ver` file will be added to that folder, which will contain the 2016 network.  In this case, because the pointer for this version file is defined in the `inputs/globalTemplate.properties` as:
