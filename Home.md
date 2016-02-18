@@ -4,17 +4,18 @@
 This Wiki contains the official SWIM user's guide. There is a chapter on how to set up and run the model, and then each submodule has its inputs and outputs described.
 
   1. [Running Scenarios](Running-Scenarios)
-  2. SWIM Inputs --- [SI](SI)
-  1. New Economic Development --- [NED](NED)
-  1. Aggregate Land Development --- [ALD](ALD)
-  1. Activity Allocation --- [AA](AA)
-  1. Synthetic Population Generator --- [SPG](SPG)
-  1. Passenger Transport --- [PT](PT)
-  1. Commercial Transport --- [CT](CT)
+  2. SWIM Inputs – [SI](SI)
+  1. New Economic Development – [NED](NED)
+  1. Aggregate Land Development – [ALD](ALD)
+  1. Activity Allocation – [AA](AA)
+  1. Synthetic Population Generator – [SPG](SPG)
+  1. Passenger Transport – [PT](PT)
+  1. Commercial Transport – [CT](CT)
   1. Assignment [TA, TR](Assignment)
   1. [Swim-small](Swim-Small)
   1. [SWIM-VIZ](swim-viz)
   1. [swimr](swimr)
+  1. [Building TLUMIP](build)
 
 ## Installation
 Check out the repository. This repository uses [`git-lfs`](https://git-lfs.github.com), which the user will need to install separately.
