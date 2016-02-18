@@ -56,7 +56,7 @@ root/scenario_name/
   outputs/
     t[year]/
 ```
-The `build` and `src` directories are used in compiling the TLUMIP Java archive. This archive is stored in [`root/scenario/model/code/tlumip.jar`](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/tlumip.jar), and details of building it are given in [`Building TLUMIP`](Build-tlumip)
+The `build` and `src` directories are used in compiling the TLUMIP Java archive. This archive is stored in [`root/scenario/model/code/tlumip.jar`](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/tlumip.jar), and details of building it are given in [`Building TLUMIP`](Build)
 
 The main [`root/model/`](https://github.com/pbsag/tlumip/tree/master/root/model) directory contains large files which are too onerous to copy for every scenario. These include the Census ACS PUMS files and the external provided program executables for Java, Python, etc. Though outside of the main scenario directories, it is an essential part of the model distribution and should be included when transferring the model.
 
