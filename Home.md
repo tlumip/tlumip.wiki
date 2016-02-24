@@ -17,6 +17,8 @@ This Wiki contains the official SWIM user's guide. There is a chapter on how to 
   1. [swimr](swimr)
   1. [Building TLUMIP](build)
 
+Alternative scenarios can be built following the instructions in on []().
+
 ## Installation
 Check out the repository. This repository uses [`git-lfs`](https://git-lfs.github.com), which the user will need to install separately.
 
