@@ -11,6 +11,8 @@ The first step is to create new tXX folder in the [`tlumip/root/scenario/inputs`
 Once the new folders are created, Visum version files from the t0 folder should be copied into those folders and then edited in the following step to represent the changes in the network.
 
 ### Updating the Version File
-Updating the Version File is as simple as opening the file in Visum and editing the link(s) of interest.  In the case of a Bridge Failure, one could simply delete links.  However for network comparability and for better documentation TPAU has found that it is better to simply restrict all access to the link as opposed to deleting it.  In the case of a weight restriction (to heavy trucks), the link would simply be restricted to the "e" class, which is the class or mode that trucks use in SWIM.  Personal cars use   
+Updating the Version File is as simple as opening the file in Visum and editing the link(s) of interest.  In the case of a Bridge Failure, one could simply delete links.  However for network comparability and for better documentation TPAU has found that it is better to simply restrict all access to the link as opposed to deleting it.  In the case of a weight restriction (to heavy trucks), the link would simply be restricted to the "e" class, which is the class or mode that trucks use in SWIM.  Personal cars use travels on class or mode "a".  Transit travels on modes "b" (intercity bus), "i" (intercity bus), "l" (light rail), "m" (heavy rail - Amtrak), "r" (other heavy rail), "t" (intercity rail - should likely be deleted), "x" (express bus - BRT).  There is also "n" for the air mode.  If a user closes a road they will want to block the travel of all modes except air, which shouldn't be coded on a street link anyway.
+
+
 
 [`tsteps.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/config/tsteps.csv)
