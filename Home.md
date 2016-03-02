@@ -3,7 +3,7 @@
 # SWIM User's Guide
 This Wiki contains the official SWIM user's guide. There is a chapter on how to set up and run the model, and then each submodule has its inputs and outputs described.
 
-  1. [Running Scenarios](Running-Scenarios)
+  1. [Running and Modifying Scenarios](Running-Scenarios)
   2. SWIM Inputs – [SI](SI)
   1. New Economic Development – [NED](NED)
   1. Aggregate Land Development – [ALD](ALD)
@@ -17,7 +17,6 @@ This Wiki contains the official SWIM user's guide. There is a chapter on how to 
   1. [swimr](swimr)
   1. [Building TLUMIP](build)
 
-Alternative scenarios can be built following the instructions in on []().
 
 ## Installation
 Check out the repository. This repository uses [`git-lfs`](https://git-lfs.github.com), which the user will need to install separately.

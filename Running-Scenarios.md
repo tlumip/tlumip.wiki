@@ -37,7 +37,8 @@ IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
 
 ## Adjusting Scenario Attributes
 
-Scenario-Specific Modifications
+### Scenario-Specific Modifications
+
 If there are code updates or other structural changes to the model, then the files in the `scenario_name/model/` directories may need to be changed. In general, the files which are changed to make a scenario unique are contained in the `scenario_name/inputs/` directory. The `scenario_name/inputs/parameters/` and `scenario_name/inputs/t[year]/` directories contain various files that can be used to customize a scenario, and the descriptions of these files can be found in each of the specific module sections, for instance input files for NED are described in NED.  Below is a list of general model inputs locations that are not module specific.  Each of the folders below contains a readme with more specific instructions on all of the individual files that are contained in each folder:
 
   - [`scenario_name/inputs`](https://github.com/pbsag/tlumip/tree/master/root/scenario/inputs)
@@ -89,6 +90,13 @@ ta.base.version.file = @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/t@CURRENT.IN
 ```
 
 Makes sense?  Great.  Now go get her Ray!
+
+### Template Scenarios
+
+The SWIM acceptance testing resulted in a handful of new scenarios that can be adapted for other studies. These scenarios are described on their own page:
+
+  - [I-405 Bridge Collapse](Developing-Bridge-Failure-Scenario.md)
+
 
 ### Extra user guide - haven't updated to the wiki yet
 
