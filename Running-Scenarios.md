@@ -95,7 +95,7 @@ Makes sense?  Great.  Now go get her Ray!
 
 The SWIM acceptance testing resulted in a handful of new scenarios that can be adapted for other studies. These scenarios are described on their own page:
 
-  - [I-405 Bridge Collapse](Developing-Bridge-Failure-Scenario.md)
+  - [I-405 Bridge Collapse](Developing-Bridge-Failure-Scenario)
 
 
 ### Extra user guide - haven't updated to the wiki yet
