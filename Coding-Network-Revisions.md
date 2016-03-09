@@ -18,7 +18,7 @@ Almost all of the required highway network edits can be done on links.
     3. Speed (v0-Prt) - free flow speed
     4. Lanes - number of lanes
     5. Capacity PrT - capacity for shortest path tests (will be overridden by assignment preparation procedures)
-    6. Plan no. - functional class [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#Functional Class)
+    6. Plan no. - functional class [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#functional-class)
     7. Toll_PrTSys(A) - a class toll in dollars
     8. Toll_PrTSys(E) - e class toll in dollars
     8. TEMP_CAPACITY - hourly link capacity per lane; used to calculated CapacityPrT
