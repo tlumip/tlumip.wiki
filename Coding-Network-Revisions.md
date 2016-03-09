@@ -9,7 +9,7 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
 # Highway
 Almost all of the required highway network edits can be done on links.  
 
-## Steps to Code a Highway Network Revision
+## Steps to Code Highway Network Revisions
 1. Copy the base year input version file to the input folder for the year of the network change.
 2. Load the version file into VISUM and start editing the network.
 3. Make sure to edit the following link attributes:
