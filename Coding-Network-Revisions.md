@@ -12,6 +12,16 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
 1. Copy the base year input version file to the input folder for the year of the network change.
 2. Load the version file into VISUM and start editing the network.
 3. Make sure to edit the following link attributes:
+    1. TSys Set - allowed modes
+    2. Length (auto populated by VISUM) - link length in miles
+    3. Speed (v0-Prt) - free flow speed
+    4. Lanes - number of lanes
+    5. Capacity PrT - capacity for shortest path tests (will be overridden by assignment preparation procedures)
+    6. Plan no. - functional class 
+    7. Toll_PrTSys(A) - a class toll
+    8. Toll_PrTSys(E) - e class toll
+    8. TEMP_CAPACITY - hourly link capacity per lane; used to calculated CapacityPrT
+    9. VDF
 
 | Transport System | Description       | Status |
 |------------------|-------------------|----------|
@@ -27,8 +37,8 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
 | m                | amtrak            |          |
 | n                | air               | in network but not used         |
 | r                | other rail        |          |
-| t                | intercity rail    |     x    |
-| x                | eXpress bus,  BRT |     x    |
+| t                | intercity rail    |          |
+| x                | eXpress bus,  BRT |          |
 | w                | transit walk      |          |
 
 
