@@ -13,7 +13,7 @@ Almost all of the required highway network edits can be done on links.
 1. Copy the base year input version file to the input folder for the year of the network change.
 2. Load the version file into VISUM and start editing the network.
 3. Make sure to edit the following link attributes:
-    1. TSys Set - allowed user classes (see below)
+    1. TSys Set - allowed user classes [see below](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems)
     2. Length (auto populated by VISUM) - link length in miles
     3. Speed (v0-Prt) - free flow speed
     4. Lanes - number of lanes
