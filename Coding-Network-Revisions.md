@@ -13,18 +13,24 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
 2. Load the version file into VISUM and start editing the network.
 3. Make sure to edit the following link attributes:
 
-| Transport System | Description       |
-|------------------|-------------------|
-| a                | personal car      |
-| b                | intracity bus     |
-| i                | intercity bus     |
-| l                | light rail        |
-| m                | amtrak            |
-| n                | air               |
-| r                | other rail        |
-| t                | intercity rail    | 
-| x                | eXpress bus,  BRT |
-| w                | transit walk      |
+| Transport System | Description       | Status |
+|------------------|-------------------|----------|
+| a                | personal car      |          |
+| b                | intracity bus (local) | not modeled         |
+| d                | truck 1 | not used |
+| e                | truck 2 | only truck class used |
+| f                | truck 3 | not used |
+| g                | truck 4 | not used |
+| h                | truck 5 | not used |
+| i                | intercity bus (greyhound)     |          |
+| l                | light rail        |          |
+| m                | amtrak            |          |
+| n                | air               | in network but not used         |
+| r                | other rail        |          |
+| t                | intercity rail    |     x    |
+| x                | eXpress bus,  BRT |     x    |
+| w                | transit walk      |          |
+
 
 ## Other Input Files
 1. inputs\parameters\hwySkimMatrixNames.csv - names of the highway skims that are export to ZMX for use by PT and other models.  This does not need to be changed.
