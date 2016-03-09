@@ -7,6 +7,7 @@ There can be multiple versions of this file in the inputs because the networks c
 When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the current year input folder for a VISUM version file, and if it does not find one, then it looks in the next earlier year input folder, and continues to do so until t0.  
 
 # Highway
+Almost all of the required highway network edits can be done on links.  
 
 ## Steps to Code a Highway Network Revision
 1. Copy the base year input version file to the input folder for the year of the network change.
