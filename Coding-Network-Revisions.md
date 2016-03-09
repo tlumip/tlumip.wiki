@@ -40,17 +40,12 @@ Almost all of the required highway network edits can be done on links.
 2. inputs\parameters\losInfo.csv - Local Transit Function (LTF) transit service area level-of-service definition file.
 3. inputs\parameters\transitSkimMatrixNames.csv - names of the transit skims that are export to ZMX for use by PT and other models.  This does not need to be changed.
 
-# Other Network Related Input Files
-1. inputs\parameters\air_inputs.csv - Air network skims (such as travel time, distance, fare)
-2. inputs\parameters\zoneFieldNames.csv - names of the zone fields that are export to alpha2beta.csv, ActivityConstraintsI.csv, FloorspaceInventory.csv, FloorspaceI.csv, AllZones.csv, AgForestFloorspace.csv, ActivityTotalsI.csv, LandSQFTxZoning.csv for use by other models.  This does not need to be changed.
-3. inputs\parameters\worldZoneDistances.csv - Distances from external station zones to world markets.  This does not need to be changed.
-
 # Select Link Module
 
 ## Inputs Files
 1. inputs\t0\selectLinks.csv 
 
-# Zone Numbering
+# Zones
 
 | Range| Description       |
 |------------------|-------------------|
@@ -66,6 +61,11 @@ Note zone 5012 is the Port of Portland
 
 ## World Markets
 `SWIM_VISUM_Main.py` expects world markets to be coded as POI category 7 in the version file.  The POIs contain user defined attributes for import/export commodity flows. 
+
+## Other Input Files
+1. inputs\parameters\air_inputs.csv - Air network skims (such as travel time, distance, fare)
+2. inputs\parameters\zoneFieldNames.csv - names of the zone fields that are export to alpha2beta.csv, ActivityConstraintsI.csv, FloorspaceInventory.csv, FloorspaceI.csv, AllZones.csv, AgForestFloorspace.csv, ActivityTotalsI.csv, LandSQFTxZoning.csv for use by other models.  This does not need to be changed.
+3. inputs\parameters\worldZoneDistances.csv - Distances from external station zones to world markets.  This does not need to be changed.
 
 # Reference Tables
 
