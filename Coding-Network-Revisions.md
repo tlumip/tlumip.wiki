@@ -25,6 +25,7 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
    10. TypeNo - calculate by `SWIM_VISUM_Main.py` currently since used to lookup the VDF.  Also references the max speed by mode from the link types table.
 4. Prohibit turns if needed
 5. Add connectors if needed.  Connectors have fixed travel times based on default speeds calculated during the assignment procedure.  Make sure zone connectors connect to links with adequate capacity. [Alex update]
+6. After coding revisions, use the Graphics + Shortest Path Search tool to check that the additions are routable.  Also run the Check Network Consistency check under Calculate + Network Check.
 
 ## Transport Systems
 
