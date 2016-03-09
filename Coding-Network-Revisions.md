@@ -22,6 +22,7 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
     8. Toll_PrTSys(E) - e class toll in dollars
     8. TEMP_CAPACITY - hourly link capacity per lane; used to calculated CapacityPrT
     9. VDF - link VDF code (see below)
+4. Prohibit turns if needed
 
 ## Transport Systems
 
