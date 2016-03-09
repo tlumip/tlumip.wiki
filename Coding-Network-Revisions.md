@@ -8,19 +8,35 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
 
 # Highway
 
-## Input Files
+## Steps to Code a Highway Network Revision
+1. Copy the base year input version file to the input folder for the year of the network change.
+2. Load the version file into VISUM and start editing the network.
+3. Make sure to edit the following link attributes:
+
+| Transport System | Description       | 
+|  a               | Personal car      |
+| b                | intRAcity bus     |
+| i                | intERcity bus     |
+| l                | light rail        |
+| m                | Amtrak            |
+| n                | air               |
+| r                | other rail        |
+| t                | intercity rail    | 
+| x                | eXpress bus / BRT |
+
+## Other Input Files
 1. inputs\parameters\hwySkimMatrixNames.csv - names of the highway skims that are export to ZMX for use by PT and other models.  This does not need to be changed.
 2. inputs\parameters\inpZMXFileNames.csv - names of the demand matrices read into VISUM for assignment.  This does not need to be changed.
 3. inputs\parameters\linkFieldNames.csv - names of link fields saved to AllLinks.csv for input into the VIZ database.
 
 # Transit
 
-## Inputs Files
+## Other Inputs Files
 1. inputs\t0\IntraCityTransitFares.csv - district to district transit fares 
 2. inputs\parameters\losInfo.csv - Local Transit Function (LTF) transit service area level-of-service definition file.
 3. inputs\parameters\transitSkimMatrixNames.csv - names of the transit skims that are export to ZMX for use by PT and other models.  This does not need to be changed.
 
-# Other Network Related Files
+# Other Network Related Input Files
 1. inputs\parameters\air_inputs.csv - Air network skims (such as travel time, distance, fare)
 2. inputs\parameters\zoneFieldNames.csv - names of the zone fields that are export to alpha2beta.csv, ActivityConstraintsI.csv, FloorspaceInventory.csv, FloorspaceI.csv, AllZones.csv, AgForestFloorspace.csv, ActivityTotalsI.csv, LandSQFTxZoning.csv for use by other models.  This does not need to be changed.
 
