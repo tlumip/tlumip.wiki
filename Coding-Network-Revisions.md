@@ -13,7 +13,6 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
 2. Load the version file into VISUM and start editing the network.
 3. Make sure to edit the following link attributes:
 
-|------------------|-------------------|
 | Transport System | Description       |
 |------------------|-------------------|
 | a                | Personal car      |
