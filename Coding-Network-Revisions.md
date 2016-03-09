@@ -17,9 +17,9 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
     3. Speed (v0-Prt) - free flow speed
     4. Lanes - number of lanes
     5. Capacity PrT - capacity for shortest path tests (will be overridden by assignment preparation procedures)
-    6. Plan no. - functional class 
-    7. Toll_PrTSys(A) - a class toll
-    8. Toll_PrTSys(E) - e class toll
+    6. Plan no. - functional class (will be later)
+    7. Toll_PrTSys(A) - a class toll in dollars
+    8. Toll_PrTSys(E) - e class toll in dollars
     8. TEMP_CAPACITY - hourly link capacity per lane; used to calculated CapacityPrT
     9. VDF - link VDF code - see VDF lookup coding in `SWIM_VISUM_Main.py`
 
@@ -43,6 +43,15 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
 | x                | eXpress bus,  BRT |          |
 | w                | transit walk      |          |
 
+## VDFs
+
+| VDF Field Code | Link Type       | VDF Settings |
+|------------------|-------------------|----------|
+| 0,1,2,14,22,23,101                | 0|     Conical(7,0.75)     |
+| 3-12,15-20,30-56,102                | 1 | Conical(4,0.75)         |
+| 13,21,105,90                | 2 | Constant |
+| 103                | 3 | BPR (0.6,3.5,1) |
+| 104              | 4 | BPR (0.83,2.5,1.35) |
 
 ## Other Input Files
 1. inputs\parameters\hwySkimMatrixNames.csv - names of the highway skims that are export to ZMX for use by PT and other models.  This does not need to be changed.
