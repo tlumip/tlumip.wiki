@@ -12,7 +12,7 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
 1. Copy the base year input version file to the input folder for the year of the network change.
 2. Load the version file into VISUM and start editing the network.
 3. Make sure to edit the following link attributes:
-    1. TSys Set - allowed modes
+    1. TSys Set - allowed user classes (see below)
     2. Length (auto populated by VISUM) - link length in miles
     3. Speed (v0-Prt) - free flow speed
     4. Lanes - number of lanes
