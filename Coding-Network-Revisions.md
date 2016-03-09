@@ -18,11 +18,11 @@ Almost all of the required highway network edits can be done on links.
     3. Speed (v0-Prt) - free flow speed
     4. Lanes - number of lanes
     5. Capacity PrT - capacity for shortest path tests (will be overridden by assignment preparation procedures)
-    6. Plan no. - functional class ([see below])(https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#Functional Class)
+    6. Plan no. - functional class [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#Functional Class)
     7. Toll_PrTSys(A) - a class toll in dollars
     8. Toll_PrTSys(E) - e class toll in dollars
     8. TEMP_CAPACITY - hourly link capacity per lane; used to calculated CapacityPrT
-    9. VDF - link VDF code ([see below])(https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#vdfs)
+    9. VDF - link VDF code [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#vdfs)
    10. TypeNo - calculate by `SWIM_VISUM_Main.py` currently since used to lookup the VDF.  Also references the max speed by mode from the link types table.
 4. Prohibit turns if needed
 5. Add connectors if needed.  Connectors have fixed travel times based on default speeds calculated during the assignment procedure.  Make sure zone connectors connect to links with adequate capacity. [Alex update]
