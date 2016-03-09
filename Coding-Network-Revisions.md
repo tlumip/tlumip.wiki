@@ -1,6 +1,6 @@
 # Master Network File
 
-All network related inputs are stored in a master VISUM version file by year - inputs\t0\swimNetworkAttributes.ver.  
+All network and zone (including world market) related inputs are stored in a master VISUM version file by year - inputs\t0\swimNetworkAttributes.ver.  
 
 There can be multiple versions of this file in the inputs because the networks can vary be year.  The base network input file is in `t0` and any additional year specific input files are stored in their respective `tyear` folders.  
 
@@ -78,6 +78,7 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
 | 16                |  |   |
 | 17                |   |   |
 | 18                |   |   |
+
 ## Other Input Files
 1. inputs\parameters\hwySkimMatrixNames.csv - names of the highway skims that are export to ZMX for use by PT and other models.  This does not need to be changed.
 2. inputs\parameters\inpZMXFileNames.csv - names of the demand matrices read into VISUM for assignment.  This does not need to be changed.
@@ -93,8 +94,26 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
 # Other Network Related Input Files
 1. inputs\parameters\air_inputs.csv - Air network skims (such as travel time, distance, fare)
 2. inputs\parameters\zoneFieldNames.csv - names of the zone fields that are export to alpha2beta.csv, ActivityConstraintsI.csv, FloorspaceInventory.csv, FloorspaceI.csv, AllZones.csv, AgForestFloorspace.csv, ActivityTotalsI.csv, LandSQFTxZoning.csv for use by other models.  This does not need to be changed.
+3. inputs\parameters\worldZoneDistances.csv - Distances from external station zones to world markets.  This does not need to be changed.
 
-# Select Link
+# Select Link Module
 
 ## Inputs Files
 1. inputs\t0\selectLinks.csv 
+
+# Zone Numbering
+
+| Range| Description       |
+|------------------|-------------------|
+| 1-3999                |     Oregon   |
+| 4000-4999                | Halo  |
+| 5000-5999                | External stations | 
+| 6000+                | World markets  |
+
+## External Stations
+inputs\parameters\ExternalStationVolumes.csv contains the external station volumes for use by the LDT model.
+
+Note zone 5012 is the Port of Portland
+
+## World Markets
+`SWIM_VISUM_Main.py` expects world markets to be coded as POI category 7 in the version file.  The POIs contain user defined attributes for import/export commodity flows. 
