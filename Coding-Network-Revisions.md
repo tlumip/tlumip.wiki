@@ -15,11 +15,11 @@ When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the c
 
 | Transport System | Description       |
 |------------------|-------------------|
-| a                | Personal car      |
-| b                | intRAcity bus     |
-| i                | intERcity bus     |
+| a                | personal car      |
+| b                | intracity bus     |
+| i                | intercity bus     |
 | l                | light rail        |
-| m                | Amtrak            |
+| m                | amtrak            |
 | n                | air               |
 | r                | other rail        |
 | t                | intercity rail    | 
