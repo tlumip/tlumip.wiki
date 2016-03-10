@@ -131,21 +131,16 @@ Note zone 5012 is the Port of Portland
 
 | Code| Description       | Status |
 |------------------|-------------------|----------|
-| 1                |        |          |
-| 2                |   |           |
-| 3                |  |   |
-| 4                |   |   |
-| 5                |   |   |
-| 6                |        |          |
-| 7                |   |           |
-| 8                |  |   |
-| 9                |   |   |
-| 10                |   |   |
-| 11                |        |          |
-| 12                |   |           |
-| 13                |  |   |
-| 14                |   |   |
-| 15                |   |   |
-| 16                |  |   |
-| 17                |   |   |
-| 18                |   |   |
+| 1 | Rural Principal Arterial-Interstate | |
+| 2 | Rural Principal Arterial – Other | |
+| 6 | Rural Minor Arterial | |
+| 7 | Rural Major Collector | |
+| 8 | Rural Minor Collector | |
+| 9 | Rural Local | |
+| 11 | Urban Principal Arterial – Interstate | |
+| 12 | Urban Principal Arterial – Other Freeways/Expressways | |
+| 14 | Urban Other Principal Arterial | |
+| 16 | Urban Minor Arterial | |
+| 17 | Urban Collector | |
+| 19 | Urban Local | |
+| 18 | Ramps | |
