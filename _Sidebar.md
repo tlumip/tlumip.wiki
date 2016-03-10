@@ -1,7 +1,5 @@
-## SWIM Guide
+## Modules
 
-  1. [Running Scenarios](running-scenarios)
-  1. [Building TLUMIP](Build-tlumip)
   1. [SI](SI)
   1. [NED](NED)
   1. [ALD](ALD)
@@ -11,6 +9,11 @@
   1. [CT](CT)
   1. [TA](TA---Traffic-Assignment)
   1. [TR](TR---Transit-Assignment)
+
+## Guide
+
+  1. [Running Scenarios](running-scenarios)
+  1. [Building TLUMIP](Build-tlumip)
   1. [Swim-small](Swim-Small)
   1. [SWIM-VIZ](SWIM-VIZ)
   1. [swimr](swimr)
