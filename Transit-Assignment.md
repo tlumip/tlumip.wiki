@@ -81,3 +81,6 @@ walkSpeed = 3
 
 #intercity transit fare function
 intercityTransitFareFuncParams = [1.969,-0.4994]
+
+# Documents 
+[documents/CSTDM09_Local_Transit_Functions.pdf](documents/CSTDM09_Local_Transit_Functions.pdf)
