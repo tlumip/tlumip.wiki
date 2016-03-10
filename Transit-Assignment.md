@@ -83,4 +83,4 @@ walkSpeed = 3
 intercityTransitFareFuncParams = [1.969,-0.4994]
 
 # Documents 
-[documents/CSTDM09_Local_Transit_Functions.pdf](documents/CSTDM09_Local_Transit_Functions.pdf)
+[California Statewide Travel Demand Model Local Transit Functions](documents/CSTDM09_Local_Transit_Functions.pdf)
