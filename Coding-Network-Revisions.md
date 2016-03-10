@@ -34,6 +34,31 @@ Almost all of the required highway network edits can be done on links.
 3. inputs\parameters\linkFieldNames.csv - names of link fields saved to AllLinks.csv for input into the VIZ database.
 
 # Transit
+SWIM does not explicitly model the local bus system.  Only "premium" transit service such as LRT, BRT, Amtrak, and Greyhound are modeled on the network.  The definition of transit lines is split across multiple network objects in VISUM.  The objects are stop points, lines, line routes, time profiles.  These network objects are briefly:
+ 1. Stop point – the actual physical point where the line stops (Stop Areas and Stops are also used as described below)
+ 2. Line – a simple name or label for a line such as the “#5”
+ 3. Line route – the node sequence for a line
+ 4. Time profile – the time it takes to traverse the line, including run time, dwell time, is boarding possible, is alighting possible, and headway.
+ 5.  Link - The TSYSSET (transport system set) field determines if the link is available for a transit line.  The link must be open for the TSYSSET of the line being coded in order to code the line.
+
+## Steps to Code Transit Network Revisions
+1. Copy the base year input version file to the input folder for the year of the network change.
+2. Load the version file into VISUM and start editing the network.
+3. Add network links for the line to traverse if new right-of-way needs to be coded
+  1. Set the TSysSet to include the transit mode being coded
+4. Add the transit stop points at every stop location.  Stop points should snap to network nodes. When creating a stop point, VISUM also creates the stop area and stop.  There are actually three types of stops in VISUM – stop points, stop areas, and stops – that are used to model complex intermodal transit centers.  In SWIM, every transit stop node consists of all three.  Make sure to delete all three if you want to delete a stop point.
+5. Add the line 
+  1. Switch to Line, switch to Add mode, then select Line and click on the map
+  2. Enter the Line name and TSys.  
+6. Add the line route
+  1. Switch to Line Route and click on the map.  Select the just created Line and name this sequence of stops.  The name is often "Inbound" or "Outbound".  You can ignore the Direction attribute.
+  2. Edit course - specify the sequence of stops and links used between stops.  To specify the line route course, click and drag from the first stop to the next stop.  VISUM will shortest path route the line route through the network links open to the TSys.  Continue to click and drag from the last stop point to the next one until the line is complete.  Click ok to accept the line routing.  
+  3. Click on the Items and time profiles tab and check the StopTime and RunTime fields.  These are the times the line takes to stop at the stops and traverse the links between stops.  These need to be set using the Set Run and Dwell Times dialog (the little Clock icon).
+  4. Set the Run and Dwell Times as follows: 
+     1.  Check update travel times and from link attribute, then use a multiplier on link length.  Make sure to set Round to to 1 second.  
+     2.  Check update dwell times and from time profile item attribute, set 120 * prelength (i.e. 2min per previous miles since last stop).
+  5.  Set the headways for peak and offpeak under User-defined attributes: Time profiles.  The headways are in seconds.  
+  6.  You can modify a line route by selecting a line route and then clicking the Edit Course button 
 
 ## Other Inputs Files
 1. inputs\t0\IntraCityTransitFares.csv - district to district transit fares 
