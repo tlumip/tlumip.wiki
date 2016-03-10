@@ -28,11 +28,6 @@ Almost all of the required highway network edits can be done on links.
 5. Add connectors if needed.  Connectors have fixed travel times based on default speeds calculated during the assignment procedure.  Make sure zone connectors connect to links with adequate capacity. [Alex update]
 6. After coding revisions, use the Graphics + Shortest Path Search tool to check that the additions are routable.  Also run the Check Network Consistency check under Calculate + Network Check.
 
-## Other Input Files
-1. inputs\parameters\hwySkimMatrixNames.csv - names of the highway skims that are export to ZMX for use by PT and other models.  This does not need to be changed.
-2. inputs\parameters\inpZMXFileNames.csv - names of the demand matrices read into VISUM for assignment.  This does not need to be changed.
-3. inputs\parameters\linkFieldNames.csv - names of link fields saved to AllLinks.csv for input into the VIZ database.
-
 # Transit
 SWIM does not explicitly model the local bus system.  Only "premium" transit service such as LRT, BRT, Amtrak, and Greyhound are modeled on the network.  The definition of transit lines is split across multiple network objects in VISUM.  The objects are stop points, lines, line routes, time profiles.  These network objects are briefly:
  1. Stop point – the actual physical point where the line stops (Stop Areas and Stops are also used as described below)
@@ -56,22 +51,12 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
   3. Click on the Items and time profiles tab and check the StopTime and RunTime fields.  These are the times the line takes to stop at the stops and traverse the links between stops.  These need to be set using the Set Run and Dwell Times dialog (the little Clock icon).
   4. Set the Run and Dwell Times as follows: 
      1.  Check update travel times and from link attribute, then use a multiplier on link length.  Make sure to set Round to to 1 second.  
-     2.  Check update dwell times and from time profile item attribute, set 120 * prelength (i.e. 2min per previous miles since last stop).
+     2.  Check update dwell times and from time profile item attribute, set 120 * prelength (i.e. 2 min per previous miles since last stop).
   5.  Set the headways for peak and offpeak under User-defined attributes: Time profiles.  The headways are in seconds.  
   6.  You can modify a line route by selecting a line route and then clicking the Edit Course button 
-7.  Transit connectors are automatically coded by `SWIM_VISUM_Main.py` 
-
-
-
-## Other Inputs Files
-1. inputs\t0\IntraCityTransitFares.csv - district to district transit fares 
-2. inputs\parameters\losInfo.csv - Local Transit Function (LTF) transit service area level-of-service definition file.
-3. inputs\parameters\transitSkimMatrixNames.csv - names of the transit skims that are export to ZMX for use by PT and other models.  This does not need to be changed.
-
-# Select Link Module
-
-## Inputs Files
-1. inputs\t0\selectLinks.csv 
+7. Transit connectors are automatically coded by `SWIM_VISUM_Main.py` 
+8. If making transit fare changes, update the inputs\t0\IntraCityTransitFares.csv file. This file includes the district to district transit fares in year 2007 dollars.  
+9. If local transit LOS is expected to change significantly, update the inputs\parameters\losInfo.csv file.  This is the Local Transit Function (LTF) transit service area level-of-service definition file.
 
 # Zones
 
@@ -85,15 +70,14 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
 ## External Stations
 inputs\parameters\ExternalStationVolumes.csv contains the external station volumes for use by the LDT model.
 
-Note zone 5012 is the Port of Portland
+Zone 5012 is the Port of Portland
 
 ## World Markets
 `SWIM_VISUM_Main.py` expects world markets to be coded as POI category 7 in the version file.  The POIs contain user defined attributes for import/export commodity flows. 
 
 ## Other Input Files
 1. inputs\parameters\air_inputs.csv - Air network skims (such as travel time, distance, fare)
-2. inputs\parameters\zoneFieldNames.csv - names of the zone fields that are export to alpha2beta.csv, ActivityConstraintsI.csv, FloorspaceInventory.csv, FloorspaceI.csv, AllZones.csv, AgForestFloorspace.csv, ActivityTotalsI.csv, LandSQFTxZoning.csv for use by other models.  This does not need to be changed.
-3. inputs\parameters\worldZoneDistances.csv - Distances from external station zones to world markets.  This does not need to be changed.
+2. inputs\parameters\worldZoneDistances.csv - Distances from external station zones to world markets.  This does not need to be changed.
 
 # Reference Tables
 
