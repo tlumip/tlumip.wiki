@@ -1,6 +1,6 @@
 # Traffic Assignment
 
-The Traffic Assignment process reads demand data created by the previously run SWIM modules and assigns it to the highway network. In the process, travel time, distance, and cost skims are created, as well as assignment results and reports. If a path-based assignment algorithm is chosen, then a version file holding the assignment paths is also saved, which can be used in later analyses (such as a select link analysis).
+The Traffic Assignment process reads demand data created by the previously run SWIM modules and assigns it to the highway network. In the process, travel time, distance, and cost skims are created, as well as assignment results and reports. If a path-based assignment algorithm is chosen, then a version file holding the assignment paths is also saved, which can be used in later analyses (such as a select link analysis).  The assignment is run for time periods PK, OP, PM, NT and then a daily is summed up from the results.
 
 # Inputs
 The inputs to this process are:
