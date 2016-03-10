@@ -41,8 +41,8 @@ The link impedances are also specified in the VISUM assignment procedure (par) f
 
 AUTO_COST and TRUCK_COST are calculated by the procedures as follows:
 
-AUTO_COST = Floor( 144 * TOLL_PrTSys(A) + 17.28 * Length ) 
-TRUCK_COST = Floor( 144 * TOLL_PrTSys(E) + 17.28 * Length )
+ 1. AUTO_COST = Floor( 144 * TOLL_PrTSys(A) + 17.28 * Length ) 
+ 2. TRUCK_COST = Floor( 144 * TOLL_PrTSys(E) + 17.28 * Length )
 
 where:
  1. 144 = 3600 (sec/hr) / 25 ($/hr)
