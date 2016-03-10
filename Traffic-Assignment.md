@@ -31,10 +31,11 @@ The scripts used in this process are:
   1. VolumeStatistics.py
   1. PlotChart.py
 
-# Volume Delay Functions
+# Assignment Settings
+## Volume Delay Functions
 The VDFs are defined in the VISUM assignment procedure (par) files under General Procedure Settings + PrT Settings + Volume delay functions.  See the [VDFs table] (https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#vdfs) for more info. 
 
-# Link Impedance
+## Link Impedance
 The link impedances are also specified in the VISUM assignment procedure (par) files under General Procedure Settings + PrT Settings + Impedances.  The link impedances are:
   1. a = 1 * tCur + 1 * AUTO_COST (in seconds)
   2. d = 1 * tCur + 1 * TRUCK_COST (in seconds)
@@ -48,9 +49,20 @@ where:
  1. 144 = 3600 (sec/hr) / 25 ($/hr)
  1. 17.28 = 0.12 (cent/mi) / 25 ($/hr) * 3600 (sec/hr) 
 
-# Assignment Settings
-There are various assignment and skimming settings, including:
+## Time Period Capacity
+The link CapPrT field is used by VISUM for assignment period total link capacity.  The field is calculated in the procedure files as follows: 1 / <TimePeriod>_VOL_FACTOR * TEMP_CAPACITY * NUMLANES
+
+## Connector travel times
+Connector travel times are calculated by the procedures as 3600 * Length / 25.
+
+## Assignment methods settings
+The path-based assignment is set to 50 iterations with a relative gap of 0.0001.
+
+## Intrazonal skims
+Intrazonal skims are set to 0.5 * row minimum 
+
+## Other Assignment Settings
   1. truckPCU = 1 #set in `SWIM_VISUM_Main.py`
   2. truckDemandClass = "e" #set in `SWIM_VISUM_Main.py`
-  3. speed = 50.0/60.0 #speed in miles per minute to compute skims between world markets and external stations
+  3. speed = 50.0/60.0 #speed (mi/min) to compute skims between world markets and external stations
 
