@@ -59,7 +59,7 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
      2.  Check update dwell times and from time profile item attribute, set 120 * prelength (i.e. 2min per previous miles since last stop).
   5.  Set the headways for peak and offpeak under User-defined attributes: Time profiles.  The headways are in seconds.  
   6.  Transit connectors are automatically coded by `SWIM_VISUM_Main.py` 
-  7.  You can modify a line route by selecting a line route and then clicking the Edit Course button 
+7.  You can modify a line route by selecting a line route and then clicking the Edit Course button 
 
 
 ## Other Inputs Files
