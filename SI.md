@@ -17,3 +17,9 @@ the version file into files used by other modules.
 | `scenario_name\outputs\t*` | [`FloorspaceInventory.csv`]()   | Floorspace inventory                                              |
 | `scenario_name\outputs\t*` | [`LandSQFTxZoning.csv`]()       | Zoning data used by AA                                            |
 | `scenario_name\outputs\t*` | [`alpha2beta.csv`]()            | Zone data used by multiple modules                                |
+
+## Files Used By SI
+1. inputs\parameters\air_inputs.csv - Air network skims (such as travel time, distance, fare)
+2. inputs\parameters\zoneFieldNames.csv - names of the zone fields that are export to alpha2beta.csv, ActivityConstraintsI.csv, FloorspaceInventory.csv, FloorspaceI.csv, AllZones.csv, AgForestFloorspace.csv, ActivityTotalsI.csv, LandSQFTxZoning.csv for use by other models.  This does not need to be changed.
+3. inputs\parameters\worldZoneDistances.csv - Distances from external station zones to world markets.  This does not need to be changed.
+
