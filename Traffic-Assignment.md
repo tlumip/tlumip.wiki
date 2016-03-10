@@ -32,6 +32,7 @@ The scripts used in this process are:
   1. PlotChart.py
 
 # Assignment Settings
+
 ## Volume Delay Functions
 The VDFs are defined in the VISUM assignment procedure (par) files under General Procedure Settings + PrT Settings + Volume delay functions.  See the [VDFs table] (https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#vdfs) for more info. 
 
