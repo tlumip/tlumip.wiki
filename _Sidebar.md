@@ -1,15 +1,15 @@
 ## Modules
 
-  1. [SI](SI)
-  1. [NED](NED)
-  1. [ALD](ALD)
-  1. [AA](AA)
-  1. [SPG](SPG)
-  1. [PT](PT)
-  1. [CT](CT)
-  1. [TA](TA---Traffic-Assignment)
-  1. [TR](TR---Transit-Assignment)
-  1. [SL](SL)
+  1. [SI - SWIM Inputs](SI)
+  1. [NED - New Economic Demographics](NED)
+  1. [ALD - Aggregate Land Development](ALD)
+  1. [AA - Activity Allocation](AA)
+  1. [SPG - Synthetic Population Generator](SPG)
+  1. [PT - Person Transport](PT)
+  1. [CT - Commercial Transport](CT)
+  1. [TA - Traffic Assignment](TA---Traffic-Assignment)
+  1. [TR - Transit Assignment](TR---Transit-Assignment)
+  1. [SL - Select Link](SL)
 
 ## Guide
 
