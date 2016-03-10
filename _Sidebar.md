@@ -8,7 +8,7 @@
   1. [PT - Person Transport](PT)
   1. [CT - Commercial Transport](CT)
   1. [TA - Traffic Assignment](Traffic-Assignment)
-  1. [TR - Transit Assignment](TR---Transit-Assignment)
+  1. [TR - Transit Assignment](Transit-Assignment)
   1. [SL - Select Link](SL)
 
 ## Guide
