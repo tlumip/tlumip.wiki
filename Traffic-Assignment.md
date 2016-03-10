@@ -45,8 +45,8 @@ AUTO_COST = Floor( 144 * TOLL_PrTSys(A) + 17.28 * Length )
 TRUCK_COST = Floor( 144 * TOLL_PrTSys(E) + 17.28 * Length )
 
 where:
-  144 = 3600 (sec/hr) / 25 ($/hr)
-  17.28 = 0.12 (cent/mi) / 25 ($/hr) * 3600 (sec/hr) 
+ 1. 144 = 3600 (sec/hr) / 25 ($/hr)
+ 1. 17.28 = 0.12 (cent/mi) / 25 ($/hr) * 3600 (sec/hr) 
 
 # Assignment Settings
 There are various assignment and skimming settings, including:
