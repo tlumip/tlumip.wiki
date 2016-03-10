@@ -24,10 +24,10 @@ The outputs of this process are:
 # Scripts
 The scripts used in this process are:
   1. SWIM_VISUM_Main.py
-  1. AssignmentQuality.py
-  1. TripLengthFrequency.py
-  1. VolumeStatistics.py
-  1. PlotChart.py
+  1. AssignmentQuality.py - Creates a plot of assignment convergence by number of iterations.
+  1. TripLengthFrequency.py - Creates trip length frequency plots for auto and truck assignment as well as regression plots of assigned volumes and average annual daily traffic counts.
+  1. VolumeStatistics.py - – Creates scatterplots of link assigned volume compared to user specified counts.
+  1. PlotChart.py - The plotCharts class does the actual plotting of the highway validation plots
 
 # Assignment Settings
 
