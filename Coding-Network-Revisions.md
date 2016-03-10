@@ -4,7 +4,7 @@ All network and zone (including world market) related inputs are stored in a mas
 
 There can be multiple versions of this file in the inputs because the networks can vary be year.  The base network input file is in `t0` and any additional year specific input files are stored in their respective `tyear` folders.  
 
-When SWIM runs, the `SI` module calls `SWIM_VISUM_Main.py`, which looks in the current year input folder for a VISUM version file, and if it does not find one, then it looks in the next earlier year input folder, and continues to do so until t0.  
+When SWIM runs, the `SI` module calls [`SWIM_VISUM_Main.py`](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/visum/SWIM_VISUM_Main.py), which looks in the current year input folder for a VISUM version file, and if it does not find one, then it looks in the next earlier year input folder, and continues to do so until t0.  
 
 # Highway
 Almost all of the required highway network edits can be done on links.  
@@ -13,17 +13,17 @@ Almost all of the required highway network edits can be done on links.
 1. Copy the base year input version file to the input folder for the year of the network change.
 2. Load the version file into VISUM and start editing the network.
 3. Make sure to edit the following link attributes:
-    1. TSys Set - allowed user classes [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems)
-    2. Length (auto populated by VISUM) - link length in miles
-    3. Speed (v0-Prt) - free flow speed
-    4. Lanes - number of lanes
-    5. Capacity PrT - capacity for shortest path tests (will be overridden by assignment preparation procedures)
-    6. Plan no. - functional class [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#functional-class)
-    7. Toll_PrTSys(A) - a class toll in dollars
-    8. Toll_PrTSys(E) - e class toll in dollars
-    8. TEMP_CAPACITY - hourly link capacity per lane; used to calculated CapacityPrT
-    9. VDF - link VDF code [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#vdfs)
-   10. TypeNo - calculate by `SWIM_VISUM_Main.py` currently since used to lookup the VDF.  Also references the max speed by mode from the link types table.
+    1. `TSys Set` - allowed user classes [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems)
+    2. `Length` (auto populated by VISUM) - link length in miles
+    3. `Speed` (v0-Prt) - free flow speed
+    4. `Lanes` - number of lanes
+    5. `Capacity PrT` - capacity for shortest path tests (will be overridden by assignment preparation procedures)
+    6. `Plan no.` - functional class [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#functional-class)
+    7. `Toll_PrTSys(A)` - a class toll in dollars
+    8. `Toll_PrTSys(E)` - e class toll in dollars
+    8. `TEMP_CAPACITY` - hourly link capacity per lane; used to calculated CapacityPrT
+    9. `VDF` - link VDF code [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#vdfs)
+   10. `TypeNo` - calculate by [`SWIM_VISUM_Main.py`](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/visum/SWIM_VISUM_Main.py) currently since used to lookup the VDF.  Also references the max speed by mode from the link types table.
 4. Prohibit turns if needed
 5. Add connectors if needed.  Connectors have fixed travel times based on default speeds calculated during the assignment procedure.  Make sure zone connectors connect to links with adequate capacity. [Alex update]
 6. After coding revisions, use the Graphics + Shortest Path Search tool to check that the additions are routable.  Also run the Check Network Consistency check under Calculate + Network Check.
@@ -34,7 +34,7 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
  2. Line – a simple name or label for a line such as the “#5”
  3. Line route – the node sequence for a line
  4. Time profile – the time it takes to traverse the line, including run time, dwell time, is boarding possible, is alighting possible, and headway.
- 5.  Link - The TSYSSET (transport system set) field determines if the link is available for a transit line.  The link must be open for the TSYSSET of the line being coded in order to code the line.
+ 5. Link - The TSYSSET (transport system set) field determines if the link is available for a transit line.  The link must be open for the TSYSSET of the line being coded in order to code the line.
 
 ## Steps to Code Transit Network Revisions
 1. Copy the base year input version file to the input folder for the year of the network change.
@@ -42,19 +42,19 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
 3. Add network links for the line to traverse if new right-of-way needs to be coded
   1. Set the TSysSet to include the transit mode being coded
 4. Add the transit stop points at every stop location.  Stop points should snap to network nodes. When creating a stop point, VISUM also creates the stop area and stop.  There are actually three types of stops in VISUM – stop points, stop areas, and stops – that are used to model complex intermodal transit centers.  In SWIM, every transit stop node consists of all three.  Make sure to delete all three if you want to delete a stop point.
-5. Add the line 
+5. Add the line
   1. Switch to Line, switch to Add mode, then select Line and click on the map
   2. Enter the Line name and TSys.  
 6. Add the line route
   1. Switch to Line Route and click on the map.  Select the just created Line and name this sequence of stops.  The name is often "Inbound" or "Outbound".  You can ignore the Direction attribute.
   2. Edit course - specify the sequence of stops and links used between stops.  To specify the line route course, click and drag from the first stop to the next stop.  VISUM will shortest path route the line route through the network links open to the TSys.  Continue to click and drag from the last stop point to the next one until the line is complete.  Click ok to accept the line routing.  
   3. Click on the Items and time profiles tab and check the StopTime and RunTime fields.  These are the times the line takes to stop at the stops and traverse the links between stops.  These need to be set using the Set Run and Dwell Times dialog (the little Clock icon).
-  4. Set the Run and Dwell Times as follows: 
+  4. Set the Run and Dwell Times as follows:
      1.  Check update travel times and from link attribute, then use a multiplier on link length.  Make sure to set Round to to 1 second.  
      2.  Check update dwell times and from time profile item attribute, set 120 * prelength (i.e. 2 min per previous miles since last stop).
   5.  Set the headways for peak and offpeak under User-defined attributes: Time profiles.  The headways are in seconds.  
-  6.  You can modify a line route by selecting a line route and then clicking the Edit Course button 
-7. Transit connectors are automatically coded by `SWIM_VISUM_Main.py` 
+  6.  You can modify a line route by selecting a line route and then clicking the Edit Course button
+7. Transit connectors are automatically coded by `SWIM_VISUM_Main.py`
 8. If making transit fare changes, update the inputs\t0\IntraCityTransitFares.csv file. This file includes the district to district transit fares in year 2007 dollars.  
 9. If local transit LOS is expected to change significantly, update the inputs\parameters\losInfo.csv file.  This is the Local Transit Function (LTF) transit service area level-of-service definition file.
 
@@ -64,20 +64,20 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
 |------------------|-------------------|
 | 1-3999                |     Oregon   |
 | 4000-4999                | Halo  |
-| 5000-5999                | External stations | 
+| 5000-5999                | External stations |
 | 6000+                | World markets  |
 
 ## External Stations
-inputs\parameters\ExternalStationVolumes.csv contains the external station volumes for use by the LDT model.
+[inputs\parameters\ExternalStationVolumes.csv](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ExternalStationVolumes.csv) contains the external station volumes for use by the LDT model.
 
 Zone 5012 is the Port of Portland
 
 ## World Markets
-`SWIM_VISUM_Main.py` expects world markets to be coded as POI category 7 in the version file.  The POIs contain user defined attributes for import/export commodity flows. 
+`SWIM_VISUM_Main.py` expects world markets to be coded as POI category 7 in the version file.  The POIs contain user defined attributes for import/export commodity flows.
 
 ## Other Input Files
 1. inputs\parameters\air_inputs.csv - Air network skims (such as travel time, distance, fare)
-2. inputs\parameters\worldZoneDistances.csv - Distances from external station zones to world markets.  This does not need to be changed.
+2. [inputs\parameters\worldZoneDistances.csv](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/worldZoneDistances.csv) - Distances from external station zones to world markets.  This does not need to be changed.
 
 # Reference Tables
 
