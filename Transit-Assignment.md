@@ -14,18 +14,17 @@ The inputs to this process are:
   1. IntraCityTransitFares.csv – intracity district to district transit fares.
   1. SynPop_Taz_Summary.csv – TAZ level population and employment for calculating transit service areas
 
-# Scripts
-The SWIM_VISUM_Main.py script does all the work.
-
 # Outputs
 The outputs of this process are:
   1. Transit skim matrix ZMX files – Four LTF skims, 14 LDT skims and 16 SDT skims - <time period> <user class><skim type>.zmx
+
+# Scripts
+The SWIM_VISUM_Main.py script does all the work.
 
 # Transit Connectors
 Transit access connectors for assignment are built that represent the local bus network.  The connectors are built from each zone to the nearest X transit stops and the connector travel time is set to the min of walk time or LTF time (IVTcoeff * IVTLTF + OVTcoeff * OVTLTF).  The procedure skips stops that serve air mode.
 
 #Local Transit Functions
-
 The LTFs require a P2E variable for calculating the out-of-vehicle time.  The method aggregates population and employment by service area to create the variable P2E density (Population + 2*Employment). It reads the SPG2 TAZ level summary data file for the current year.
 
 The LTFs require transit service area LOS, which is computed as the Population Served / Annual Vehicle Service Miles (in thousands).  A higher value of LOS reflects poorer transit service. The max LOS value for an OD pair is specified by the maxLOS parameter, which is currently set to the highest value for an urban area with transit service.
@@ -33,21 +32,6 @@ The LTFs require transit service area LOS, which is computed as the Population S
 The LTFs are only calculated for OD pairs with an auto travel time less than the specified max (currently 100 minutes).
 
 Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The method compares the skimmed SDT utility and the LTF utility and takes the best.  The output IVT skim is set to either the skimmed IVT or the LTF IVT.  The remaining skimmed skims (OWT, TWT, WKT, ACT, EGT, and NTR) are set to zero if the OVT skim is used, or vice versa if the skimmed option is the best.  The coefficients for the IVT and OVT time components are specified by the user supplied IVTcoeff and OVTcoeff.  Note that the OVT coefficient in SDT was set equal to the coefficient for first wait time by purpose.
-
-Intracity transit fares are calculated using the zone Fare attribute and the zone OD pair transit fares specified in IntraCityTransitFares.csv.  Intercity fares are calculated based on the following distance function: fareij = tripDistij * (a * tripDistij ^ b). 
-
-# Skims
-When the skims are written, the script converts the NTR (number of transfers) skim to number of boardings.  It also sets OD pairs with the NA value to 0 for reading into SWIM.
-
-## Other Files Used by TR
-The TR module saves VIZ DB link input table.  The fields to save are specified in inputs\parameters\linkFieldNames.csv.
-
-# Assignment Settings
-There are various assignment and skimming settings, including:
-  1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
-  1. numTransitConnectors = 2 #number of transit connectors per zone
-  1. walkSpeed = 3 #connector walk speed in mph
-  1. intercityTransitFareFuncParams # intercity transit fare settings - a, b
 
 ## LTF settings
   1. ivtParameters # LTF IVT function parameters - peak, offpeak
@@ -57,6 +41,46 @@ There are various assignment and skimming settings, including:
   1. maxLOS = 300 #max transit service LOS
   1. maxAutoTimeForLTF = 100 #cap on OD pairs to create a local transit option based on max auto time
   1. NA = 999999 #OD not available value in skim
+
+# Assignment
+Transit assignment is run for intercity ([TSYS[(https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems) i,l,m,r,t,w,x) followed by intracity ([TSYS](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems) l,r,w,x) transit.  
+
+Both assignments are using headway-based assignment with the following settings:
+  1. Headway calculation - constant from time profile - PK_HEADWAY or OP_HEADWAY (in seconds)
+  2. Assignment time interval is set to 0 to 24 and should not be changed.
+  3. Using 'optimal strategies' for passenger information choice model
+  4. Impedance weights are as follows:
+     1.  1 * In-Vehicle Time
+     2.  2 * Access Time
+     3.  2 * Egress Time
+     4.  2 * Walk Time
+     5.  2 * Origin Wait Time
+     6.  2 * Transfer Wait Time
+     7.  10 minutes per transfer
+
+## Output attributes
+The peak and offpeak boardings by line is output to the VISUM field PTRIPSUNLINKED(AP).  Do these sum to daily?
+
+## Assignment Settings
+There are various assignment and skimming settings, including:
+  1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
+  1. numTransitConnectors = 2 #number of transit connectors per zone
+  1. walkSpeed = 3 #connector walk speed in mph
+  1. intercityTransitFareFuncParams # intercity transit fare settings - a, b
+
+Procedure files 
+  1. General procedure settings + PuT Settings + Assignment: maximum walk time (access/egress time) is 30 minutes
+  2. General procedure settings + PuT Settings + Assignment: walk links from/to connectors is force boardings/alighting at connected node (to prevent walk-all-the-way transit paths)
+  3. General procedure settings + PuT Settings + Assignment + Skims : Intrazonal skims are set to 0.5 * row minimum 
+
+## Fares
+Intracity transit fares are calculated using the zone Fare attribute and the zone OD pair transit fares specified in IntraCityTransitFares.csv.  Intercity fares are calculated based on the following distance function: fareij = tripDistij * (a * tripDistij ^ b). 
+
+## Skims
+When the skims are written, the script converts the NTR (number of transfers) skim to number of boardings.  It also sets OD pairs with the NA value to 0 for reading into SWIM.
+
+# Other Files Used by TR
+The TR module saves VIZ DB link input table.  The fields to save are specified in inputs\parameters\linkFieldNames.csv.
 
 # Documents 
 [California Statewide Travel Demand Model Local Transit Functions](documents/CSTDM09_Local_Transit_Functions.pdf)
