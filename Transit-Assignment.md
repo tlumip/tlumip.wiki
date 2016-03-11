@@ -47,18 +47,16 @@ There are various assignment and skimming settings, including:
   1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
   1. numTransitConnectors = 2 #number of transit connectors per zone
   1. walkSpeed = 3 #connector walk speed in mph
+  1. intercityTransitFareFuncParams # intercity transit fare settings - a, b
 
 ## LTF settings
-  1. ivtParameters = [[2.8921, -0.0174, 0.0057],[2.7813, -0.0029, 0.0046]] #peak, offpeak
-  1. ovtParameters = [[3.2197,  0.0061,-0.0167],[3.0879,  0.0072,-0.0076]] #peak, offpeak
+  1. ivtParameters # LTF IVT function parameters - peak, offpeak
+  1. ovtParameters # LTF OVT function parameters - peak, offpeak
   1. ivt_coeff = 1 #IVT coefficient for comparing LTF IVT to skimmed total utility
   1. ovt_coeff = 2 #OVT coefficient for comparing LTF OVT to skimmed total utility
   1. maxLOS = 300 #max transit service LOS
   1. maxAutoTimeForLTF = 100 #cap on OD pairs to create a local transit option based on max auto time
   1. NA = 999999 #OD not available value in skim
-
-## intercity transit fare settings
-  1. intercityTransitFareFuncParams = [1.969,-0.4994] #a, b
 
 # Documents 
 [California Statewide Travel Demand Model Local Transit Functions](documents/CSTDM09_Local_Transit_Functions.pdf)
