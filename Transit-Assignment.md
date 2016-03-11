@@ -53,7 +53,7 @@ Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The m
 Transit assignment is run for intercity (i,l,m,r,t,w,x) [TSYS](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems) followed by intracity (l,r,w,x) [TSYS](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems) transit.  
 
 Both assignments are using headway-based assignment with the following settings:
-  1. Headway calculation - constant from time profile - PK_HEADWAY or OP_HEADWAY (in seconds)
+  1. Headway calculation - constant from time profile - PK_HEADWAY or OP_HEADWAY (sec)
   2. Assignment time interval is set to 0 to 24 and should not be changed.
   3. Using 'optimal strategies' for passenger information choice model
   4. Impedance weights are as follows:
