@@ -5,7 +5,7 @@ The module does not have a local transit network.  Instead, it calculates local 
 # Inputs
 The inputs to this process are:
   1. swimNetworkAttrributes.ver – SWIM network version file, which includes zone (i.e. alpha zones) data and main zones (i.e. beta zones) data.  It also contains the highway network and simplified transit network (i.e. no local bus lines).
-  1. transitSkimMatrixNames.csv –Skim matrices to be exported to *.zmx files after running transit assignment.
+  1. transitSkimMatrixNames.csv – Skim matrices to be exported to *.zmx files after running transit assignment.
   1. losInfo.csv – Population and annual vehicle revenue miles available for each service area that are used to compute the transit level of service measure for the LTFs. 
   1. intercityrailAssignmentSettings.par – VISUM procedures and settings to initialize the assignment, run a transit assignment for the intercity (long distance travel – LDT) mode for both peak and off-peak periods and calculate required skim matrices for both time period assignments. 
   1. intracityrailAssignmentSettings.par – VISUM procedures and settings to initialize the assignment, run a transit assignment for intracity (short distance travel – SDT) mode for both peak and off-peak periods and calculate required skim matrices for both time period assignments.
@@ -17,12 +17,18 @@ The inputs to this process are:
 # Outputs
 The outputs of this process are:
   1. Transit skim matrix ZMX files – Four LTF skims, 14 LDT skims and 16 SDT skims - <time period> <user class><skim type>.zmx
+  2. swimNetworkAttributes_TR.ver - Peak and off-peak transit assignment output file.
+  3. AllLinks.csv - links for VIZ DB
 
 # Scripts
 The SWIM_VISUM_Main.py script does all the work.
 
 # Transit Connectors
 Transit access connectors for assignment are built that represent the local bus network.  The connectors are built from each zone to the nearest X transit stops and the connector travel time is set to the min of walk time or LTF time (IVTcoeff * IVTLTF + OVTcoeff * OVTLTF).  The procedure skips stops that serve air mode.
+
+## Settings
+  1. numTransitConnectors = 2 #number of transit connectors per zone
+  1. walkSpeed = 3 #connector walk speed in mph
 
 #Local Transit Functions
 The LTFs require a P2E variable for calculating the out-of-vehicle time.  The method aggregates population and employment by service area to create the variable P2E density (Population + 2*Employment). It reads the SPG2 TAZ level summary data file for the current year.
@@ -41,6 +47,7 @@ Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The m
   1. maxLOS = 300 #max transit service LOS
   1. maxAutoTimeForLTF = 100 #cap on OD pairs to create a local transit option based on max auto time
   1. NA = 999999 #OD not available value in skim
+  1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
 
 # Assignment
 Transit assignment is run for intercity (i,l,m,r,t,w,x) [TSYS](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems) followed by intracity (l,r,w,x) [TSYS](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems) transit.  
@@ -58,26 +65,19 @@ Both assignments are using headway-based assignment with the following settings:
      6.  2 * Transfer Wait Time
      7.  10 minutes per transfer
 
-## Output attributes
-The peak and offpeak boardings by line is output to the VISUM field PTRIPSUNLINKED(AP).  Do these sum to daily?
-
-## Assignment Settings
-There are various assignment and skimming settings, including:
-  1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
-  1. numTransitConnectors = 2 #number of transit connectors per zone
-  1. walkSpeed = 3 #connector walk speed in mph
-  1. intercityTransitFareFuncParams # intercity transit fare settings - a, b
-
-Procedure files 
+## Procedure file settings
   1. General procedure settings + PuT Settings + Assignment: maximum walk time (access/egress time) is 30 minutes
   2. General procedure settings + PuT Settings + Assignment: walk links from/to connectors is force boardings/alighting at connected node (to prevent walk-all-the-way transit paths)
   3. General procedure settings + PuT Settings + Assignment + Skims : Intrazonal skims are set to 0.5 * row minimum 
 
-## Fares
-Intracity transit fares are calculated using the zone Fare attribute and the zone OD pair transit fares specified in IntraCityTransitFares.csv.  Intercity fares are calculated based on the following distance function: fareij = tripDistij * (a * tripDistij ^ b). 
+## Output attributes
+The peak and offpeak boardings by line is output to the VISUM field PTRIPSUNLINKED(AP).  Do these sum to daily?
 
 ## Skims
 When the skims are written, the script converts the NTR (number of transfers) skim to number of boardings.  It also sets OD pairs with the NA value to 0 for reading into SWIM.
+
+# Fares
+Intracity transit fares are calculated using the zone Fare attribute and the zone OD pair transit fares specified in IntraCityTransitFares.csv.  Intercity fares are calculated based on the following distance function: fareij = tripDistij * (a * tripDistij ^ b).  The intercityTransitFareFuncParams file specifies the intercity transit fare function parameters - a, b.
 
 # Other Files Used by TR
 The TR module saves VIZ DB link input table.  The fields to save are specified in inputs\parameters\linkFieldNames.csv.
