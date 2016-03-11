@@ -43,7 +43,7 @@ Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The m
   1. NA = 999999 #OD not available value in skim
 
 # Assignment
-Transit assignment is run for intercity ([TSYS[(https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems) i,l,m,r,t,w,x) followed by intracity ([TSYS](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems) l,r,w,x) transit.  
+Transit assignment is run for intercity [TSYS](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems i,l,m,r,t,w,x) followed by intracity [TSYS](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems l,r,w,x) transit.  
 
 Both assignments are using headway-based assignment with the following settings:
   1. Headway calculation - constant from time profile - PK_HEADWAY or OP_HEADWAY (in seconds)
