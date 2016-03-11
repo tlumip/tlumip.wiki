@@ -30,6 +30,8 @@ The LTFs require a P2E variable for calculating the out-of-vehicle time.  The me
 
 The LTFs require transit service area LOS, which is computed as the Population Served / Annual Vehicle Service Miles (in thousands).  A higher value of LOS reflects poorer transit service. The max LOS value for an OD pair is specified by the maxLOS parameter, which is currently set to the highest value for an urban area with transit service.
 
+The LTFs are only calculated for OD pairs with an auto travel time less than the specified max (currently 100 minutes).
+
 Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The method compares the skimmed SDT utility and the LTF utility and takes the best.  The output IVT skim is set to either the skimmed IVT or the LTF IVT.  The remaining skimmed skims (OWT, TWT, WKT, ACT, EGT, and NTR) are set to zero if the OVT skim is used, or vice versa if the skimmed option is the best.  The coefficients for the IVT and OVT time components are specified by the user supplied IVTcoeff and OVTcoeff.  Note that the OVT coefficient in SDT was set equal to the coefficient for first wait time by purpose.
 
 Intracity transit fares are calculated using the zone Fare attribute and the zone OD pair transit fares specified in IntraCityTransitFares.csv.  Intercity fares are calculated based on the following distance function: fareij = tripDistij * (a * tripDistij ^ b). 
@@ -42,29 +44,21 @@ The TR module saves VIZ DB link input table.  The fields to save are specified i
 
 # Assignment Settings
 There are various assignment and skimming settings, including:
-  1. transferEqMin = 10
-  1. ivtPeakIntraSkimNum = 39
-  1. ivtOffpeakIntraSkimNum = 47
-  1. ivtPeakInterSkimNum = 25
-  1. ivtOffpeakInterSkimNum = 32
+  1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
+  1. numTransitConnectors = 2 #number of transit connectors per zone
+  1. walkSpeed = 3 #connector walk speed in mph
 
 ## LTF settings
   1. ivtParameters = [[2.8921, -0.0174, 0.0057],[2.7813, -0.0029, 0.0046]] #peak, offpeak
-  1. ovtParameters = [[3.2197,  0.0061,-0.0167],[3.0879,  0.0072,-0.0076]]
-  1. ivtFileNames = ['pkwltfivt', 'opwltfivt']
-  1. ovtFileNames = ['pkwltfovt', 'opwltfovt']
-  1. ivtMatNums = [21,22] #pk,op
-  1. ovtMatNums = [23,24] #pk,op
-  1. ivt_coeff = 1
-  1. ovt_coeff = 2
-  1. maxLOS = 300
-  1. maxAutoTimeForLTF = 100
-  1. NA = 999999
-  1. numTransitConnectors = 2
-  1. walkSpeed = 3
+  1. ovtParameters = [[3.2197,  0.0061,-0.0167],[3.0879,  0.0072,-0.0076]] #peak, offpeak
+  1. ivt_coeff = 1 #IVT coefficient for comparing LTF IVT to skimmed total utility
+  1. ovt_coeff = 2 #OVT coefficient for comparing LTF OVT to skimmed total utility
+  1. maxLOS = 300 #max transit service LOS
+  1. maxAutoTimeForLTF = 100 #cap on OD pairs to create a local transit option based on max auto time
+  1. NA = 999999 #OD not available value in skim
 
-## intercity transit fare function
-  1. intercityTransitFareFuncParams = [1.969,-0.4994]
+## intercity transit fare settings
+  1. intercityTransitFareFuncParams = [1.969,-0.4994] #a, b
 
 # Documents 
 [California Statewide Travel Demand Model Local Transit Functions](documents/CSTDM09_Local_Transit_Functions.pdf)
