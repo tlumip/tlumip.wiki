@@ -15,7 +15,7 @@
 
   1. [Running Scenarios](running-scenarios)
   1. [Building TLUMIP](Build-tlumip)
-  1. [Swim-small](Swim-Small)
-  1. [SWIM-VIZ](SWIM-VIZ)
+  1. [SWIM small](Swim-Small)
+  1. [SWIM VIZ](SWIM-VIZ)
   1. [swimr](swimr)
   1. [Coding Network Revisions](Coding-Network-Revisions)
