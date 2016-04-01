@@ -12,8 +12,8 @@ This Wiki contains the official SWIM user's guide. There is a chapter on how to 
   1. Passenger Transport – [PT](PT)
   1. Commercial Transport – [CT](CT)
   1. Assignment [TA, TR](Assignment)
-  1. [Swim-small](Swim-Small)
-  1. [SWIM-VIZ](swim-viz)
+  1. [SWIM small](Swim-Small)
+  1. [SWIM VIZ](swim-viz)
   1. [swimr](swimr)
   1. [Building TLUMIP](build)
 
