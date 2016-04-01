@@ -37,10 +37,10 @@ Select link output is put in the scenario year-specific folder (\[scenario name]
 
 Attributes Added to the Trip List Files by Select Link
 | Field	| Description| 
-| -----| ------| 
-| HOME_ZONE	| Home location zone |
-| EXTERNAL_ZONE_ORIGIN	| External station if the trip is inbound to the subarea, else origin zone |
-| EXTERNAL_ZONE_DESTINATION	| External station if the trip is outbound to the subarea, else destination zone |
-| SELECT_LINK_PERCENT	| Percent of assigned traffic volume between the OD pair on the selected link (i.e. an external station) |
+| ------| -----------| 
+| HOME_ZONE | Home location zone |
+| EXTERNAL_ZONE_ORIGIN | External station if the trip is inbound to the subarea, else origin zone |
+| EXTERNAL_ZONE_DESTINATION | External station if the trip is outbound to the subarea, else destination zone |
+| SELECT_LINK_PERCENT | Percent of assigned traffic volume between the OD pair on the selected link (i.e. an external station) |
 
 
