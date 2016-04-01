@@ -1,22 +1,29 @@
-The SWIM reporting and visualization database provides a consistent and central approach to SWIM outputs.  The SWIM visualization database is a subset of common model outputs for each  scenario.  It consists of the significant and most often used outputs in various summary forms.  The resulting output tables are summarized below.
+The SWIM reporting and visualization database provides a consistent and central approach to SWIM outputs.  The SWIM visualization database is a subset of common model outputs for each  scenario.  It consists of the significant and most often used outputs in various summary forms.  
+
+The SWIM microsimulation reporting and visualization database is an extension to the SWIM VIZ DB.  It consists of microsimulated records for households, persons, tours, trip, and truck trips.
 
 # Technology
 The SWIM VIZ database is implemented in [SQLite](https://www.sqlite.org/).  SQLite was chosen as the database platform since it is easy to use, open source, fast, familiar to ODOT, and has both an R and Adobe Flex interface.
 
-R was chosen as the programming language for the database creation process since R is a high level language for data manipulation with many built-in features useful for this task, is familiar to ODOT, is interpreted so the script can be more easily modified/updated in the future, and because the performance is acceptable for the task.  There are two R scripts:
-  - build_Viz_DB.R - run to create a SQLite database for each year for each scenario
-  - all_Viz_DBs.R - calls the first script to generate a SQLite database for each year of a scenario.  The script runs the build_Viz.DB.R script for each year and then merges all the databases into one database with a table for each year.  For example, the table Trips_SDT_t16 represents the Trips_SDT time step 16 table (2006).
+R was chosen as the programming language for the database creation process since R is a high level language for data manipulation with many built-in features useful for this task, is familiar to ODOT, is interpreted so the script can be more easily modified/updated in the future, and because the performance is acceptable for the task.  There are three R scripts:
+  - [build_Viz_DB.R[(https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/viz/build_Viz_DB.R) - run to create a SQLite database for each year for each scenario
+  - [all_Viz_DBs.R](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/viz/all_Viz_DB.R) - calls the first script to generate a SQLite database for each year of a scenario.  The script runs the build_Viz.DB.R script for each year and then merges all the databases into one database with a table for each year.  For example, the table Trips_SDT_t16 represents the Trips_SDT time step 16 table (2006).
+  - [build_MicroViz_DB.R](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/viz/build_MicroViz_DB.R) - run to create a SQLite micro viz db for each year for each scenario
 
 In addition, the AllZones.csv file is required and defines the ALLZONES table, which is a comprehensive list of all zones in the model, including some additional attributes.  Refer to the ALLZONES table for more information.
 
 # Executing the Scripts
 To execute the scripts do the following:
-  - Copy the two R scripts and the additional input file (AllZones.csv) to a folder such as Z:/viz.
-  - To run the build_Viz_DB.R script, run the script in the scenario year folder of interest – for example on the SDC cluster for year 2006: Z:/viz/SCEN_2006_to_2024_Reference_08Nov/t16.  The script assumes all files to process are in the current working directory, except for the additional input files, which are identified in the script parameters.  The output database is named <scenario name>_t<timestep>.db - for example: SCEN_2006_to_2024_Reference_08Nov_t16.db.  The script can be run at the command line (assuming R is in the system %PATH% environment variable) with:
+  - Copy the R scripts and the additional input file (AllZones.csv) to a folder such as Z:/viz.
+  - To run the build_Viz_DB.R script, run the script in the scenario year folder of interest – for example on the SDC cluster for year 2006: Z:/viz/SCEN_2006_to_2024_Reference_08Nov/t16.  The script assumes all files to process are in the current working directory, except for the additional input files, which are identified in the script parameters.  The output database is named <scenario name>_t<timestep>.db - for example: SCEN_2006_to_2024_Reference_08Nov_t16.db.  The script can be run with:
 ```
 R --no-save < “Z:/viz/build_viz_db.R” > log.txt ALLZONESFILENAME="Z:/viz/allzones.csv" SPATIALONLY=F
 ```
-  - To run the all_Viz_DBs.R script, run the script in the scenario root folder – for example: Z:/models/oregon2tm/SCEN_2006_to_2024_Reference_08Nov.  The script will output a database named <scenario name>.db – for example: SCEN_2006_to_2024_Reference_08Nov.db in the scenario root folder.  This database contains a table for each table in the year databases.  The script can be run at the command line (assuming R is in the system %PATH% environment variable) with:
+  - To run the build_MicroViz_DB.R script, run the script in the scenario year folder of interest – for example on the SDC cluster for year 2006: Z:/viz/SCEN_2006_to_2024_Reference_08Nov/t16.  The script assumes all files to process are in the current working directory, except for the additional input files, which are identified in the script parameters.  The output database is named <scenario name>_t<timestep>_micro.db - for example: SCEN_2006_to_2024_Reference_08Nov_t16_micro.db.  The script can be run with:
+```
+R --no-save < “Z:/viz/build_MicroViz_db.R” > log.txt  INDCODEFILE=”z:/models/oregon2tm/parameters/IndustryOccupationSplitIndustryCorrespondence.csv”
+```
+  - To run the all_Viz_DBs.R script, run the script in the scenario root folder – for example: Z:/models/oregon2tm/SCEN_2006_to_2024_Reference_08Nov.  The script will output a database named <scenario name>.db – for example: SCEN_2006_to_2024_Reference_08Nov.db in the scenario root folder.  This database contains a table for each table in the year databases.  The script can be run with:
 ```
 R --no-save < “Z:/viz/all_viz_db.R” > log.txt BUILDDBS=T	BUILDSCRIPTFILENAME="Z:/viz/build_Viz_DB.R"
 ALLZONESFILENAME="Z:/viz/allzones.csv" SPATIALONLY=F
@@ -26,6 +33,8 @@ ALLZONESFILENAME="Z:/viz/allzones.csv" SPATIALONLY=F
       - BUILDSCRIPTFILENAME – filename to the build_Viz_DB.R script
       - ALLZONESFILENAME – filename to the all zones file
       - SPATIALONLY – T/F to generate only spatial tables (not transport tables)
+      - INDCODEFILE – filename to the industry coding file
+      - MICRO – “T” to tell the script to generate the microsimulation VIZ DB
 
 # VIZ DB Tables
   - ALLZONES - all the zones in the model
