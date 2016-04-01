@@ -27,7 +27,7 @@ ALLZONESFILENAME="Z:/viz/allzones.csv" SPATIALONLY=F
       - ALLZONESFILENAME – filename to the all zones file
       - SPATIALONLY – T/F to generate only spatial tables (not transport tables)
 
-# Tables
+# VIZ DB Tables
   - ALLZONES - all the zones in the model
   - BZONE - land use beta zones
   - ACTIVITYLOCATIONS - quantity of activity generated in the BZONE.  The quantities are in 1990$ except for Household activities which are in Households.  It also contains the quantity of labor used by activity and the employment.
@@ -49,3 +49,13 @@ ALLZONESFILENAME="Z:/viz/allzones.csv" SPATIALONLY=F
   - LINK_DATA - contains all of the link-level variables export from VISUM.
   - MODELWIDE - contains various data points such as composite utilities and size by activity and total construction dollars.  
   - TSTEP - contains information on the time steps modeled in the scenario.
+
+# Micro VIZ DB Tables
+  - HH - synthetic households
+  - PER - synthetic persons
+  - TOUR_LDT_MICRO - microsimulated LDT tour records
+  - TOUR_SDT_MICRO - microsimulated SDT tour records
+  - TRIP_LDT_MICRO - microsimulated LDT trip records
+  - TRIP_SDT_MICRO - microsimulated SDT trip records
+  - TRIP_CT_MICRO - microsimulated CT trip records
+  - LINK_DATA - contains all of the link-level variables export from VISUM
