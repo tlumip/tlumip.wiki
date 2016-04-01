@@ -6,7 +6,7 @@ The SWIM microsimulation reporting and visualization database is an extension to
 The SWIM VIZ database is implemented in [SQLite](https://www.sqlite.org/).  SQLite was chosen as the database platform since it is easy to use, open source, fast, familiar to ODOT, and has both an R and Adobe Flex interface.
 
 R was chosen as the programming language for the database creation process since R is a high level language for data manipulation with many built-in features useful for this task, is familiar to ODOT, is interpreted so the script can be more easily modified/updated in the future, and because the performance is acceptable for the task.  There are three R scripts:
-  - [build_Viz_DB.R[(https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/viz/build_Viz_DB.R) - run to create a SQLite database for each year for each scenario
+  - [build_Viz_DB.R](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/viz/build_Viz_DB.R) - run to create a SQLite database for each year for each scenario
   - [all_Viz_DBs.R](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/viz/all_Viz_DB.R) - calls the first script to generate a SQLite database for each year of a scenario.  The script runs the build_Viz.DB.R script for each year and then merges all the databases into one database with a table for each year.  For example, the table Trips_SDT_t16 represents the Trips_SDT time step 16 table (2006).
   - [build_MicroViz_DB.R](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/viz/build_MicroViz_DB.R) - run to create a SQLite micro viz db for each year for each scenario
 
