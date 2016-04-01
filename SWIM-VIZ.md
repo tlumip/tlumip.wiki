@@ -28,23 +28,24 @@ ALLZONESFILENAME="Z:/viz/allzones.csv" SPATIALONLY=F
       - SPATIALONLY – T/F to generate only spatial tables (not transport tables)
 
 # Tables
-  - The ALLZONES table represents all the zones in the model.  
-  - The BZONE (land use beta zones) table is created from the ALLZONES table.
-  - The ACTIVITYLOCATIONS table represents the quantity of activity generated in the BZONE.  The quantities are in 1990$ except for Household activities which are in Households.  It also contains the quantity of labor used by activity and the employment.
-  - The BUYSELLMATRIX table stores the relevant Buy or Sell matrix from PI for each BZONE OD pair for each COMMODITY.  The Sell matrix is stored for labor and the Buy matrix is stored for goods and services.  If an entire column is retrieved from the table and converted to a matrix, then it is important to know that the table is ordered in row major order.
-  - The EXCHANGERESULTS table stores demand, supply, price, etc, results from PI by BZONE and COMMODITY.  It also stores the transport component of the utility.
-  - The FLR_INVENTORY table stores the sum of the floorspace inventory results from ALD by BZONE and COMMODITY.  It also includes the capacity by BZONE and COMMODITY and the increment change by BZONE and COMMODITY from the last time step.
-  - The AZONE table contains the population and employment at the alpha zone level for each travel model (TS) year.
-  - The DC_LOGSUM table stores average logsums by BZONE, trip PURPOSE, and market SEGMENT.
-  - The TRIPS_SDT table stores aggregated trips and trip distances by trip origin BZONE from SDT by BZONE, HHINC, TRIPPURPOSE, and TRIPMODE.  There is a column of trips for each time period.
-  - The TRIPS_LDT table stores aggregated trips and trip distances by trip origin BZONE from LDT by BZONE, HHINC, TRIPPURPOSE, TRIP MODE.  There is a column of trips for each time period.  LDT includes non-commute trips over 50 miles as well.
-  - The TRIPS_CT table stores aggregated trips, trip distances, and commodity weights by trip origin BZONE, TRUCKCLASS and COMMODITY.  There is a column of trips for each time period.  There is a column of weights for each time period.  
-  - The TRIPS_ET table stores the aggregate trips and trip distances by trip origin BZONE and TRUCKCLASS.  There is a column of trips for each time period.  ET includes EE truck trips and import/export trips within 75 miles of the study area border.
-  - Unlike TRIPS_SDT, the TRIPS_SDT_Home table stores aggregated trips and trip distances by HH home BZONE from SDT by BZONE, HHINC, TRIPPURPOSE, and TRIPMODE.  There is a column of trips for each time period.  
-  - Unlike TRIPS_LDT, the TRIPS_LDT_Home table stores aggregated trips and trip distances by HH home BZONE from LDT by BZONE, HHINC, TRIPPURPOSE, TRIP MODE.  There is a column of trips for each time period.  LDT includes non-commute trips over 50 miles as well.
-  - Unlike TRIPS_CT, the TRIPS_CT_Home table stores aggregated trips, trip distances, and commodity weights by tour production BZONE, TRUCKCLASS and COMMODITY.  There is a column of trips for each time period.  There is a column of weights for each time period.  
-  - The TRIPMATRIX table stores total vehicle trip OD matrices for each BZONE OD pair for each time period and mode from SDT, LDT, CT, and ET.  Note that the SR2 and SR3P modes are vehicle trips not person trips.  Common modes/truck classes across SWIM2 modules are aggregated.  The <TOD> parameter means there is a field for each time-of-day: [“am”,”md”,”pm”,”nt”].  If an entire column is retrieved from the table and converted to a matrix, then it is important to know that the table is ordered in row major order.
-  - The SKIM table stores for each BZONE OD pair the following network indicator skim matrices: distance, travel time, and toll for peak and offpeak for auto and truck.  The skims are collapsed from AZONES to BZONES by a weighted average of drive alone or truck trips for each OD pair for the time period.  If an entire column is retrieved from the table and converted to a matrix, then it is important to know that the table is ordered in row major order.
-  - The LINK_DATA table contains all of the link-level variables kept in Visum.
-  - The MODELWIDE table contains various data points such as composite utilities and size by activity and total construction dollars.  
-  - The TSTEP table contains information on the time steps modeled in the scenario.
+  - ALLZONES - all the zones in the model
+  - BZONE - land use beta zones
+  - ACTIVITYLOCATIONS - quantity of activity generated in the BZONE.  The quantities are in 1990$ except for Household activities which are in Households.  It also contains the quantity of labor used by activity and the employment.
+  - BUYSELLMATRIX - relevant Buy or Sell matrix from PI for each BZONE OD pair for each COMMODITY.  The Sell matrix is stored for labor and the Buy matrix is stored for goods and services.  
+  - EXCHANGERESULTS - stores demand, supply, price, etc, results from PI by BZONE and COMMODITY.  It also stores the transport component of the utility.
+  - FLR_INVENTORY table stores the sum of the floorspace inventory results from ALD by BZONE and COMMODITY.  It also includes the capacity by BZONE and COMMODITY and the increment change by BZONE and COMMODITY from the last time step.
+  - AZONE - contains the population and employment at the alpha zone level for each travel model year.
+  - DC_LOGSUM - stores average logsums by BZONE, trip PURPOSE, and market SEGMENT.
+  - TRIPS_SDT - stores aggregated trips and trip distances by trip origin BZONE from SDT by BZONE, HHINC, TRIPPURPOSE, and TRIPMODE.  There is a column of trips for each time period.
+  - TRIPS_LDT - stores aggregated trips and trip distances by trip origin BZONE from LDT by BZONE, HHINC, TRIPPURPOSE, TRIP MODE.  There is a column of trips for each time period.  LDT includes non-commute trips over 50 miles as well.
+  - TRIPS_CT - stores aggregated trips, trip distances, and commodity weights by trip origin BZONE, TRUCKCLASS and COMMODITY.  There is a column of trips for each time period.  There is a column of weights for each time period.  
+  - TRIPS_ET - stores the aggregate trips and trip distances by trip origin BZONE and TRUCKCLASS.  There is a column of trips for each time period.  ET includes EE truck trips and import/export trips within 75 miles of the study area border.
+  - TLFD_SDT - trip length frequency for SDT trips by MODE, PURPOSE, and DISTANCE.
+  - TRIPS_SDT_Home - stores aggregated trips and trip distances by HH home BZONE from SDT by BZONE, HHINC, TRIPPURPOSE, and TRIPMODE.  There is a column of trips for each time period.  
+  - TRIPS_LDT_Home - stores aggregated trips and trip distances by HH home BZONE from LDT by BZONE, HHINC, TRIPPURPOSE, TRIP MODE.  There is a column of trips for each time period.  LDT includes non-commute trips over 50 miles as well.
+  - TRIPS_CT_Home - stores aggregated trips, trip distances, and commodity weights by tour production BZONE, TRUCKCLASS and COMMODITY.  There is a column of trips for each time period.  There is a column of weights for each time period.  
+  - TRIPMATRIX - stores total vehicle trip OD matrices for each BZONE OD pair for each time period and mode from SDT, LDT, CT, and ET.  Note that the SR2 and SR3P modes are vehicle trips not person trips.
+  - SKIM - stores for each BZONE OD pair the following network indicator skim matrices: distance, travel time, and toll for peak and offpeak for auto and truck.  The skims are collapsed from AZONES to BZONES by a weighted average of drive alone or truck trips for each OD pair for the time period.
+  - LINK_DATA - contains all of the link-level variables export from VISUM.
+  - MODELWIDE - contains various data points such as composite utilities and size by activity and total construction dollars.  
+  - TSTEP - contains information on the time steps modeled in the scenario.
