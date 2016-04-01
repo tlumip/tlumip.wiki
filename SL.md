@@ -35,9 +35,8 @@ Select link output is put in the scenario year-specific folder (\[scenario name]
   1. SynPop_Taz_Summary.csv – SWIM zonal household and population data
   1. Employment.csv – SWIM zonal employment data by type
 
-Attributes Added to the Trip List Files by Select Link
-| Field	| Description| 
-| ------| -----------| 
+| Field	| Description | 
+| ------ | ----------- | 
 | HOME_ZONE | Home location zone |
 | EXTERNAL_ZONE_ORIGIN | External station if the trip is inbound to the subarea, else origin zone |
 | EXTERNAL_ZONE_DESTINATION | External station if the trip is outbound to the subarea, else destination zone |
