@@ -13,7 +13,9 @@ R was chosen as the programming language for the database creation process since
 In addition, the AllZones.csv file is required and defines the ALLZONES table, which is a comprehensive list of all zones in the model, including some additional attributes.  Refer to the ALLZONES table for more information.
 
 # Executing the Scripts
-To execute the scripts do the following:
+The SWIMVIZ databases are built by running the VIZ and MICROVIZ modules in the tSteps config file.  
+
+To manually run the scripts do the following:
   - Copy the R scripts and the additional input file (AllZones.csv) to a folder such as Z:/viz.
   - To run the build_Viz_DB.R script, run the script in the scenario year folder of interest – for example on the SDC cluster for year 2006: Z:/viz/SCEN_2006_to_2024_Reference_08Nov/t16.  The script assumes all files to process are in the current working directory, except for the additional input files, which are identified in the script parameters.  The output database is named <scenario name>_t<timestep>.db - for example: SCEN_2006_to_2024_Reference_08Nov_t16.db.  The script can be run with:
 ```
