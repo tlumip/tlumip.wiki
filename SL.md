@@ -28,19 +28,19 @@ There may be subarea external stations that do not map to a SWIM zone. This may 
 
 ## Output Files
 Select link output is put in the scenario year-specific folder (\[scenario name]\outputs\tstep).  The module outputs the following files, with the key addition being the attributes in the table below.  The resulting files can then be used to inform urban area external models.
-1.	Trips_CTTruck_select_link.csv – subarea CT trips
-2.	Trips_ETTruck_select_link.csv – subarea ET trips
-3.	Trips_LDTPerson_select_link.csv – subarea LDT person trips
-4.	Trips_SDTPerson_select_link.csv  – subarea SDT trips
-5.	SynPop_Taz_Summary.csv – SWIM zonal household and population data
-6.	Employment.csv – SWIM zonal employment data by type
+  1. Trips_CTTruck_select_link.csv – subarea CT trips
+  1. Trips_ETTruck_select_link.csv – subarea ET trips
+  1. Trips_LDTPerson_select_link.csv – subarea LDT person trips
+  1. Trips_SDTPerson_select_link.csv  – subarea SDT trips
+  1. SynPop_Taz_Summary.csv – SWIM zonal household and population data
+  1. Employment.csv – SWIM zonal employment data by type
 
 Attributes Added to the Trip List Files by Select Link
 | Field	| Description| 
 | -----| ------| 
-| HOME_ZONE	| Home location zone
-| EXTERNAL_ZONE_ORIGIN	| External station if the trip is inbound to the subarea, else origin zone
-| EXTERNAL_ZONE_DESTINATION	| External station if the trip is outbound to the subarea, else destination zone
-| SELECT_LINK_PERCENT	| Percent of assigned traffic volume between the OD pair on the selected link (i.e. an external station)
+| HOME_ZONE	| Home location zone |
+| EXTERNAL_ZONE_ORIGIN	| External station if the trip is inbound to the subarea, else origin zone |
+| EXTERNAL_ZONE_DESTINATION	| External station if the trip is outbound to the subarea, else destination zone |
+| SELECT_LINK_PERCENT	| Percent of assigned traffic volume between the OD pair on the selected link (i.e. an external station) |
 
 
