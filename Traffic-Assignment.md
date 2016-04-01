@@ -6,14 +6,14 @@ The inputs to this process are:
   1. inpZMXFileNames.csv –SWIM demand matrices to be imported into VISUM.
   1. worldZoneDistances.csv – Provides distance between external stations and world markets.
   1. hwySkimMatrixNames.csv – Skim matrices to be exported to *.zmx files after running assignment.
-  1. pathBasedAssignmentSettings.par – VISUM procedures and settings to initialize the assignment, run a multi-class (auto and truck) path based highway assignment for peak and off-peak periods, calculate required skim matrices for both time period assignments and run helper scripts to analyze the assignment quality. 
- 1. pathBasedAssignmentSettings_Full.par – VISUM procedures and settings to initialize the assignment, run a multi-class (auto and truck) path based highway assignment for all four time periods + daily, calculate required skim matrices for both time period assignments and run helper scripts to analyze the assignment quality. . 
+  1. pathBasedAssignmentSettings_Full.par – VISUM procedures and settings to initialize the assignment, run a multi-class (auto and truck) path based highway assignment for all four time periods, calculate required skim matrices for both time period assignments and run helper scripts to analyze the assignment quality.
   1. Demand matrix ZMX files – Eight demand matrix files in *.zmx format for running highway assignment - demand_matrix_|user class|_|time period|.zmx
   1. ta.properties – the property file specific to the TA module.
 
 # Outputs
 The outputs of this process are:
-  1. swimNetworkAttributes_|TimePeriod|_PATHS.ver – VISUM version file which includes time period assignment paths.
+  1. swimNetworkAttributes.ver – VISUM version file which includes link assignment volumes for each time period + daily
+  1. |TimePeriod|_PATHS.ver – VISUM version file which includes time period assignment paths.
   1. Highway skim matrix ZMX files – 32 highway skim matrices in *.zmx format at alpha and beta zone levels.
   1. |TimePeriod|_RelativeGap.png – Plot of relative gap by the number of iterations for time period assignment.
   1. |TimePeriod|_DualityGap.png – Plot of duality gap by the number of iterations for time period assignment.
@@ -49,7 +49,7 @@ where:
  1. 17.28 = 0.12 (cent/mi) / 25 ($/hr) * 3600 (sec/hr) 
 
 ## Time Period Capacity
-The link CapPrT field is used by VISUM for assignment period total link capacity.  The field is calculated in the procedure files as follows: 1 / |TimePeriod|_VOL_FACTOR * TEMP_CAPACITY * NUMLANES
+The link CapPrT field is used by VISUM for assignment period total link capacity.  The field is calculated in the procedure files as follows: |TimePeriod|_VOL_FACTOR * CAP_PER_HR * NUMLANES
 
 ## Connector travel times
 Connector travel times are calculated by the procedures as 3600 * Length / 25.
@@ -62,6 +62,6 @@ Intrazonal skims are set to 0.5 * row minimum
 
 ## Other Assignment Settings
   1. truckPCU = 1 #set in `SWIM_VISUM_Main.py`
-  2. truckDemandClass = "e" #set in `SWIM_VISUM_Main.py`
+  2. truckDemandClass = "d" #set in `SWIM_VISUM_Main.py`
   3. speed = 50.0/60.0 #speed (mi/min) to compute skims between world markets and external stations
 
