@@ -1,4 +1,4 @@
-[SWIM small](https://github.com/pbsag/tlumip/tree/master/root/swim_small) is a 20-zone version of SWIM for testing.  The purpose of SWIM small is to expedite integration of changes to procedures, parameters, settings and input data necessary for new SWIM application scenarios.  SWIM often takes a few days to run, where as SWIM small runs take.  As a result, SWIM small decreases the time required to successfully complete SWIM planning studies. 
+[SWIM small](https://github.com/pbsag/tlumip/tree/master/root/swim_small) is a 20-zone version of SWIM for testing.  The purpose of SWIM small is to expedite integration of changes to procedures, parameters, settings and input data necessary for new SWIM application scenarios. A one year run of SWIM takes hours, whereas a one year run of SWIM small takes minutes.  As a result, SWIM small decreases the time required to successfully setup and complete SWIM planning studies. 
 
 # SWIM small setup
   - Clone the latest repo, which contains the master scenario as well as the swim_small scenario
