@@ -30,14 +30,13 @@ property file keys:
 | ald.FloorAreaRatios         | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/t0/far.csv                                 | ALD input                                      |
 | ald.FloorQuantities         | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@ALD.LAST.RUN@/FloorspaceInventory.csv   | ALD input                                      |
 | ald.FloorspaceDefinitions   | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/floorspace_definitions.csv      | ALD input                                      |
-| ald.input.data              | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@ALD.LAST.RUN@/                          | Path for inputs to AA that are written by ALD. |
 | ald.LandSqft                | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/LandSQFTxFLR.csv                | ALD input                                      |
 | ald.NivqData                | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@NED.LAST.RUN@/construction_forecast.csv | ALD input                                      |
 | ald.NresCoefficients        | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/ALDNresCoefficients.csv         | ALD input                                      |
 | ald.PreviousActivity        | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@AA.PRIOR.RUN@/ActivityLocations.csv     | ALD input                                      |
 | ald.property                | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ald.properties        | the ALD model properties file                  |
 | ald.ResCoefficients         | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/ALDResCoefficients.csv          | ALD input                                      |
-| ald.UsingAA                 | TRUE                                                                                    | Using AA                                       |
+| ald.UsingAA                 | TRUE                                                                                    | Whether ALD is Using AA - pretty sure ALD no longer uses this property, should review code and then remove if possible.            |
 | ald.ZoningCompatibility     | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/t0/zoning_compatibility.csv                | ALD input                                      |
 | ald.ZoningDefinitions       | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/zoning_definitions.csv          | ALD input                                      |
 | ald.ZoningQuantities        | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/LandSQFTxZoning.csv   | ALD input                                      |
