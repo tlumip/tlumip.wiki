@@ -5,6 +5,12 @@ The ALD module is an R program located in /[scenario_name]/model/code/ and consi
   - ALD_Inputs.R
   - ALD_Functions.R
 
+The input files for ALD are listed in the following table.  The properties for ALD are fully listed in the last table.
+
+| Location                  | File Name                 | Description                                                       |
+|---------------------------|---------------------------|-------------------------------------------------------------------|
+| `scenario_name\inputs\parameters\` | [`ALDAsc1.RgFn.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc1.RgFn.csv) | Year specific VISUM version file used in the TA and TR modules    |
+
 The ModelEntry ALD instance calls the com.pb.tlumip.ald.ALDModel class, which
 initiates the R program as a process, redirects its console output to the
 appropriate loggers, and indicates if the module finished normally or not. The
