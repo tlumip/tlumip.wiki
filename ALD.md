@@ -9,7 +9,10 @@ The input files for ALD are listed in the following table.  The properties for A
 
 | Location                  | File Name                 | Description                                                       |
 |---------------------------|---------------------------|-------------------------------------------------------------------|
-| `scenario_name\inputs\parameters\` | [`ALDAsc1.RgFn.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc1.RgFn.csv) | Year specific VISUM version file used in the TA and TR modules    |
+| `scenario_name\inputs\parameters\` | [`ALDAsc1.RgFn.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc1.RgFn.csv) | Non Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Increases |
+| `scenario_name\inputs\parameters\` | [`ALDAsc1.RgFr.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc1.RgFn.csv) | Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Increases |
+| `scenario_name\inputs\parameters\` | [`ALDAsc2.RgFn.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc1.RgFn.csv) | Non Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Decreases |
+| `scenario_name\inputs\parameters\` | [`ALDAsc2.RgFr.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc1.RgFn.csv) | Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Decreases |
 
 The ModelEntry ALD instance calls the com.pb.tlumip.ald.ALDModel class, which
 initiates the R program as a process, redirects its console output to the
