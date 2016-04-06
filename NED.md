@@ -73,15 +73,16 @@ To generate the input files the NED module in SWIM2 needs to run, place all of t
  
 For use in SWIM2, all but one of these multi-year files should be copied to the \SCEN_*\user_inputs\t0\ folder prior to a SWIM2 full model run. The output files and their contents are below; note that “productivity_ratios.csv” does not need to be placed in this folder with the other input files.
 
+
 |    Output File           |	Contents                                                        |
 |--------------------------|--------------------------------------------------------------------|
-
 | activity_forecast.csv	   | Forecasts of output and employment                                 |
 | construction_forecast.csv| Forecasts of residential and non-residential construction output   | 
 | trade_forecast.csv	   | Forecasts of imports and exports                                   |
 | government_forecast.csv  | Forecasts of government and non-government investment              |
 | population_forecast.csv  | Forecasts of population by five-year age groups                    |
 | productivity_ratios.csv  | Intermediate output for diagnostics                                |
+
 
 #Updating the Baseline Scenario
 
@@ -90,6 +91,7 @@ Updating the Oregon employment in the baseline scenario requires substituting a 
 To update the 2009 baseline scenario with a new national forecast, the new 2015 forecast file is substituted for “Baseline LR Growth Scenario 2015_09.xls” and the value of the named constant GI_FILENAME, defined near the top of the script, is changed to reflect the name of the new national forecast file.  Verify that the tab containing output forecasts (Data-Ann) still has data for the base year (2009) in column L and that the tab containing employment forecasts (Emp1A) still has data for the base year in column J.  If not, make appropriate adjustments to the following named constants before re-running the script: 
 
 GI_OUTPUT_BASE_YEAR_COLUMN 
+
 GI_EMPLOYMENT_BASE_YEAR_COLUMN
 
 Note: GI may revise the data elements provided in their forecast. Be diligent in checking to see the correct data elements are inserted into each sheet. For example, two industry employment categories are no longer forecast by GI – Leather & Allied Products and Beverages & Tobacco Products, so the original forecast from 2009 was extended out to year 2045 manually.
