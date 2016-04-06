@@ -1,9 +1,10 @@
 # Aggregate Land Development
 
 The ALD module is an R program located in /[scenario_name]/model/code/ and consists of the following programs:
-  -	ALD.R
+  - ALD.R
   - ALD_Inputs.R
   - ALD_Functions.R
+
 The ModelEntry ALD instance calls the com.pb.tlumip.ald.ALDModel class, which
 initiates the R program as a process, redirects its console output to the
 appropriate loggers, and indicates if the module finished normally or not. The
