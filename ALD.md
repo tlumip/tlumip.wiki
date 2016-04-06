@@ -15,7 +15,7 @@ The ModelEntry ALD instance calls the com.pb.tlumip.ald.ALDModel class, which
 initiates the R program as a process, redirects its console output to the
 appropriate loggers, and indicates if the module finished normally or not. The
 specifics of how the process commands are formed come from the following
-property file keys:
+property file keys which are all found in the [`globalTemplate.properties`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties) file :
 
 | Property                  | Value                 | Description                                                       |
 |---------------------------|-----------------------|-------------------------------------------------------------------|
