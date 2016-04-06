@@ -14,11 +14,32 @@ property file keys:
 | Property                  | Value                 | Description                                                       |
 |---------------------------|-----------------------|-------------------------------------------------------------------|
 | r.executable | @ROOT.DIR@/model/lib/R-3.1.2/bin/x64/R.exe | the full path to the R program executable    |
-
-  
-  -	ald.codePath - the path to the directory holding the ALD R program files
-  -	ald.property - the path to the ALD-specific property file
-  -	ald.filePath - the path to the base output directory (not including the “t” year directory)
-  -	nameOfRCode - the name of the main ALD program (ALD.R)
+| ald.AlphaBetaCorrespondence | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/alpha2beta.csv        | ALD input                                      |
+| ald.Asc1.RgFn               | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/ALDAsc1.RgFn.csv                | ALD input                                      |
+| ald.Asc1.RgFr               | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/ALDAsc1.RgFr.csv                | ALD input                                      |
+| ald.Asc2.RgFn               | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/ALDAsc2.RgFn.csv                | ALD input                                      |
+| ald.Asc2.RgFr               | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/ALDAsc2.RgFr.csv                | ALD input                                      |
+| ald.Asc3.RgFc               | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/ALDAsc3.RgFc.csv                | ALD input                                      |
+| ald.Asc4.RgFc               | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/ALDAsc4.RgFc.csv                | ALD input                                      |
+| ald.basePath                | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@AA.LAST.RUN@/                           | ALD base path                                  |
+| ald.codePath                | @ROOT.DIR@/@SCENARIO.NAME@/model/code/                                                  | the path to the ALD model code                 |
+| ald.ConstructionCosts       | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/ConstructionCosts.csv           | ALD input                                      |
+| ald.CurrentActivity         | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@AA.LAST.RUN@/ActivityLocations.csv      | ALD input                                      |
+| ald.ExchangeResults         | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@AA.LAST.RUN@/ExchangeResults.csv        | ALD input                                      |
+| ald.filePath                | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/                                          | the ALD model outputs path                     |
+| ald.FloorAreaRatios         | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/t0/far.csv                                 | ALD input                                      |
+| ald.FloorQuantities         | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@ALD.LAST.RUN@/FloorspaceInventory.csv   | ALD input                                      |
+| ald.FloorspaceDefinitions   | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/floorspace_definitions.csv      | ALD input                                      |
+| ald.input.data              | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@ALD.LAST.RUN@/                          | Path for inputs to AA that are written by ALD. |
+| ald.LandSqft                | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/LandSQFTxFLR.csv                | ALD input                                      |
+| ald.NivqData                | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@NED.LAST.RUN@/construction_forecast.csv | ALD input                                      |
+| ald.NresCoefficients        | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/ALDNresCoefficients.csv         | ALD input                                      |
+| ald.PreviousActivity        | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@AA.PRIOR.RUN@/ActivityLocations.csv     | ALD input                                      |
+| ald.property                | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ald.properties        | the ALD model properties file                  |
+| ald.ResCoefficients         | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/ALDResCoefficients.csv          | ALD input                                      |
+| ald.UsingAA                 | TRUE                                                                                    | Using AA                                       |
+| ald.ZoningCompatibility     | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/t0/zoning_compatibility.csv                | ALD input                                      |
+| ald.ZoningDefinitions       | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/parameters/zoning_definitions.csv          | ALD input                                      |
+| ald.ZoningQuantities        | @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/LandSQFTxZoning.csv   | ALD input                                      |
   
   
