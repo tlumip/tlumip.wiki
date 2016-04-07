@@ -20,10 +20,9 @@ Almost all of the required highway network edits can be done on links.
     5. `Capacity PrT` - capacity for shortest path tests (will be overridden by assignment preparation procedures)
     6. `Plan no.` - functional class [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#functional-class)
     7. `Toll_PrTSys(A)` - a class toll in dollars
-    8. `Toll_PrTSys(E)` - e class toll in dollars
-    8. `TEMP_CAPACITY` - hourly link capacity per lane; used to calculated CapacityPrT
-    9. `VDF` - link VDF code [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#vdfs)
-   10. `TypeNo` - calculate by [`SWIM_VISUM_Main.py`](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/visum/SWIM_VISUM_Main.py) currently since used to lookup the VDF.  Also references the max speed by mode from the link types table.
+    8. `Toll_PrTSys(D)` - d class toll in dollars
+    8. `CAP_PER_LANE` - hourly link capacity per lane; used to calculated CapacityPrT
+    9. `TypeNo` - link VDF code [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#vdfs).  Also TypeNo references the max speed by mode from the link types table.
 4. Prohibit turns if needed
 5. Add connectors if needed.  Connectors have fixed travel times based on default speeds calculated during the assignment procedure.  Make sure zone connectors connect to links with adequate capacity. [Alex update]
 6. After coding revisions, use the Graphics + Shortest Path Search tool to check that the additions are routable.  Also run the Check Network Consistency check under Calculate + Network Check.
@@ -87,11 +86,7 @@ Zone 5012 is the Port of Portland
 |------------------|-------------------|----------|
 | a                | personal car      |          |
 | b                | intracity bus (local) | not modeled         |
-| d                | truck 1 | not used |
-| e                | truck 2 | only truck class used |
-| f                | truck 3 | not used |
-| g                | truck 4 | not used |
-| h                | truck 5 | not used |
+| d                | truck  | Only one track class is assigned and skimmed in SWIM |
 | i                | intercity bus (greyhound)     |          |
 | l                | light rail        |          |
 | m                | amtrak            |          |
@@ -103,13 +98,13 @@ Zone 5012 is the Port of Portland
 
 ## VDFs
 
-| VDF Field Code | Link Type       | VDF Settings |
-|------------------|-------------------|----------|
-| 0,1,2,14,22,23,101                | 0|     Conical(7,0.75)     |
-| 3-12,15-20,30-56,102                | 1 | Conical(4,0.75)         |
-| 13,21,105,90                | 2 | Constant |
-| 103                | 3 | BPR (0.6,3.5,1) |
-| 104              | 4 | BPR (0.83,2.5,1.35) |
+| Link Type        | VDF Field Code       | VDF Settings |
+|-------------------|-------------------|----------|
+| 00,10,20,...,90 and 01,11,21,...,91   | 1 |     Conical(7,0.98)     |
+| 02,12,22,...,92   | 2 | Conical(4,1.21)         |
+| 03,13,23,...,93   | 3 | BPR (0.6,3.5,1) |
+| 04,14,24,...,94   | 4 | BPR (0.83,2.5,1.35) |
+| All other values  | 5 | Constant |
 
 ## Functional Class
 
