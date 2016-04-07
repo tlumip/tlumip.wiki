@@ -106,6 +106,12 @@ Zone 5012 is the Port of Portland
 | 04,14,24,...,94   | 4 | BPR (0.83,2.5,1.35) |
 | All other values  | 5 | Constant |
 
+| Link Type Series | Description       |
+|------------------|-------------------|
+| 0-9 | Max speed for Trucks = 55 mph, West side of the Cascades |
+| 10-19 | Max speed for Trucks = 60 mph, East side of the Cascades - Major Highways | 
+| 10-19 | Max speed for Trucks = 65 mph, East side of the Cascades - Interstates |  
+
 ## Functional Class
 
 | Code| Description       | Status |
