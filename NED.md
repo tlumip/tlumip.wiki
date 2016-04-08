@@ -53,3 +53,52 @@ instead of a representation of the output from exogenous economic and demographi
 and the ability to modify those values in appropriate and consistent ways in response to
 deviations from the reference case in the scenario being evaluated.
 
+A proposed Economic Feedback model (if used) will allow prior year AA modelwide industry
+location utility trends among other factors to influence NED forecasts, prior to use by other
+modules. Other NED outputs could also be used to improve consistency and scenario policies,
+such as SPG to use as constraints the unemployment rate and absolute (rather than distributions of)
+population by age.
+
+##Theoretical Basis
+
+The change in thinking that led to the replacement of the original economics and demographics module
+(ED) also removed the theoretical basis for having an independent macroeconomic model within
+SWIM. There remain theoretical bases for the feedback and scenario generation components of
+NED.
+
+Feedback modifies current-year NED output in response to deviations from reference-scenario levels in prior year(s) output from other model components. The feedback module operates using elasticities, which define a fixed, linear relationship between proportional change in another module’s output and proportional change in a NED quantity. Economic demand and supply functions are almost never linear, but do tend to exhibit fairly constant elasticities, especially over observed ranges of price and quantity. One drawback to relying on elasticities is that when one quantity goes to zero, the other becomes undefined.
+
+If a variable to be fed back is a logsum, it is important that the elasticity to be applied be estimated from logsum data produced using all the same logit-model coefficients that produced the logsum being fed back. Logsum values have no absolute meaning; they have meaning only in relation to other logsums produced from the same logit-model coefficients.
+
+The elasticity parameters to be used in the feedback mechanisms have not yet been estimated. They will be estimated from empirical data and validated against theoretical expectations for their sign and magnitude. 
+
+Scenario generation modifies reference-case NED output in future years in advance of running the model based on specifications supplied by the analyst running the model. There is no necessary theoretical basis for the scenarios to be evaluated, but there is a theoretical basis for the translation from the changes in policy variables that the user will have control over and the internal NED variables that the scenario generator will change. The mechanism for translation, which has not yet been implemented, will rely on parameters estimated from empirical data, including input-output model data, and validated against theoretical expectations for their sign and relative magnitude. 
+
+##Quantity Definitions and Categories
+
+NED operates exclusively at the model-wide level. NED produces estimates of employment and output by aggregate unsplit AA activity, of imports and exports by commodity (commodities are defined in Table XX), of residential and nonresidential construction activity, and of government investment in three categories (federal, state, and capital government accounts). The unsplit AA activity set noted below is further disaggregated by space usage (heavy/light industries and office/non-office) in AA to arrive at the full AA activities noted earlier in the Activities by Industry Table. 
+
+##Component Models
+
+The NED model involves the following components, described in more detail in the remainder of
+this section:
+- Reference scenario (exogenously-defined)
+- Feedback mechanism (optional)
+- Scenario generator (optional)
+
+Each of these are discussed in the following sections.
+
+###Reference Scenario
+
+The reference scenario is built from external data and forecasts. It starts with IMPLAN data for the model region for 2009 for output, employment, imports, exports, and population. IMPLAN populations are subdivided into five-year age groups using Census data. The 2009 data is kept separate for Oregon and for each of the portions of Washington, Idaho, Nevada, and California that are in the halo.
+
+###Employment Forecasts
+
+The software implementation of the reference scenario generator allows for separate employment forecasts for each state and a national forecast that substitutes for state forecasts in years for which state forecasts are not available. Oregon provides an official forecast that goes out at least eight years. None of the halo states provide official forecasts more than two years out. Employment growth rates from the Oregon forecast currently are used for all states for the years for which they are available, and then employment growth rates from the national forecast are used. We expect that the actual growth rates in the halo region will more closely resemble Oregon’s than the rest of the nation. The national forecast is produced by Global Insight and purchased by the State of Oregon to drive its own forecasting models, including the state forecast we use of Oregon. We therefore expect that the Oregon forecast and the national forecast will be consistent with each other.
+
+Employment is forecast by IMPLAN sector (440 sectors) using a crosswalk that matches one exogenous forecast sector to each IMPLAN sector. Exogenous forecasts have many fewer sectors than IMPLAN and each has its own set of sectors and its own crosswalk. Each year’s employment in each IMPLAN sector is forecasted by applying the ratio of that year’s employment to the prior year’s employment in the corresponding sector in the exogenous forecast to the prior year’s
+employment in that IMPLAN sector.
+
+Employment by state within the model region is aggregated over all states for each IMPLAN sector. Employment by IMPLAN sector is then aggregated to employment by AA activity (52 activities) using a crosswalk that allows IMPLAN sectors to be split among AA activities if necessary. 
+
+###Output forecasts
