@@ -21,6 +21,12 @@ This Wiki contains the official SWIM user's guide. There is a chapter on how to 
 ## Installation
 Check out the repository. This repository uses [`git-lfs`](https://git-lfs.github.com), which the user will need to install separately.
 
+```sh
+# with git-lfs installed
+git clone https://github_username@github.com/pbsag/tlumip
+```
+
+
 On initial checkout, the user will need to:
 
   1. Expand [`root/model/lib/dependencies64.zip`](root/model/lib): included versions of Python, Java, and R.
