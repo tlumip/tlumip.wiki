@@ -26,6 +26,11 @@ Check out the repository. This repository uses [`git-lfs`](https://git-lfs.githu
 git clone https://github_username@github.com/pbsag/tlumip
 ```
 
+If you clone the repository before installing `git-lfs`, you can download the large file resources with
+
+```sh
+git lfs fetch
+```
 
 On initial checkout, the user will need to:
 
