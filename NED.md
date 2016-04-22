@@ -102,3 +102,80 @@ employment in that IMPLAN sector.
 Employment by state within the model region is aggregated over all states for each IMPLAN sector. Employment by IMPLAN sector is then aggregated to employment by AA activity (52 activities) using a crosswalk that allows IMPLAN sectors to be split among AA activities if necessary. 
 
 ###Output forecasts
+
+For each sector in the national forecast, the ratio of labor productivity (output per employee) in the current year to labor productivity in the prior year is calculated. For each IMPLAN sector in the employment forecast, the minimum of this ratio or 1.05 is applied to the prior years labor productivity within the model region and the resulting, updated labor productivity is multiplied by the forecast of employment for the current year in the model region, yielding forecasted output for that IMPLAN sector in the model region in the current year. Output by IMPLAN sector is then aggregated to output by AA activity (52 activities) using a crosswalk that allows IMPLAN sectors to be split among AA activities if necessary. The splits may be different for output than for employment. 
+
+###Trade forecasts
+
+For each IMPLAN sector, the ratio of the current year’s output to the base year’s output is calculated.
+Each industry’s make of each export commodity from the base-year IMPLAN structural matrices is then scaled by that sector’s ratio to get exports by that industry. Each industry’s use of each import commodity from the base-year IMPLAN structural matrices is scaled by that sector’s ratio to get imports by that industry. 
+
+The ratio of current-year population to base-year population is calculated and applied to institutional imports and exports by commodity from the base-year IMPLAN structural matrices to get current year imports and exports by institutions. 
+
+Industry and institution imports and exports are aggregated by IMPALN commodity (440 commodities) and then aggregated to AA commodities (52 commodities) using a crosswalk that allows IMPLAN commodities to be split among AA commodities if necessary.
+
+##Construction Forecasts
+
+Construction forecasts are a re-arrangement of the construction output dollars into residential and
+non-residential structures construction dollars and the exclusion of other non-residential construction
+activity, such as road building.
+
+###Government forecasts 
+
+Government forecasts use elasticities of government revenue with respect to total employment to estimate state and local government revenue, federal revenues from corporate taxes, and federal revenues from other taxes.
+
+##Software Implementation
+
+The NED module and its sub-components are implemented in the Java programming language, and uses Python scripts to execute most NED functions. 
+
+###Reference Scenario 
+
+The software implementation of the NED module is a Python script. Each time it is run, it is given a pointer to a parameters file, which it reads to obtain the following parameters:
+- ned.input.directory (where baseline scenario files are read from)
+- ned.activity forecast.path (where model-year activity forecast is written)
+- ned.trade forecast.path (where model-year trade forecast is written)
+- ned.construction forecast.path (where model-year trade forecast is written)
+- ned.population forecast.path (where model-year population forecast is written)
+- ned.government forecast.path (where model-year government forecast is written)
+- ned.prior activity forecast.path (where prior-year activity forecast is read from)
+- ned.prior trade forecast.path (where prior-year trade forecast is read from)
+- ned.prior construction forecast.path (where prior-year construction forecast is read from)
+- ned.prior population forecast.path (where prior-year population forecast is read from)
+- ned.prior government forecast.path (where prior-year government forecast is read from)
+- ned.base.year (e.g., 2009)
+- ned.model.year (an integer value; not a calendar year)
+- ned.base.year.model.year (the model year identifier for the base year)
+- ned.allow.feedback (currently always false)
+
+In the base year, the NED module reads values for that year from the Baseline Scenario files and writes them to that year’s NED model files. In subsequent model years, it reads that year’s and the prior year’s baseline forecast from the Baseline Scenario files, the prior year’s model-run forecast, and the prior-year values of feedback variables from other modules. 
+
+For each variable in each forecast, the NED module calculates the ratio of this year’s value to last year’s in the Baseline Scenario. If feedback is enabled, it then adjusts those ratios using the fed-back values from other modules (This adjustment is not yet implemented because the variables to be fed back and the elasticities relating change in fed-back variables to changes in NED variables have not yet been identified.) If feedback is not enabled (as is currently always the case), the adjustment factor is 1.0.
+
+The NED module then applies the adjusted ratios to its prior-year forecast to obtain the model year forecast. The model-year forecasts are then written to the appropriate directories.
+
+Files that NED generates for other modules are written to the appropriate directories as specified in the 
+ned.*_forecast.path parameters. However, the baseline forecast data that NED uses over time resides in a single directory, specified by the ned.input.directory parameter. The files in that directory are in the same format as the output files except that they have an extra column on the left, in which the year is specified. All NED inputs and outputs represent the entire model region (including Oregon and the halo) and all dollar values are in 2009 dollars.
+
+###Baseline Scenario Generator
+The NED Baseline Scenario Generator runs outside of the SWIM2 modeling framework and produces the NED input files that must exist before the SWIM2 model is run. It gathers data from several IMPLAN output files, from state economic forecast files, from the Global Insight national long-run economic forecast files, and from files containing crosswalks and sector mappings. The IMPLAN and forecast files are in their original format, so the Baseline Scenario can be updated by substituting newer copies of the forecast files and then rerunning the Baseline Scenario Generator, without any need to modify the new forecast files. Significant changes in the format of the forecast files by the entity that produces them would require either modifying the code or reformatting the input file. In anticipation of likely changes to forecast files (such as dropping historical years), the code uses named constants to make adjusting the code easy (e.g., a named constant to identify the column in which base-year data are found).
+
+The scenario starts by building internal data structures to hold input values and the results of intermediate calculations. It then reads from various input files and puts their data into the internal data structures. 
+
+Base year results for the Baseline Scenario are calculated by aggregating IMPLAN data to the categories used in SWIM2. IMPLAN population for the model region is attributed to five-year age groups based on 2010 census data proportions. Each subsequent year is then forecasted by applying the appropriate growth rate from each state’s forecast to the prior year’s employment within that state. If there is no forecast for that state, or if the model year is beyond the end of the state’s forecast, the appropriate growth rate from the national forecast is used. Employment is then aggregated over IMPLAN sectors to SWIM2 categories and over states to model region totals.
+
+The states do not forecast output. To forecast output, the ratios of output per employee in each sector in the current year to that in the prior year from the national model is calculated and applied to the prior year’s output per employee for the region. The adjusted output per employee is then multiplied by forecasted employment to obtain a forecast of output. 
+
+Population in forecasted by applying growth rates by five-year age group from the Oregon population forecast to the prior year’s model region population. We do not have population forecasts specific to the halo portions of neighboring states, and assumed that population growth in those counties would be more similar to that in Oregon than to the rest of their states or the nation.
+
+For the trade forecast, industry imports and exports are forecasted separately from institution imports and exports. Industry exports are forecasted by taking the ratio of output for each industry in the model year and the base year and applying it to the exports of each commodity made by that industry in the base year. Industry imports are forecasted by taking the ratio of output for each industry in the model year and the base year and applying it to the imports of each commodity used by that industry in the base year. Imports and exports by institutions (e.g., households and governments) are calculated similarly, but using population ratios rather than output ratios.
+
+The construction forecast used by ALD is constructed by aggregating output dollars from IMPLAN construction sectors.
+
+The government forecast uses estimated elasticities relating change in government revenues to change in employment, which are applied to the change in forecasted employment to get change in government revenue, which is then applied to the prior year’s government. The estimated elasticities used are stored in named constants near the top of the script. 
+
+##S1 and S2 Module Parameters
+ 
+NED as currently implemented is primarily an exogenous forecast. As such, the Reference Scenario has no estimated parameters, and makes just a few assumptions noted below. In the future the to-be-developed NED Feedback and Scenario Generator model will increase the number of parameters and assumptions.
+
+The estimated elasticities used in the Reference Scenario government forecast are:
+- FED TAX ELASTICITY = 1.214
