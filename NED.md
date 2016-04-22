@@ -180,20 +180,22 @@ NED as currently implemented is primarily an exogenous forecast. As such, the Re
 The estimated elasticities used in the Reference Scenario government forecast are:
 - FED TAX ELASTICITY = 1.214
 
-|                               Table 3.1: Required Inputs for NED                                  |
-|---------------------------------------------------------------------------------------------------|
+|                               Table 3.1: Required Inputs for NED                                 |
+|--------------------------------------------------------------------------------------------------|
 
-|   Data Element                             | File(s)                             |  Source        |
-|--------------------------------------------|-------------------------------------|----------------|
+|   Data Element                            | File(s)                             |  Source        |
+|-------------------------------------------|-------------------------------------|----------------|
 
-| Reference scenario Forecasts for all years | activity_forecast.csv,              |  Exogenous     |
-|                                            | trade_forecast.csv                  |                |
-|                                            | government_forecast.csv             |                |
-|                                            | construction_forecast.csv           |                |
-|                                            | population_forecast.csv             |                |
-|                                            |                                     |                |
-| Modelwide composite utilities of           | ActivitySummary.csv                 | AA (future)    |
-| production activity                        |                                     |                |
-|---------------------------------------------------------------------------------------------------|
+|Reference scenario Forecasts for all years | activity_forecast.csv,              |  Exogenous     |
+|                                           | trade_forecast.csv                  |                |
+|                                           | government_forecast.csv             |                |
+|                                           | construction_forecast.csv           |                |
+|                                           | population_forecast.csv             |                |
+|-------------------------------------------|-------------------------------------|----------------|
+
+|Modelwide composite utilities of           | ActivitySummary.csv                 | AA (future)    |
+|production activity                        |                                     |                |
+
+
 
 
