@@ -92,7 +92,7 @@ Each of these are discussed in the following sections.
 
 The reference scenario is built from external data and forecasts. It starts with IMPLAN data for the model region for 2009 for output, employment, imports, exports, and population. IMPLAN populations are subdivided into five-year age groups using Census data. The 2009 data is kept separate for Oregon and for each of the portions of Washington, Idaho, Nevada, and California that are in the halo.
 
-###Employment Forecasts
+####Employment Forecasts
 
 The software implementation of the reference scenario generator allows for separate employment forecasts for each state and a national forecast that substitutes for state forecasts in years for which state forecasts are not available. Oregon provides an official forecast that goes out at least eight years. None of the halo states provide official forecasts more than two years out. Employment growth rates from the Oregon forecast currently are used for all states for the years for which they are available, and then employment growth rates from the national forecast are used. We expect that the actual growth rates in the halo region will more closely resemble Oregon’s than the rest of the nation. The national forecast is produced by Global Insight and purchased by the State of Oregon to drive its own forecasting models, including the state forecast we use of Oregon. We therefore expect that the Oregon forecast and the national forecast will be consistent with each other.
 
@@ -101,11 +101,11 @@ employment in that IMPLAN sector.
 
 Employment by state within the model region is aggregated over all states for each IMPLAN sector. Employment by IMPLAN sector is then aggregated to employment by AA activity (52 activities) using a crosswalk that allows IMPLAN sectors to be split among AA activities if necessary. 
 
-###Output forecasts
+####Output forecasts
 
 For each sector in the national forecast, the ratio of labor productivity (output per employee) in the current year to labor productivity in the prior year is calculated. For each IMPLAN sector in the employment forecast, the minimum of this ratio or 1.05 is applied to the prior years labor productivity within the model region and the resulting, updated labor productivity is multiplied by the forecast of employment for the current year in the model region, yielding forecasted output for that IMPLAN sector in the model region in the current year. Output by IMPLAN sector is then aggregated to output by AA activity (52 activities) using a crosswalk that allows IMPLAN sectors to be split among AA activities if necessary. The splits may be different for output than for employment. 
 
-###Trade forecasts
+####Trade forecasts
 
 For each IMPLAN sector, the ratio of the current year’s output to the base year’s output is calculated.
 Each industry’s make of each export commodity from the base-year IMPLAN structural matrices is then scaled by that sector’s ratio to get exports by that industry. Each industry’s use of each import commodity from the base-year IMPLAN structural matrices is scaled by that sector’s ratio to get imports by that industry. 
@@ -114,13 +114,13 @@ The ratio of current-year population to base-year population is calculated and a
 
 Industry and institution imports and exports are aggregated by IMPALN commodity (440 commodities) and then aggregated to AA commodities (52 commodities) using a crosswalk that allows IMPLAN commodities to be split among AA commodities if necessary.
 
-##Construction Forecasts
+####Construction Forecasts
 
 Construction forecasts are a re-arrangement of the construction output dollars into residential and
 non-residential structures construction dollars and the exclusion of other non-residential construction
 activity, such as road building.
 
-###Government forecasts 
+####Government forecasts 
 
 Government forecasts use elasticities of government revenue with respect to total employment to estimate state and local government revenue, federal revenues from corporate taxes, and federal revenues from other taxes.
 
@@ -179,3 +179,21 @@ NED as currently implemented is primarily an exogenous forecast. As such, the Re
 
 The estimated elasticities used in the Reference Scenario government forecast are:
 - FED TAX ELASTICITY = 1.214
+
+|                               Table 3.1: Required Inputs for NED                                  |
+|---------------------------------------------------------------------------------------------------|
+
+|   Data Element                             | File(s)                             |  Source        |
+|--------------------------------------------|-------------------------------------|----------------|
+
+| Reference scenario Forecasts for all years | activity_forecast.csv,              |  Exogenous     |
+|                                            | trade_forecast.csv                  |                |
+|                                            | government_forecast.csv             |                |
+|                                            | construction_forecast.csv           |                |
+|                                            | population_forecast.csv             |                |
+|                                            |                                     |                |
+| Modelwide composite utilities of           | ActivitySummary.csv                 | AA (future)    |
+| production activity                        |                                     |                |
+|---------------------------------------------------------------------------------------------------|
+
+
