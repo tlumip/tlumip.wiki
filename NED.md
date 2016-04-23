@@ -7,14 +7,15 @@ The NED module is a Python program located in [`scenario_name/model/code/NED.py`
 
 
 | Location                   | File Name                   | Description                                       |
-|----------------------------|-----------------------------|---------------------------------------------------|
+| ---------------------------| ----------------------------| --------------------------------------------------|
 
-| `scenario_name\outputs\t*` | `ned.properties`            | Module-specific properties from current model run |
-| `scenario_name\outputs\t*` | `activity_forecast.csv`     | NED forecast file                                 |
-| `scenario_name\outputs\t*` | `construction_forecast.csv` | NED forecast file                                 |
-| `scenario_name\outputs\t*` | `population_forecast.csv`   | NED forecast file                                 |
-| `scenario_name\outputs\t*` | `trade_forecast.csv`        | NED forecast file                                 |
-| `scenario_name\outputs\t*` | `government_forecast.csv`   | NED forecast file                                 |
+| `scenario_name\outputs\t*` | `ned.properties` | Module-specific properties from current model run |
+| `scenario_name\outputs\t*` | `activity_forecast.csv` | NED forecast file 
+| `scenario_name\outputs\t*` | `construction_forecast.csv` | NED forecast file |
+| `scenario_name\outputs\t*` | `population_forecast.csv` | NED forecast file |
+| `scenario_name\outputs\t*` | `trade_forecast.csv` | NED forecast file |
+| `scenario_name\outputs\t*` | `government_forecast.csv` | NED forecast file |
+
 
 The New Economics and Demographics (NED) Module replaces the original Economics and Demographics
 (ED) module. The initial ED module provided annual predictions of industry activity
@@ -180,22 +181,16 @@ NED as currently implemented is primarily an exogenous forecast. As such, the Re
 The estimated elasticities used in the Reference Scenario government forecast are:
 - FED TAX ELASTICITY = 1.214
 
-|                               Table 3.1: Required Inputs for NED                                 |
-|--------------------------------------------------------------------------------------------------|
+| Table 3.1: Required Inputs for NED |
+|---|
 
-|   Data Element                            | File(s)                             |  Source        |
-|-------------------------------------------|-------------------------------------|----------------|
+|   Data Element | File(s) | Source |
+|---|---|---|
 
-|Reference scenario Forecasts for all years | activity_forecast.csv,              |  Exogenous     |
-|                                           | trade_forecast.csv                  |                |
-|                                           | government_forecast.csv             |                |
-|                                           | construction_forecast.csv           |                |
-|                                           | population_forecast.csv             |                |
-|-------------------------------------------|-------------------------------------|----------------|
-
-|Modelwide composite utilities of           | ActivitySummary.csv                 | AA (future)    |
-|production activity                        |                                     |                |
-
-
-
-
+|Reference scenario Forecasts for all years |activity_forecast.csv |  Exogenous     |
+|                                           |trade_forecast.csv |    |
+|                                           |government_forecast.csv |    
+|                                           |construction_forecast.csv |   |
+|                                           |population_forecast.csv |     |
+|---|---|---|
+|Modelwide composite utilities of production activity|ActivitySummary.csv|AA future)|
