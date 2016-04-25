@@ -5,7 +5,16 @@ The inputs to this process are:
   1. swimNetworkAttributes.ver – SWIM network version file, which includes zone (i.e. alpha zones) data and main zones (i.e. beta zones) data.
   1. inpZMXFileNames.csv –SWIM demand matrices to be imported into VISUM.
   1. worldZoneDistances.csv – Provides distance between external stations and world markets.
-  1. hwySkimMatrixNames.csv – Skim matrices to be exported to *.zmx files after running assignment - |time period|mode name|matrix name|.zmx; alpha-zone format. Modes are one of {auto, trn - transit}. Matrix names are one of {
+  1. hwySkimMatrixNames.csv – Skim matrices to be exported to *.zmx files after running assignment 
+  1. pathBasedAssignmentSettings_Full.par – VISUM procedures and settings to initialize the assignment, run a multi-class (auto and truck) path based highway assignment for all four time periods, calculate required skim matrices for both time period assignments and run helper scripts to analyze the assignment quality.
+  1. Demand matrix ZMX files – Eight demand matrix files in *.zmx format for running highway assignment - demand_matrix_|user class|_|time period|.zmx
+  1. ta.properties – the property file specific to the TA module.
+
+# Outputs
+The outputs of this process are:
+  1. swimNetworkAttributes.ver – VISUM version file which includes link assignment volumes for each time period + daily
+  1. |TimePeriod|_PATHS.ver – VISUM version file which includes time period assignment paths.
+  1. Highway skim matrix ZMX files – Highway skim matrices in *.zmx format at alpha zone level, named as |time period|mode name|matrix name|.zmx where mode names are one of {auto, trn - transit} and matrix names are one of {
     time - congested auto time (minutes)
     dist - auto distance (miles)
     fftime - free-flow auto time (minutes)
@@ -19,16 +28,6 @@ The inputs to this process are:
     Ewk - egress walk
     Xwk - transfer walk
     Ovt - out-of-vehicle time (LTF only) and is a surrogate for Fwt+Twt+Awk+Ewk+Xwk }
-
-  1. pathBasedAssignmentSettings_Full.par – VISUM procedures and settings to initialize the assignment, run a multi-class (auto and truck) path based highway assignment for all four time periods, calculate required skim matrices for both time period assignments and run helper scripts to analyze the assignment quality.
-  1. Demand matrix ZMX files – Eight demand matrix files in *.zmx format for running highway assignment - demand_matrix_|user class|_|time period|.zmx
-  1. ta.properties – the property file specific to the TA module.
-
-# Outputs
-The outputs of this process are:
-  1. swimNetworkAttributes.ver – VISUM version file which includes link assignment volumes for each time period + daily
-  1. |TimePeriod|_PATHS.ver – VISUM version file which includes time period assignment paths.
-  1. Highway skim matrix ZMX files – 32 highway skim matrices in *.zmx format at alpha and beta zone levels.
   1. |TimePeriod|_RelativeGap.png – Plot of relative gap by the number of iterations for time period assignment.
   1. |TimePeriod|_DualityGap.png – Plot of duality gap by the number of iterations for time period assignment.
   1. auto_|TimePeriod|.png – trip length frequency for auto mode for time period assignment.
