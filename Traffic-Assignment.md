@@ -14,20 +14,11 @@ The inputs to this process are:
 The outputs of this process are:
   1. swimNetworkAttributes.ver – VISUM version file which includes link assignment volumes for each time period + daily
   1. |TimePeriod|_PATHS.ver – VISUM version file which includes time period assignment paths.
-  1. Highway skim matrix ZMX files – Highway skim matrices in *.zmx format at alpha zone level, named as |time period|mode name|matrix name|.zmx where mode names are one of {auto, trn - transit} and matrix names are one of {
+  1. Highway skim matrix ZMX files – Highway skim matrices in *.zmx format at alpha zone level, named as |time period|auto|matrix name|.zmx where matrix names are one of {
     time - congested auto time (minutes)
     dist - auto distance (miles)
     fftime - free-flow auto time (minutes)
-    toll - auto toll cost (dollars)
-    Fwt - first wait time  (minutes)
-    Twt - transfer wait time  (minutes)
-    Ivt - in-vehicle travel time  (minutes)
-    Brd - boardings (persons)
-    Far - fare ($)
-    Awk - access walk -- walk transit only
-    Ewk - egress walk
-    Xwk - transfer walk
-    Ovt - out-of-vehicle time (LTF only) and is a surrogate for Fwt+Twt+Awk+Ewk+Xwk }
+    toll - auto toll cost (dollars)}
   1. |TimePeriod|_RelativeGap.png – Plot of relative gap by the number of iterations for time period assignment.
   1. |TimePeriod|_DualityGap.png – Plot of duality gap by the number of iterations for time period assignment.
   1. auto_|TimePeriod|.png – trip length frequency for auto mode for time period assignment.
