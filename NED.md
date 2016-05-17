@@ -8,7 +8,6 @@ The NED module is a Python program located in [`scenario_name/model/code/NED.py`
 
 | Location                   | File Name                   | Description                                       |
 | ---------------------------| ----------------------------| --------------------------------------------------|
-
 | `scenario_name\outputs\t*` | `ned.properties` | Module-specific properties from current model run |
 | `scenario_name\outputs\t*` | `activity_forecast.csv` | NED forecast file 
 | `scenario_name\outputs\t*` | `construction_forecast.csv` | NED forecast file |
