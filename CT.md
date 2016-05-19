@@ -1,0 +1,12 @@
+The commercial travel (CT) module generates freight flows within the modeled area, pivoting off of the production-consumption and input-output coefficients created by the activity allocation (AA) module run from the same period. Because AA focuses primarily upon Oregon and the halo the FHWA [Freight Analysis Framework (FAF)](http://ops.fhwa.dot.gov/FREIGHT/freight_analysis/faf/index.htm) data are used to depict inter-regional freight flows in both the base and forecast years. A detailed description of the model and its derivation can be found in the _SWIM v2.5 Model Development Guide_. The user must specify several input files and run-time properties, which are discussed in this section. Unless other noted the inputs are coded in comma-separated value (CSV) text format.
+
+### Input files
+
+The CT module uses data produced by the AA module and skim matrices produced by the VISUM modeling platform, as well as data unique to the CT module defined by the user:
+
++ `scenario_name\inputs\outputs\t19\`:[`opautodist.zmx`](https://github.com/pbsag/tlumip/blob/master/root/scenario/outputs/t19/opautodist.zmx)Off-peak skim matrices at the alpha zone level, created by the traffic assignment module in the bootstrap (t0) or previous period (year) the model was run in, are used to specify interzonal distances. It is thought that businesses are less likely to relocate simply because of increased congestion, making distance a more temporally stable measure of separation than travel time. Indeed, many firms prefer to be close to "where the traffic is" rather than avoiding it.
++ The production-consumption flows and input-output coefficients by industry, created by AA earlier in the same simulation year, are used in location choice models.
++ The FAF regional database contains data on freight flows between FAF region (and foreign market area, if applicable) by mode of transport and commodity are used to represent inter-regional commodity flows.
++ A table of calibrated trip generation probabilities, by industry and truck type, are used to constrain the generation of local truck tours.
++ A table of observed or asserted truck trip length distributions, in miles of separation, is sampled during destination choice.
++ Total households and employment by SWIM industry sector by alpha zone are used as size variables in several models.
