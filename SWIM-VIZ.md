@@ -59,6 +59,7 @@ ALLZONESFILENAME="Z:/viz/allzones.csv" SPATIALONLY=F
   - TRIPMATRIX - stores total vehicle trip OD matrices for each BZONE OD pair for each time period and mode from SDT, LDT, CT, and ET.  Note that the SR2 and SR3P modes are vehicle trips not person trips.
   - SKIM - stores for each BZONE OD pair the following network indicator skim matrices: distance, travel time, and toll for peak and offpeak for auto and truck.  The skims are collapsed from AZONES to BZONES by a weighted average of drive alone or truck trips for each OD pair for the time period.
   - LINK_DATA - contains all of the link-level variables export from VISUM.
+  - COUNTLOCATIONS - contains the VISUM count locations table.
   - MODELWIDE - contains various data points such as composite utilities and size by activity and total construction dollars.  
   - TSTEP - contains information on the time steps modeled in the scenario.
 
