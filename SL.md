@@ -16,8 +16,6 @@ The figure below illustrates how the SL module works. The example shows seven ex
 
 [[https://github.com/pbsag/tlumip/blob/master/figure1.png]]
 
-**Figure 1. Select Link Example**
-
 # Running SL
 The Select Link module is run through the tSteps.csv file by turning on the:
   - SL - Generate Select Link Data
