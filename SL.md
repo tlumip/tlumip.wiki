@@ -54,32 +54,26 @@ Select link output is put in the scenario year-specific folder ([scenario name]\
 | FROM_TRIP_TYPE | Purpose of previous trip in the tour (COLLEGE, GRADESCHOOL, HOME, OTHER, RECREATE, SHOP, WORK, WORK_BASED |
 
 # Validation
-The outputs of the SL module can be used to identify the pattern of trips entering and exiting the sub-area. Desire line plots are a nice way to quickly visualize directionality and magnitude of trips using the sub-area. To demonstrate, six desire line plots of auto trips and truck trips are presented here. Figure 2 to figure 5 are plots of auto trips using Station 1 and Station 7. Figure 6 and Figure 7 are plots of truck trips using Station 1. The plots also show populated places in the sub-area. Darker gray color represents more population. The desire lines are labeled with the number of trips for the OD pair.
+The outputs of the SL module can be used to identify the pattern of trips entering and exiting the sub-area. Desire line plots are a nice way to quickly visualize directionality and magnitude of trips using the sub-area. To demonstrate, six desire line plots of auto trips and truck trips are presented below.  The plots also show populated places in the sub-area. Darker gray color represents more population. The desire lines are labeled with the number of trips for the OD pair.
 
+**Auto Trips Entering (IN) at Station 1**
 [[https://github.com/pbsag/tlumip/blob/master/figure2.png]]
 
-**Figure 2. Auto Trips Entering (IN) at Station 1**
-
+**Auto Trips Exiting (OUT) at Station 1**
 [[https://github.com/pbsag/tlumip/blob/master/figure3.png]]
 
-**Figure 3. Auto Trips Exiting (OUT) at Station 1**
-
+**Auto Trips Entering (IN) at Station 7**
 [[https://github.com/pbsag/tlumip/blob/master/figure4.png]]
 
-**Figure 4. Auto Trips Entering (IN) at Station 7**
-
+**Auto Trips Exiting (OUT) at Station 7**
 [[https://github.com/pbsag/tlumip/blob/master/figure5.png]]
-
-**Figure 5. Auto Trips Exiting (OUT) at Station 7**
 
 In general, the patterns of auto trips appear reasonable. The trips are travelling to/from populated places and the urban areas (Medford and Grants Pass) are getting a larger share of the trips. The plots show the importance of the interstate (I-5) in the sub-area. The trips are predominantly using the interstate to travel between towns and external places.
 
+**Truck Trips Entering (IN) at Station 1**
 [[https://github.com/pbsag/tlumip/blob/master/figure6.png]]
 
-**Figure 6. Truck Trips Entering (IN) at Station 1**
-
+**Truck Trips Leaving (OUT) at Station 1**
 [[https://github.com/pbsag/tlumip/blob/master/figure7.png]]
-
-**Figure 7. Truck Trips Leaving (OUT) at Station 1**
 
 Truck trips at station 1 use the interstate to enter or exit the sub-area. The interstate runs through the sub-area and connects station 1 and station 6. A large portion of the truck trips are using the interstate to travel between the two stations, which shows how significant external-external truck trips are in the region.
