@@ -16,7 +16,7 @@
 ## Guide
 
   1. [Running Scenarios](running-scenarios)
-  1. [Building TLUMIP](Build-tlumip)
+  1. [Building TLUMIP](build)
   1. [SWIM small](Swim-Small)
   1. [SWIM VIZ](SWIM-VIZ)
   1. [swimr](swimr)
