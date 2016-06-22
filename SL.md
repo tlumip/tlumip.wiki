@@ -14,7 +14,7 @@ The figure below illustrates how the SL module works. The example shows seven ex
 | d_peak | 11555 11554 | IN | 3175 | 1735 | 0.913 | 3 | 0.913 | 1
 | d_peak | 15066 15065 | IN | 3175 | 1735 | 0.087 | 4 | 0.087 | 1
 
-[[https://github.com/pbsag/tlumip/blob/master/figure1.png]]
+[[https://github.com/pbsag/tlumip/blob/master/images/figure1.png]]
 
 # Running SL
 The Select Link module is run through the tSteps.csv file by turning on the:
@@ -57,23 +57,23 @@ Select link output is put in the scenario year-specific folder ([scenario name]\
 The outputs of the SL module can be used to identify the pattern of trips entering and exiting the sub-area. Desire line plots are a nice way to quickly visualize directionality and magnitude of trips using the sub-area. To demonstrate, six desire line plots of auto trips and truck trips are presented below.  The plots also show populated places in the sub-area. Darker gray color represents more population. The desire lines are labeled with the number of trips for the OD pair.
 
 **Auto Trips Entering (IN) at Station 1**
-[[https://github.com/pbsag/tlumip/blob/master/figure2.png]]
+[[https://github.com/pbsag/tlumip/blob/master/images/figure2.png]]
 
 **Auto Trips Exiting (OUT) at Station 1**
-[[https://github.com/pbsag/tlumip/blob/master/figure3.png]]
+[[https://github.com/pbsag/tlumip/blob/master/images/figure3.png]]
 
 **Auto Trips Entering (IN) at Station 7**
-[[https://github.com/pbsag/tlumip/blob/master/figure4.png]]
+[[https://github.com/pbsag/tlumip/blob/master/images/figure4.png]]
 
 **Auto Trips Exiting (OUT) at Station 7**
-[[https://github.com/pbsag/tlumip/blob/master/figure5.png]]
+[[https://github.com/pbsag/tlumip/blob/master/images/figure5.png]]
 
 In general, the patterns of auto trips appear reasonable. The trips are travelling to/from populated places and the urban areas (Medford and Grants Pass) are getting a larger share of the trips. The plots show the importance of the interstate (I-5) in the sub-area. The trips are predominantly using the interstate to travel between towns and external places.
 
 **Truck Trips Entering (IN) at Station 1**
-[[https://github.com/pbsag/tlumip/blob/master/figure6.png]]
+[[https://github.com/pbsag/tlumip/blob/master/images/figure6.png]]
 
 **Truck Trips Leaving (OUT) at Station 1**
-[[https://github.com/pbsag/tlumip/blob/master/figure7.png]]
+[[https://github.com/pbsag/tlumip/blob/master/images/figure7.png]]
 
 Truck trips at station 1 use the interstate to enter or exit the sub-area. The interstate runs through the sub-area and connects station 1 and station 6. A large portion of the truck trips are using the interstate to travel between the two stations, which shows how significant external-external truck trips are in the region.
