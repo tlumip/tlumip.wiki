@@ -51,7 +51,7 @@ Select link output is put in the scenario year-specific folder ([scenario name]\
 | EXTERNAL_ZONE_ORIGIN | External station if the trip is inbound to the subarea, else origin zone |
 | EXTERNAL_ZONE_DESTINATION | External station if the trip is outbound to the subarea, else destination zone |
 | SELECT_LINK_PERCENT | Percent of assigned traffic volume between the OD pair on the selected link (i.e. an external station) |
-| FROM_TRIP_TYPE | Purpose of previous trip in the tour (COLLEGE, GRADESCHOOL, HOME, OTHER, RECREATE, SHOP, WORK, WORK_BASED |
+| FROM_TRIP_TYPE | Purpose of previous trip in the tour (COLLEGE, GRADESCHOOL, HOME, OTHER, RECREATE, SHOP, WORK, WORK_BASED) |
 
 # Validation
 The outputs of the SL module can be used to identify the pattern of trips entering and exiting the sub-area. Desire line plots are a nice way to quickly visualize directionality and magnitude of trips using the sub-area. To demonstrate, six desire line plots of auto trips and truck trips are presented below.  The plots also show populated places in the sub-area. Darker gray color represents more population. The desire lines are labeled with the number of trips for the OD pair.
