@@ -1,9 +1,8 @@
 [[images/swimlogo.png]]
 
-# SWIM User's Guide
-This Wiki contains the official SWIM user's guide. 
+# The official SWIM User's Guide
 
-Modules
+###Modules
   1. SWIM Inputs – [SI](SI)
   1. New Economic Development – [NED](NED)
   1. Aggregate Land Development – [ALD](ALD)
@@ -15,7 +14,7 @@ Modules
   1. Select link (sub area matrices) – [SL](SL)
   1. SWIM VIZ reporting database - [SWIM VIZ](swim-viz)
 
-Guides
+###Guides
   1. [Installation](Installation)
   1. [Running and Modifying Scenarios](Running-Scenarios)
   1. [Building TLUMIP](build)
