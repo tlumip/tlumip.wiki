@@ -12,7 +12,7 @@
   1. [TA - Traffic Assignment](Traffic-Assignment)
   1. [TR - Transit Assignment](Transit-Assignment)
   1. [SL - Select Link](SL)
-  1. [SWIM VIZ - reporting DB](SWIM-VIZ)
+  1. [SWIM VIZ - Reporting DB](SWIM-VIZ)
 
 ## Guides
   1. [Installation](Installation)
