@@ -10,7 +10,7 @@
   1. Synthetic Population Generator – [SPG](SPG)
   1. Passenger Transport – [PT](PT)
   1. Commercial Transport – [CT](CT)
-  1. Assignment – [TA, TR](Assignment)
+  1. Assignment – [TA](Traffic-Assignment), [TR](Transit-Assignment)
   1. Select Link (sub area matrices) – [SL](SL)
   1. Reporting Database - [SWIM VIZ](swim-viz)
 
