@@ -15,6 +15,7 @@
   1. [SWIM VIZ - reporting DB](SWIM-VIZ)
 
 ## Guide
+  1. [Installation](Installation)
   1. [Running Scenarios](running-scenarios)
   1. [Building TLUMIP](build)
   1. [SWIM small](Swim-Small)
