@@ -12,7 +12,7 @@ The inputs to this process are:
 
 # Outputs
 The outputs of this process are:
-  1. swimNetworkAttributes.ver – VISUM version file which includes link assignment volumes for each time period + daily
+  1. swimNetworkAttributes.ver – VISUM version file which includes link assignment volumes for each time period + daily as user-defined attributes.
   1. |TimePeriod|_PATHS.ver – VISUM version file which includes time period assignment paths.
   1. Highway skim matrix ZMX files – Highway skim matrices in *.zmx format at alpha zone level, named as |time period|auto|matrix name|.zmx where matrix names are one of {
     time - congested auto time (minutes)
