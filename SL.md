@@ -105,8 +105,8 @@ Fields in selectLinkResults.csv are as in the table below.
 | Field	| Description | 
 | ------ | ----------- | 
 | ASSIGNCLASS | Assignment class by time period (a_peak, a_offpeak, d_peak, d_offpeak) |
-| FROMNODETONODE| SWIM link as from node and to node |
-| DIRECTION| link is going into (IN) or out of (OUT) the selected area |
+| FROMNODETONODE| SWIM link |
+| DIRECTION| Link is going into (IN) or out of (OUT) the selected area |
 | FROM ZONE | Origin Zone |
 | TO ZONE | Destination Zone |
 | PERCENT | Percent of demand using each select link |
