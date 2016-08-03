@@ -4,7 +4,7 @@
 
 ###Modules
   1. SWIM Inputs – [SI](SI)
-  1. New Economic Development – [NED](NED)
+  1. New Economics & Demographics – [NED](NED)
   1. Aggregate Land Development – [ALD](ALD)
   1. Activity Allocation – [AA](AA)
   1. Synthetic Population Generator – [SPG](SPG)
