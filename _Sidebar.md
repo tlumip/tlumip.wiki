@@ -14,7 +14,7 @@
   1. [SL - Select Link](SL)
   1. [SWIM VIZ - reporting DB](SWIM-VIZ)
 
-## Guide
+## Guides
   1. [Installation](Installation)
   1. [Running Scenarios](running-scenarios)
   1. [Building TLUMIP](build)
