@@ -11,8 +11,8 @@
   1. Passenger Transport – [PT](PT)
   1. Commercial Transport – [CT](CT)
   1. Assignment – [TA, TR](Assignment)
-  1. Select link (sub area matrices) – [SL](SL)
-  1. SWIM VIZ reporting database - [SWIM VIZ](swim-viz)
+  1. Select Link (sub area matrices) – [SL](SL)
+  1. Reporting Database - [SWIM VIZ](swim-viz)
 
 ###Guides
   1. [Installation](Installation)
