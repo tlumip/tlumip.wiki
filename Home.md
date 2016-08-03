@@ -16,6 +16,7 @@ Modules
   1. SWIM VIZ reporting database - [SWIM VIZ](swim-viz)
 
 Guides
+  1. [Installation](Installation)
   1. [Running and Modifying Scenarios](Running-Scenarios)
   1. [Building TLUMIP](build)
   1. [SWIM small](Swim-Small) - small scale version for testing
