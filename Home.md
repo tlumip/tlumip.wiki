@@ -4,7 +4,7 @@
 This Wiki contains the official SWIM user's guide. There is a chapter on how to set up and run the model, and then each submodule has its inputs and outputs described.
 
   1. [Running and Modifying Scenarios](Running-Scenarios)
-  2. SWIM Inputs – [SI](SI)
+  1. SWIM Inputs – [SI](SI)
   1. New Economic Development – [NED](NED)
   1. Aggregate Land Development – [ALD](ALD)
   1. Activity Allocation – [AA](AA)
@@ -13,8 +13,10 @@ This Wiki contains the official SWIM user's guide. There is a chapter on how to 
   1. Commercial Transport – [CT](CT)
   1. Assignment – [TA, TR](Assignment)
   1. Select link (sub area matrices) – [SL](SL)
-  1. [SWIM small](Swim-Small)
   1. [SWIM VIZ](swim-viz)
+
+Additional Components
+  1. [SWIM small](Swim-Small) 
   1. [swimr](swimr)
   1. [Building TLUMIP](build)
 
