@@ -60,8 +60,8 @@ To run Select Link, the user needs to perform two steps:
 ##Setup Select Link
 The Select Link module is setup through the tSteps.csv (under “/[scenario_name]/model/config”) file by turning on the following two properties in the desired year:
 
-* SL - Generate Select Link Data
-* SL - Append Select Link To Trips
+1. SL - Generate Select Link Data
+1. SL - Append Select Link To Trips
 
 To enable the two properties, edit the tsteps.csv file to contain a ‘1’ in the SL columns for each year where the user would like to run Select Link. For example, following setup runs SL in the year 20.  The TA module needs to be run before running the SL in each year.
 
@@ -74,7 +74,7 @@ To run select link, first  run the “/[scenario name]/build_run.bat” script. 
 Next, run the “run_model.bat” to start a model run. Running either of the two batch files will start the model run. Both batch files have identical functionality, only one is purely in batch form and the other runs through a Python layer. The reason both exist is that the former is simpler, but the latter may be needed if certain use cases arise in the future.
 
 # Inputs 
-The SL module takes two input file:
+The SL module takes two input files:
 
 1.	inputs\t0\selectLinks.csv
 1.	inputs\t0\InternalZones.txt (optional)
@@ -97,7 +97,7 @@ There may be subarea external stations that do not map to a SWIM link. This may 
 The InternalZones.txt text file is an optional input that identifies the SWIM zones internal to the subarea  The format of the file is one zone number per row.
 
 # Outputs
-Select link outputs are put in the scenario year-specific folder for each year: ([scenario name]\outputs\[tstep]). The module outputs two files:
+Select link outputs are put in the scenario year-specific folder for each year: "[scenario name]\outputs\[tstep]". The module outputs two files:
 
 1.	selectLinkResults.csv
 1.	select_link_outputs.zip
@@ -107,7 +107,7 @@ The CSV file  is an output of the first step of the SL module. The file contains
 **Sample selectLinkResults.csv**
 [[https://github.com/pbsag/tlumip/blob/master/images/SelectLinkResultsFile.png]]
 
-**Fields in selectLinkResults.csv**
+Fields in selectLinkResults.csv are as in the table below.
 
 | Field	| Description | 
 | ------ | ----------- | 
@@ -130,8 +130,6 @@ The ZIP file  is an output of the second step of the SL module and contains the 
 1. Alpha2beta.csv – Alpha zone to beta zone correspondence
 
 The output trip files contain the original file fields + five additional select link fields as shown in the table below.
- 
-**Select Link Fields in Trip Files**
 
 | Field	| Description | 
 | ------ | ----------- | 
