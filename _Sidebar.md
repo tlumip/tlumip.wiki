@@ -12,12 +12,11 @@
   1. [TA - Traffic Assignment](Traffic-Assignment)
   1. [TR - Transit Assignment](Transit-Assignment)
   1. [SL - Select Link](SL)
+  1. [SWIM VIZ](SWIM-VIZ)
 
 ## Guide
-
   1. [Running Scenarios](running-scenarios)
   1. [Building TLUMIP](build)
   1. [SWIM small](Swim-Small)
-  1. [SWIM VIZ](SWIM-VIZ)
   1. [swimr](swimr)
   1. [Coding Network Revisions](Coding-Network-Revisions)
