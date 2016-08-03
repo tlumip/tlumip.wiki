@@ -1,9 +1,9 @@
 [[images/swimlogo.png]]
 
 # SWIM User's Guide
-This Wiki contains the official SWIM user's guide. There is a chapter on how to set up and run the model, and then each submodule has its inputs and outputs described.
+This Wiki contains the official SWIM user's guide. 
 
-  1. [Running and Modifying Scenarios](Running-Scenarios)
+Modules
   1. SWIM Inputs – [SI](SI)
   1. New Economic Development – [NED](NED)
   1. Aggregate Land Development – [ALD](ALD)
@@ -15,11 +15,12 @@ This Wiki contains the official SWIM user's guide. There is a chapter on how to 
   1. Select link (sub area matrices) – [SL](SL)
   1. SWIM VIZ reporting database - [SWIM VIZ](swim-viz)
 
-Additional Components
-  1. [SWIM small](Swim-Small) 
-  1. [swimr](swimr)
+Guides
+  1. [Running and Modifying Scenarios](Running-Scenarios)
   1. [Building TLUMIP](build)
-
+  1. [SWIM small](Swim-Small) - small scale version for testing
+  1. [swimr](swimr) - reporting module
+  1. [Coding Network Revisions](Coding-Network-Revisions)
 
 ## Installation
 Check out the repository. This repository uses [`git-lfs`](https://git-lfs.github.com), which the user will need to install separately.
