@@ -142,7 +142,7 @@ The figure below illustrates how the SL module works. The example shows seven ex
 
 [[https://github.com/pbsag/tlumip/blob/master/images/figure1.png]]
 
-# Validation
+# Desire Line Review
 The outputs of the SL module can be used to identify the pattern of trips entering and exiting the subarea. Desire line plots are a nice way to quickly visualize directionality and magnitude of trips using the sub-area. To demonstrate, six desire line plots of auto trips and truck trips are presented below. The plots also show populated places in the subarea. Darker gray color represents more population. The desire lines are labeled with the number of trips for the OD pair.
 
 **Auto Trips Entering (IN) at Station 1**
