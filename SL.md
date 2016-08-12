@@ -88,7 +88,7 @@ FROMNODE and TONODE are SWIM links. The DIRECTION field means that the link is g
 
 There may be subarea external stations that do not map to a SWIM link. This may occur because SWIM statewide model has a coarser network and zone density than many urban models. Those links can be left out of the SWIM file. However, all SWIM links that enter/exit the subarea must be mapped to an external station or else trips will be lost.
 
-The InternalZones.txt text file is an optional input that identifies the SWIM zones internal to the subarea. The format of the file is one zone number per row.  It is used in the ``Append Select Link To Trips`` step to help define the subarea and to export II trips from SWIM for the subarea zones listed in the file.  As a result, all SWIM zones that are internal to the subarea should be listed in the file if the II portion of the SWIM trip tables is desired.
+The InternalZones.txt text file is an optional input that identifies the SWIM zones internal to the subarea. The format of the file is one zone number per row.  It is used in the [Append Select Link To Trips](https://github.com/pbsag/tlumip/wiki/SL#append-select-link-data-to-trips) step to help define the subarea and to export II trips from SWIM for the subarea zones listed in the file.  As a result, all SWIM zones that are internal to the subarea should be listed in the file if the II portion of the SWIM trip tables is desired.
 
 # Outputs
 Select link outputs are put in the scenario year-specific folder for each year: "[scenario name]\outputs\[tstep]". The module outputs two files:
