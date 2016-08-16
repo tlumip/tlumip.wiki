@@ -30,7 +30,7 @@ As illustrated in the [Outputs](https://github.com/pbsag/tlumip/wiki/SL#outputs)
 
 [[https://github.com/pbsag/tlumip/blob/master/images/SubareaTripTypes.png]]
 
-If the select link Direction=IN then the link becomes a row (origin) in the matrix.  If the select link Direction=OUT then the link becomes a column (destination) in the matrix.  For example, a trip list record with appended select link percent for links with Direction=IN results in EI relations in the matrix.  If a trip list record has 0 percent, then the OD pair is either II or EXE and is aggregated in the traditional manner. 
+If the select link Direction=IN then the link becomes a row (origin) in the subarea matrix.  If the select link Direction=OUT then the link becomes a column (destination) in the subarea matrix.  For example, a trip list record with appended select link percent for links with Direction=IN results in EI relations in the matrix.  If a trip list record has 0 percent, then the OD pair is either II or EXE and is aggregated in the traditional manner. 
 
 It is fairly straightforward to convert the trip lists after the select links results data has been appended into subarea matrices.  Each trip is coded with the following additional key fields:
 
