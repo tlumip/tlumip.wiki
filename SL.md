@@ -32,10 +32,10 @@ As illustrated in the [Outputs](https://github.com/pbsag/tlumip/wiki/SL#outputs)
 
 If the select link Direction=IN then the link becomes a row (origin) in the matrix.  If the select link Direction=OUT then the link becomes a column (destination) in the matrix.  For example, a trip list record with appended select link percent for links with Direction=IN results in EI relations in the matrix.  If a trip list record has 0 percent, then the OD pair is either II or EXE and is aggregated in the traditional manner. 
 
-It is fairly straightforward to convert the trip lists after the select links results data has been appended into subarea matrices.  This is essentially done as follows:
+It is fairly straightforward to convert the trip lists after the select links results data has been appended into subarea matrices.  Each trip is coded with the following additional key fields:
 
-  - EXTERNAL_ZONE_ORIGIN = External station if the trip is inbound to the subarea, else origin zone
-  - EXTERNAL_ZONE_DESTINATION = External station if the trip is outbound to the subarea, else destination zone
+  - EXTERNAL_ZONE_ORIGIN = external station number if the trip is inbound to the subarea, else origin zone
+  - EXTERNAL_ZONE_DESTINATION = external station number if the trip is outbound to the subarea, else destination zone
 
 It gets a bit complicated when the path that a trip enters and exits the subarea more than once.  These paths, called weaving paths, require special logic when converting them to matrix form.  Before describing the weaving paths solution, the simpler cases are illustrated.  
 
