@@ -24,10 +24,7 @@ The SL saves out ‘selectLinkResults.csv’ with the route share by assignment 
 An example selectLinkResults.csv is shown in Outputs section.
 
 ## Append Select Link Data to Trips
-After calculating the OD share (percent) using each select link location, the results are then appended to the SWIM trip lists for SDT, LDT, CT, and ET.  The auto (a) assignment class results are appended to the SDT and LDT tables, whereas the truck (d) assignment class results are appended to the CT and ET tables.  SelectLinkResults are joined to the trip lists by assignment class, origin zone, and destination zone.  Once joined, then the external station, percent/share, and link direction fields are also now attached to the trip lists.  Trip records are temporarily duplicated if there is more than one path for the OD pair (i.e. more than one select link result of interest).  Each trip is also coded with the following additional helper fields for building subarea matrices (see [Outputs](https://github.com/pbsag/tlumip/wiki/SL#outputs)):
-
-  - EXTERNAL_ZONE_ORIGIN = external station number if the trip is inbound to the subarea, else origin zone
-  - EXTERNAL_ZONE_DESTINATION = external station number if the trip is outbound to the subarea, else destination zone
+After calculating the OD share (percent) using each select link location, the results are then appended to the SWIM trip lists for SDT, LDT, CT, and ET.  The auto (a) assignment class results are appended to the SDT and LDT tables, whereas the truck (d) assignment class results are appended to the CT and ET tables.  SelectLinkResults are joined to the trip lists by assignment class, origin zone, and destination zone.  Once joined, then the external station, percent/share, and link direction fields are also now attached to the trip lists.  Trip records are temporarily duplicated if there is more than one path for the OD pair (i.e. more than one select link result of interest).
 
 When coding the trips with subarea matrix information, each select link location becomes a new origin or destination row/column using the input station number as the zone number.  Each microsimulated trip is converted to one of the following trips types in relation to the subarea (II, IE, EI, EE, IEI, and EXE).
 
