@@ -24,7 +24,10 @@ The SL saves out ‘selectLinkResults.csv’ with the route share by assignment 
 An example selectLinkResults.csv is shown in Outputs section.
 
 ## Append Select Link Data to Trips
-After calculating the OD share (percent) using each select link location, the results are then appended to the SWIM trip lists for SDT, LDT, CT, and ET.  The auto (a) assignment class results are appended to the SDT and LDT tables, whereas the truck (d) assignment class results are appended to the CT and ET tables. 
+After calculating the OD share (percent) using each select link location, the results are then appended to the SWIM trip lists for SDT, LDT, CT, and ET.  The auto (a) assignment class results are appended to the SDT and LDT tables, whereas the truck (d) assignment class results are appended to the CT and ET tables.  SelectLinkResults are joined to the trip lists by assignment class, origin zone, and destination zone.  Once joined, then the external station, percent/share, and link direction fields are also now attached to the trip lists.  Trip records are duplicated if there is more than one path for the OD pair (i.e. more than one select link result of interest).  Each trip is also coded with the following additional helper fields for building subarea matrices:
+
+  - EXTERNAL_ZONE_ORIGIN = external station number if the trip is inbound to the subarea, else origin zone
+  - EXTERNAL_ZONE_DESTINATION = external station number if the trip is outbound to the subarea, else destination zone
 
 As illustrated in the [Outputs](https://github.com/pbsag/tlumip/wiki/SL#outputs) section, the trip lists with the appended select link data are then aggregated by converting the trips list records into subarea matrices.  When generating the subarea matrix, each select link location becomes a new origin or destination row/column using the input station number as the zone number.  Each microsimulated trip is converted to one of the following trips types in relation to the subarea (II, IE, EI, EE, IEI, and EXE).
 
@@ -32,12 +35,7 @@ As illustrated in the [Outputs](https://github.com/pbsag/tlumip/wiki/SL#outputs)
 
 If the select link Direction=IN then the link becomes a row (origin) in the subarea matrix.  If the select link Direction=OUT then the link becomes a column (destination) in the subarea matrix.  For example, a trip list record with appended select link percent for links with Direction=IN results in EI relations in the matrix.  If a trip list record has 0 percent, then the OD pair is either II or EXE and is aggregated in the traditional manner. 
 
-It is fairly straightforward to convert the trip lists after the select links results data has been appended into subarea matrices.  Each trip is coded with the following additional key fields:
-
-  - EXTERNAL_ZONE_ORIGIN = external station number if the trip is inbound to the subarea, else origin zone
-  - EXTERNAL_ZONE_DESTINATION = external station number if the trip is outbound to the subarea, else destination zone
-
-It gets a bit complicated when the path that a trip enters and exits the subarea more than once.  These paths, called weaving paths, require special logic when converting them to matrix form.  Before describing the weaving paths solution, the simpler cases are illustrated.  
+It is fairly straightforward to convert the trip lists after the select links results data has been appended into subarea matrices.  It gets a bit complicated when the path that a trip enters and exits the subarea more than once.  These paths, called weaving paths, require special logic when converting them to matrix form.  Before describing the weaving paths solution, the simpler cases are illustrated.  
 
 Below are examples of the II, IE, EI, and EE paths.  The II path produces no select link results and therefore no matrix entries.  The IE path produces a select link result for origin=A to destination=B via link=c and link=c is a direction=OUT link.  The IE path produces two trips.  The EI path produces two trips.  The EE path produces three trips. 
 
