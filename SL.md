@@ -122,7 +122,7 @@ The ZIP file  is an output of the second step of the SL module and contains the 
 1. Employment.csv – SWIM zonal employment data by type
 1. Alpha2beta.csv – Alpha zone to beta zone correspondence
 
-The output trip files contain the original file fields + five additional select link fields as shown in the table below.
+The output trip files contain the original file fields + five additional select link fields as shown in the table below.  When a trip uses multiple external stations, the trip is duplicated in the trip lists when appending multiple select link percents.
 
 | Field	| Description | 
 | ------ | ----------- | 
