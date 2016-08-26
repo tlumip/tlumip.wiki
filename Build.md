@@ -5,13 +5,13 @@ The core TLUMIP modules are written in Java and depend on multiple Parsons Brinc
 ## Dependencies
 The TLUMIP dependencies are (links direct to the source code):
 
-  - [CMF](https://bitbucket.org/pbsag/cmf)
-  - [censusdata](https://bitbucket.org/pbsag/censusdata)
-  - [pasaat_swim](https://bitbucket.org/pbsag/pasaat_swim)
-  - [pecas](https://bitbucket.org/pbsag/pecas)
-  - [reference](https://bitbucket.org/pbsag/reference)
-  - [synpop](https://bitbucket.org/pbsag/synpop)
-  - [utils](https://bitbucket.org/pbsag/utils)
+  - [CMF](https://github.com/pbsag/cmf)
+  - [censusdata](https://github.com/pbsag/censusdata)
+  - [pasaat_swim](https://github.com/pbsag/pasaat_swim)
+  - [pecas](https://github.com/pbsag/pecas)
+  - [reference](https://github.com/pbsag/reference)
+  - [synpop](https://github.com/pbsag/synpop)
+  - [utils](https://github.com/pbsag/utils)
 
 The `build_tlumip.xml` file points to compilation instructions in each dependency's`module_*.xml` file. It assumes that the dependency working copies are arranged according to the structure below:
 
