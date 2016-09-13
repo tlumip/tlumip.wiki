@@ -1,3 +1,34 @@
+# Table of Contents
+* [Overview](https://github.com/pbsag/tlumip/wiki/PT#overview)
+    * [Short-Distance Travel (SDT)](https://github.com/pbsag/tlumip/wiki/PT#short-distance-travel-sdt)
+        * [Accessibilities (Tour Mode Choice and Destination Choice Logsums)](https://github.com/pbsag/tlumip/wiki/PT#accessibilities-tour-mode-choice-and-destination-choice-logsums)
+        * [Auto Ownership Model](https://github.com/pbsag/tlumip/wiki/PT#auto-ownership-model)
+        * [Workplace Location Choice Model](https://github.com/pbsag/tlumip/wiki/PT#workplace-location-choice-model)
+        * [Day Pattern Models](https://github.com/pbsag/tlumip/wiki/PT#day-pattern-models)
+        * [Tour Scheduling Model](https://github.com/pbsag/tlumip/wiki/PT#tour-scheduling-model)
+        * [Primary Tour Destination Choice Model](https://github.com/pbsag/tlumip/wiki/PT#primary-tour-destination-choice-model)
+        * [Tour Primary Mode Choice Model](https://github.com/pbsag/tlumip/wiki/PT#tour-primary-mode-choice-model)
+        * [Intermediate Stop Location Model](https://github.com/pbsag/tlumip/wiki/PT#intermediate-stop-location-model)
+        * [Intermediate Stop Duration Model](https://github.com/pbsag/tlumip/wiki/PT#intermediate-stop-duration-model)
+        * [Work-Based Activity Duration Model](https://github.com/pbsag/tlumip/wiki/PT#work-based-activity-duration-model)
+        * [Trip Mode Choice Model](https://github.com/pbsag/tlumip/wiki/PT#trip-mode-choice-model)
+    * [Long-Distance Travel (LDT)](https://github.com/pbsag/tlumip/wiki/PT#long-distance-travel-ldt)
+       * [Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)
+       * [Day Pattern Choice Model](https://github.com/pbsag/tlumip/wiki/PT#day-pattern-choice-model)
+       * [Scheduling Model](https://github.com/pbsag/tlumip/wiki/PT#scheduling-model)
+       * [Internal-External Choice Model](https://github.com/pbsag/tlumip/wiki/PT#internal-external-choice-model)
+       * [Destination Choice Model](https://github.com/pbsag/tlumip/wiki/PT#destination-choice-model)
+       * [Mode Choice Model](https://github.com/pbsag/tlumip/wiki/PT#mode-choice-model)
+* [Running PT](https://github.com/pbsag/tlumip/wiki/PT#running-pt)
+   * [Setup PT](https://github.com/pbsag/tlumip/wiki/PT#setup-pt)
+   * [Run PT](https://github.com/pbsag/tlumip/wiki/PT#run-pt)
+* [Inputs](https://github.com/pbsag/tlumip/wiki/PT#inputs)
+    * [Short-Distance Travel (SDT)](https://github.com/pbsag/tlumip/wiki/PT#short-distance-travel-sdt-1)
+    * [Long-Distance Travel (LDT)](https://github.com/pbsag/tlumip/wiki/PT#long-distance-travel-ldt-1)
+* [Outputs](https://github.com/pbsag/tlumip/wiki/PT#outputs)
+    * [Short-Distance Travel (SDT)](https://github.com/pbsag/tlumip/wiki/PT#short-distance-travel-sdt-output-files)
+    * [Long-Distance Travel (LDT)](https://github.com/pbsag/tlumip/wiki/PT#long-distance-travel-ldt-output-files)
+
 # Overview
 The Person Transport (PT) module generates travel for all residents in Oregon and the halo region. The PT module consists of two jointly run sub-components: 
 
@@ -118,7 +149,7 @@ Overall, a person day pattern is generated using three sub-models (discrete choi
 1. Intermediate stop number choice model
 1. Intermediate stop purpose choice model
 
-### Generalized Day Pattern Model
+#### Generalized Day Pattern Model
 
 First, this model selects a generalized day pattern alternative from the reduced choice set. An alternative is selected based on:
 
@@ -126,7 +157,7 @@ First, this model selects a generalized day pattern alternative from the reduced
 * Traveler attributes (person – age, and gender; household – household size, number of workers, auto ownership, income, and presence of young children)
 * Transport attribute (home to work distance, and destination choice logsum)
 
-### Intermediate Stop Number Choice Model
+#### Intermediate Stop Number Choice Model
 
 The generalized day patterns with three or more tours from the previous model are assigned with the number of intermediate stops in this model. The choice set of stops consists of four alternatives: no stops, inbound, outbound, and both.
 The choice model is applied by tour purpose and the number of stops are determined based on: 
@@ -135,7 +166,7 @@ The choice model is applied by tour purpose and the number of stops are determin
 * Person type (i.e. worker, presence of children)
 * Household variables (i.e. auto ownership, income)
 
-### Intermediate Stop Purpose Choice Model
+#### Intermediate Stop Purpose Choice Model
 
 This model assigns an activity purpose to intermediate stops in each tour on the day patterns with two and more tours. The choice set of activity purpose consists of three alternatives: shop, recreation, and other. 
 
