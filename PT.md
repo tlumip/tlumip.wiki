@@ -8,7 +8,7 @@ PT returns a list of short- and long-distance tours and trips with attributes in
 
 A flow chart illustrating the PT module is shown below.
 
-[[images/ModelFlow_PT.png]]
+[[images/ModuleFlow_PT.png]]
 
 Both SDT and LDT components operate in a micro-simulation framework and rely on the attributes of the synthetic population (from SPG2 (link to page)) and travel skims (from Traffic Assignment-TA and Transit Assignment-TR (link to pages)). The SDT component also uses labor flows from the Activity Allocation (AA) module (link).
 
