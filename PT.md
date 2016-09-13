@@ -1,0 +1,466 @@
+# Overview
+The Person Transport (PT) module generates travel for all residents in Oregon and the halo region. The PT module consists of two jointly run sub-components: 
+
+1. Short-Distance Travel (SDT) - predicts all regular work commutes regardless of length and non-commute travel patterns less than or equal to 50 miles in length.
+1. Long-Distance Travel (LDT) - predicts non-commute travel patterns greater than 50 miles.
+
+PT returns a list of short- and long-distance tours and trips with attributes including origin and destination alphazone, start time, duration and mode.  PT also provides zone-to-zone O-D matrices for person auto and (inter- and intra-city) transit trips by time period and short distance tour mode choice and destination choice logsums by household category. More details about the outputs are provided in “Outputs” (provide reference).
+A flow chart illustrating the PT module is shown below.
+[[images/PT_model_flow.jpg]]
+
+Both SDT and LDT components operate in a micro-simulation framework and rely on the attributes of the synthetic population (from SPG2 (link to page)) and travel skims (from Traffic Assignment-TA and Transit Assignment-TR (link to pages)). The SDT component also uses labor flows from the Activity Allocation (AA) module (link).
+
+First, the SDT pre-calculates mode choice and destination choice logsums (link to output table) as measures of travel accessibilities, expressed in utiles. Mode choice logsums represent the utility of travel across all modes of transportation for a given combination of purpose, [link] auto sufficiency and household income [link] for each origin and destination alpha zone. Mode choice logsums for certain combinations of purpose, auto sufficiency and income are ‘squeezed’, or collapsed, from an alpha zone level to a beta zone level for use in AA [link].  This is done by simply averaging all alpha zone pairs within each beta zone pair, and adding a fixed disutility for travel to beta zones representing world markets (I THINK?)
+
+The destination choice logsums represent the overall ability of travelers to access all potential destination zones for a given purpose, [link], auto sufficiency and income [link] across all transportation modes from each origin zone. Destination choice utilities reflect accessibility as a utility value from each origin zone to all destinations, where the accessibility is weighted by the cost of travel across all modes of transportation and the  number of activities (or size) of each destination zone.
+
+The SDT auto ownership model uses destination choice accessibilities and household attributes to predict the total number of vehicles owned by each household in the population. Next, the SDT Workplace Location Choice Model assigns a workplace location for every worker in the population using the labor flows from the AA module and the relevant mode choice logsum for the worker.
+
+The destination choice logsums calculated by SDT are also input to the LDT Binary Choice Model to predict the probability of engaging in long-distance travel. The accessibilities allow the model to capture the effect that people who have access to many destinations within a short distance are less likely to need to make long distance trips. Given the long-term choice of travel, the LDT Pattern Choice Model then determines if travel occurs on the simulation day and if so what type (LIST OR LINK TO TABLE OF TYPES). The long-distance travel choice patterns are provided back to the SDT to determine eligibility to generate short-distance travel; persons who are making out-of-town long-distance travel are prohibited from generating short-distance travel. 
+At this stage, short-distance and long-distance tours are identified and are modeled independently by SDT and LDT. 
+
+For the short-distance tours, first, the SDT constructs a daily activity pattern by predicting the number, purpose, and sequence of activities (SDT Day Pattern Choice Model). Next, for all tours in a day pattern, departure-from-home and arrival-back-home times are determined (SDT Tour Scheduling Model). A location (alpha zone) of the primary destination of a non-work tour is assigned in the SDT Primary Tour Destination Choice Model. The SDT Tour Mode Choice Model then chooses a primary mode to the entire tour.  Next, the alpha zone location and the duration of intermediate stops are predicted in the SDT Intermediate Stop Location Model and the SDT Intermediate Stop Duration Model respectively. The SDT Work-Based Activity Duration Model then forecasts duration of the work-based sub-tour activities. Lastly, contingent on the tour mode, trip modes are chosen in the SDT Trip Model Choice Model. The SDT person trips are written out in the “Trips_SDTPerson.csv” file.
+
+For the long-distance tours, first, the LDT Scheduling Model assigns departure time, arrival time, and duration to fully define tours’ schedule. Next, the LDT Internal-External Binary Choice model predicts whether a tour’s destination will be within or beyond the bound of the model area. Tours’ destination zones are then selected in the LDT destination Choice Model. Lastly, the LDT Mode Choice Model chooses trips modes. The LDT person trips are written out in the “Trips_LDTPerson.csv” file.
+The person trips out of the two PT components are assigned together to the model network in the Traffic Assignment (TA) and Transit Assignment (TR) modules.
+
+The two PT components are described in more detail below.
+
+## Short-Distance Travel (SDT)
+
+### Accessibilities (Tour Mode Choice and Destination Choice Logsums)
+
+The SDT first pre-calculates tour model choice and tour destination choice logsums as measures of travel accessibility. The tour model choice logsum represents travel cost between two zones and are calculated by activity purpose and household market segment. The destination choice logsum represents the overall ability of travelers to access any destination and are function of origin and destination attributes. The accessibilities are also input to the LDT component. 
+
+In the LDT component, the destination choice accessibilities are used in the Binary Choice Model to predict the probability of engaging in long-distance travel. The people who have access to many destinations within a short distance are less likely to make long-distance trips.  In the SDT component, the accessibilities influence the Auto Ownership Model, the Day Pattern Model, the Tour Destination Choice Model, and the Tour Scheduling Model.
+
+### Auto Ownership Model
+
+Since the Synthetic Population (SPG2) does not contain auto ownership information, the SDT Auto Ownership Model predicts the total number of vehicles owned by each household in the population. A household is assigned one of the following values:
+
+|Value|	Description|
+|-----|------------|
+|0|	No autos|
+|1|	1 auto|
+|2|	2 auto|
+|3|	3 or more autos|
+
+The auto ownership is determined based on:
+
+* household attributes (household size, employed person, household income)
+* Accessibilities (tour mode choice and destination choice logsums)
+
+### Workplace Location Choice Model
+
+Once the auto ownership information is generated, the SDT Workplace Location Choice Model assigns a workplace location to every worker in the synthetic population.
+
+A workplace location is determined based on:
+
+* Labor dollars flows by occupation between beta zones (converted to alpha zones)
+* Quantity of labor produced and consumed in each alpha zones
+* Mode choice logsum
+
+The model outputs a zonal summary of person’s employment by occupation in “Employment.csv”
+
+### Day Pattern Models
+
+For persons eligible for short-distance travel patterns (see LDT Binary Choice Model), this model generates a day pattern of activities by predicting the number, purpose, and sequence of activities for each person in the population. A day pattern consists of sequence of activities and a trip is required between each pair of activities in the pattern. 
+Following seven activity types are considered:
+
+|Code|	Description|
+|-----|------------|
+|H|	Home|
+|W|	Work (including second job), without a work-based sub-tour|
+|B|	Work (including second job), with a work-based sub-tour|
+|C|	School|
+|S|	Shop|
+|R|	Social/recreation|
+|O|	Other (including pickup/drop-off)|
+
+A day pattern is chosen from a choice set consisting of the unique day patterns observed for each person type. Five person-type categories are created based on age and student/worker status.
+
+|Person Type|	Description|
+|-----|------------|
+|Pre-school|	All persons less than 6 years old|
+|Grade/High School|	All persons older than 5 and younger than 18|
+|Worker|	All persons older 17 and workers but not students|
+|College student|	All persons older than 17|
+|Non-worker|	All persons older than 17 and not students nor workers|
+
+The unique day patterns are combination of number of tours, number of intermediate stops, and activity types. This results in a large number of choices (day patterns) in the choice set for each person-type. The model controls the size of the choice set by generalizing day patterns as below: 
+
+* One tour with intermediate stops and activity purpose
+* Two tours with intermediate stops and no activity purpose
+* Three or more tours with no intermediate stops and no activity purpose
+
+Day patterns with two or more tours are reconstructed later by determining number of intermediate stops (for three or more tours only) and activity purpose. 
+
+Overall, a person day pattern is generated using three sub-models (discrete choice multinomial logit models): 
+
+1. Generalized day pattern model
+1. Intermediate stop number choice model
+1. Intermediate stop purpose choice model
+
+### Generalized Day Pattern Model
+
+First, this model selects a generalized day pattern alternative from the reduced choice set. An alternative is selected based on:
+
+* Activity attributes (number and purpose of activities; sequence of tours and/or activities; number and purpose of tours; number, purpose, and presence/absence of intermediate stops)
+* Traveler attributes (person – age, and gender; household – household size, number of workers, auto ownership, income, and presence of young children)
+* Transport attribute (home to work distance, and destination choice logsum)
+
+### Intermediate Stop Number Choice Model
+
+The generalized day patterns with three or more tours from the previous model are assigned with the number of intermediate stops in this model. The choice set of stops consists of four alternatives: no stops, inbound, outbound, and both.
+The choice model is applied by tour purpose and the number of stops are determined based on: 
+
+* Day pattern composition (i.e. number of tours, presence of tours by purpose)
+* Person type (i.e. worker, presence of children)
+* Household variables (i.e. auto ownership, income)
+
+### Intermediate Stop Purpose Choice Model
+
+This model assigns an activity purpose to intermediate stops in each tour on the day patterns with two and more tours. The choice set of activity purpose consists of three alternatives: shop, recreation, and other. 
+
+An intermediate stop purpose is selected based on:
+
+* Person type
+* Tour purpose
+* Tour position (first, middle, or last)
+* Stop position (inbound or outbound)
+* Day pattern composition (2 tours or 3+ tours)
+
+### Tour Scheduling Model
+
+After determining a generalized day pattern, this model calculates simultaneously departure-from-home time and arrival-back-home time for all home-based tours in the pattern. The departure and arrival times are selected in a time of day resolution of one hour with 11:00 PM – 5:00 AM period as a single choice. The choice set consists of 190 possible schedules (19 departure and 19 arrival hours) satisfying a constraint that the arrival time is always greater or equal to the departure time. 
+A time window (choice) availability is determined using tour purpose hierarchy and day-pattern sequence. The model first schedules work and school tours, followed by shop tours, then recreational tours, and finishing with other tours.
+
+A tour schedule is determined based on:
+
+* Tour and day pattern
+* Traveler attributes
+* Transport attributes (i.e. mode choice logsum for work)
+
+### Primary Tour Destination Choice Model
+
+This model selects the location of the primary destination of a tour (non-work tours and work-based tours). The choice set of destinations consists of all alpha-zones in the model system that are within 50 miles of home or work location. 
+
+The choice model is a discrete choice multinomial logit model and is applied by tour purpose. A tour destination is selected based on:
+
+* Travel distance
+* Model choice logsum
+* Employment by type
+
+### Tour Primary Mode Choice Model
+This model determines a primary travel mode to the entire tour. Available tour mode choice alternatives are:
+
+|Tour Mode|	Description|
+|----------|------------|
+|Auto Driver|	Any trip on tour is auto driver, no trips are school bus|
+|Auto Passenger|	All trips on tour are passenger or non-motorized (including school bus for school tours)|
+|Passenger–Transit|	Any trip outbound is auto passenger and any trip inbound is walk transit|
+|Transit–Passenger|	Any trip outbound is walk transit and any trip inbound is auto passenger|
+|Walk|	Only walk trips on tour|
+|Bike|	Bike trips on tour, no motorized trips|
+|Walk Access Transit|	Walk transit trip on tour, no drive transit trips on tour.  Includes tours with passenger and transit on same half tour|
+|Drive Access Transit|	Any trip on tour is drive transit|
+
+The mode choice model is a discrete choice nested logit model and is applied by tour purpose and auto sufficiency. The nesting of the alternatives is as below:
+
+[[images/ModeChoiceNesting.png]]
+
+For a given tour purpose and auto sufficiency, a tour mode is selected based on:
+
+* Level-of-service of the mode (in-vehicle time, cost, wait time, access time)
+* Tour pattern (number of stops)
+* Traveler attributes (household size, income)
+
+### Intermediate Stop Location Model
+
+This model selects an alpha zone location for each intermediate stop on a tour. The choice set is defined by model accessibility. An intermediate stop located farther away from home and the primary destination are discouraged as the amount of out-of-direction travel is the additional travel time required to reach the intermediate stops using the tour’s primary mode. For transit tours, zones that are not reachable by transit are not considered as alternatives for stops.
+
+The stop location model is a discrete choice multinomial logit model and is applied by tour purpose. An intermediate stop location is determined based on:
+* Origin and primary destination of the tour
+* Tour mode
+* Characteristics of each alternative alpha zone location for the stop
+
+This model predicts the duration of intermediate stops on tours. The choice set includes a total of 12 possible activity durations of 1-hour resolution. The choice set is constrained by the total tour duration.
+
+The intermediate stop model is a discrete choice multinomial logit model and is applied by tour purpose. A stop duration is determined based on:
+
+* Daily activity pattern (number of tours, tour schedule, number of stops)
+* Traveler attribute (worker)
+* Stop attribute (inbound or outbound, deviation distance)
+
+### Work-Based Activity Duration Model
+
+This model selects the duration of the three activities that comprise a work-based sub-tour:
+* First at-work activity
+* Primary activity
+* Last at-work activity
+
+The activity durations are determined by calculating:
+
+* Proportion of the total tour duration spent at the primary activity
+* Proportion of the total work activity spent at the first at-work activity.
+
+Given that the duration of the tour and intermediate stop durations are available from the previous models, the primary and first at-work durations are calculated using the above proportions (from observed data – Oregon Home Interview Survey).
+ 
+The duration of the primary activity is constrained by the total duration of the tour and the duration of the first at-work activity duration is constrained by the total duration of the work activity.
+
+### Trip Mode Choice Model
+
+This model predicts mode for each trips on a tour.  Available trip mode alternatives are:
+
+|Trip Mode|	Description|
+|-----|------------|
+|Drive-Alone|	Single-occupant auto|
+|Shared-Ride 2|	2 person occupant auto|
+|Shared-Ride 3+|	3+ person occupant auto|
+|Walk|	Walk|
+|Bicycle|	Bicycle|
+|Walk-Transit|	Walk-Access Transit|
+|Drive-Transit|	Auto-Access Transit|
+|School bus|	School bus (not assigned to the network)|
+
+The trip mode selection is constrained by tour mode, as below.
+
+[[images/TripModeAvailability.png]]
+
+If the tour mode is auto driver, the available trip mode choices are: drive-alone, shared ride 2 and shred ride 3+. If the tour mode is auto passenger, the available trip mode choices are: shared ride 2, shared ride 3 and walk. If the tour mode is walk, all trips on the tour are walk trips. And so on.
+
+## Long-Distance Travel (LDT)
+### Binary Choice Model
+
+This model predicts the probability of travelers to engage in long-distance travel. As long-distance travel is generally planned on time scale longer than one day, the LDT tours are generated over a two-week period. The model predicts the presence (not the quantity) of long-distance travel for each of the following three purposes:
+
+|Purpose|	Description|
+|-----|------------|
+|Household|	Travel in which entire household participates|
+|Work-related|	Individual business travel|
+|Other|	Individual travel for non-work purposes|
+
+An individual can have presence of long-distance travel for multiple purposes occurring during the two-week time window.
+The presence of long-distance travel is determined based on:
+
+* Household attributes (size, income, workers, autos, presence of students, single family home)
+* Person attributes (worker occupation, student, sex, age)
+* Accessibility (destination choice logsum)
+
+### Day Pattern Choice Model
+
+Given the presence of travel (LDT Binary Choice Model), the LDT Day Pattern Choice Model determines the type of travel on the simulation day. A day pattern is identified from the five possible travel patterns as below:
+
+|Pattern|	Description|
+|-----|------------|
+|Complete Tour|	Entire tour is complete on the simulation day|
+|Begin Tour|	Tour departs on the simulation day|
+|End Tour|	Tour returns on the simulation day|
+|Away|	Person is out-of-town on the simulation day|
+|No Tour|	Travel occurs on a different day|
+
+The LDT model predicts behavior on a typical weekday, Monday through Thursday and as more than one long-distance tours on a single day are rare, the model does not allow multiple long-distance tours on the simulation day.
+
+### Scheduling Model
+This model schedules long-distance tours to a time-of-day with one-hour resolution. “Begin Tour” are assigned departure time, “End Tour” are assigned arrival time, and “Complete Tour” are assigned both departure and arrival times.
+The model determines a schedule using a constant-only logit model, with constants on departure time, arrival time, and duration.
+
+### Internal-External Choice Model
+This model predicts a binary choice of whether a tour will have a destination within the model area or beyond the bounds of the model area.
+ 
+The binary choice model is applied by tour purpose. External destinations are predicted based on:
+
+* Household income
+* Person attributes (occupation, worker binary, age)
+* Complete travel in one day
+* Auto travel time to external station
+
+### Destination Choice Model
+This model selects a destination zone for a long-distance tour. The destination choice models are applied separately for internal and external destinations.
+
+An internal destination is determined using a logit model and the choice is based on:
+
+* Mode choice logsum
+* Auto travel time (if complete travel in one day)
+* Zone attributes (total households, total employment, hotel employment, higher education, government employment, employment in worker’s own industry)
+* Distance
+
+Due to unavailability of a national network and extensive external zones in the SWIM model, the external destination tours are assigned to external stations at the edge of the model area. An external station is selected using a simple logit destination choice model and the choice is based on:
+
+* Highway travel time
+* Total traffic volume at the external station
+
+### Mode Choice Model
+This model assigns a mode to long-distance trips.  The mode choice models are applied by long-distance tour purpose (see LDT Binary Choice Model) and include four alternatives in the base year and two optional future year transit options, as below.
+
+[[images/LDT_ModeChoiceNesting.png]]
+
+Mode for an internal long-distance trip is determined using a nested logit model and the choice is based on:
+
+* In-vehicle time
+* Access time
+* Wait time
+* Service frequency (Air)
+* Travel cost by household income segment
+
+External long-distance trips are applied with a simplified model choice model which applies fixed mode splits (Derived from ATS data) with increase in Air mode share as a function of distance and household income. 
+
+# Running PT
+To run the PT module, the user needs to perform two steps:
+
+1. Setup PT
+1. Run PT
+
+## Setup PT
+The PT module is setup through the tSteps.csv (under “/[scenario_name]/model/config”) file by turning on the “PT” property in the desired year.
+
+To enable the property, edit the tsteps.csv file to contain a ‘1’ in the PT column for each year where the user would like to run the PT. For example, following setup runs PT in the year 20 and year 23. The AA, SPG2, and TA & TR (in a previous year) need to be run before running the PT in each year.
+
+[[images/tsteps_pt.png]]
+
+## Run PT
+To run the PT module, first run the “/[scenario name]/build_run.bat” script. The script creates all of the necessary output folders and configuration files, as well as the batch files “/[scenario name]/run_model.bat” and “/[scenario name]/run_model_python.bat”.
+
+Next, run the “run_model.bat” to start a model run. Running either of the two batch files will start the model run. Both batch files have identical functionality, only one is purely in batch form and the other runs through a Python layer. The reason both exist is that the former is simpler, but the latter may be needed if certain use cases arise in the future.
+
+# Inputs
+Inputs to the PT module can be found in “scenario_name/inputs/glabalTemplate.properties”. Lists of model settings and input files to each PT component are provided below.
+
+## Short-Distance Travel (SDT)
+
+### Model Settings
+
+|Parameter|	Value|	Description|
+|-----|------------|-------|
+|pt.sample.rate|	2|	Household sample rate (1 in x)|
+|sdt.walk.mph|	3.0|	Walk speed (mph)|
+|sdt.bike.mph|	12.0|	Bike speed (mph)|
+|sdt.drive.transit.mph|	25.0|	Drive to transit speed (mph)|
+|auto.operating.cost|	0.12|	 Auto operating cost ($/mile)|
+|sdt.first.wait.segment|	60|	minutes at which to segment wait time|
+|pt.low.max.income|	37408|	Maximum income of low income category|
+|pt.med.high.max.income|	74814|	Maximum income of high income category|
+|sdt.non.work.parking.cost.factor|	2.5|	Non-work parking cost factor for tour mode choice logsum calculations|
+|sdt.labor.flow.intrazonal.parameter|	0.0|	labor flow dispersion parameter and distance factors|
+|sdt.labor.flow.dispersion.parameter|	0.54|	labor flow dispersion parameter|
+|sdt.labor.flow.distance_0_5.parameter|	0.0|	labor flow distance (0 mile to 5 mile) factor|
+|sdt.labor.flow.distance_5_15.parameter|	0.0|	labor flow distance (5 mile to 15 mile) factor|
+|sdt.labor.flow.distance_15_30.parameter|	0.0|	labor flow distance (15 mile to 30 mile) factor|
+|sdt.labor.flow.distance_30_50.parameter|	0.0|	labor flow distance (30 mile to 50 mile) factor|
+|sdt.labor.flow.distance_50Plus.parameter|	0.0|	labor flow distance (>50 mile) factor|
+|sdt.auto.ownership.distance.parameter|	-0.01835|	Auto ownership distance parameter|
+|sdt.auto.ownership.time.parameter|	-0.025|	Auto ownership time parameter|
+|sdt.max.block.size|	5000|	size of household block sent to each worker (changes depending on pop. size)|
+|sdt.start.hour|	5|	Start hour for simulation|
+|sdt.end.hour|	23|	End hour for simulation|
+|pt.car.peak.skims|	pkautotime, pkautodist, pkautotoll|	TA previous year car travel cost peak skims: time, distance, and toll|
+|pt.car.offpeak.skims|	opautotime, opautodist, opautotoll|	TA previous year car travel cost off-peak skims: time, distance, and toll|
+|sdt.wt.peak.names|	Ivt, Fwt, Twt, Brd, Far, Awk, Xwk, Ewk, Ovt|	TR previous year walk-to transit peak travel cost matrix names: Ivt - in-vehicle travel time (minutes); Fwt - first wait time (minutes); Twt - transfer wait time (minutes); Brd – boardings (persons); Far - fare ($); Awk - access walk -- walk transit only; Xwk - transfer walk; Ewk - egress walk; Ovt – out-of vehicle time (minutes)|
+|sdt.wt.peak.skims|	pkwtivt, pkwtfwt, pkwttwt, pkwtbrd, pkwtfar, pkwtawk, pkwtxwk, pkwtewk, pkwltfovt|	TR previous year -to transit peak travel cost matrices|
+|sdt.wt.offpeak.names|	Ivt, Fwt, Twt, Brd, Far, Awk, Xwk, Ewk, Ovt|	TR previous year walk-to transit off-peak travel cost matrix names: Ivt - in-vehicle travel time (minutes); Fwt - first wait time (minutes); Twt - transfer wait time (minutes); Brd – boardings (persons); Far - fare ($); Awk - access walk -- walk transit only; Xwk - transfer walk; Ewk - egress walk; Ovt – out-of vehicle time (minutes)|
+|sdt.wt.offpeak.skims|	opwtivt, opwtfwt, opwttwt, opwtbrd, opwtfar, opwtawk, opwtxwk, opwtewk, opwltfovt|	TR previous year walk-to transit off-peak travel cost matrices|
+
+
+### Input Files
+
+|File|	Description|
+|-----|------------|
+|**Inputs from Outputs ([scenario_name]/outputs)**|
+|Employment.csv|	AO alpha zone employment by industry|
+|laborDollarProductionSum.csv|	AA productions by alpha zone|
+|laborDollarConsumptionSum.csv|	AA consumptions by alpha zone|
+|selling_*.zmx|	AA labor flow beta matrices by SCGT group|
+|SynPopH.csv|	SPG2 household data|
+|SynPopP.csv|	SPG2 person data|
+|SynPop_Taz_Summary.csv|	SPG2 population summary by alpha zone |
+|**Model Inputs ([scenario_name]/inputs/parameters)**|
+|AutoOwnershipParameters.csv|	PT SDT parameters for Auto ownership model|
+|firstStopDestinationParameters.csv|	PT SDT parameters for 1st stop destination choice|
+|secondStopDestinationParameters.csv|	PT SDT parameters for 2nd stop destination choice|
+|intermediateStopChoiceParameters.csv|	PT SDT parameters for intermediate stop choice model|
+|pctWorkBasedDuration.csv|	PT SDT parameters for work based trip duration|
+|patternAttributes.csv|	PT SDT pattern attributes for pattern choice model|
+|patternParameters.csv|	PT SDT parameters for pattern choice model|
+|stopdestinationparameters.csv|	PT SDT parameters for Stop Destination Choice model|
+|stopDurationParameters.csv|	PT SDT parameters for Stop Duration Choice model|
+|stopPurpose2tParameters.csv|	PT SDT parameters for Stop Purpose Choice model-2t|
+|stopPurpose3ptParameters.csv|	PT SDT parameters for Stop Purpose Choice model-3pt|
+|tourDestinationParameters.csv|	PT SDT parameters for Tour Destination Choice model|
+|tourmodeparameters.csv|	PT SDT parameters for Tour Mode Choice model|
+|tourScheduleParameters.csv|	PT SDT parameters for Tour Schedule model|
+|tripModeParameters.csv|	PT SDT parameters for trip mode choice model|
+
+## Long-Distance Travel (LDT)
+
+### Model Settings
+
+|Parameter|	Value|	Description|
+|-----|------------|------|
+|pt.sample.rate|	2|	Household sample rate (1 in x)|
+|ldt.threshold.distance.in.miles|	50.0|	distance at which travel becomes long-distance|
+|ldt.rental.car.cost.cents.per.day|	71.6042234|	cost to rent a car, in dollars (cents in title is legacy)|
+|ldt.taxi.rate.per.minute.in.cents|	2.1481267|	cost of a taxi, in dollars per minute (cents in title is legacy)|
+|ldt.airport.parking.cost.in.cents|	16.3666796|	cost to park at the airport, in dollars per day (cents in title is legacy)|
+|ldt.average.duration.multi-day.trip.by.purpose|	2.4,4.6,2.6|	average duration of a multi-day trip, in days, by purpose|
+|ldt.average.auto.occupancy.by.purpose|	2.81, 1.22, 1.91|	average auto occupancy, by purpose|
+|ldt.airport.zones|	904, 1549, 1734, 2874, 3055, 2130, 2905|	Taz IDs with major airports|
+|pt.air.peak.skims|	pkdairivt, pkdairfar, pkdairfwt, pkdairdrv|	Air mode peak travel cost matrices|
+|pt.air.offpeak.skims|	opdairivt, opdairfar, opdairfwt, opdairdrv|	Air mode off-peak travel cost matrices|
+|pt.icwt.peak.skims|	pkwicrivt, pkwicrfar, pkwicrfwt, pkwicrtwt, pkwicrawk, pkwicrxwk, pkwicrewk|	Intercity walk to transit peak travel cost matrices|
+|pt.icwt.offpeak.skims|	opwicrivt, opwicrfar, opwicrfwt, opwicrtwt, opwicrawk, opwicrxwk, opwicrewk|	Intercity walk to transit off-peak travel cost matrices|
+
+
+### Input Files
+
+|File| Description|
+|-----|------------|
+|**Model Inputs ([scenario_name]/inputs/parameters)**|
+|LDExternalDestinationChoiceParameters.csv|	PT LDT frequencies for External Destination choice model|
+|LDExternalModeShare.csv|	PT LDT parameters for External Mode choice model|
+|LDInternalDestinationChoiceParameters.csv|	PT LDT parameters for Internal Destination choice model|
+|LDInternalExternalParameters.csv|	PT LDT parameters for Internal External choice model|
+|LDInternalModeChoiceParameters.csv|	PT LDT parameters for Internal Mode choice model|
+|LDPatternModelFrequencies.csv|	PT LDT frequencies for Pattern model|
+|LDTourBinaryChoiceParameters.csv|	PT LDT parameters for binary travel choice model (LDT vs. SDT)|
+|LDTourScheduleFrequencies.csv|	PT LDT frequencies for Tour Schedule model|
+|LDTourScheduleParameters.csv|	PT LDT parameters for Tour Schedule model|
+|ExternalStationVolumes.csv|	Volumes at external stations|
+
+# Outputs
+
+Outputs from the PT module can be found in “scenario_name/inputs/glabalTemplate.properties”. The outputs are stored in “scenario_name]/outputs”. A list of outputs files from each PT component is provided below.
+
+## Short-Distance Travel (SDT) Output Files
+
+|File|	Description|
+|-----|------------|
+|Trips_SDTPerson.csv|	PT SDT Person Trips and attributes|
+|Tours_SDT.csv|	PT SDT Person Tours and attributes|
+|Patterns_SDT.csv|	PT SDT Activity patterns and attributes|
+|sdtTODTrips.csv|	Table listing SDT VMT by trip start time period|
+|householdData.csv|	PT summary of household SynPopH data|
+|personData.csv|	PT summary of person SynPopP data|
+|Employment.csv|	PT SDT Alpha zone employment by industry summary|
+|workPlaceLocations.csv|	In the properties file but couldn’t location in outputs folder|
+|dcLogsums.csv|	PT SDT destination choice logsums between Alpha Zones for market segment (purpose, HHincome, auto sufficiency)|
+|*mcls.zmx|	PT SDT mode choice logsums between Alpha Zones for market segment (purpose, HHincome, auto sufficiency|
+|*mcls_beta.zmx|	PT SDT mode choice logsums between Beta Zones for market segment (purpose, HHincome, auto sufficiency): b4, b5, b8, c4, o4, s4, w1, w4, w7, w8|
+
+## Long-Distance Travel (LDT) Output Files
+
+| File | Description|
+|------|------------|
+|Tours_LDT.csv|	PT LDT Person Tours and attributes|
+|Trips_LDTPerson.csv|	PT LDT Person Trips by mode|
+|Trips_LDTVehicle.csv|	PT LDT Vehicle Trips and attributes|
+
+
+
+
+
+
+
+
+
+
+
