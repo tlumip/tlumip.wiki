@@ -36,17 +36,18 @@ The two PT components are described in more detail below.
 The SDT first pre-calculates tour model choice and tour destination choice logsums as measures of travel accessibility. The tour model choice logsum represents travel cost between two zones and are calculated by activity purpose and household market segment (auto sufficiency and household income - see the table below). The destination choice logsum represents the overall ability of travelers to access any destination and are function of origin and destination attributes. The accessibilities are also input to the LDT component.
 
 #### Household Market Segment
+
 |Segment|	Income (1990 dollars)|	Auto Sufficiency|
-|-------------|-------------------|---------------|
-|0|	Low (<$30k)| 0 autos
-|1|	Low (<$30k)| 0<autos<workers
-|2|	Low (<$30k)| 0<autos>=workers
-|3|	Medium ($30k-$60k)| 0 autos
-|4|	Medium ($30k-$60k)| 0<autos<workers
-|5|	Medium ($30k-$60k)| 0<autos>=workers
-|6|	High ($60k+)| 0 autos
-|7|	High ($60k+)| 0<autos<workers
-|8|	High ($60k+)| 0<autos>=workers 
+|-------|----------------------------|------------------|
+|0|	Low (<$30k)| autos=0|
+|1|	Low (<$30k)| autos<workers|
+|2|	Low (<$30k)| autos>=workers|
+|3|	Medium ($30k-$60k)| autos=0|
+|4|	Medium ($30k-$60k)| autos<workers|
+|5|	Medium ($30k-$60k)| autos>=workers|
+|6|	High ($60k+)| autos=0|
+|7|	High ($60k+)| autos<workers|
+|8|	High ($60k+)| autos>=workers|
 
 In the LDT component, the destination choice accessibilities are used in the Binary Choice Model to predict the probability of engaging in long-distance travel. The people who have access to many destinations within a short distance are less likely to make long-distance trips.  In the SDT component, the accessibilities influence the Auto Ownership Model, the Day Pattern Model, the Tour Destination Choice Model, and the Tour Scheduling Model.
 
