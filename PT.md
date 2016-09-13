@@ -12,7 +12,7 @@ A flow chart illustrating the PT module is shown below.
 
 Both SDT and LDT components operate in a micro-simulation framework and rely on the attributes of the synthetic population (from [SPG2](https://github.com/pbsag/tlumip/wiki/SPG)) and travel skims (from [Traffic Assignment-TA](https://github.com/pbsag/tlumip/wiki/Traffic-Assignment) and [Transit Assignment-TR](https://github.com/pbsag/tlumip/wiki/Transit-Assignment)). The SDT component also uses labor flows from the [Activity Allocation (AA)](https://github.com/pbsag/tlumip/wiki/AA) module.
 
-First, the SDT pre-calculates mode choice and destination choice logsums (link to output table) as measures of travel accessibilities, expressed in utiles. Mode choice logsums represent the utility of travel across all modes of transportation for a given combination of purpose, [link] auto sufficiency and household income [link] for each origin and destination alpha zone. Mode choice logsums for certain combinations of purpose, auto sufficiency and income are ‘squeezed’, or collapsed, from an alpha zone level to a beta zone level for use in [AA](https://github.com/pbsag/tlumip/wiki/AA).  This is done by simply averaging all alpha zone pairs within each beta zone pair, and adding a fixed disutility for travel to beta zones representing world markets (I THINK?)
+First, the SDT pre-calculates mode choice and destination choice logsums (link to output table) as measures of travel accessibilities, expressed in utiles. Mode choice logsums represent the utility of travel across all modes of transportation for a given combination of purpose, [auto sufficiency and household income](https://github.com/pbsag/tlumip/wiki/PT#household market segment) for each origin and destination alpha zone. Mode choice logsums for certain combinations of purpose, auto sufficiency and income are ‘squeezed’, or collapsed, from an alpha zone level to a beta zone level for use in [AA](https://github.com/pbsag/tlumip/wiki/AA).  This is done by simply averaging all alpha zone pairs within each beta zone pair, and adding a fixed disutility for travel to beta zones representing world markets (I THINK?)
 
 The destination choice logsums represent the overall ability of travelers to access all potential destination zones for a given purpose, [link], auto sufficiency and income [link] across all transportation modes from each origin zone. Destination choice utilities reflect accessibility as a utility value from each origin zone to all destinations, where the accessibility is weighted by the cost of travel across all modes of transportation and the  number of activities (or size) of each destination zone.
 
@@ -34,7 +34,7 @@ The two PT components are described in more detail below.
 
 The SDT first pre-calculates tour model choice and tour destination choice logsums as measures of travel accessibility. The tour model choice logsum represents travel cost between two zones and are calculated by activity purpose and household market segment. The destination choice logsum represents the overall ability of travelers to access any destination and are function of origin and destination attributes. The accessibilities are also input to the LDT component.
 
-
+#### Household Market Segment
 |Segment|	Income (1990 dollars)|	Auto Sufficiency|
 |-------------|-------------------|---------------|
 |0|	Low (<$30k)| 0 autos
