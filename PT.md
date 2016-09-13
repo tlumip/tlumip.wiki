@@ -5,8 +5,10 @@ The Person Transport (PT) module generates travel for all residents in Oregon an
 1. Long-Distance Travel (LDT) - predicts non-commute travel patterns greater than 50 miles.
 
 PT returns a list of short- and long-distance tours and trips with attributes including origin and destination alphazone, start time, duration and mode.  PT also provides zone-to-zone O-D matrices for person auto and (inter- and intra-city) transit trips by time period and short distance tour mode choice and destination choice logsums by household category. More details about the outputs are provided in “Outputs” (provide reference).
+
 A flow chart illustrating the PT module is shown below.
-[[images/PT_model_flow.jpg]]
+
+[[images/ModelFlow_PT.png]]
 
 Both SDT and LDT components operate in a micro-simulation framework and rely on the attributes of the synthetic population (from SPG2 (link to page)) and travel skims (from Traffic Assignment-TA and Transit Assignment-TR (link to pages)). The SDT component also uses labor flows from the Activity Allocation (AA) module (link).
 
@@ -167,7 +169,7 @@ This model determines a primary travel mode to the entire tour. Available tour m
 
 The mode choice model is a discrete choice nested logit model and is applied by tour purpose and auto sufficiency. The nesting of the alternatives is as below:
 
-[[images/ModeChoiceNesting.png]]
+[[images/SDT_ModeChoiceNesting.png]]
 
 For a given tour purpose and auto sufficiency, a tour mode is selected based on:
 
