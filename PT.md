@@ -12,13 +12,14 @@ A flow chart illustrating the PT module is shown below.
 
 Both SDT and LDT components operate in a micro-simulation framework and rely on the attributes of the synthetic population (from [SPG2](https://github.com/pbsag/tlumip/wiki/SPG)) and travel skims (from [Traffic Assignment-TA](https://github.com/pbsag/tlumip/wiki/Traffic-Assignment) and [Transit Assignment-TR](https://github.com/pbsag/tlumip/wiki/Transit-Assignment)). The SDT component also uses labor flows from the [Activity Allocation (AA)](https://github.com/pbsag/tlumip/wiki/AA) module.
 
-First, the SDT pre-calculates mode choice and destination choice logsums (link to output table) as measures of travel accessibilities, expressed in utiles. Mode choice logsums represent the utility of travel across all modes of transportation for a given combination of purpose, [auto sufficiency and household income](https://github.com/pbsag/tlumip/wiki/PT#household market segment) for each origin and destination alpha zone. Mode choice logsums for certain combinations of purpose, auto sufficiency and income are ‘squeezed’, or collapsed, from an alpha zone level to a beta zone level for use in [AA](https://github.com/pbsag/tlumip/wiki/AA).  This is done by simply averaging all alpha zone pairs within each beta zone pair, and adding a fixed disutility for travel to beta zones representing world markets (I THINK?)
+First, the SDT pre-calculates mode choice and destination choice logsums (link to output table) as measures of travel accessibilities, expressed in utiles. Mode choice logsums represent the utility of travel across all modes of transportation for a given combination of purpose, [auto sufficiency and household income](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment) for each origin and destination alpha zone. Mode choice logsums for certain combinations of purpose, auto sufficiency and income are ‘squeezed’, or collapsed, from an alpha zone level to a beta zone level for use in [AA](https://github.com/pbsag/tlumip/wiki/AA).  This is done by simply averaging all alpha zone pairs within each beta zone pair, and adding a fixed dis-utility for travel to beta zones representing world markets.
 
-The destination choice logsums represent the overall ability of travelers to access all potential destination zones for a given purpose, [link], auto sufficiency and income [link] across all transportation modes from each origin zone. Destination choice utilities reflect accessibility as a utility value from each origin zone to all destinations, where the accessibility is weighted by the cost of travel across all modes of transportation and the  number of activities (or size) of each destination zone.
+The destination choice logsums represent the overall ability of travelers to access all potential destination zones for a given purpose, [auto sufficiency, and income](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment) across all transportation modes from each origin zone. Destination choice utilities reflect accessibility as a utility value from each origin zone to all destinations, where the accessibility is weighted by the cost of travel across all modes of transportation and the  number of activities (or size) of each destination zone.
 
 The SDT auto ownership model uses destination choice accessibilities and household attributes to predict the total number of vehicles owned by each household in the population. Next, the SDT Workplace Location Choice Model assigns a workplace location for every worker in the population using the labor flows from the AA module and the relevant mode choice logsum for the worker.
 
-The destination choice logsums calculated by SDT are also input to the LDT Binary Choice Model to predict the probability of engaging in long-distance travel. The accessibilities allow the model to capture the effect that people who have access to many destinations within a short distance are less likely to need to make long distance trips. Given the long-term choice of travel, the LDT Pattern Choice Model then determines if travel occurs on the simulation day and if so what type (LIST OR LINK TO TABLE OF TYPES). The long-distance travel choice patterns are provided back to the SDT to determine eligibility to generate short-distance travel; persons who are making out-of-town long-distance travel are prohibited from generating short-distance travel. 
+The destination choice logsums calculated by SDT are also input to the LDT Binary Choice Model to predict the probability of engaging in long-distance travel. The accessibilities allow the model to capture the effect that people who have access to many destinations within a short distance are less likely to need to make long distance trips. Given the long-term choice of travel, the LDT Pattern Choice Model then determines if travel occurs on the simulation day and if so [what type] (https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns). The long-distance travel choice patterns are provided back to the SDT to determine eligibility to generate short-distance travel; persons who are making out-of-town long-distance travel are prohibited from generating short-distance travel. 
+
 At this stage, short-distance and long-distance tours are identified and are modeled independently by SDT and LDT. 
 
 For the short-distance tours, first, the SDT constructs a daily activity pattern by predicting the number, purpose, and sequence of activities (SDT Day Pattern Choice Model). Next, for all tours in a day pattern, departure-from-home and arrival-back-home times are determined (SDT Tour Scheduling Model). A location (alpha zone) of the primary destination of a non-work tour is assigned in the SDT Primary Tour Destination Choice Model. The SDT Tour Mode Choice Model then chooses a primary mode to the entire tour.  Next, the alpha zone location and the duration of intermediate stops are predicted in the SDT Intermediate Stop Location Model and the SDT Intermediate Stop Duration Model respectively. The SDT Work-Based Activity Duration Model then forecasts duration of the work-based sub-tour activities. Lastly, contingent on the tour mode, trip modes are chosen in the SDT Trip Model Choice Model. The SDT person trips are written out in the “Trips_SDTPerson.csv” file.
@@ -32,7 +33,7 @@ The two PT components are described in more detail below.
 
 ### Accessibilities (Tour Mode Choice and Destination Choice Logsums)
 
-The SDT first pre-calculates tour model choice and tour destination choice logsums as measures of travel accessibility. The tour model choice logsum represents travel cost between two zones and are calculated by activity purpose and household market segment. The destination choice logsum represents the overall ability of travelers to access any destination and are function of origin and destination attributes. The accessibilities are also input to the LDT component.
+The SDT first pre-calculates tour model choice and tour destination choice logsums as measures of travel accessibility. The tour model choice logsum represents travel cost between two zones and are calculated by activity purpose and household market segment (auto sufficiency and household income - see the table below). The destination choice logsum represents the overall ability of travelers to access any destination and are function of origin and destination attributes. The accessibilities are also input to the LDT component.
 
 #### Household Market Segment
 |Segment|	Income (1990 dollars)|	Auto Sufficiency|
@@ -245,10 +246,12 @@ The trip mode selection is constrained by tour mode, as below.
 If the tour mode is auto driver, the available trip mode choices are: drive-alone, shared ride 2 and shred ride 3+. If the tour mode is auto passenger, the available trip mode choices are: shared ride 2, shared ride 3 and walk. If the tour mode is walk, all trips on the tour are walk trips. And so on.
 
 ## Long-Distance Travel (LDT)
+
 ### Binary Choice Model
 
 This model predicts the probability of travelers to engage in long-distance travel. As long-distance travel is generally planned on time scale longer than one day, the LDT tours are generated over a two-week period. The model predicts the presence (not the quantity) of long-distance travel for each of the following three purposes:
 
+#### LDT Purposes
 |Purpose|	Description|
 |-----|------------|
 |Household|	Travel in which entire household participates|
@@ -266,6 +269,7 @@ The presence of long-distance travel is determined based on:
 
 Given the presence of travel (LDT Binary Choice Model), the LDT Day Pattern Choice Model determines the type of travel on the simulation day. A day pattern is identified from the five possible travel patterns as below:
 
+#### LDT Day Patterns
 |Pattern|	Description|
 |-----|------------|
 |Complete Tour|	Entire tour is complete on the simulation day|
@@ -457,9 +461,9 @@ Outputs from the PT module can be found in “scenario_name/inputs/glabalTemplat
 |personData.csv|	PT summary of person SynPopP data|
 |Employment.csv|	PT SDT Alpha zone employment by industry summary|
 |workPlaceLocations.csv|	In the properties file but couldn’t location in outputs folder|
-|dcLogsums.csv|	PT SDT destination choice logsums between Alpha Zones for market segment (purpose, HHincome, auto sufficiency)|
-|*mcls.zmx|	PT SDT mode choice logsums between Alpha Zones for market segment (purpose, HHincome, auto sufficiency|
-|*mcls_beta.zmx|	PT SDT mode choice logsums between Beta Zones for market segment (purpose, HHincome, auto sufficiency): b4, b5, b8, c4, o4, s4, w1, w4, w7, w8|
+|dcLogsums.csv|	PT SDT destination choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
+|*mcls.zmx|	PT SDT mode choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
+|*mcls_beta.zmx|	PT SDT mode choice logsums between Beta Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment)): b4, b5, b8, c4, o4, s4, w1, w4, w7, w8|
 
 ## Long-Distance Travel (LDT) Output Files
 
