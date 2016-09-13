@@ -37,7 +37,7 @@ The SDT first pre-calculates tour model choice and tour destination choice logsu
 
 #### Household Market Segment
 
-|Segment|	Income (1990 dollars)|	Auto Sufficiency|
+|Segment|	Income (2000 dollars)|	Auto Sufficiency|
 |-------|----------------------------|------------------|
 |0|	Low (<$30k)| autos=0|
 |1|	Low (<$30k)| autos<workers|
