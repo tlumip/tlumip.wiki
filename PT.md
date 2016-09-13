@@ -4,7 +4,7 @@ The Person Transport (PT) module generates travel for all residents in Oregon an
 1. Short-Distance Travel (SDT) - predicts all regular work commutes regardless of length and non-commute travel patterns less than or equal to 50 miles in length.
 1. Long-Distance Travel (LDT) - predicts non-commute travel patterns greater than 50 miles.
 
-PT returns a list of short- and long-distance tours and trips with attributes including origin and destination alphazone, start time, duration and mode.  PT also provides zone-to-zone O-D matrices for person auto and (inter- and intra-city) transit trips by time period and short distance tour mode choice and destination choice logsums by household category. More details about the outputs are provided in [Outputs](https://github.com/pbsag/tlumip/wiki/PT#Outputs).
+PT returns a list of short- and long-distance tours and trips with attributes including origin and destination alphazone, start time, duration and mode.  PT also provides zone-to-zone O-D matrices for person auto and (inter- and intra-city) transit trips by time period and short distance tour mode choice and destination choice logsums by household category. More details about the outputs are provided in [Outputs](https://github.com/pbsag/tlumip/wiki/PT#outputs).
 
 A flow chart illustrating the PT module is shown below.
 
@@ -32,7 +32,20 @@ The two PT components are described in more detail below.
 
 ### Accessibilities (Tour Mode Choice and Destination Choice Logsums)
 
-The SDT first pre-calculates tour model choice and tour destination choice logsums as measures of travel accessibility. The tour model choice logsum represents travel cost between two zones and are calculated by activity purpose and household market segment. The destination choice logsum represents the overall ability of travelers to access any destination and are function of origin and destination attributes. The accessibilities are also input to the LDT component. 
+The SDT first pre-calculates tour model choice and tour destination choice logsums as measures of travel accessibility. The tour model choice logsum represents travel cost between two zones and are calculated by activity purpose and household market segment. The destination choice logsum represents the overall ability of travelers to access any destination and are function of origin and destination attributes. The accessibilities are also input to the LDT component.
+
+
+|Segment|	Income (1990 dollars)|	Auto Sufficiency|
+|-------------|-------------------|---------------|
+|0|	Low (<$30k)| 0 autos
+|1|	Low (<$30k)| 0<autos<workers
+|2|	Low (<$30k)| 0<autos>=workers
+|3|	Medium ($30k-$60k)| 0 autos
+|4|	Medium ($30k-$60k)| 0<autos<workers
+|5|	Medium ($30k-$60k)| 0<autos>=workers
+|6|	High ($60k+)| 0 autos
+|7|	High ($60k+)| 0<autos<workers
+|8|	High ($60k+)| 0<autos>=workers 
 
 In the LDT component, the destination choice accessibilities are used in the Binary Choice Model to predict the probability of engaging in long-distance travel. The people who have access to many destinations within a short distance are less likely to make long-distance trips.  In the SDT component, the accessibilities influence the Auto Ownership Model, the Day Pattern Model, the Tour Destination Choice Model, and the Tour Scheduling Model.
 
