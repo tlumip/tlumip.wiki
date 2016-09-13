@@ -1,7 +1,4 @@
-The Person Transport (PT) module generates travel for all residents in Oregon and the halo region. The PT module consists of two jointly run sub-components: 
-
-1. [Short-Distance Travel (SDT)](https://github.com/pbsag/tlumip/wiki/PT#short-distance-travel-sdt) - predicts all regular work commutes regardless of length and non-commute travel patterns less than or equal to 50 miles in length.
-1. [Long-Distance Travel (LDT)](https://github.com/pbsag/tlumip/wiki/PT#long-distance-travel-ldt) - predicts non-commute travel patterns greater than 50 miles.
+The Person Transport (PT) module generates travel for all residents in Oregon and the halo region. The PT module consists of two jointly run sub-components: [Short-Distance Travel (SDT)](https://github.com/pbsag/tlumip/wiki/PT#short-distance-travel-sdt) and [Long-Distance Travel (LDT)](https://github.com/pbsag/tlumip/wiki/PT#long-distance-travel-ldt).
 
 # Table of Contents
 * [Overview](https://github.com/pbsag/tlumip/wiki/PT#overview)
