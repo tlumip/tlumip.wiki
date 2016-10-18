@@ -28,7 +28,7 @@ Since the mid-1990s, ODOT has led the ground-breaking Transportation Land use Mo
 ### Why TLUMIP… 
 In the early 1990’s there was federal interest in developing tools that integrate land use, transportation, economics and the environment. The Federal Intermodal Surface Transportation Efficiency Act (ISTEA, 1991) and the 1990 Clean Air Act Amendments were enacted so local and state agencies could better coordinate land use and transportation decisions. In response, the level and type of analysis and information requested from modeling and analysis tools and methods changed nationally. 
 
-![OMIP Logo](images/omip.png)
+[[images/omip.png]]
 
 In response, ODOT formed the Oregon Modeling Improvement Program in 1994 to serve as a consensus forum and support group to coordinate land-use-transportation modeling efforts of federal, state, regional and local agencies.   The Program includes three primary areas of focus:
 
@@ -68,7 +68,7 @@ A forecast model designed to represent the Oregon economy with respect to land-u
 ### Design features
 SWIM is described as an “integrated” model because the sub-models are interconnected. Information is shared back and forth between the sub-models, mimicking the behaviors observed in the real world where people and businesses share information and exchange goods & services based on prices and location.  The integrated modular design better represents real-world conditions and activity, but requires immense amounts of data, significant development time, powerful computing capabilities and trained staff.  As such, few states have similar models. 
 
-![Swim Design](images/swim_design.png)
+[[images/swim_design.png]]
 
 **Why is it important…** SWIM is designed to serve as a testing ground to evaluate “what if” scenarios related to:
 
