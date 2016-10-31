@@ -23,6 +23,11 @@ Almost all of the required highway network edits can be done on links.
     8. `Toll_PrTSys(D)` - d class toll in dollars
     8. `CAP_PER_LANE` - hourly link capacity per lane; used to calculated CapacityPrT
     9. `TypeNo` - link VDF code [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#vdfs).  Also TypeNo references the max speed by mode from the link types table.
+    10. `LRS` - (Linear Referencing System) Exists currently, but poorly maintained - will be improved on - needs to be considered whenever link edits / additions are made.
+    11. `BEG_MP` - Exists currently, but poorly maintained - will be improved on with the update of LRS - needs to be considered whenever link edits / additions are made.
+    12. `END_MP` - Exists currently, but poorly maintained - will be improved on with the update of LRS - needs to be considered whenever link edits / additions are made.
+    13. `HWYNUM` - Will eventually be the Highway number associated with each link (comes from the LRS). Currently this field is sparsely populated by bridge location data.  However, this field needs to be maintained and will eventually be a trusted field allowing users to identify routes by highway number.
+    14. `HWYNAME` - Will eventually be the Highway name associated with each link. Currently this field is sparsely populated by bridge location data.  However, this field needs to be maintained and will eventually be a trusted field allowing users to identify routes by highway name.
 4. Prohibit turns if needed
 5. Add connectors if needed.  Connectors have fixed travel times based on default speeds calculated during the assignment procedure.  Make sure zone connectors connect to links with adequate capacity. [Alex update]
 6. After coding revisions, use the Graphics + Shortest Path Search tool to check that the additions are routable.  Also run the Check Network Consistency check under Calculate + Network Check.
