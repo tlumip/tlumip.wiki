@@ -41,7 +41,7 @@ AUTO_COST and TRUCK_COST are calculated by the procedures as follows:
 
 where:
  1. 144 = 3600 (sec/hr) / 25 ($/hr)
- 1. 17.28 = 0.12 (cent/mi) / 25 ($/hr) * 3600 (sec/hr) 
+ 1. 17.28 = 0.12 ($/mi) / 25 ($/hr) * 3600 (sec/hr) 
 
 ## Time Period Capacity
 The link CapPrT field is used by VISUM for assignment period total link capacity.  The field is calculated in the procedure files as follows: |TimePeriod|_VOL_FACTOR * CAP_PER_HR * NUMLANES
