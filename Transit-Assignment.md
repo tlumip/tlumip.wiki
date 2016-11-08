@@ -7,8 +7,8 @@ The inputs to this process are:
   1. swimNetworkAttrributes.ver – SWIM network version file, which includes zone (i.e. alpha zones) data and main zones (i.e. beta zones) data.  It also contains the highway network and simplified transit network (i.e. no local bus lines).
   1. transitSkimMatrixNames.csv – Skim matrices to be exported to *.zmx files after running transit assignment.
   1. losInfo.csv – Population and annual vehicle revenue miles available for each service area that are used to compute the transit level of service measure for the LTFs. 
-  1. intercityrailAssignmentSettings.par – VISUM procedures and settings to initialize the assignment, run a transit assignment for the intercity (long distance travel – LDT) mode for both peak and off-peak periods and calculate required skim matrices for both time period assignments. 
-  1. intracityrailAssignmentSettings.par – VISUM procedures and settings to initialize the assignment, run a transit assignment for intracity (short distance travel – SDT) mode for both peak and off-peak periods and calculate required skim matrices for both time period assignments.
+  1. intercityrailAssignmentSettings.xml – VISUM procedures and settings to initialize the assignment, run a transit assignment for the intercity (long distance travel – LDT) mode for both peak and off-peak periods and calculate required skim matrices for both time period assignments. 
+  1. intracityrailAssignmentSettings.xml – VISUM procedures and settings to initialize the assignment, run a transit assignment for intracity (short distance travel – SDT) mode for both peak and off-peak periods and calculate required skim matrices for both time period assignments.
   1. Demand matrix ZMX files – Eight demand matrix files in *.zmx format for running highway and transit assignment - demand_matrix_<user class>_<time period>.zmx
   1. tr.properties – the property file specific to the TR module.
   1. IntraCityTransitFares.csv – intracity district to district transit fares.

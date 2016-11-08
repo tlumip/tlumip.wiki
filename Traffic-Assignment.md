@@ -6,7 +6,7 @@ The inputs to this process are:
   1. inpZMXFileNames.csv –SWIM demand matrices to be imported into VISUM.
   1. worldZoneDistances.csv – Provides distance between external stations and world markets.
   1. hwySkimMatrixNames.csv – Skim matrices to be exported to *.zmx files after running assignment 
-  1. pathBasedAssignmentSettings_Full.par – VISUM procedures and settings to initialize the assignment, run a multi-class (auto and truck) path based highway assignment for all four time periods, and calculate required skim matrices for both time period assignments.  Note that "use paths from assignment" is turned off in skimming in order to produce more stable and consistent skims, especially for toll cost.  
+  1. pathBasedAssignmentSettings_Full.xml – VISUM procedures and settings to initialize the assignment, run a multi-class (auto and truck) path based highway assignment for all four time periods, and calculate required skim matrices for both time period assignments.  Note that "use paths from assignment" is turned off in skimming in order to produce more stable and consistent skims, especially for toll cost.  
   1. Demand matrix ZMX files – Eight demand matrix files in *.zmx format for running highway assignment - demand_matrix_|user class|_|time period|.zmx
   1. ta.properties – the property file specific to the TA module.
 
@@ -59,4 +59,3 @@ Intrazonal skims are set to 0.5 * row minimum
   1. truckPCU = 1 #set in `SWIM_VISUM_Main.py`
   2. truckDemandClass = "d" #set in `SWIM_VISUM_Main.py`
   3. speed = 50.0/60.0 #speed (mi/min) to compute skims between world markets and external stations
-
