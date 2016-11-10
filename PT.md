@@ -283,6 +283,8 @@ The trip mode selection is constrained by tour mode, as below.
 
 If the tour mode is auto driver, the available trip mode choices are: drive-alone, shared ride 2 and shred ride 3+. If the tour mode is auto passenger, the available trip mode choices are: shared ride 2, shared ride 3 and walk. If the tour mode is walk, all trips on the tour are walk trips. And so on.
 
+Where the trip mode is not uniquely defined by the tour mode nor determined by the transit path builder, the mode is determined using multinomial discrete choice logit model.
+
 ## Long-Distance Travel (LDT)
 
 ### Binary Choice Model
@@ -297,7 +299,7 @@ This model predicts the probability of travelers to engage in long-distance trav
 |Other|	Individual travel for non-work purposes|
 
 An individual can have presence of long-distance travel for multiple purposes occurring during the two-week time window.
-The presence of long-distance travel is determined based on:
+The presence of long-distance travel is determined based on the linear utility for the binary choice of travel for each purpose. The utility is calculated based on:
 
 * Household attributes (size, income, workers, autos, presence of students, single family home)
 * Person attributes (worker occupation, student, sex, age)
@@ -315,6 +317,8 @@ Given the presence of travel ([LDT Binary Choice Model](https://github.com/pbsag
 |End Tour|	Tour returns on the simulation day|
 |Away|	Person is out-of-town on the simulation day|
 |No Tour|	Travel occurs on a different day|
+
+While deciding day pattern for a [LDT travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes), the decision-making agent for household travel is household and the decision making agent for work-related and other travel is the person.
 
 The LDT model predicts behavior on a typical weekday, Monday through Thursday and as more than one long-distance tours on a single day are rare, the model does not allow multiple long-distance tours on the simulation day.
 
