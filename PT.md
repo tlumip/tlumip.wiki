@@ -502,10 +502,272 @@ Outputs from the PT module can be found in “scenario_name/inputs/glabalTemplat
 |householdData.csv|	PT summary of household SynPopH data|
 |personData.csv|	PT summary of person SynPopP data|
 |Employment.csv|	PT SDT Alpha zone employment by industry summary|
-|workPlaceLocations.csv|	In the properties file but couldn’t location in outputs folder|
+|workPlaceLocations.csv|	|
 |dcLogsums.csv|	PT SDT destination choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
 |*mcls.zmx|	PT SDT mode choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
 |*mcls_beta.zmx|	PT SDT mode choice logsums between Beta Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment)): b4, b5, b8, c4, o4, s4, w1, w4, w7, w8|
+
+The above outputs are described below in more detail:
+
+### Trips_SDTPerson.csv
+
+|File|	Description|
+|-----|------------|
+|hhID|	Household ID|
+|memberID|	Member ID|
+|weekdayTour(yes/no)|	Is weekday tour (1-yes, 0-no)|
+|tour#|	Tour Number|
+|subTour(yes/no)|	Is subtour (1-yes, 0-no)|
+|tourPurpose|	Tour purpose|
+|tourSegment|	Segment number within tour|
+|tourMode|	Tour mode|
+|origin|	Trip origin|
+|destination|	Trip destination|
+|time|	Trip time|
+|distance|	Trip distance|
+|tripStartTime|	Trip start time|
+|tripEndTime|	Trip end time|
+|tripPurpose|	Trip purpose|
+|tripMode|	Trip mode|
+|income|	Household income?|
+|age|	Person age
+|enroll|	School/college enrollment status
+|esr|	Employment status
+
+### Tours_SDT.csv
+
+| File | Description|
+|------|------------|
+|hhID|	Household ID|
+|memberID|	Member ID|
+|personAge|	Person Age|
+|weekdayTour(yes/no)|	Is weekday tour (1-yes, 0-no)|
+|initialTourString|	|
+|completedTourString|	 |
+|tour#|	Tour Number|
+|departDist|	|
+|activityPurpose|	Activity Purpose (Home, …)|
+|startTime|	Activity Start time|
+|endTime|	Activity End Time|
+|timeToActivity|	Trip travel time|
+|distanceToActivity|	Trip distance|
+|tripMode|	Trip Mode|
+|location|	Location|
+|activityPurpose.1|	First activity purpose|
+|startTime.1|	Start time|
+|endTime.1|	End time|
+|timeToActivity.1|	Trip travel time|
+|distanceToActivity.1|	Trip distance|
+|tripMode.1|	Trip mode|
+|location.1|	Activity location zone|
+|activityPurpose.2|	Second activity purpose|
+|startTime.2|	Start time|
+|endTime.2|	End time|
+|timeToActivity.2|	Trip travel time|
+|distanceToActivity.2|	Trip distance|
+|tripMode.2|	Trip mode|
+|location.2|	Activity location zone|
+|activityPurpose.3|	Third activity purpose|
+|startTime.3|	Start time|
+|endTime.3|	End time|
+|timeToActivity.3|	Trip travel time|
+|distanceToActivity.3|	Trip distance|
+|tripMode.3|	Trip mode|
+|location.3|	Activity location zone|
+|activityPurpose.4|	Fourth activity purpose|
+|startTime.4|	Start time|
+|endTime.4|	End time|
+|timeToActivity.4|	Trip travel time|
+|distanceToActivity.4|	Trip distance|
+|tripMode.4|	Trip mode|
+|location.4|	Activity location zone|
+|primaryMode|	Primary tour mode|
+
+### Patterns_SDT.csv
+
+| File | Description|
+|------|------------|
+|hhID|	Household ID|
+|memberID|	Member ID|
+|personAge|	Person age|
+|dayPatternLogsum|	Day pattern logsum value|
+|dayPattern|	Person day pattern (ex. HBH, HSCH)|
+|nWeekdayTours|	Number of weekday tours|
+|nWorkTours|	Number of work tours|
+|nSchoolTours|	Number of school tours|
+|nShopTours|	Number of shopping tours|
+|nRecreateTours|	Number of recreation tours|
+|nOtherTours|	Number of other tours|
+
+### sdtTODTrips.csv
+
+| File | Description|
+|------|------------|
+|TIME|	Trip start time|
+|VMT|	VMT|
+
+### householdData.csv
+
+| File | Description|
+|------|------------|
+|HH_ID|	Household ID|
+|TAZ|	TAZ ID|
+|PERSONS|	Number of persons|
+|SINGLE_FAMILY|	Is single family (1-yes, 0-no)|
+|AUTOS|	Number of autos owned|
+|HINC|	Household income|
+|LD_HOUSEHOLD_TOUR|	Is long distance household tour (1-yes, 0-no)|
+|LD_HOUSEHOLD_PATTERN|	Long distance household tour pattern (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+
+### personData.csv
+
+| File | Description|
+|------|------------|
+|HH_ID|	Household ID|
+|memberID|	Member ID|
+|home_taz|	Home TAZ ID|
+|SEX|	Gender (1-male, 2-female)|
+|AGE|	Person age|
+|ENROLL|	Enrollment status|
+|ESR|	Employment status|
+|SW_SPLIT_IND|	|
+|SW_OCCUP|	|
+|WORK_TAZ|	Work location TAZ ID|
+|LD_INDICATOR_HOUSEHOLD|	Is LDT purpose Household? (1-yes, 0-no)|
+|LD_INDICATOR_WORKRELATED|	Is LDT purpose Work-related? (1-yes, 0-no)|
+|LD_INDICATOR_OTHER|	Is LDT purpose Other? (1-yes, 0-no)|
+|LD_TOUR_PATTERN_HOUSEHOLD|	LDT day pattern if travel purpose is Household (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_TOUR_PATTERN_WORKRELATED|	LDT day pattern if travel purpose is Work-Related (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_TOUR_PATTERN_OTHER|	LDT day pattern if travel purpose is Other (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|generalPattern|	General day pattern|
+|completePattern|	Complete day pattern|
+|nWeekdayTours|	Number of weekday tours|
+|nWorkTours|	Number of work tours|
+|nSchoolTours|	Number of school tours|
+|nShopTours|	Number of shopping tours|
+|nRecreateTours|	Number of recreation tours|
+|nOtherTours|	Number of other tours|
+
+### Employment.csv
+
+| File | Description|
+|------|------------|
+|Azone|	Alpha zone ID|
+|MFG_wdppr_hi|  |	
+|MFG_hvtw_li|  |	
+|WHSL_offc_off|  |
+|HLTH_hosp_hosp|  |	
+|SERV_tech_off|  |	
+|CNST_othr_xxx|  |	
+|HLTH_othr_off_li|  |	
+|SERV_nonp_off_inst|  |	
+|MFG_hvtw_hi|  |	
+|UTL_othr_off|  |	
+|SERV_home_xxx|  |	
+|CNST_nres_xxx|  |	
+|no_industry|  |	
+|CNST_main_xxx|  |	
+|INFO_info_off_li|  |	
+|HOSP_acc_acc|  |	
+|CNST_offc_off|  |	
+|FIRE_real_off|  |	
+|MFG_lvtw_hi|  |	
+|UTL_othr_off_li|  |	
+|INFO_info_off|  |	
+|RES_offc_off|  |	
+|K12_k12_off|  |	
+|SERV_bus_off|  |	
+|MFG_htec_li|  |	
+|ENT_ent_ret|  |	
+|RET_auto_ret|  |	
+|CNST_res_xxx|  |	
+|GOV_admn_gov|  |	
+|WHSL_whsl_ware|  |
+|MFG_htec_hi|  |	
+|HLTH_care_inst|  |	
+|RET_stor_off|  |	
+|TRNS_trns_ware|  |	
+|HIED_hied_off_inst|  |	
+|RET_stor_ret|  |	
+|ENGY_offc_off|  |	
+|SERV_stor_ret|  |	
+|MFG_food_li|  |	
+|TRNS_trns_off|  |	
+|RES_forst_log|  |	
+|SERV_site_li|  |	
+|ENGY_elec_hi|  |	
+|RES_agmin_ag|  |	
+|ENGY_ptrl_hi|  |	
+|MFG_food_hi|  |	
+|GOV_offc_off|  |	
+|K12_k12_k12|  |	
+|HOSP_eat_ret_acc|  |	
+|ENGY_ngas_hi|  |	
+|RET_nstor_off|  |	
+|FIRE_fnin_off|  |	
+|MFG_offc_off|  |	
+|Total|  |	
+
+### dcLogsums.csv
+
+| File | Description|
+|------|------------|
+|Azone|	Alpha zone ID|
+|WORK_BASED6|  |	
+|WORK_BASED1|  |	
+|WORK_BASED8|  |	
+|WORK_BASED7|  |	
+|WORK_BASED5|  |	
+|WORK_BASED3|  |	
+|WORK_BASED4|  |	
+|GRADESCHOOL6|  |	
+|GRADESCHOOL1|  |	
+|GRADESCHOOL8|  |	
+|GRADESCHOOL7|  |	
+|WORK_BASED2|  |	
+|GRADESCHOOL5|  |	
+|COLLEGE6|  |	
+|WORK_BASED0|  |	
+|GRADESCHOOL3|  |	
+|COLLEGE1|  |	
+|GRADESCHOOL4|  |	
+|COLLEGE8|  |	
+|COLLEGE7|  |	
+|GRADESCHOOL2|  |	
+|COLLEGE5|  |	
+|SHOP6|  |	
+|COLLEGE3|  |	
+|SHOP1|  |	
+|GRADESCHOOL0|  |
+|COLLEGE4|  |	
+|SHOP8|  |	
+|SHOP7|  |	
+|SHOP5|  |
+|COLLEGE2|  |	
+|RECREATE6|  |	
+|RECREATE1|  |	
+|SHOP3|  |	
+|SHOP4|  |	
+|RECREATE8|  |	
+|COLLEGE0|  |	
+|RECREATE7|  |	
+|OTHER1	|  |
+|SHOP2|  |	
+|OTHER8|  |	
+|RECREATE5|  |	
+|RECREATE3|  |	
+|OTHER6|  |	
+|RECREATE4|  |	
+|OTHER7|  |	
+|SHOP0|  |	
+|RECREATE2|  |	
+|OTHER4|  |	
+|OTHER3|  |	
+|OTHER5|  |
+|RECREATE0|  |	
+|OTHER2|  |	
+|OTHER0	|  |
+
 
 ## Long-Distance Travel (LDT) Output Files
 
