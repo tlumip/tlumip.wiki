@@ -507,11 +507,11 @@ Outputs from the PT module can be found in “scenario_name/inputs/glabalTemplat
 |*mcls.zmx|	PT SDT mode choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
 |*mcls_beta.zmx|	PT SDT mode choice logsums between Beta Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment)): b4, b5, b8, c4, o4, s4, w1, w4, w7, w8|
 
-The above outputs are described below in more detail:
+The above outputs are described in more detail below:
 
 ### Trips_SDTPerson.csv
 
-|File|	Description|
+|Field|	Description|
 |-----|------------|
 |hhID|	Household ID|
 |memberID|	Member ID|
@@ -536,7 +536,7 @@ The above outputs are described below in more detail:
 
 ### Tours_SDT.csv
 
-| File | Description|
+| Field | Description|
 |------|------------|
 |hhID|	Household ID|
 |memberID|	Member ID|
@@ -585,7 +585,7 @@ The above outputs are described below in more detail:
 
 ### Patterns_SDT.csv
 
-| File | Description|
+| Field | Description|
 |------|------------|
 |hhID|	Household ID|
 |memberID|	Member ID|
@@ -601,14 +601,14 @@ The above outputs are described below in more detail:
 
 ### sdtTODTrips.csv
 
-| File | Description|
+| Field | Description|
 |------|------------|
 |TIME|	Trip start time|
 |VMT|	VMT|
 
 ### householdData.csv
 
-| File | Description|
+| Field | Description|
 |------|------------|
 |HH_ID|	Household ID|
 |TAZ|	TAZ ID|
@@ -621,7 +621,7 @@ The above outputs are described below in more detail:
 
 ### personData.csv
 
-| File | Description|
+| Field | Description|
 |------|------------|
 |HH_ID|	Household ID|
 |memberID|	Member ID|
@@ -650,7 +650,7 @@ The above outputs are described below in more detail:
 
 ### Employment.csv
 
-| File | Description|
+| Field | Description|
 |------|------------|
 |Azone|	Alpha zone ID|
 |MFG_wdppr_hi|  |	
@@ -710,7 +710,7 @@ The above outputs are described below in more detail:
 
 ### dcLogsums.csv
 
-| File | Description|
+| Field | Description|
 |------|------------|
 |Azone|	Alpha zone ID|
 |WORK_BASED6|  |	
@@ -777,8 +777,68 @@ The above outputs are described below in more detail:
 |Trips_LDTPerson.csv|	PT LDT Person Trips by mode|
 |Trips_LDTVehicle.csv|	PT LDT Vehicle Trips and attributes|
 
+The above outputs are described in more detail below:
 
+### Tours_LDT.csv
 
+| Field | Description|
+|------|------------|
+|hhID| Household ID |
+|memberID| Member ID |
+|tourID| Tour ID |
+|income| Household income |
+|tourPurpose| Tour purpose |
+|tourMode| Tour mode |
+|patternType| Day pattern type (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away) |
+|destinationType| Tour destination type |
+|home| Home zone ID |
+|destination| Tour destination  |
+|distance| Tour distance |
+|outboundTravelTime| Outbound trip travel time |
+|inboundTravelTime| Inbound trip travel time |
+|departureTime| Tour departure time |
+|arrivalTime| Tour arrival time |
+|durationTime| Tour duration |
+|partySize| Number of people involved in the tour |
+|tripMode| Trip mode |
+
+### Trips_LDTPerson.csv
+
+| Field | Description|
+|------|------------|
+|hhID| Household ID |
+|memberID| Member ID |
+|tourID| Tour ID |
+|income| Household income |
+|tourPurpose| Tour purpose |
+|tourMode| Tour mode |
+|origin| Trip origin |
+|destination| Trip destination |
+|distance| Trip distance |
+|time| Trip time |
+|tripStartTime| Trip start time |
+|tripPurpose| Trip purpose |
+|tripMode| Trip mode |
+|vehicleTrip| Is vehicle trip? (TRUE or FALSE) |
+
+### Trips_LDTVehicle.csv
+
+| Field | Description|
+|------|------------|
+|hhID| Household ID |
+|memberID| Member ID |
+|tourID| Tour ID |
+|income| Household Income |
+|tourPurpose| Tour purpose |
+|tourMode| Tour mode |
+|origin| Trip origin |
+|destination| Trip destination |
+|distance| Trip distance  |
+|time| Trip time |
+|tripStartTime| Trip start time |
+|tripPurpose| Trip purpose |
+|tripMode| Trip mode |
+|vehicleTrip| Is vehicle trip? (TRUE or FALSE) |
 
 
 
