@@ -495,15 +495,15 @@ Outputs from the PT module can be found in “scenario_name/inputs/glabalTemplat
 
 |File|	Description|
 |-----|------------|
-|Trips_SDTPerson.csv|	PT SDT Person Trips and attributes|
-|Tours_SDT.csv|	PT SDT Person Tours and attributes|
-|Patterns_SDT.csv|	PT SDT Activity patterns and attributes|
-|sdtTODTrips.csv|	Table listing SDT VMT by trip start time period|
-|householdData.csv|	PT summary of household SynPopH data|
-|personData.csv|	PT summary of person SynPopP data|
-|Employment.csv|	PT SDT Alpha zone employment by industry summary|
+|[Trips_SDTPerson.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_sdtpersoncsv)|	PT SDT Person Trips and attributes|
+|[Tours_SDT.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_sdtpersoncsv)|	PT SDT Person Tours and attributes|
+|[Patterns_SDT.csv](https://github.com/pbsag/tlumip/wiki/PT#patterns_sdtcsv)|	PT SDT Activity patterns and attributes|
+|[sdtTODTrips.csv](https://github.com/pbsag/tlumip/wiki/PT#patterns_sdtcsv)|	Table listing SDT VMT by trip start time period|
+|[householdData.csv](https://github.com/pbsag/tlumip/wiki/PT#patterns_sdtcsv)|	PT summary of household SynPopH data|
+|[personData.csv](https://github.com/pbsag/tlumip/wiki/PT#persondatacsv)|	PT summary of person SynPopP data|
+|[Employment.csv](https://github.com/pbsag/tlumip/wiki/PT#employmentcsv)|	PT SDT Alpha zone employment by industry summary|
 |workPlaceLocations.csv|	|
-|dcLogsums.csv|	PT SDT destination choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
+|[dcLogsums.csv](https://github.com/pbsag/tlumip/wiki/PT#dclogsumscsv)|	PT SDT destination choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
 |*mcls.zmx|	PT SDT mode choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
 |*mcls_beta.zmx|	PT SDT mode choice logsums between Beta Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment)): b4, b5, b8, c4, o4, s4, w1, w4, w7, w8|
 
@@ -516,7 +516,7 @@ The above outputs are described in more detail below:
 |hhID|	Household ID|
 |memberID|	Member ID|
 |weekdayTour(yes/no)|	Is weekday tour (1-yes, 0-no)|
-|tour#|	Tour Number|
+|tour#|	Tour number|
 |subTour(yes/no)|	Is subtour (1-yes, 0-no)|
 |tourPurpose|	Tour purpose|
 |tourSegment|	Segment number within tour|
@@ -529,10 +529,10 @@ The above outputs are described in more detail below:
 |tripEndTime|	Trip end time|
 |tripPurpose|	Trip purpose|
 |tripMode|	Trip mode|
-|income|	Household income?|
-|age|	Person age
-|enroll|	School/college enrollment status
-|esr|	Employment status
+|income|	Income|
+|age|	Person age|
+|enroll|	School/college enrollment status|
+|esr|	Employment status|
 
 ### Tours_SDT.csv
 
@@ -542,43 +542,43 @@ The above outputs are described in more detail below:
 |memberID|	Member ID|
 |personAge|	Person Age|
 |weekdayTour(yes/no)|	Is weekday tour (1-yes, 0-no)|
-|initialTourString|	|
-|completedTourString|	 |
+|initialTourString| Initial chain of activity purposes in tour (ex. HBH, HSCH, HSWSH)	|
+|completedTourString| Complete chain of activity purposes in tour (ex. HBH, HSCH, HSWSH) |
 |tour#|	Tour Number|
 |departDist|	|
-|activityPurpose|	Activity Purpose (Home, …)|
-|startTime|	Activity Start time|
-|endTime|	Activity End Time|
-|timeToActivity|	Trip travel time|
-|distanceToActivity|	Trip distance|
-|tripMode|	Trip Mode|
+|activityPurpose|	Tour primary activity purpose (Home or Work)|
+|startTime|	Tour Start time|
+|endTime|	Tour End Time|
+|timeToActivity|	Travel time to activity|
+|distanceToActivity|	Distance to activity|
+|tripMode|	Trip mode?|
 |location|	Location|
 |activityPurpose.1|	First activity purpose|
 |startTime.1|	Start time|
 |endTime.1|	End time|
-|timeToActivity.1|	Trip travel time|
-|distanceToActivity.1|	Trip distance|
+|timeToActivity.1|	Travel time to first activity|
+|distanceToActivity.1|	Distance to first activity|
 |tripMode.1|	Trip mode|
 |location.1|	Activity location zone|
 |activityPurpose.2|	Second activity purpose|
 |startTime.2|	Start time|
 |endTime.2|	End time|
-|timeToActivity.2|	Trip travel time|
-|distanceToActivity.2|	Trip distance|
+|timeToActivity.2|	Travel time to second activity|
+|distanceToActivity.2|	Distance to second activity|
 |tripMode.2|	Trip mode|
 |location.2|	Activity location zone|
 |activityPurpose.3|	Third activity purpose|
 |startTime.3|	Start time|
 |endTime.3|	End time|
-|timeToActivity.3|	Trip travel time|
-|distanceToActivity.3|	Trip distance|
+|timeToActivity.3|	Travel time to third activity|
+|distanceToActivity.3|	Distance to third activity|
 |tripMode.3|	Trip mode|
 |location.3|	Activity location zone|
 |activityPurpose.4|	Fourth activity purpose|
 |startTime.4|	Start time|
 |endTime.4|	End time|
-|timeToActivity.4|	Trip travel time|
-|distanceToActivity.4|	Trip distance|
+|timeToActivity.4|	Travel time to fourth activity|
+|distanceToActivity.4|	Distance to fourth activity|
 |tripMode.4|	Trip mode|
 |location.4|	Activity location zone|
 |primaryMode|	Primary tour mode|
@@ -590,13 +590,13 @@ The above outputs are described in more detail below:
 |hhID|	Household ID|
 |memberID|	Member ID|
 |personAge|	Person age|
-|dayPatternLogsum|	Day pattern logsum value|
-|dayPattern|	Person day pattern (ex. HBH, HSCH)|
+|dayPatternLogsum| Day pattern logsum value|
+|dayPattern|	Person day pattern - activity chain (ex. HBH, HSCH, HSWSH)|
 |nWeekdayTours|	Number of weekday tours|
 |nWorkTours|	Number of work tours|
 |nSchoolTours|	Number of school tours|
 |nShopTours|	Number of shopping tours|
-|nRecreateTours|	Number of recreation tours|
+|nRecreateTours| Number of recreation tours|
 |nOtherTours|	Number of other tours|
 
 ### sdtTODTrips.csv
@@ -604,7 +604,7 @@ The above outputs are described in more detail below:
 | Field | Description|
 |------|------------|
 |TIME|	Trip start time|
-|VMT|	VMT|
+|VMT|	total vehicle miles traveled |
 
 ### householdData.csv
 
@@ -616,8 +616,8 @@ The above outputs are described in more detail below:
 |SINGLE_FAMILY|	Is single family (1-yes, 0-no)|
 |AUTOS|	Number of autos owned|
 |HINC|	Household income|
-|LD_HOUSEHOLD_TOUR|	Is long distance household tour (1-yes, 0-no)|
-|LD_HOUSEHOLD_PATTERN|	Long distance household tour pattern (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_HOUSEHOLD_TOUR|	Is long distance household travel tour? (1-yes, 0-no)|
+|LD_HOUSEHOLD_PATTERN|	Long distance household travel [tour pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
 
 ### personData.csv
 
@@ -625,34 +625,34 @@ The above outputs are described in more detail below:
 |------|------------|
 |HH_ID|	Household ID|
 |memberID|	Member ID|
-|home_taz|	Home TAZ ID|
+|home_taz|	Home location alpha zone|
 |SEX|	Gender (1-male, 2-female)|
 |AGE|	Person age|
 |ENROLL|	Enrollment status|
 |ESR|	Employment status|
-|SW_SPLIT_IND|	|
-|SW_OCCUP|	|
-|WORK_TAZ|	Work location TAZ ID|
-|LD_INDICATOR_HOUSEHOLD|	Is LDT purpose Household? (1-yes, 0-no)|
-|LD_INDICATOR_WORKRELATED|	Is LDT purpose Work-related? (1-yes, 0-no)|
-|LD_INDICATOR_OTHER|	Is LDT purpose Other? (1-yes, 0-no)|
-|LD_TOUR_PATTERN_HOUSEHOLD|	LDT day pattern if travel purpose is Household (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
-|LD_TOUR_PATTERN_WORKRELATED|	LDT day pattern if travel purpose is Work-Related (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
-|LD_TOUR_PATTERN_OTHER|	LDT day pattern if travel purpose is Other (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
-|generalPattern|	General day pattern|
-|completePattern|	Complete day pattern|
+|SW_SPLIT_IND|	SWIM2 split industry - based on census occupation and industry (0-52)|
+|SW_OCCUP| SWIM2 occupation (NONE, HEALTH, MANAGER, NON_OFFICE, PROFESSIONAL, RETAIL, OTHER_ED, OTHER) |
+|WORK_TAZ|	Work location alpha zone|
+|LD_INDICATOR_HOUSEHOLD|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) Household? (1-yes, 0-no)|
+|LD_INDICATOR_WORKRELATED|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) Work-related? (1-yes, 0-no)|
+|LD_INDICATOR_OTHER|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) purpose Other? (1-yes, 0-no)|
+|LD_TOUR_PATTERN_HOUSEHOLD|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Household (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_TOUR_PATTERN_WORKRELATED|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Work-Related (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_TOUR_PATTERN_OTHER|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Other (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|generalPattern|	General day pattern - activity chain (ex. HSWSH)|
+|completePattern|	Complete day pattern - activity chain (ex. HswsH)|
 |nWeekdayTours|	Number of weekday tours|
 |nWorkTours|	Number of work tours|
 |nSchoolTours|	Number of school tours|
 |nShopTours|	Number of shopping tours|
-|nRecreateTours|	Number of recreation tours|
+|nRecreateTours| Number of recreation tours|
 |nOtherTours|	Number of other tours|
 
 ### Employment.csv
 
 | Field | Description|
 |------|------------|
-|Azone|	Alpha zone ID|
+|Azone|	Alpha zone|
 |MFG_wdppr_hi|  |	
 |MFG_hvtw_li|  |	
 |WHSL_offc_off|  |
@@ -773,9 +773,9 @@ The above outputs are described in more detail below:
 
 | File | Description|
 |------|------------|
-|Tours_LDT.csv|	PT LDT Person Tours and attributes|
-|Trips_LDTPerson.csv|	PT LDT Person Trips by mode|
-|Trips_LDTVehicle.csv|	PT LDT Vehicle Trips and attributes|
+|[Tours_LDT.csv](https://github.com/pbsag/tlumip/wiki/PT#tours_ldtcsv)|	PT LDT Person Tours and attributes|
+|[Trips_LDTPerson.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_ldtpersoncsv)|	PT LDT Person Trips by mode|
+|[Trips_LDTVehicle.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_ldtvehiclecsv)|	PT LDT Vehicle Trips and attributes|
 
 The above outputs are described in more detail below:
 
