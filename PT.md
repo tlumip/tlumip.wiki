@@ -86,7 +86,7 @@ In the LDT component, the destination choice accessibilities are used in the [Bi
 
 ### Auto Ownership Model
 
-Since the Synthetic Population ([SPG2](https://github.com/pbsag/tlumip/wiki/SPG)) does not contain auto ownership information, the SDT Auto Ownership Model predicts the total number of vehicles owned by each household in the population. A household is assigned one of the following values:
+Since the Synthetic Population ([SPG2](https://github.com/pbsag/tlumip/wiki/SPG)) does not contain auto ownership information, the SDT Auto Ownership Model predicts the total number of vehicles owned by each household in the population. It is a discrete choice multinomial logit model applied to each resident household in the synthetic population. A household is assigned one of the following values:
 
 |Value|	Description|
 |-----|------------|
@@ -95,28 +95,32 @@ Since the Synthetic Population ([SPG2](https://github.com/pbsag/tlumip/wiki/SPG)
 |2|	2 auto|
 |3|	3 or more autos|
 
-The auto ownership is determined based on:
+The utility of an alternative includes following variables:
 
 * household attributes (household size, employed person, household income)
-* Accessibilities (tour mode choice and destination choice logsums)
+* accessibilities (tour mode choice and destination choice logsums)
 
 ### Workplace Location Choice Model
 
-Once the auto ownership information is generated, the SDT Workplace Location Choice Model assigns a workplace location to every worker in the synthetic population.
+Once the auto ownership information is generated, the SDT Workplace Location Choice Model assigns a workplace location (alpha zone) to every worker in the synthetic population. 
 
 A workplace location is determined based on:
 
-* Labor dollars flows by occupation between beta zones (converted to alpha zones)
-* Quantity of labor produced and consumed in each alpha zones
+* Labor dollars flows by occupation between beta zones (output of [AA](https://github.com/pbsag/tlumip/wiki/AA))
+* Quantity of labor produced and consumed in each alpha zones (output of [AA](https://github.com/pbsag/tlumip/wiki/AA))
 * Mode choice logsum
+
+First, based on the three variables above, the labor flows by occupation between beta zones are converted to flows between alpha zones. The resulting flows are then used to compute flow probabilities between alpha zones. Lastly, a Monte Carlo process selects a workplace location by sampling from these flow probabilities.
 
 The model outputs a zonal summary of person’s employment by occupation in “Employment.csv”
 
 ### Day Pattern Models
 
 For persons eligible for short-distance travel patterns (see [LDT Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)), this model generates a day pattern of activities by predicting the number, purpose, and sequence of activities for each person in the population. A day pattern consists of sequence of activities and a trip is required between each pair of activities in the pattern. 
+
 Following seven activity types are considered:
 
+#### Activity Purpose
 |Code|	Description|
 |-----|------------|
 |H|	Home|
@@ -127,7 +131,7 @@ Following seven activity types are considered:
 |R|	Social/recreation|
 |O|	Other (including pickup/drop-off)|
 
-A day pattern is chosen from a choice set consisting of the unique day patterns observed for each person type. Five person-type categories are created based on age and student/worker status.
+A day pattern is chosen from a choice set consisting of the unique day patterns observed (Ohio Home Interview Survey) for each person type. Five person-type categories are created based on age and student/worker status.
 
 |Person Type|	Description|
 |-----|------------|
@@ -153,32 +157,37 @@ Overall, a person day pattern is generated using three sub-models (discrete choi
 
 #### Generalized Day Pattern Model
 
-First, this model selects a generalized day pattern alternative from the reduced choice set. An alternative is selected based on:
+First, this model selects a generalized day pattern alternative from the reduced choice set. The model is a discrete choice multinomial logit model. The utility of an alternative is consists of:
 
 * Activity attributes (number and purpose of activities; sequence of tours and/or activities; number and purpose of tours; number, purpose, and presence/absence of intermediate stops)
 * Traveler attributes (person – age, and gender; household – household size, number of workers, auto ownership, income, and presence of young children)
 * Transport attribute (home to work distance, and destination choice logsum)
 
+Five generalized day pattern models are estimated, one for each person type.
+
 #### Intermediate Stop Number Choice Model
 
-The generalized day patterns with three or more tours from the previous model are assigned with the number of intermediate stops in this model. The choice set of stops consists of four alternatives: no stops, inbound, outbound, and both.
+The generalized day patterns with three or more tours from the previous model are assigned with the number of intermediate stops in this model. The model is a discrete choice multinomial logit model with a choice set of stops consisting of four alternatives: no stops, inbound, outbound, and both.
+
 The choice model is applied by tour purpose and the number of stops are determined based on: 
 
 * Day pattern composition (i.e. number of tours, presence of tours by purpose)
 * Person type (i.e. worker, presence of children)
 * Household variables (i.e. auto ownership, income)
 
+Five intermediate stop number choice models are estimated, one for each [tour purpose] with work and work-based are combined.
+
 #### Intermediate Stop Purpose Choice Model
 
 This model assigns an activity purpose to intermediate stops in each tour on the day patterns with two and more tours. The choice set of activity purpose consists of three alternatives: shop, recreation, and other. 
 
-An intermediate stop purpose is selected based on:
+The model calculates stop purpose probabilities based on the expanded Ohio Home Interview Survey data. A Monte Carlo simulation selects an activity purpose using the empirical distribution of activity purposes. The distributions are constructed based on:
 
 * Person type
 * Tour purpose
 * Tour position (first, middle, or last)
 * Stop position (inbound or outbound)
-* Day pattern composition (2 tours or 3+ tours)
+* Tour number (first or second)
 
 ### Tour Scheduling Model
 
@@ -253,14 +262,14 @@ This model selects the duration of the three activities that comprise a work-bas
 * Primary activity
 * Last at-work activity
 
-The activity durations are determined by calculating:
+First, the duration of primary and first at-work activity are calculated using the following proportions, drawn (Monte Carlo sampling) from a set of empirical distribution functions obtained from the distribution of activity durations observed in the Oregon Home Interview Survey data:
 
 * Proportion of the total tour duration spent at the primary activity
 * Proportion of the total work activity spent at the first at-work activity.
 
-Given that the duration of the tour and intermediate stop durations are available from the previous models, the primary and first at-work durations are calculated using the above proportions (from observed data – Oregon Home Interview Survey).
- 
-The duration of the primary activity is constrained by the total duration of the tour and the duration of the first at-work activity duration is constrained by the total duration of the work activity.
+Given that the duration of the tour is available, the duration of the two activities are calculated. 
+
+Then, the last at-work activity duration is calculated by subtracting the duration of the two activities from the total tour duration. 
 
 ### Trip Mode Choice Model
 
