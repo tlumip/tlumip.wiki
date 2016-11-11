@@ -191,7 +191,8 @@ The model calculates stop purpose probabilities based on the expanded Ohio Home 
 
 ### Tour Scheduling Model
 
-After determining a generalized day pattern, this model calculates simultaneously departure-from-home time and arrival-back-home time for all home-based tours in the pattern. The departure and arrival times are selected in a time of day resolution of one hour with 11:00 PM – 5:00 AM period as a single choice. The choice set consists of 190 possible schedules (19 departure and 19 arrival hours) satisfying a constraint that the arrival time is always greater or equal to the departure time. 
+After determining a generalized day pattern, this model calculates simultaneously departure-from-home time and arrival-back-home time for all home-based tours in the pattern. The departure and arrival times are selected in a time of day resolution of one hour with 11:00 PM – 5:00 AM period as a single choice. It is a discrete choice multinomial logit model and the choice set consists of 190 possible schedules (19 departure and 19 arrival hours) satisfying a constraint that the arrival time is always greater or equal to the departure time.
+
 A time window (choice) availability is determined using tour purpose hierarchy and day-pattern sequence. The model first schedules work and school tours, followed by shop tours, then recreational tours, and finishing with other tours.
 
 A tour schedule is determined based on:
@@ -202,9 +203,9 @@ A tour schedule is determined based on:
 
 ### Primary Tour Destination Choice Model
 
-This model selects the location of the primary destination of a tour (non-work tours and work-based tours). The choice set of destinations consists of all alpha-zones in the model system that are within 50 miles of home or work location. 
+This model selects the location (alpha zone) of the primary destination of a tour (non-work tours and work-based tours). It is a discrete choice multinomial logit model and applied by tour purpose. The choice set of destinations consists of all alpha-zones in the model system that are within 50 miles of home or work location. 
 
-The choice model is a discrete choice multinomial logit model and is applied by tour purpose. A tour destination is selected based on:
+A tour destination is selected based on:
 
 * Travel distance
 * Model choice logsum
@@ -236,9 +237,9 @@ For a given tour purpose and auto sufficiency, a tour mode is selected based on:
 
 ### Intermediate Stop Location Model
 
-This model selects an alpha zone location for each intermediate stop on a tour. The choice set is defined by model accessibility. An intermediate stop located farther away from home and the primary destination are discouraged as the amount of out-of-direction travel is the additional travel time required to reach the intermediate stops using the tour’s primary mode. For transit tours, zones that are not reachable by transit are not considered as alternatives for stops.
+This model selects an alpha zone location for each intermediate stop on a tour. It is a discrete choice multinomial logit model and is applied by tour purpose. The choice set is defined by model accessibility. An intermediate stop located farther away from home and the primary destination are discouraged as the amount of out-of-direction travel is the additional travel time required to reach the intermediate stops using the tour’s primary mode. For transit tours, zones that are not reachable by transit are not considered as alternatives for stops.
 
-The stop location model is a discrete choice multinomial logit model and is applied by tour purpose. An intermediate stop location is determined based on:
+An intermediate stop location is determined based on:
 
 * Origin and primary destination of the tour
 * Tour mode
@@ -246,9 +247,9 @@ The stop location model is a discrete choice multinomial logit model and is appl
 
 ### Intermediate Stop Duration Model
 
-This model predicts the duration of intermediate stops on tours. The choice set includes a total of 12 possible activity duration of 1-hour resolution. The choice set is constrained by the total tour duration.
+This model predicts the duration of intermediate stops on tours. The intermediate stop duration model is a discrete choice multinomial logit model and is applied by tour purpose. The choice set includes a total of 12 possible activity duration of 1-hour resolution. The choice set is constrained by the total tour duration.
 
-The intermediate stop duration model is a discrete choice multinomial logit model and is applied by tour purpose. A stop duration is determined based on:
+A stop duration is determined based on:
 
 * Daily activity pattern (number of tours, tour schedule, number of stops)
 * Traveler attribute (worker)
@@ -316,7 +317,7 @@ The presence of long-distance travel is determined based on the linear utility f
 
 ### Day Pattern Choice Model
 
-Given the presence of travel ([LDT Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)), the LDT Day Pattern Choice Model determines the type of travel on the simulation day. A day pattern is identified from the five possible travel patterns as below:
+Given the presence of travel ([LDT Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)), the LDT Day Pattern Choice Model determines the type of travel on the simulation day. The model draws a day pattern from the observed frequency (the Ohio Home Interview Survey data) of the following five travel patterns:
 
 #### LDT Day Patterns
 |Pattern|	Description|
@@ -332,13 +333,12 @@ While deciding day pattern for a [LDT travel purpose](https://github.com/pbsag/t
 The LDT model predicts behavior on a typical weekday, Monday through Thursday and as more than one long-distance tours on a single day are rare, the model does not allow multiple long-distance tours on the simulation day.
 
 ### Scheduling Model
-This model schedules long-distance tours to a time-of-day with one-hour resolution. “Begin Tour” are assigned departure time, “End Tour” are assigned arrival time, and “Complete Tour” are assigned both departure and arrival times.
-The model determines a schedule using a constant-only logit model, with constants on departure time, arrival time, and duration.
+This model schedules long-distance tours to a time-of-day with one-hour resolution. “Begin Tour” are assigned a departure time, “End Tour” are assigned an arrival time, and “Complete Tour” are assigned a departure and duration.
+
+For begin and end tours, the model draws a schedule from observed frequency distributions constructed from the Ohio Home Interview Survey data. For the complete tours, the model determines a schedule using a constant-only logit model, with constants on departure time and duration.
 
 ### Internal-External Choice Model
-This model predicts a binary choice of whether a tour will have a destination within the model area or beyond the bounds of the model area.
- 
-The binary choice model is applied by tour purpose. External destinations are predicted based on:
+This model predicts a binary choice of whether a tour will have a destination within or beyond the bounds of the model area. It is a binary choice model and applied by tour purpose. An choice of external destination is predicted based on:
 
 * Household income
 * Person attributes (occupation, worker binary, age)
@@ -346,16 +346,16 @@ The binary choice model is applied by tour purpose. External destinations are pr
 * Auto travel time to external station
 
 ### Destination Choice Model
-This model selects a destination zone for a long-distance tour. The destination choice models are applied separately for internal and external destinations.
+This model selects a destination alpha zone for a long-distance tour. It is a logit model and applied separately for internal and external destinations.
 
-An internal destination is determined using a logit model and the choice is based on:
+The utility of an internal destination choice is calculated using:
 
 * Mode choice logsum
 * Auto travel time (if complete travel in one day)
 * Zone attributes (total households, total employment, hotel employment, higher education, government employment, employment in worker’s own industry)
 * Distance
 
-Due to unavailability of a national network and extensive external zones in the SWIM model, the external destination tours are assigned to external stations at the edge of the model area. An external station is selected using a simple logit destination choice model and the choice is based on:
+Due to unavailability of a national network and extensive external zones in the SWIM model, the external destination trips are assigned to external stations at the edge of the model area. An external station is selected using a simple logit destination choice model and the choice is based on:
 
 * Highway travel time
 * Total traffic volume at the external station
@@ -365,7 +365,7 @@ This model assigns a mode to long-distance trips.  The mode choice models are ap
 
 [[images/LDT_ModeChoiceNesting.png]]
 
-Mode for an internal long-distance trip is determined using a nested logit model and the choice is based on:
+The mode for an internal long-distance trip is determined using a nested logit model and the choice is based on:
 
 * In-vehicle time
 * Access time
