@@ -712,7 +712,7 @@ The above outputs are described in more detail below:
 
 | Field | Description|
 |------|------------|
-|Azone|	Alpha zone ID|
+|Azone|	Alpha zone|
 |WORK_BASED6|  |	
 |WORK_BASED1|  |	
 |WORK_BASED8|  |	
@@ -829,7 +829,7 @@ The above outputs are described in more detail below:
 |memberID| Member ID |
 |tourID| Tour ID |
 |income| Household Income |
-|tourPurpose| ]Tour purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tourPurpose| [Tour purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
 |tourMode| Tour mode (AUTO, TRANSIT_WALK, AIR)|
 |origin| Trip origin alpha zone |
 |destination| Trip destination alpha zone|
