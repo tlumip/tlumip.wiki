@@ -338,7 +338,7 @@ This model schedules long-distance tours to a time-of-day with one-hour resoluti
 For begin and end tours, the model draws a schedule from observed frequency distributions constructed from the Ohio Home Interview Survey data. For the complete tours, the model determines a schedule using a constant-only logit model, with constants on departure time and duration.
 
 ### Internal-External Choice Model
-This model predicts a binary choice of whether a tour will have a destination within or beyond the bounds of the model area. It is a binary choice model and applied by tour purpose. An choice of external destination is predicted based on:
+This model predicts a binary choice of whether a tour will have a destination within or beyond the bounds of the model area. It is a binary choice model and applied by tour purpose. A choice of external destination is predicted based on:
 
 * Household income
 * Person attributes (occupation, worker binary, age)
