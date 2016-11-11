@@ -611,13 +611,13 @@ The above outputs are described in more detail below:
 | Field | Description|
 |------|------------|
 |HH_ID|	Household ID|
-|TAZ|	TAZ ID|
+|TAZ|	Alpha zone|
 |PERSONS|	Number of persons|
 |SINGLE_FAMILY|	Is single family (1-yes, 0-no)|
 |AUTOS|	Number of autos owned|
 |HINC|	Household income|
 |LD_HOUSEHOLD_TOUR|	Is long distance household travel tour? (1-yes, 0-no)|
-|LD_HOUSEHOLD_PATTERN|	Long distance household travel [tour pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_HOUSEHOLD_PATTERN|	Long distance household [travel day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
 
 ### personData.csv
 
@@ -628,14 +628,14 @@ The above outputs are described in more detail below:
 |home_taz|	Home location alpha zone|
 |SEX|	Gender (1-male, 2-female)|
 |AGE|	Person age|
-|ENROLL|	Enrollment status|
-|ESR|	Employment status|
+|ENROLL|	Enrolled in school? (1-No or 3-Yes|
+|ESR|	Employment status (0-not employed, 1-employed)|
 |SW_SPLIT_IND|	SWIM2 split industry - based on census occupation and industry (0-52)|
 |SW_OCCUP| SWIM2 occupation (NONE, HEALTH, MANAGER, NON_OFFICE, PROFESSIONAL, RETAIL, OTHER_ED, OTHER) |
 |WORK_TAZ|	Work location alpha zone|
 |LD_INDICATOR_HOUSEHOLD|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) Household? (1-yes, 0-no)|
 |LD_INDICATOR_WORKRELATED|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) Work-related? (1-yes, 0-no)|
-|LD_INDICATOR_OTHER|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) purpose Other? (1-yes, 0-no)|
+|LD_INDICATOR_OTHER|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) Other? (1-yes, 0-no)|
 |LD_TOUR_PATTERN_HOUSEHOLD|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Household (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
 |LD_TOUR_PATTERN_WORKRELATED|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Work-Related (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
 |LD_TOUR_PATTERN_OTHER|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Other (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
@@ -787,20 +787,20 @@ The above outputs are described in more detail below:
 |memberID| Member ID |
 |tourID| Tour ID |
 |income| Household income |
-|tourPurpose| Tour purpose |
-|tourMode| Tour mode |
-|patternType| Day pattern type (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away) |
-|destinationType| Tour destination type |
-|home| Home zone ID |
-|destination| Tour destination  |
+|tourPurpose| [Tour purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tourMode| Tour mode (AUTO, TRANSIT_WALK, AIR)|
+|patternType| [Day pattern type](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) (COMPLETE_TOUR, BEGIN_TOUR, END_TOUR) |
+|destinationType| Tour destination type (INTERNAL or EXTERNAL) |
+|home| Home location alpha zone |
+|destination| Tour destination alpha zone |
 |distance| Tour distance |
-|outboundTravelTime| Outbound trip travel time |
-|inboundTravelTime| Inbound trip travel time |
-|departureTime| Tour departure time |
-|arrivalTime| Tour arrival time |
+|outboundTravelTime| Outbound trip travel time|
+|inboundTravelTime| Inbound trip travel time|
+|departureTime| Tour departure time (mins from midnight) |
+|arrivalTime| Tour arrival time (mins from midnight)|
 |durationTime| Tour duration |
 |partySize| Number of people involved in the tour |
-|tripMode| Trip mode |
+|tripMode| Trip mode (DA, SR2, SR3P, TRANSIT_WALK, AIR)|
 
 ### Trips_LDTPerson.csv
 
@@ -810,15 +810,15 @@ The above outputs are described in more detail below:
 |memberID| Member ID |
 |tourID| Tour ID |
 |income| Household income |
-|tourPurpose| Tour purpose |
-|tourMode| Tour mode |
-|origin| Trip origin |
-|destination| Trip destination |
+|tourPurpose| [Tour purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER) |
+|tourMode| Tour mode (AUTO, TRANSIT_WALK, AIR) |
+|origin| Trip origin alpha zone |
+|destination| Trip destination alpha zone|
 |distance| Trip distance |
 |time| Trip time |
 |tripStartTime| Trip start time |
-|tripPurpose| Trip purpose |
-|tripMode| Trip mode |
+|tripPurpose| [Trip purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tripMode| Trip mode (DA, SR2, SR3P, TRANSIT_WALK, AIR)|
 |vehicleTrip| Is vehicle trip? (TRUE or FALSE) |
 
 ### Trips_LDTVehicle.csv
@@ -829,15 +829,15 @@ The above outputs are described in more detail below:
 |memberID| Member ID |
 |tourID| Tour ID |
 |income| Household Income |
-|tourPurpose| Tour purpose |
-|tourMode| Tour mode |
-|origin| Trip origin |
-|destination| Trip destination |
+|tourPurpose| ]Tour purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tourMode| Tour mode (AUTO, TRANSIT_WALK, AIR)|
+|origin| Trip origin alpha zone |
+|destination| Trip destination alpha zone|
 |distance| Trip distance  |
 |time| Trip time |
 |tripStartTime| Trip start time |
-|tripPurpose| Trip purpose |
-|tripMode| Trip mode |
+|tripPurpose| [Trip purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tripMode| Trip mode (DA, SR2, SR3P, TRANSIT_WALK, AIR)|
 |vehicleTrip| Is vehicle trip? (TRUE or FALSE) |
 
 
