@@ -1,8 +1,15 @@
 # Building TLUMIP
 
+Swim's modules run in Java, R, or Python. Distributions of each are included in
+the `root/model/lib/` directory, with any required third-party packages already
+installed. The three libraries are zipped together in `root/model/lib/dependencies_64.zip`.
+
+
+
+## Java
 The core TLUMIP modules are written in Java and depend on multiple Parsons Brinckerhoff and third-party libraries. TLUMIP contains an `ant` build file – [`build_tlumip.xml`](https://github.com/pbsag/tlumip/tree/build_tlumip.xml) – that can be used to compile TLUMIP and all of its dependencies into  [`tlumip.jar`](https:github.com/pbsag/tlumip/tree/root/scenario/model/code/tlumip.jar).
 
-## Dependencies
+### Dependencies
 The TLUMIP dependencies are (links direct to the source code):
 
   - [CMF](https://github.com/pbsag/cmf)
@@ -32,5 +39,15 @@ With the dependencies in the proper location, you can run the `all` command in t
 
 ![Build](images/ant_buildall.png)
 
-## Java Version
+### Java Version
 SWIM uses Java Runtime Environment 7 release 4 build 22. Compiling the source code will require that you set your `JAVA_HOME` environment variable to the appropriate JDK, i.e. `C:\Program Files\Java\jdk1.7.0_04`. This version of Java has been deprecated by Oracle; you will need to join the Oracle developers program to download the JDK, and you should not run other Java applications while your `JAVA_HOME` variable is set to this insecure version.
+
+
+## R 
+
+SWIM includes a distribution of R 3.3.2. Dependency libraries can be installed with the following script (in R)
+
+
+
+
+## Python
