@@ -365,15 +365,15 @@ External long-distance trips are applied with a simplified model choice model wh
 # Running PT
 To run the PT module, the user needs to perform two steps:
 
-1. Setup PT
+1. Set up PT
 1. Run PT
 
-## Setup PT
-The PT module is setup through the tSteps.csv (under “/[scenario_name]/model/config”) file by turning on the “PT” property in the desired year.
+## Set up PT
+The PT module is set up through the tSteps.csv (under “/[scenario_name]/model/config”) file by turning on the “PT” property in the desired year.
 
 To enable the property, edit the tsteps.csv file to contain a ‘1’ in the PT column for each year where the user would like to run the PT. For example, following setup runs PT in the year 20 and year 23. The [AA](https://github.com/pbsag/tlumip/wiki/AA), [SPG2](https://github.com/pbsag/tlumip/wiki/SPG), and [TA](https://github.com/pbsag/tlumip/wiki/Traffic-Assignment) & [TR](https://github.com/pbsag/tlumip/wiki/Transit-Assignment) (in a previous year) need to be run before running the PT in each year.
 
-[[images/tsteps_pt.png]]
+![Example tsteps.csv file](images/tsteps_pt.png)
 
 ## Run PT
 To run the PT module, first run the “/[scenario name]/build_run.bat” script. The script creates all of the necessary output folders and configuration files, as well as the batch files “/[scenario name]/run_model.bat” and “/[scenario name]/run_model_python.bat”.
