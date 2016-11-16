@@ -132,7 +132,7 @@ The output trip files contain the original file fields + five additional select 
 | EXTERNAL_ZONE_ORIGIN | External station if the trip is inbound to the subarea, else origin zone |
 | EXTERNAL_ZONE_DESTINATION | External station if the trip is outbound to the subarea, else destination zone |
 | SELECT_LINK_PERCENT | Percent of assigned traffic volume between the OD pair on the selected link (i.e. an external station) |
-| FROM_TRIP_TYPE | Purpose of previous trip in the tour (COLLEGE, GRADESCHOOL, HOME, OTHER, RECREATE, SHOP, WORK, WORK_BASED) |
+| FROM_TRIP_TYPE | if first trip on tour then (home or work) else previous trip purpose |
 
 # Select Link Example
 The figure and example selectLinkResults.csv table below illustrate how the SL module works. The figure shows seven select link locations that select a subarea for the Grants Pass, Medford, and Ashland area. The table includes entries for assignment class a_peak (PT demand) and d_peak (CT and ET (truck) demand). Origin zone 3175 is located NE of the subarea and destination zone 1735 is in Medford. 

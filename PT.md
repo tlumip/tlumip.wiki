@@ -86,7 +86,7 @@ In the LDT component, the destination choice accessibilities are used in the [Bi
 
 ### Auto Ownership Model
 
-Since the Synthetic Population ([SPG2](https://github.com/pbsag/tlumip/wiki/SPG)) does not contain auto ownership information, the SDT Auto Ownership Model predicts the total number of vehicles owned by each household in the population. A household is assigned one of the following values:
+Since the Synthetic Population ([SPG2](https://github.com/pbsag/tlumip/wiki/SPG)) does not contain auto ownership information, the SDT Auto Ownership Model predicts the total number of vehicles owned by each household in the population. It is a discrete choice multinomial logit model applied to each resident household in the synthetic population. A household is assigned one of the following values:
 
 |Value|	Description|
 |-----|------------|
@@ -95,28 +95,32 @@ Since the Synthetic Population ([SPG2](https://github.com/pbsag/tlumip/wiki/SPG)
 |2|	2 auto|
 |3|	3 or more autos|
 
-The auto ownership is determined based on:
+The utility of an alternative includes following variables:
 
 * household attributes (household size, employed person, household income)
-* Accessibilities (tour mode choice and destination choice logsums)
+* accessibilities (tour mode choice and destination choice logsums)
 
 ### Workplace Location Choice Model
 
-Once the auto ownership information is generated, the SDT Workplace Location Choice Model assigns a workplace location to every worker in the synthetic population.
+Once the auto ownership information is generated, the SDT Workplace Location Choice Model assigns a workplace location (alpha zone) to every worker in the synthetic population. 
 
 A workplace location is determined based on:
 
-* Labor dollars flows by occupation between beta zones (converted to alpha zones)
-* Quantity of labor produced and consumed in each alpha zones
+* Labor dollars flows by occupation between beta zones (output of [AA](https://github.com/pbsag/tlumip/wiki/AA))
+* Quantity of labor produced and consumed in each alpha zones (output of [AA](https://github.com/pbsag/tlumip/wiki/AA))
 * Mode choice logsum
+
+First, based on the three variables above, the labor flows by occupation between beta zones are converted to flows between alpha zones. The resulting flows are then used to compute flow probabilities between alpha zones. Lastly, a Monte Carlo process selects a workplace location by sampling from these flow probabilities.
 
 The model outputs a zonal summary of person’s employment by occupation in “Employment.csv”
 
 ### Day Pattern Models
 
 For persons eligible for short-distance travel patterns (see [LDT Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)), this model generates a day pattern of activities by predicting the number, purpose, and sequence of activities for each person in the population. A day pattern consists of sequence of activities and a trip is required between each pair of activities in the pattern. 
+
 Following seven activity types are considered:
 
+#### Activity Purpose
 |Code|	Description|
 |-----|------------|
 |H|	Home|
@@ -127,7 +131,7 @@ Following seven activity types are considered:
 |R|	Social/recreation|
 |O|	Other (including pickup/drop-off)|
 
-A day pattern is chosen from a choice set consisting of the unique day patterns observed for each person type. Five person-type categories are created based on age and student/worker status.
+A day pattern is chosen from a choice set consisting of the unique day patterns observed (Ohio Home Interview Survey) for each person type. Five person-type categories are created based on age and student/worker status.
 
 |Person Type|	Description|
 |-----|------------|
@@ -153,36 +157,42 @@ Overall, a person day pattern is generated using three sub-models (discrete choi
 
 #### Generalized Day Pattern Model
 
-First, this model selects a generalized day pattern alternative from the reduced choice set. An alternative is selected based on:
+First, this model selects a generalized day pattern alternative from the reduced choice set. The model is a discrete choice multinomial logit model. The utility of an alternative is consists of:
 
 * Activity attributes (number and purpose of activities; sequence of tours and/or activities; number and purpose of tours; number, purpose, and presence/absence of intermediate stops)
 * Traveler attributes (person – age, and gender; household – household size, number of workers, auto ownership, income, and presence of young children)
 * Transport attribute (home to work distance, and destination choice logsum)
 
+Five generalized day pattern models are estimated, one for each person type.
+
 #### Intermediate Stop Number Choice Model
 
-The generalized day patterns with three or more tours from the previous model are assigned with the number of intermediate stops in this model. The choice set of stops consists of four alternatives: no stops, inbound, outbound, and both.
+The generalized day patterns with three or more tours from the previous model are assigned with the number of intermediate stops in this model. The model is a discrete choice multinomial logit model with a choice set of stops consisting of four alternatives: no stops, inbound, outbound, and both.
+
 The choice model is applied by tour purpose and the number of stops are determined based on: 
 
 * Day pattern composition (i.e. number of tours, presence of tours by purpose)
 * Person type (i.e. worker, presence of children)
 * Household variables (i.e. auto ownership, income)
 
+Five intermediate stop number choice models are estimated, one for each [tour purpose] with work and work-based are combined.
+
 #### Intermediate Stop Purpose Choice Model
 
 This model assigns an activity purpose to intermediate stops in each tour on the day patterns with two and more tours. The choice set of activity purpose consists of three alternatives: shop, recreation, and other. 
 
-An intermediate stop purpose is selected based on:
+The model calculates stop purpose probabilities based on the expanded Ohio Home Interview Survey data. A Monte Carlo simulation selects an activity purpose using the empirical distribution of activity purposes. The distributions are constructed based on:
 
 * Person type
 * Tour purpose
 * Tour position (first, middle, or last)
 * Stop position (inbound or outbound)
-* Day pattern composition (2 tours or 3+ tours)
+* Tour number (first or second)
 
 ### Tour Scheduling Model
 
-After determining a generalized day pattern, this model calculates simultaneously departure-from-home time and arrival-back-home time for all home-based tours in the pattern. The departure and arrival times are selected in a time of day resolution of one hour with 11:00 PM – 5:00 AM period as a single choice. The choice set consists of 190 possible schedules (19 departure and 19 arrival hours) satisfying a constraint that the arrival time is always greater or equal to the departure time. 
+After determining a generalized day pattern, this model calculates simultaneously departure-from-home time and arrival-back-home time for all home-based tours in the pattern. The departure and arrival times are selected in a time of day resolution of one hour with 11:00 PM – 5:00 AM period as a single choice. It is a discrete choice multinomial logit model and the choice set consists of 190 possible schedules (19 departure and 19 arrival hours) satisfying a constraint that the arrival time is always greater or equal to the departure time.
+
 A time window (choice) availability is determined using tour purpose hierarchy and day-pattern sequence. The model first schedules work and school tours, followed by shop tours, then recreational tours, and finishing with other tours.
 
 A tour schedule is determined based on:
@@ -193,9 +203,9 @@ A tour schedule is determined based on:
 
 ### Primary Tour Destination Choice Model
 
-This model selects the location of the primary destination of a tour (non-work tours and work-based tours). The choice set of destinations consists of all alpha-zones in the model system that are within 50 miles of home or work location. 
+This model selects the location (alpha zone) of the primary destination of a tour (non-work tours and work-based tours). It is a discrete choice multinomial logit model and applied by tour purpose. The choice set of destinations consists of all alpha-zones in the model system that are within 50 miles of home or work location. 
 
-The choice model is a discrete choice multinomial logit model and is applied by tour purpose. A tour destination is selected based on:
+A tour destination is selected based on:
 
 * Travel distance
 * Model choice logsum
@@ -227,9 +237,9 @@ For a given tour purpose and auto sufficiency, a tour mode is selected based on:
 
 ### Intermediate Stop Location Model
 
-This model selects an alpha zone location for each intermediate stop on a tour. The choice set is defined by model accessibility. An intermediate stop located farther away from home and the primary destination are discouraged as the amount of out-of-direction travel is the additional travel time required to reach the intermediate stops using the tour’s primary mode. For transit tours, zones that are not reachable by transit are not considered as alternatives for stops.
+This model selects an alpha zone location for each intermediate stop on a tour. It is a discrete choice multinomial logit model and is applied by tour purpose. The choice set is defined by model accessibility. An intermediate stop located farther away from home and the primary destination are discouraged as the amount of out-of-direction travel is the additional travel time required to reach the intermediate stops using the tour’s primary mode. For transit tours, zones that are not reachable by transit are not considered as alternatives for stops.
 
-The stop location model is a discrete choice multinomial logit model and is applied by tour purpose. An intermediate stop location is determined based on:
+An intermediate stop location is determined based on:
 
 * Origin and primary destination of the tour
 * Tour mode
@@ -237,9 +247,9 @@ The stop location model is a discrete choice multinomial logit model and is appl
 
 ### Intermediate Stop Duration Model
 
-This model predicts the duration of intermediate stops on tours. The choice set includes a total of 12 possible activity duration of 1-hour resolution. The choice set is constrained by the total tour duration.
+This model predicts the duration of intermediate stops on tours. The intermediate stop duration model is a discrete choice multinomial logit model and is applied by tour purpose. The choice set includes a total of 12 possible activity duration of 1-hour resolution. The choice set is constrained by the total tour duration.
 
-The intermediate stop duration model is a discrete choice multinomial logit model and is applied by tour purpose. A stop duration is determined based on:
+A stop duration is determined based on:
 
 * Daily activity pattern (number of tours, tour schedule, number of stops)
 * Traveler attribute (worker)
@@ -253,14 +263,14 @@ This model selects the duration of the three activities that comprise a work-bas
 * Primary activity
 * Last at-work activity
 
-The activity durations are determined by calculating:
+First, the duration of primary and first at-work activity are calculated using the following proportions, drawn (Monte Carlo sampling) from a set of empirical distribution functions obtained from the distribution of activity durations observed in the Oregon Home Interview Survey data:
 
 * Proportion of the total tour duration spent at the primary activity
 * Proportion of the total work activity spent at the first at-work activity.
 
-Given that the duration of the tour and intermediate stop durations are available from the previous models, the primary and first at-work durations are calculated using the above proportions (from observed data – Oregon Home Interview Survey).
- 
-The duration of the primary activity is constrained by the total duration of the tour and the duration of the first at-work activity duration is constrained by the total duration of the work activity.
+Given that the duration of the tour is available, the duration of the two activities are calculated. 
+
+Then, the last at-work activity duration is calculated by subtracting the duration of the two activities from the total tour duration. 
 
 ### Trip Mode Choice Model
 
@@ -283,6 +293,8 @@ The trip mode selection is constrained by tour mode, as below.
 
 If the tour mode is auto driver, the available trip mode choices are: drive-alone, shared ride 2 and shred ride 3+. If the tour mode is auto passenger, the available trip mode choices are: shared ride 2, shared ride 3 and walk. If the tour mode is walk, all trips on the tour are walk trips. And so on.
 
+Where the trip mode is not uniquely defined by the tour mode nor determined by the transit path builder, the mode is determined using multinomial discrete choice logit model.
+
 ## Long-Distance Travel (LDT)
 
 ### Binary Choice Model
@@ -297,7 +309,7 @@ This model predicts the probability of travelers to engage in long-distance trav
 |Other|	Individual travel for non-work purposes|
 
 An individual can have presence of long-distance travel for multiple purposes occurring during the two-week time window.
-The presence of long-distance travel is determined based on:
+The presence of long-distance travel is determined based on the linear utility for the binary choice of travel for each purpose. The utility is calculated based on:
 
 * Household attributes (size, income, workers, autos, presence of students, single family home)
 * Person attributes (worker occupation, student, sex, age)
@@ -305,7 +317,7 @@ The presence of long-distance travel is determined based on:
 
 ### Day Pattern Choice Model
 
-Given the presence of travel ([LDT Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)), the LDT Day Pattern Choice Model determines the type of travel on the simulation day. A day pattern is identified from the five possible travel patterns as below:
+Given the presence of travel ([LDT Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)), the LDT Day Pattern Choice Model determines the type of travel on the simulation day. The model draws a day pattern from the observed frequency (the Ohio Home Interview Survey data) of the following five travel patterns:
 
 #### LDT Day Patterns
 |Pattern|	Description|
@@ -316,16 +328,17 @@ Given the presence of travel ([LDT Binary Choice Model](https://github.com/pbsag
 |Away|	Person is out-of-town on the simulation day|
 |No Tour|	Travel occurs on a different day|
 
+While deciding day pattern for a [LDT travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes), the decision-making agent for household travel is household and the decision making agent for work-related and other travel is the person.
+
 The LDT model predicts behavior on a typical weekday, Monday through Thursday and as more than one long-distance tours on a single day are rare, the model does not allow multiple long-distance tours on the simulation day.
 
 ### Scheduling Model
-This model schedules long-distance tours to a time-of-day with one-hour resolution. “Begin Tour” are assigned departure time, “End Tour” are assigned arrival time, and “Complete Tour” are assigned both departure and arrival times.
-The model determines a schedule using a constant-only logit model, with constants on departure time, arrival time, and duration.
+This model schedules long-distance tours to a time-of-day with one-hour resolution. “Begin Tour” are assigned a departure time, “End Tour” are assigned an arrival time, and “Complete Tour” are assigned a departure and duration.
+
+For begin and end tours, the model draws a schedule from observed frequency distributions constructed from the Ohio Home Interview Survey data. For the complete tours, the model determines a schedule using a constant-only logit model, with constants on departure time and duration.
 
 ### Internal-External Choice Model
-This model predicts a binary choice of whether a tour will have a destination within the model area or beyond the bounds of the model area.
- 
-The binary choice model is applied by tour purpose. External destinations are predicted based on:
+This model predicts a binary choice of whether a tour will have a destination within or beyond the bounds of the model area. It is a binary choice model and applied by tour purpose. A choice of external destination is predicted based on:
 
 * Household income
 * Person attributes (occupation, worker binary, age)
@@ -333,16 +346,16 @@ The binary choice model is applied by tour purpose. External destinations are pr
 * Auto travel time to external station
 
 ### Destination Choice Model
-This model selects a destination zone for a long-distance tour. The destination choice models are applied separately for internal and external destinations.
+This model selects a destination alpha zone for a long-distance tour. It is a logit model and applied separately for internal and external destinations.
 
-An internal destination is determined using a logit model and the choice is based on:
+The utility of an internal destination choice is calculated using:
 
 * Mode choice logsum
 * Auto travel time (if complete travel in one day)
 * Zone attributes (total households, total employment, hotel employment, higher education, government employment, employment in worker’s own industry)
 * Distance
 
-Due to unavailability of a national network and extensive external zones in the SWIM model, the external destination tours are assigned to external stations at the edge of the model area. An external station is selected using a simple logit destination choice model and the choice is based on:
+Due to unavailability of a national network and extensive external zones in the SWIM model, the external destination trips are assigned to external stations at the edge of the model area. An external station is selected using a simple logit destination choice model and the choice is based on:
 
 * Highway travel time
 * Total traffic volume at the external station
@@ -352,7 +365,7 @@ This model assigns a mode to long-distance trips.  The mode choice models are ap
 
 [[images/LDT_ModeChoiceNesting.png]]
 
-Mode for an internal long-distance trip is determined using a nested logit model and the choice is based on:
+The mode for an internal long-distance trip is determined using a nested logit model and the choice is based on:
 
 * In-vehicle time
 * Access time
@@ -368,8 +381,8 @@ To run the PT module, the user needs to perform two steps:
 1. Set up PT
 1. Run PT
 
-## Set up PT
-The PT module is set up through the tSteps.csv (under “/[scenario_name]/model/config”) file by turning on the “PT” property in the desired year.
+## Setup PT
+The PT module is se tup through the tsteps.csv (under “/[scenario_name]/model/config”) file by turning on the “PT” property in the desired year.
 
 To enable the property, edit the tsteps.csv file to contain a ‘1’ in the PT column for each year where the user would like to run the PT. For example, following setup runs PT in the year 20 and year 23. The [AA](https://github.com/pbsag/tlumip/wiki/AA), [SPG2](https://github.com/pbsag/tlumip/wiki/SPG), and [TA](https://github.com/pbsag/tlumip/wiki/Traffic-Assignment) & [TR](https://github.com/pbsag/tlumip/wiki/Transit-Assignment) (in a previous year) need to be run before running the PT in each year.
 
@@ -491,28 +504,350 @@ Outputs from the PT module can be found in “scenario_name/inputs/glabalTemplat
 
 |File|	Description|
 |-----|------------|
-|Trips_SDTPerson.csv|	PT SDT Person Trips and attributes|
-|Tours_SDT.csv|	PT SDT Person Tours and attributes|
-|Patterns_SDT.csv|	PT SDT Activity patterns and attributes|
-|sdtTODTrips.csv|	Table listing SDT VMT by trip start time period|
-|householdData.csv|	PT summary of household SynPopH data|
-|personData.csv|	PT summary of person SynPopP data|
-|Employment.csv|	PT SDT Alpha zone employment by industry summary|
-|workPlaceLocations.csv|	In the properties file but couldn’t location in outputs folder|
-|dcLogsums.csv|	PT SDT destination choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
+|[Trips_SDTPerson.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_sdtpersoncsv)|	PT SDT Person Trips and attributes|
+|[Tours_SDT.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_sdtpersoncsv)|	PT SDT Person Tours and attributes|
+|[Patterns_SDT.csv](https://github.com/pbsag/tlumip/wiki/PT#patterns_sdtcsv)|	PT SDT Activity patterns and attributes|
+|[sdtTODTrips.csv](https://github.com/pbsag/tlumip/wiki/PT#patterns_sdtcsv)|	Table listing SDT VMT by trip start time period|
+|[householdData.csv](https://github.com/pbsag/tlumip/wiki/PT#patterns_sdtcsv)|	PT summary of household SynPopH data|
+|[personData.csv](https://github.com/pbsag/tlumip/wiki/PT#persondatacsv)|	PT summary of person SynPopP data|
+|[Employment.csv](https://github.com/pbsag/tlumip/wiki/PT#employmentcsv)|	PT SDT Alpha zone employment by industry summary|
+|workPlaceLocations.csv|	|
+|[dcLogsums.csv](https://github.com/pbsag/tlumip/wiki/PT#dclogsumscsv)|	PT SDT destination choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
 |*mcls.zmx|	PT SDT mode choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
 |*mcls_beta.zmx|	PT SDT mode choice logsums between Beta Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment)): b4, b5, b8, c4, o4, s4, w1, w4, w7, w8|
+
+The above outputs are described in more detail below:
+
+### Trips_SDTPerson.csv
+
+|Field|	Description|
+|-----|------------|
+|hhID|	Household ID|
+|memberID|	Member ID|
+|weekdayTour(yes/no)|	Is weekday tour (1-yes, 0-no)|
+|tour#|	Tour number|
+|subTour(yes/no)|	Is subtour (1-yes, 0-no)|
+|tourPurpose|	Tour purpose|
+|tourSegment|	Segment number within tour|
+|tourMode|	Tour mode|
+|origin|	Trip origin|
+|destination|	Trip destination|
+|time|	Trip time|
+|distance|	Trip distance|
+|tripStartTime|	Trip start time|
+|tripEndTime|	Trip end time|
+|tripPurpose|	Trip purpose|
+|tripMode|	Trip mode|
+|income|	Income|
+|age|	Person age|
+|enroll|	School/college enrollment status|
+|esr|	Employment status|
+
+### Tours_SDT.csv
+
+| Field | Description|
+|------|------------|
+|hhID|	Household ID|
+|memberID|	Member ID|
+|personAge|	Person Age|
+|weekdayTour(yes/no)|	Is weekday tour (1-yes, 0-no)|
+|initialTourString| Initial chain of activity purposes in tour (ex. HBH, HSCH, HSWSH)	|
+|completedTourString| Complete chain of activity purposes in tour (ex. HBH, HSCH, HSWSH) |
+|tour#|	Tour Number|
+|departDist|	|
+|activityPurpose|	Tour primary activity purpose (Home or Work)|
+|startTime|	Tour Start time|
+|endTime|	Tour End Time|
+|timeToActivity|	Travel time to activity|
+|distanceToActivity|	Distance to activity|
+|tripMode|	Trip mode?|
+|location|	Location|
+|activityPurpose.1|	First activity purpose|
+|startTime.1|	Start time|
+|endTime.1|	End time|
+|timeToActivity.1|	Travel time to first activity|
+|distanceToActivity.1|	Distance to first activity|
+|tripMode.1|	Trip mode|
+|location.1|	Activity location zone|
+|activityPurpose.2|	Second activity purpose|
+|startTime.2|	Start time|
+|endTime.2|	End time|
+|timeToActivity.2|	Travel time to second activity|
+|distanceToActivity.2|	Distance to second activity|
+|tripMode.2|	Trip mode|
+|location.2|	Activity location zone|
+|activityPurpose.3|	Third activity purpose|
+|startTime.3|	Start time|
+|endTime.3|	End time|
+|timeToActivity.3|	Travel time to third activity|
+|distanceToActivity.3|	Distance to third activity|
+|tripMode.3|	Trip mode|
+|location.3|	Activity location zone|
+|activityPurpose.4|	Fourth activity purpose|
+|startTime.4|	Start time|
+|endTime.4|	End time|
+|timeToActivity.4|	Travel time to fourth activity|
+|distanceToActivity.4|	Distance to fourth activity|
+|tripMode.4|	Trip mode|
+|location.4|	Activity location zone|
+|primaryMode|	Primary tour mode|
+
+### Patterns_SDT.csv
+
+| Field | Description|
+|------|------------|
+|hhID|	Household ID|
+|memberID|	Member ID|
+|personAge|	Person age|
+|dayPatternLogsum| Day pattern logsum value|
+|dayPattern|	Person day pattern - activity chain (ex. HBH, HSCH, HSWSH)|
+|nWeekdayTours|	Number of weekday tours|
+|nWorkTours|	Number of work tours|
+|nSchoolTours|	Number of school tours|
+|nShopTours|	Number of shopping tours|
+|nRecreateTours| Number of recreation tours|
+|nOtherTours|	Number of other tours|
+
+### sdtTODTrips.csv
+
+| Field | Description|
+|------|------------|
+|TIME|	Trip start time|
+|VMT|	total vehicle miles traveled |
+
+### householdData.csv
+
+| Field | Description|
+|------|------------|
+|HH_ID|	Household ID|
+|TAZ|	Alpha zone|
+|PERSONS|	Number of persons|
+|SINGLE_FAMILY|	Is single family (1-yes, 0-no)|
+|AUTOS|	Number of autos owned|
+|HINC|	Household income|
+|LD_HOUSEHOLD_TOUR|	Is long distance household travel tour? (1-yes, 0-no)|
+|LD_HOUSEHOLD_PATTERN|	Long distance household [travel day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+
+### personData.csv
+
+| Field | Description|
+|------|------------|
+|HH_ID|	Household ID|
+|memberID|	Member ID|
+|home_taz|	Home location alpha zone|
+|SEX|	Gender (1-male, 2-female)|
+|AGE|	Person age|
+|ENROLL|	Enrolled in school? (1-No or 3-Yes|
+|ESR|	Employment status (0-not employed, 1-employed)|
+|SW_SPLIT_IND|	SWIM2 split industry - based on census occupation and industry (0-52)|
+|SW_OCCUP| SWIM2 occupation (NONE, HEALTH, MANAGER, NON_OFFICE, PROFESSIONAL, RETAIL, OTHER_ED, OTHER) |
+|WORK_TAZ|	Work location alpha zone|
+|LD_INDICATOR_HOUSEHOLD|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) Household? (1-yes, 0-no)|
+|LD_INDICATOR_WORKRELATED|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) Work-related? (1-yes, 0-no)|
+|LD_INDICATOR_OTHER|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) Other? (1-yes, 0-no)|
+|LD_TOUR_PATTERN_HOUSEHOLD|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Household (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_TOUR_PATTERN_WORKRELATED|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Work-Related (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_TOUR_PATTERN_OTHER|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Other (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|generalPattern|	General day pattern - activity chain (ex. HSWSH)|
+|completePattern|	Complete day pattern - activity chain (ex. HswsH)|
+|nWeekdayTours|	Number of weekday tours|
+|nWorkTours|	Number of work tours|
+|nSchoolTours|	Number of school tours|
+|nShopTours|	Number of shopping tours|
+|nRecreateTours| Number of recreation tours|
+|nOtherTours|	Number of other tours|
+
+### Employment.csv
+
+| Field | Description|
+|------|------------|
+|Azone|	Alpha zone|
+|MFG_wdppr_hi|  |	
+|MFG_hvtw_li|  |	
+|WHSL_offc_off|  |
+|HLTH_hosp_hosp|  |	
+|SERV_tech_off|  |	
+|CNST_othr_xxx|  |	
+|HLTH_othr_off_li|  |	
+|SERV_nonp_off_inst|  |	
+|MFG_hvtw_hi|  |	
+|UTL_othr_off|  |	
+|SERV_home_xxx|  |	
+|CNST_nres_xxx|  |	
+|no_industry|  |	
+|CNST_main_xxx|  |	
+|INFO_info_off_li|  |	
+|HOSP_acc_acc|  |	
+|CNST_offc_off|  |	
+|FIRE_real_off|  |	
+|MFG_lvtw_hi|  |	
+|UTL_othr_off_li|  |	
+|INFO_info_off|  |	
+|RES_offc_off|  |	
+|K12_k12_off|  |	
+|SERV_bus_off|  |	
+|MFG_htec_li|  |	
+|ENT_ent_ret|  |	
+|RET_auto_ret|  |	
+|CNST_res_xxx|  |	
+|GOV_admn_gov|  |	
+|WHSL_whsl_ware|  |
+|MFG_htec_hi|  |	
+|HLTH_care_inst|  |	
+|RET_stor_off|  |	
+|TRNS_trns_ware|  |	
+|HIED_hied_off_inst|  |	
+|RET_stor_ret|  |	
+|ENGY_offc_off|  |	
+|SERV_stor_ret|  |	
+|MFG_food_li|  |	
+|TRNS_trns_off|  |	
+|RES_forst_log|  |	
+|SERV_site_li|  |	
+|ENGY_elec_hi|  |	
+|RES_agmin_ag|  |	
+|ENGY_ptrl_hi|  |	
+|MFG_food_hi|  |	
+|GOV_offc_off|  |	
+|K12_k12_k12|  |	
+|HOSP_eat_ret_acc|  |	
+|ENGY_ngas_hi|  |	
+|RET_nstor_off|  |	
+|FIRE_fnin_off|  |	
+|MFG_offc_off|  |	
+|Total|  |	
+
+### dcLogsums.csv
+
+| Field | Description|
+|------|------------|
+|Azone|	Alpha zone|
+|WORK_BASED6|  |	
+|WORK_BASED1|  |	
+|WORK_BASED8|  |	
+|WORK_BASED7|  |	
+|WORK_BASED5|  |	
+|WORK_BASED3|  |	
+|WORK_BASED4|  |	
+|GRADESCHOOL6|  |	
+|GRADESCHOOL1|  |	
+|GRADESCHOOL8|  |	
+|GRADESCHOOL7|  |	
+|WORK_BASED2|  |	
+|GRADESCHOOL5|  |	
+|COLLEGE6|  |	
+|WORK_BASED0|  |	
+|GRADESCHOOL3|  |	
+|COLLEGE1|  |	
+|GRADESCHOOL4|  |	
+|COLLEGE8|  |	
+|COLLEGE7|  |	
+|GRADESCHOOL2|  |	
+|COLLEGE5|  |	
+|SHOP6|  |	
+|COLLEGE3|  |	
+|SHOP1|  |	
+|GRADESCHOOL0|  |
+|COLLEGE4|  |	
+|SHOP8|  |	
+|SHOP7|  |	
+|SHOP5|  |
+|COLLEGE2|  |	
+|RECREATE6|  |	
+|RECREATE1|  |	
+|SHOP3|  |	
+|SHOP4|  |	
+|RECREATE8|  |	
+|COLLEGE0|  |	
+|RECREATE7|  |	
+|OTHER1	|  |
+|SHOP2|  |	
+|OTHER8|  |	
+|RECREATE5|  |	
+|RECREATE3|  |	
+|OTHER6|  |	
+|RECREATE4|  |	
+|OTHER7|  |	
+|SHOP0|  |	
+|RECREATE2|  |	
+|OTHER4|  |	
+|OTHER3|  |	
+|OTHER5|  |
+|RECREATE0|  |	
+|OTHER2|  |	
+|OTHER0	|  |
+
 
 ## Long-Distance Travel (LDT) Output Files
 
 | File | Description|
 |------|------------|
-|Tours_LDT.csv|	PT LDT Person Tours and attributes|
-|Trips_LDTPerson.csv|	PT LDT Person Trips by mode|
-|Trips_LDTVehicle.csv|	PT LDT Vehicle Trips and attributes|
+|[Tours_LDT.csv](https://github.com/pbsag/tlumip/wiki/PT#tours_ldtcsv)|	PT LDT Person Tours and attributes|
+|[Trips_LDTPerson.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_ldtpersoncsv)|	PT LDT Person Trips by mode|
+|[Trips_LDTVehicle.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_ldtvehiclecsv)|	PT LDT Vehicle Trips and attributes|
 
+The above outputs are described in more detail below:
 
+### Tours_LDT.csv
 
+| Field | Description|
+|------|------------|
+|hhID| Household ID |
+|memberID| Member ID |
+|tourID| Tour ID |
+|income| Household income |
+|tourPurpose| [Tour purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tourMode| Tour mode (AUTO, TRANSIT_WALK, AIR)|
+|patternType| [Day pattern type](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) (COMPLETE_TOUR, BEGIN_TOUR, END_TOUR) |
+|destinationType| Tour destination type (INTERNAL or EXTERNAL) |
+|home| Home location alpha zone |
+|destination| Tour destination alpha zone |
+|distance| Tour distance |
+|outboundTravelTime| Outbound trip travel time|
+|inboundTravelTime| Inbound trip travel time|
+|departureTime| Tour departure time (mins from midnight) |
+|arrivalTime| Tour arrival time (mins from midnight)|
+|durationTime| Tour duration |
+|partySize| Number of people involved in the tour |
+|tripMode| Trip mode (DA, SR2, SR3P, TRANSIT_WALK, AIR)|
+
+### Trips_LDTPerson.csv
+
+| Field | Description|
+|------|------------|
+|hhID| Household ID |
+|memberID| Member ID |
+|tourID| Tour ID |
+|income| Household income |
+|tourPurpose| [Tour purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER) |
+|tourMode| Tour mode (AUTO, TRANSIT_WALK, AIR) |
+|origin| Trip origin alpha zone |
+|destination| Trip destination alpha zone|
+|distance| Trip distance |
+|time| Trip time |
+|tripStartTime| Trip start time |
+|tripPurpose| [Trip purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tripMode| Trip mode (DA, SR2, SR3P, TRANSIT_WALK, AIR)|
+|vehicleTrip| Is vehicle trip? (TRUE or FALSE) |
+
+### Trips_LDTVehicle.csv
+
+| Field | Description|
+|------|------------|
+|hhID| Household ID |
+|memberID| Member ID |
+|tourID| Tour ID |
+|income| Household Income |
+|tourPurpose| [Tour purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tourMode| Tour mode (AUTO, TRANSIT_WALK, AIR)|
+|origin| Trip origin alpha zone |
+|destination| Trip destination alpha zone|
+|distance| Trip distance  |
+|time| Trip time |
+|tripStartTime| Trip start time |
+|tripPurpose| [Trip purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tripMode| Trip mode (DA, SR2, SR3P, TRANSIT_WALK, AIR)|
+|vehicleTrip| Is vehicle trip? (TRUE or FALSE) |
 
 
 
