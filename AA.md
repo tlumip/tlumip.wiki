@@ -11,29 +11,29 @@
 
 PECAS, which stands for Production, Exchange, Consumption Allocation System, is a generalized approach for simulating spatial economic systems. It is designed to provide land use simulation of the land use-transport interactive models [^John Douglas Hunt and Abraham 2005], which are suitable for policy tests in practical applications.
 
-[^John Douglas Hunt and Abraham 2005]: Hunt, John Douglas, and John E. Abraham. 2005. “Design and Implementation of PECAS: A Generalized System for Allocating Economic Production, Exchange and Consumption Quantities.” In Integrated Land-Use and Transportation Models: Behavioural Foundations. Amsterdam; Boston: Elsevier.
+[^John Douglas Hunt and Abraham 2005]: Hunt, John Douglas, and John E. Abraham. 2005. "Design and Implementation of PECAS: A Generalized System for Allocating Economic Production, Exchange and Consumption Quantities." In Integrated Land-Use and Transportation Models: Behavioural Foundations. Amsterdam; Boston: Elsevier.
 
 
 
-PECAS was developed in Calgary by John Douglas Hunt and John E. Abraham between 1999 and 2003. They started working on formal applications using the whole system in 2005. The name of the framework comes from the Latin word pecas, which has the same root as ‘pecadillo’ meaning small sin or small error [^John Douglas Hunt 2012], making reference to the desirable small error in the land use forecasting. 
+PECAS was developed in Calgary by John Douglas Hunt and John E. Abraham between 1999 and 2003. They started working on formal applications using the whole system in 2005. The name of the framework comes from the Latin word pecas, which has the same root as 'pecadillo' meaning small sin or small error [^John Douglas Hunt 2012], making reference to the desirable small error in the land use forecasting. 
 
 
 
-[^John Douglas Hunt 2012]: Hunt, Jhon Douglas. 2012. “PECAS Theoretical Structure and System Module Implementation. Lecture 8.” Land Use Modelling ENCI 595, University of Calgary, March 5.
+[^John Douglas Hunt 2012]: Hunt, John Douglas. 2012. "PECAS Theoretical Structure and System Module Implementation. Lecture 8." Land Use Modelling ENCI 595, University of Calgary, March 5.
 
 
-PECAS like other land use models, uses discrete choice theory, specifically the nested logit formulation to simulate the choice behaviour of groups of actors (e.g. firms, households, industries called “activities” in PECAS) selecting from a set of discrete alternatives (e.g. zones, commodities, lifestyles). 
+PECAS like other land use models, uses discrete choice theory, specifically the nested logit formulation to simulate the choice behaviour of groups of actors (e.g. firms, households, industries called "activities" in PECAS) selecting from a set of discrete alternatives (e.g. zones, commodities, lifestyles). 
 
 Discrete choice models have their theoretical roots in random utility theory developed by Domenich, Mc Fadden and others [^De la Barra 1989]. Individuals are assumed to make choices in the pursuit of maximizing their utility, with representative component that can be identified and a random component that cannot, and is associated with individual idiosyncrasies, preferences and perceptions.
 
 [^De la Barra 1989]: De la Barra, Tomás. 1989. Integrated Land Use and Transport Modelling: Decision Chains and Hierarchies. Cambridge: Cambridge University Press.
 
 
-PECAS uses a modified form of the logit equation called the “Additive Logit Model” and the random term of the utility measure assumes to follow Gumbel distribution [^J.E. Abraham and Hunt 2007]. As an example, a general form of the probability of an activity choosing location in the model is [^J. D. Hunt and Abraham 2009]: 
+PECAS uses a modified form of the logit equation called the "Additive Logit Model" and the random term of the utility measure assumes to follow Gumbel distribution [^J.E. Abraham and Hunt 2007]. As an example, a general form of the probability of an activity choosing location in the model is [^J. D. Hunt and Abraham 2009]: 
 
-[^J.E. Abraham and Hunt 2007]: Abraham, J.E., and J. D. Hunt. 2007. “Random Utility Location, Production and Exchange Choice: Additive Logit Model and Spatial Choice Microsimulations.” Transportation Research Record: Journal of the Transportation Research Board 2003: 1–6.
+[^J.E. Abraham and Hunt 2007]: Abraham, J.E., and J. D. Hunt. 2007. "Random Utility Location, Production and Exchange Choice: Additive Logit Model and Spatial Choice Microsimulations." Transportation Research Record: Journal of the Transportation Research Board 2003: 1–6.
 
-[^J. D. Hunt and Abraham 2009]: Hunt, J. D., and John Edward Abraham. 2009. “PECAS - For Spatial Economic Modelling: Theoretical Formulation.” HBA Specto Incorporated. http://www.hbaspecto.com/.
+[^J. D. Hunt and Abraham 2009]: Hunt, J. D., and John Edward Abraham. 2009. "PECAS &mdash; For Spatial Economic Modelling: Theoretical Formulation." HBA Specto Incorporated. http://www.hbaspecto.com/.
 
 
 
@@ -70,7 +70,7 @@ The system works through time in a series of discrete time steps from one point 
  
 <img src="images/PECASmodules.png" alt="Figure 1 Modules and information flows simulating temporal dynamics" style="width: 600px;"/>
 
- Source: PECAS – for Spatial Economic Modelling. Theoretical Formulation, 2009 by J.D. Hunt
+ Source: PECAS &mdash; for Spatial Economic Modelling. Theoretical Formulation, 2009 by J.D. Hunt
  
 
  
@@ -94,7 +94,7 @@ The AA module is an aggregate allocation system using a modified form of the nes
 
 AA uses an aggregate approach (data by zone and by category) and equilibrium structure with separate flows of exchanges divided in supply and demand. These flows go from production to consumption based on variable technical coefficients and market clearing with exchange prices. 
 
-The modelled area is divided into a set of zones called “Land Use Zones” (LUZs). Activities locate in these zones and interact among them. LUZs connect through a transport network. This network establishes the travel times and costs (interchange disutilities) used for these zone to zone interactions. 
+The modelled area is divided into a set of zones called "Land Use Zones" (LUZs). Activities locate in these zones and interact among them. LUZs connect through a transport network. This network establishes the travel times and costs (interchange disutilities) used for these zone to zone interactions. 
 
 The movement of these flows of commodities from where they are produced to where they are consumed is the economic basis for travel and transport in the modelling system. It is the travel conditions (disutilities) for the movement of these commodities that results in the influence of the transportation system on the interactions among the activities, making the locations more or less attractive for households and business [^J. D. Hunt and Abraham 2009]. Prices of exchange determined for space inform the calculation of changes in space and in this manner simulate developer actions.
  
@@ -103,14 +103,14 @@ For the three choices in the AA module the utilities of the joint choice needs t
  <img src="images/jointutilityAA.png" style="width: 800px;"/>
  
  
- All of the equations associated with the choices in the PECAS framework are presented in the PECAS Theoretical Formulation document and also are presented and discussed in at least two papers: “Random Utility Location, Production, and Exchange Choice; Additive Logit Model and Spatial Choice Microsimulations”[^J.E. Abraham and Hunt 2007], and a book chapter called “Design and Implementation of PECAS: A generalized system for allocating economic production, exchange and consumption quantities”[^John Douglas Hunt and Abraham 2005].
+ All of the equations associated with the choices in the PECAS framework are presented in the PECAS Theoretical Formulation document and also are presented and discussed in at least two papers: "Random Utility Location, Production, and Exchange Choice; Additive Logit Model and Spatial Choice Microsimulations"[^J.E. Abraham and Hunt 2007], and a book chapter called "Design and Implementation of PECAS: A generalized system for allocating economic production, exchange and consumption quantities"[^John Douglas Hunt and Abraham 2005].
  
-The random components in the above formula are replaced by dispersion parameters (DP) in the operational equations in the PECAS software. Assumptions are made so that different combinations of the above random components (from the joint utility) have Gumbel distributions, which lead to closed form probability functions [^J.E. Abraham and Hunt 2007], which means that they can be calculated with a finite number of operations. Groups of alternatives are given a “size term” incorporated in the utility function to represent that larger groups are more likely to be chosen because are more likely a priori and they enclose more variety or variation. These size terms have the following general form:
+The random components in the above formula are replaced by dispersion parameters (DP) in the operational equations in the PECAS software. Assumptions are made so that different combinations of the above random components (from the joint utility) have Gumbel distributions, which lead to closed form probability functions [^J.E. Abraham and Hunt 2007], which means that they can be calculated with a finite number of operations. Groups of alternatives are given a "size term" incorporated in the utility function to represent that larger groups are more likely to be chosen because are more likely a priori and they enclose more variety or variation. These size terms have the following general form:
 
 <img src="images/sizeutility.png" style="width: 800px;"/>
 
 
-Since the lambda is in the denominator the size term becomes a more important part of the utility of the group of alternatives when lambda is lower. This is because the standard deviation (σ) of the random component’s Gumbel distribution is equal to σ=Π/(√6  * lambda)  , and random terms have more variety when lambda become smaller, making it more likely that an individual option in a large zone has the highest utility for a decision maker.
+Since the lambda is in the denominator the size term becomes a more important part of the utility of the group of alternatives when lambda is lower. This is because the standard deviation (σ) of the random component's Gumbel distribution is equal to σ=Π/(√6  * lambda)  , and random terms have more variety when lambda become smaller, making it more likely that an individual option in a large zone has the highest utility for a decision maker.
 
 In addition to these three elements of choices shown in Figure 2 there are two other actions taking place in the AA module, imports and exports and the short term floorspace supply function. These five elements choices are summarized below: 
 
@@ -122,7 +122,7 @@ Flows travel from the production location to the consumption location through ex
  
 <img src="images/buyingsellingallocation.jpg" alt="Figure 3 Buying and Selling Allocation of commodity flows" style="width: 600px;"/>
  
- Source: PECAS – for Spatial Economic Modelling. Theoretical Formulation, 2009 by HBA Specto Incorporated
+ Source: PECAS &mdash; for Spatial Economic Modelling. Theoretical Formulation, 2009 by HBA Specto Incorporated
  
  
 
@@ -130,7 +130,7 @@ Flows travel from the production location to the consumption location through ex
 
 There is a production and consumption function defined for each activity in PECAS, where the variables are the rates (technical coefficients) at which commodities (goods, services, labour, capital and floorspace) are produced and/or consumed by the activities in different locations. The definition of technology options in a region recognize that there is different ways of production or consumption associated with each activity and also represents the elasticities in production and consumption in the economic system. These rates are calculated based on data from different sources, but mainly from a social-accounting matrix, the floor space inventory and Census data. 
 
-Initially a technology option representing the average rates or the expected value of production and consumption is calculated, and then variations of this option are defined using smaller and bigger rates. These options are called the “less” options when using a rate less than the expected value; the other is called the “more” options when using a rate more than the expected value. 
+Initially a technology option representing the average rates or the expected value of production and consumption is calculated, and then variations of this option are defined using smaller and bigger rates. These options are called the "less" options when using a rate less than the expected value; the other is called the "more" options when using a rate more than the expected value. 
 
 This technology choice is about splitting activities among their available technology options by location. For industries, this choice it is about choosing which commodities make (produce) and use (consume) and at which rate. For households, it is about choosing a lifestyle. Utilities for the range of technology options associated with each activity are influenced by the utility of buying and selling commodities being produced and consumed, and the proportion of space available for a particular activity. Examples of this choice are: retail industry choosing how much retail space consumes; and, household with 1 to 2 people living in poverty, working in sales choosing how much multifamily space consumes.
 
@@ -146,7 +146,7 @@ Imports (supply) and exports (demand) of commodities are normally included in PE
 
 ### Short-term floorspace supply based on landlord behaviour:
 
-Floorspace supply functions are defined for each space type based on observed relationships between rent and floorspace supply. These curves simulate the landlord’s behaviour regarding the decision to accept or not a specific rent based on the space supply function. They enable the model to operate in case of extreme scenarios [^John Douglas Hunt and Abraham 2005]. An example is shown in Figure 4.
+Floorspace supply functions are defined for each space type based on observed relationships between rent and floorspace supply. These curves simulate the landlord's behaviour regarding the decision to accept or not a specific rent based on the space supply function. They enable the model to operate in case of extreme scenarios [^John Douglas Hunt and Abraham 2005]. An example is shown in Figure 4.
 
 
 
@@ -156,14 +156,14 @@ Floorspace supply functions are defined for each space type based on observed re
 
 
 
-## PECAS’s vision of the spatial economic system
+## PECAS's vision of the spatial economic system
 
 PECAS has a particular vision about the spatial economic system. Households and industries are activities which interact with the commodities of the system categorized as: goods, services, capital, labour and floorspace. They are all connected by the transport system. A summary of their interactions is presented below:
 
 ### Households and business
 
 In PECAS households are the social unit and are usually categorized by size and income, but other categorizations may be more appropriate depending on the case. They are the labour providers, and they consume goods, services and space. Businesses provide and consume goods, and services, and they are the consumers of labour and space.
-All of the current and future values of demographic and socioeconomic data are exogenous inputs. The allocation of money by industry to zones is calculated based on the industry’s inputs and outputs, taking in account employment by place of work, space use rates, and any other data.
+All of the current and future values of demographic and socioeconomic data are exogenous inputs. The allocation of money by industry to zones is calculated based on the industry's inputs and outputs, taking in account employment by place of work, space use rates, and any other data.
 
 
 ### Goods and services
@@ -174,7 +174,7 @@ An example of how schools are treated in PECAS may be helpful to understand the 
 
 ### Labour
 
-Labour is classified by occupation, produced by the households and consumed by the industries. Some industries are split in categories to express the difference between “production” space and “management” or office space. Jobs are normally represented in terms of dollar amount (wages).
+Labour is classified by occupation, produced by the households and consumed by the industries. Some industries are split in categories to express the difference between "production" space and "management" or office space. Jobs are normally represented in terms of dollar amount (wages).
 Commuting costs are calculated, and wages adjust spatially to match supply and demand in each location, for each occupation in each year.
 
 
@@ -187,16 +187,16 @@ Floorspace quantities by space type are handled at the zonal level for AA and at
 A consistent estimation of the floorspace by space type (built form) could be estimated using a floorspace synthesizer. This is an optional intermediate step to ensure that estimations are consistent with the household and employment data at a zonal level for AA and at a parcel level for SD. This type of approach has been applied in Baltimore [^John Edward Abraham and Fuenmayor 2010], San Diego [^HBA Specto Incorporated 2010], and Atlanta [^Fuenmayor and Abraham 2013] [^Fuenmayor et al. 2014]. 
 
 
-[^John Edward Abraham and Fuenmayor 2010]: Abraham, John Edward, and Geraldine Fuenmayor. 2010. “Generating PECAS Base Year Built Form in the Baltimore Metropolitan Area.”
+[^John Edward Abraham and Fuenmayor 2010]: Abraham, John Edward, and Geraldine Fuenmayor. 2010. "Generating PECAS Base Year Built Form in the Baltimore Metropolitan Area."
 
 
-[^HBA Specto Incorporated 2010]: HBA Specto Incorporated. 2012. “Model Development - Trip Length Calibration Script.” PECAS - for Spatial Economic Modelling. Calgary, AB. 
+[^HBA Specto Incorporated 2010]: HBA Specto Incorporated. 2012. "Model Development - Trip Length Calibration Script." PECAS &mdash; for Spatial Economic Modelling. Calgary, AB. 
 
 
-[^Fuenmayor and Abraham 2013]: Fuenmayor, Geraldine, and John E. Abraham. 2013. “Generating PECAS Base Year Built Form for Clayton County in Atlanta.” HBA Specto Incorporated.
+[^Fuenmayor and Abraham 2013]: Fuenmayor, Geraldine, and John E. Abraham. 2013. "Generating PECAS Base Year Built Form for Clayton County in Atlanta." HBA Specto Incorporated.
 
 
-[^Fuenmayor et al. 2014]: Fuenmayor, Geraldine, John Edward Abraham, Wei Wang, and John Douglas Hunt. 2014. “Generating PECAS Base Year Built Form for Clayton County in Atlanta.” In . Baltimore, Maryland: Transportation Research Board.
+[^Fuenmayor et al. 2014]: Fuenmayor, Geraldine, John Edward Abraham, Wei Wang, and John Douglas Hunt. 2014. "Generating PECAS Base Year Built Form for Clayton County in Atlanta." In . Baltimore, Maryland: Transportation Research Board.
 
 
 
@@ -211,9 +211,9 @@ PECAS also allows working with more complex functions of interchange disutilitie
 
 ### Equilibrium prices
 
-The sum of the space demand in a zone is compared with the space supply and the rent is adjusted to match demand and given the supply per year, and the activities and their rates of space use in their production functions are adjusted in response to these updated price signals until all the markets clear (supply matches demand for each space type) and the AA module is said to have ‘converged’. The rents are determined in the same equilibrium with the prices and flows of goods, services and labour (wages), and result in a bid-rent allocation of space to the highest bidder [^HBA Specto Incorporated 2013a].
+The sum of the space demand in a zone is compared with the space supply and the rent is adjusted to match demand and given the supply per year, and the activities and their rates of space use in their production functions are adjusted in response to these updated price signals until all the markets clear (supply matches demand for each space type) and the AA module is said to have ‘converged'. The rents are determined in the same equilibrium with the prices and flows of goods, services and labour (wages), and result in a bid-rent allocation of space to the highest bidder [^HBA Specto Incorporated 2013a].
 
-[^HBA Specto Incorporated 2013a]: HBA Specto Incorporated. 2013a. “Best Practice Review of Integrated Land Use - Transport Models. Literature Review.”
+[^HBA Specto Incorporated 2013a]: HBA Specto Incorporated. 2013a. "Best Practice Review of Integrated Land Use - Transport Models. Literature Review."
 
 
 
@@ -233,7 +233,7 @@ PECAS, as any other land use model, needs data of different nature, but more pre
 
 -	Floorspace by parcel (or building) also called the Built Form, by space by type and by zone
 
--	Rents by space type and vacancy rates are needed to develop landlord’s behaviour functions
+-	Rents by space type and vacancy rates are needed to develop landlord's behaviour functions
 
 -	Data of population and Employment by place of residence (POR) are required to develop a household (HH) categorization, usually based on size and income, but a socioeconomic categorization is sometimes more appropriate. The employment is typically categorized by industry and occupation to include elasticities in labour
 
@@ -246,9 +246,9 @@ PECAS, as any other land use model, needs data of different nature, but more pre
 
 ## Input data and files interchange
 
-All the data components need to be organized in files, organized in folders in the structure of the PECAS model. The description of each file’s content is described in the document called “PECAS – Software User Guide” [^HBA Specto Incorporated 2009b]. An image of the input and the output files is shown in Figure 6. This is also helpful to have an idea of the input files required, and which of them are related to the whole system (all years) and which ones for the base scenario.
+All the data components need to be organized in files, organized in folders in the structure of the PECAS model. The description of each file's content is described in the document called "PECAS – Software User Guide" [^HBA Specto Incorporated 2009b]. An image of the input and the output files is shown in Figure 6. This is also helpful to have an idea of the input files required, and which of them are related to the whole system (all years) and which ones for the base scenario.
 
-[^HBA Specto Incorporated 2009b]: HBA Specto Incorporated. 2009b. “PECAS - for Spatial Economic Modelling. Software User Guide.”
+[^HBA Specto Incorporated 2009b]: HBA Specto Incorporated. 2009b. "PECAS &mdash; for Spatial Economic Modelling. Software User Guide."
 
 
  ![Figure 6 File interchange and folder structure in the PECAS framework]()
@@ -271,9 +271,9 @@ The PECAS calibration process involves three stages regarding the nature of the 
 
 In general, PECAS simulates a landscape of prices by commodity, flow matrices by commodity and the locations of the activities (business and households) in the spatial economic system. 
 
-PECAS is suitable for policy analysis and typically these policies involve changes in: floorspace, rents, transit fares, property taxes, gas prices, tolls, parking prices, among others. A paper called “Policy Analysis using the PECAS framework” by [^J. Abraham, Hunt, and Fuenmayor 2013] illustrates the changes arising in 4 policy testing scenarios: new roads, public housing, carbon tax, and government stimulus. Measures of benefits are estimated in PECAS by activities, by commodity (or group of commodities) and by zone.
+PECAS is suitable for policy analysis and typically these policies involve changes in: floorspace, rents, transit fares, property taxes, gas prices, tolls, parking prices, among others. A paper called "Policy Analysis using the PECAS framework" by [^J. Abraham, Hunt, and Fuenmayor 2013] illustrates the changes arising in 4 policy testing scenarios: new roads, public housing, carbon tax, and government stimulus. Measures of benefits are estimated in PECAS by activities, by commodity (or group of commodities) and by zone.
 
-[^J. Abraham, Hunt, and Fuenmayor 2013]: Abraham, John, John Douglas Hunt, and Geraldine Fuenmayor. 2013. “Policy Analysis Using the PECAS Framework.” In Compendium of Annual Papers. Washington, D.C.
+[^J. Abraham, Hunt, and Fuenmayor 2013]: Abraham, John, John Douglas Hunt, and Geraldine Fuenmayor. 2013. "Policy Analysis Using the PECAS Framework." In Compendium of Annual Papers. Washington, D.C.
 
 
 Maps are the most common way to show changes in rents by space type by zone; changes in space consumption by zone; and, changes in household allocation by type and by zone. 
@@ -313,7 +313,7 @@ More generally, if more zones become an option for a commodity exchange (more op
 
 <img src="images/variationcomponent.png" style="width: 800px;"/>
 
-The separation of the size component or the “size effect” into two components (quantity and variation) is a function of how the zone boundaries are defined, and sometimes this separation is useful for analysis. Under the PECAS vision there are activities producing and consuming commodities exchanged in specific zones. For these commodities the quantities and the variation parts are added to calculate the size component, but the variation part becomes zero if only one zone is involved in the exchange. This is the case for the industries selling goods and services and buying labour. In both cases, the size effect is only associated to the quantity part, and not with the variation.  For households, this variation part measures the loss or gains in heterogeneity (optimality, diversity) when they consume goods, services and when they face a variety of job options in different zones.
+The separation of the size component or the "size effect" into two components (quantity and variation) is a function of how the zone boundaries are defined, and sometimes this separation is useful for analysis. Under the PECAS vision there are activities producing and consuming commodities exchanged in specific zones. For these commodities the quantities and the variation parts are added to calculate the size component, but the variation part becomes zero if only one zone is involved in the exchange. This is the case for the industries selling goods and services and buying labour. In both cases, the size effect is only associated to the quantity part, and not with the variation.  For households, this variation part measures the loss or gains in heterogeneity (optimality, diversity) when they consume goods, services and when they face a variety of job options in different zones.
 
 In general, it is expected that when the transport cost increases, for some zones the size component decreased for the consumer of the goods and services. All of the exchanges (zones and commodities) become less accessible for the consumers, meaning that the buyers obtain less variety in the product or service. For labour, it is expected that an increase in transport can decrease the average trip length going to work. Losses of benefits arise clearly due to the increase in transport disutility, but this also affects the size component, since households loss variety in job options making their size component decrease (due to the loss in variation). 
 
@@ -321,7 +321,7 @@ In general, it is expected that when the transport cost increases, for some zone
 
 ### Understanding changes in rents for the space
 
-In the activity allocation module, the space is being consumed by the activities, but is not produced by any agent in this particular module. That means that the model’s outputs only show the consumer side of the story regarding the treatment of the space in the model.
+In the activity allocation module, the space is being consumed by the activities, but is not produced by any agent in this particular module. That means that the model's outputs only show the consumer side of the story regarding the treatment of the space in the model.
 
 When the model indicates losses of benefits from the consumption of floorspace, it is because the rents are increasing. This is because the activity allocation (AA) module does not consider the revenue that arises from owning a property. In a context where the proportion of ownership is high, this is not necessarily negative, since owners are paying rent to themselves. Based on this idea, benefits are considered to be positive for property owners when rents go up for the residential space, even if the plots show the bars going in the opposite direction. 
 
@@ -336,16 +336,16 @@ To run the AA module, the user needs to perform two steps:
 1. Run AA
 
 ## Set up AA
-The AA module is set up through the tSteps.csv (under “/[scenario_name]/model/config”) file by turning on the “AA” property in the desired year.
+The AA module is set up through the tSteps.csv (under "/[scenario_name]/model/config") file by turning on the "AA" property in the desired year.
 
-To enable the property, edit the tsteps.csv file to contain a ‘1’ in the AA column for each year where the user would like to run AA. Usually AA is run every year between the base year and the scenario end year. For example, the following setup runs  AA in the years 19 to 25. The [NED](https://github.com/pbsag/tlumip/wiki/NED), [ALD](https://github.com/pbsag/tlumip/wiki/ALD), and [SPG1](https://github.com/pbsag/tlumip/wiki/SPG) modules for a given year need to be run before running AA in that year.
+To enable the property, edit the tsteps.csv file to contain a ‘1' in the AA column for each year where the user would like to run AA. Usually AA is run every year between the base year and the scenario end year. For example, the following setup runs  AA in the years 19 to 25. The [NED](https://github.com/pbsag/tlumip/wiki/NED), [ALD](https://github.com/pbsag/tlumip/wiki/ALD), and [SPG1](https://github.com/pbsag/tlumip/wiki/SPG) modules for a given year need to be run before running AA in that year.
 
 ![Example tsteps.csv file](images/tsteps_pt.png)
 
 ## Run AA
-To run the AA module, first run the “/[scenario name]/build_run.bat” script. The script creates all of the necessary output folders and configuration files, as well as the batch files “/[scenario name]/run_model.bat” and “/[scenario name]/run_model_python.bat”.
+To run the AA module, first run the "/[scenario name]/build_run.bat" script. The script creates all of the necessary output folders and configuration files, as well as the batch files "/[scenario name]/run_model.bat" and "/[scenario name]/run_model_python.bat".
 
-Next, run the “run_model.bat” to start a model run. Running either of the two batch files will start the model run. Both batch files have identical functionality, only one is purely in batch form and the other runs through a Python layer. The reason both exist is that the former is simpler, but the latter may be needed if certain use cases arise in the future.
+Next, run the "run_model.bat" to start a model run. Running either of the two batch files will start the model run. Both batch files have identical functionality, only one is purely in batch form and the other runs through a Python layer. The reason both exist is that the former is simpler, but the latter may be needed if certain use cases arise in the future.
 
 # Inputs
 
@@ -421,7 +421,7 @@ Next, run the “run_model.bat” to start a model run. Running either of the tw
 |pprocessor.class|com.hbaspecto.oregon.pecas.aa.OregonAAPProcessor|Specifies which class to use to preprocess inputs for AA (used to customize PECAS for Oregon)|
 |skim.data|@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@TA.LAST.RUN@/|Path for AA skim inputs|
 |spg.income.size.conversion.factor|1|factor used to convert PUMS incomes to base year dollars|
-|spg.income.size.hh.size.upper.bounds|2|~Who knows?~|
+|spg.income.size.hh.size.upper.bounds|2|Specify the break point for household size classification|
 |spg.income.size.income.upper.bounds|8000,15000,23000,32000,46000,61000,76000,106000|the upper bounds for the SPG income categories|
 |spg.input.data|@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@SPG1.LAST.RUN@/|Path for inputs to AA that are written by SPG|
 |zip.extension|.zmx|File extension that AA should use when it writes ZipMatrix files|
@@ -432,7 +432,7 @@ In the inputs/parameters directory
 
 |File|Description|
 |-|-|
-|ActivitySizeTermsI.csv|~Who knows?~|
+|ActivitySizeTermsI.csv|Specifies zonal "size" attractors for activities that do not use space|
 |ActivityTotalsI.csv|Total amount of each activity in the entire model region|
 |AgForestFloorspace.csv|Amounts of land dedicated to agriculture and forestry (since ALD does not update these each year)|
 |CommoditiesI.csv|List of AA commodities and their attributes (dispersion parameters, transport characteristics, etc.)|
@@ -499,7 +499,7 @@ In the outputs/tXX directory, where tXX is the current year
 |w4mcls_beta.zmx|Logsums for work trips, $15K-$30K income, autos < persons in household
 |w7mcls_beta.zmx|Logsums for work trips, ≥ $30K income, autos < persons in household
 |w8mcls_beta.zmx|Logsums for work trips, ≥ $30K income, autos ≥ persons in household
-|zzIndustryOccupationSplitIndustryCorrespondence.csv| ~Who knows?~
+|zzIndustryOccupationSplitIndustryCorrespondence.csv| Which occupations are "white collar" and use office space, by industry
 
 ### Working Files
 
