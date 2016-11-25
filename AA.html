@@ -110,11 +110,11 @@ src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorM
 
 <p>The AA module is an aggregate allocation system using a modified form of the nested logit representation of three types of choices made by activities: location choice; technology choice, which imply ways (rates) of consumption and production of commodities (goods, services, labour, and floorspace); and, exchange location choice, which involve to choose an exchange zone for buying or selling the commodities given location and quantities produced and consumed (Figure 2). </p>
 
-<p><img src="" alt="Figure 2 Three level nesting structure used in the Activity Allocation module" /></p>
+<p><strong>Figure 2 Three level nesting structure used in the Activity Allocation module</strong></p>
 
 <p><img src="images/3levelnestingstructureAA.png" alt="Figure 2 Three level nesting structure used in the Activity Allocation module" style="width: 800px;"/></p>
 
-<p>Source: PECAS Theoretical Structure and System Module Implementation, 2012 by J.D. Hunt</p>
+<p><sub> Source: PECAS Theoretical Structure and System Module Implementation, 2012 by J.D. Hunt</p>
 
 <h2 id="aamoduleanditselementsofchoices">AA module and its elements of choices</h2>
 
@@ -141,11 +141,11 @@ In addition to these three elements of choices shown in Figure 2 there are two o
 
 <p>Flows travel from the production location to the consumption location through exchange location. This choice is about where to travel (exchange zones) in order to interact with other activities, buying or selling commodities that have been produced or consumed in other zones. Utilities are influenced by price, size, and transport cost associated with each commodities. When the production is allocated in exchange zones is called selling allocation, while the allocation of the consumption is termed selling allocation. Examples of this choice are: workers choosing jobs, which translate into choosing industry locations to sell their skills; or household choosing where to go shopping, where the buying allocation takes place where the retail is consumed and located (Figure 3).</p>
 
-<p><img src="" alt="Figure 3 Buying and Selling Allocation of commodity flows" /></p>
+<p><strong>Figure 3 Buying and Selling Allocation of commodity flows</strong></p>
 
 <p><img src="images/buyingsellingallocation.jpg" alt="Figure 3 Buying and Selling Allocation of commodity flows" style="width: 600px;"/></p>
 
-<p>Source: PECAS &mdash; for Spatial Economic Modelling. Theoretical Formulation, 2009 by HBA Specto Incorporated</p>
+<p><sub> Source: PECAS &mdash; for Spatial Economic Modelling. Theoretical Formulation, 2009 by HBA Specto Incorporated</p>
 
 <h3 id="technologychoice:">Technology choice:</h3>
 
@@ -167,7 +167,7 @@ In addition to these three elements of choices shown in Figure 2 there are two o
 
 <p>Floorspace supply functions are defined for each space type based on observed relationships between rent and floorspace supply. These curves simulate the landlord&#8217;s behaviour regarding the decision to accept or not a specific rent based on the space supply function. They enable the model to operate in case of extreme scenarios <a href="#fn:1" title="see footnote" class="footnote">[1]</a>. An example is shown in Figure 4.</p>
 
-<p><img src="" alt="Figure 4 Landlord behaviour function for a space type" /></p>
+<p><strong>Figure 4 Landlord behaviour function for a space type</strong></p>
 
 <p><img src="images/landlordfunction.png" alt="Figure 4 Landlord behaviour function for a space type" style="width: 800px;"/></p>
 
@@ -214,7 +214,7 @@ Commuting costs are calculated, and wages adjust spatially to match supply and d
 
 <p>PECAS, as any other land use model, needs data of different nature, but more precisely to develop an AA module using PECAS the following data components are required (Figure 5):</p>
 
-<p><img src="" alt="Figure 5 Data componenets to run the AA module of PECAS" /></p>
+<p><strong>Figure 5 Data componenets to run the AA module of PECAS</strong></p>
 
 <p><img src="images/datarequirementAA.png" alt="Figure 5 Data componenets to run the AA module of PECAS" style="width: 400px;"/></p>
 
@@ -300,6 +300,8 @@ There are several separated documents describing this important step in the deve
 <p>The AA module is set up through the tSteps.csv (under &#8220;/[scenario_name]/model/config&#8221;) file by turning on the &#8220;AA&#8221; property in the desired year.</p>
 
 <p>To enable the property, edit the tsteps.csv file to contain a ‘1&#8217; in the AA column for each year where the user would like to run AA. Usually AA is run every year between the base year and the scenario end year. For example, the following setup runs AA in the years 19 to 25. The <a href="https://github.com/pbsag/tlumip/wiki/NED">NED</a>, <a href="https://github.com/pbsag/tlumip/wiki/ALD">ALD</a>, and <a href="https://github.com/pbsag/tlumip/wiki/SPG">SPG1</a> modules for a given year need to be run before running AA in that year.</p>
+
+<p><strong>Table 1 Example tsteps.csv file</strong></p>
 
 <figure>
 <img src="images/tsteps_pt.png" alt="Table 1 Example tsteps.csv file" />

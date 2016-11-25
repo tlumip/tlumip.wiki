@@ -99,12 +99,12 @@ The Activity Allocation (AA) module considers the behaviour of the activities to
 The AA module is an aggregate allocation system using a modified form of the nested logit representation of three types of choices made by activities: location choice; technology choice, which imply ways (rates) of consumption and production of commodities (goods, services, labour, and floorspace); and, exchange location choice, which involve to choose an exchange zone for buying or selling the commodities given location and quantities produced and consumed (Figure 2). 
 
 
- ![Figure 2 Three level nesting structure used in the Activity Allocation module]()
+ **Figure 2 Three level nesting structure used in the Activity Allocation module**
 
 <img src="images/3levelnestingstructureAA.png" alt="Figure 2 Three level nesting structure used in the Activity Allocation module" style="width: 800px;"/>
 
  
- Source: PECAS Theoretical Structure and System Module Implementation, 2012 by J.D. Hunt
+<sub> Source: PECAS Theoretical Structure and System Module Implementation, 2012 by J.D. Hunt
 
 ## AA module and its elements of choices
 
@@ -133,11 +133,11 @@ In addition to these three elements of choices shown in Figure 2 there are two o
 
 Flows travel from the production location to the consumption location through exchange location. This choice is about where to travel (exchange zones) in order to interact with other activities, buying or selling commodities that have been produced or consumed in other zones. Utilities are influenced by price, size, and transport cost associated with each commodities. When the production is allocated in exchange zones is called selling allocation, while the allocation of the consumption is termed selling allocation. Examples of this choice are: workers choosing jobs, which translate into choosing industry locations to sell their skills; or household choosing where to go shopping, where the buying allocation takes place where the retail is consumed and located (Figure 3).
 
- ![Figure 3 Buying and Selling Allocation of commodity flows]()
+**Figure 3 Buying and Selling Allocation of commodity flows**
  
 <img src="images/buyingsellingallocation.jpg" alt="Figure 3 Buying and Selling Allocation of commodity flows" style="width: 600px;"/>
  
- Source: PECAS &mdash; for Spatial Economic Modelling. Theoretical Formulation, 2009 by HBA Specto Incorporated
+<sub> Source: PECAS &mdash; for Spatial Economic Modelling. Theoretical Formulation, 2009 by HBA Specto Incorporated
  
  
 
@@ -165,7 +165,7 @@ Floorspace supply functions are defined for each space type based on observed re
 
 
 
- ![Figure 4 Landlord behaviour function for a space type]()
+**Figure 4 Landlord behaviour function for a space type**
  
 <img src="images/landlordfunction.png" alt="Figure 4 Landlord behaviour function for a space type" style="width: 800px;"/>
 
@@ -224,7 +224,7 @@ The sum of the space demand in a zone is compared with the space supply and the 
 PECAS, as any other land use model, needs data of different nature, but more precisely to develop an AA module using PECAS the following data components are required (Figure 5):
 
 
- ![Figure 5 Data componenets to run the AA module of PECAS]()
+**Figure 5 Data componenets to run the AA module of PECAS**
  
  <img src="images/datarequirementAA.png" alt="Figure 5 Data componenets to run the AA module of PECAS" style="width: 400px;"/>
  
@@ -326,6 +326,8 @@ To run the AA module, the user needs to perform two steps:
 The AA module is set up through the tSteps.csv (under "/[scenario_name]/model/config") file by turning on the "AA" property in the desired year.
 
 To enable the property, edit the tsteps.csv file to contain a ‘1' in the AA column for each year where the user would like to run AA. Usually AA is run every year between the base year and the scenario end year. For example, the following setup runs  AA in the years 19 to 25. The [NED](https://github.com/pbsag/tlumip/wiki/NED), [ALD](https://github.com/pbsag/tlumip/wiki/ALD), and [SPG1](https://github.com/pbsag/tlumip/wiki/SPG) modules for a given year need to be run before running AA in that year.
+
+**Table 1 Example tsteps.csv file**
 
 ![Table 1 Example tsteps.csv file](images/tsteps_pt.png)
 
