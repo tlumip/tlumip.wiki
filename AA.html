@@ -1,10 +1,54 @@
-<p>~Two-sentence summary of the AA module~</p>
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8"/>
+	<meta name="author" content="Geraldine Fuenmayor, Graham Hill and Shena Kaul"/>
+	<meta name="date" content="November 24, 2016"/>
+	<title>AA</title>
+<script type="text/javascript"
+src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+</head>
+<body>
+
+<h1 id="overviewoftheactivityallocationmodule">Overview of the Activity Allocation Module</h1>
 
 <h1 id="tableofcontents">Table of Contents</h1>
 
-<p>(no contents yet)</p>
+<ul>
+<li><a href="#pecastheoreticalfoundations">PECAS theoretical foundations</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#PECAS-theoretical-foundations">PECAS theoretical foundations</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#System-of-modules">System of modules</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#AA-module-and-its-elements-of-choices">AA module and its elements of choices</a>
 
-<h1 id="overviewoftheactivityallocationmodule">Overview of the Activity Allocation Module</h1>
+<ul>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Exchange-location-(buying-and-selling-allocation):">Exchange location (buying and selling allocation):</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Technology-choice:">Technology Chioce:</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Location-choice:">Location choice:</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Imports-and-exports:">Imports and exports:</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Short-term-floorspace-supply-based-on-landlord-behaviour:">Short-term floorspace supply based on landlord behaviour:</a></li>
+</ul></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#PECAS's-vision-of-the-spatial-economic-system">PECAS&#8217;s vision of the spatial economic system</a>
+
+<ul>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Households-and-business:">Households and business:</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Goods-and-services">Goods and services:</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Labour:">Labour:</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Floorspace:">Floorspace:</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Transporttaion-system,-personal-trips-and-goods-movement:">Transportation system, personal trips and goods movement:</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Equilibrium-prices">Equilibrium prices:</a></li>
+</ul></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Data-requirement-for-AA">Data requirement for AA</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#PECAS-calibration">PECAS calibration</a></li>
+<li><a href="#pecascalibration">PECAS calibration</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Policy-testing-with-PECAS,-outputs-and-interpretation">Policy testing with PECAS, outputs and interpretation</a>
+
+<ul>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Understanding-changes-in-utility-components:-price-transport-and-size">Understanding changes in utility components: price, transport and size</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#the-Size-component-in-the-PECAS-software">The Size component in the PECAS software</a></li>
+<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Understanding-changes-in-the-rents-for-the-space">Understanding changes in rents for the space</a></li>
+</ul></li>
+</ul>
 
 <h2 id="pecastheoreticalfoundations">PECAS theoretical foundations</h2>
 
@@ -30,25 +74,19 @@
 
 <p>PECAS is a generalization of the spatial input-output modelling approach in frameworks developed previously such as MEPLAN and TRANUS. In addition, it also includes elements from DELTA. Under certain simplifying assumptions, PECAS reduces to these other modelling systems <a href="#fn:1" title="see footnote" class="footnote">[1]</a>. It offers an integrated representation of spatially distinct markets for the full range of exchanges, with the transport system and space development represented in more detail with specific treatments. In PECAS choices by industries and households are represented using multinomial logit models. </p>
 
-<h2 id="systemofmodules:aasdtranded">System of modules: AA, SD, TR and ED</h2>
+<h2 id="systemofmodules">System of modules</h2>
 
 <p>PECAS is an open source software distributed under the Apache 2 license (The Apache Software Fundation. 2004). It works with 4 modules to represent the complete spatial economic system. Two of them are considered PECAS modules, called Activity Allocation (AA) and Space Development (SD). These modules interact with each other and are linked together with two external modules, called Transportation (TR) and Economics and Demographics (ED). A description of these modules is provided below <a href="#fn:5" title="see footnote" class="footnote">[5]</a>:</p>
 
 <p>Activity Allocation Module (AA Module): This module represents how activities (households, industries or business and government) locate within the space provided by developers and how these activities interact with each other at a given point in time. </p>
 
-<p>Space Development Module (SD Module): This module represents the actions of developers in the provision of different developed space types where activities can locate. It includes the demolition and re-development as well as new development that occur from one point in time to the next.</p>
+<p>The AA module works through time in a series of discrete time steps from one point in time to the next (Figure 1).</p>
 
-<p>Transport Model (TR Module): It represents the transport system connecting locations, including at a minimum a transport network, the demand (as a result of the economic interaction from AA module), and the congested times and costs for interactions between locations arising with the loading of these demands.</p>
+<p><img src="" alt="Figure 1 Modules and flows in the Oregon StateWide Integrated Model (SWIM2)" /></p>
 
-<p>Economic Demographic Aggregate Forecasting Module (ED Module): It gives the aggregate economic forecasts for the study area being modelled. Typically, these forecasts include projected numbers of households or population by category and employment by occupation for specific points of time in the future.</p>
+<p><img src="images/PECASmodules.png" alt="Figure 1 Modules and flows in the Oregon StateWide Integrated Model (SWIM2)" style="width: 800px;"/></p>
 
-<p>The system works through time in a series of discrete time steps from one point in time to the next, with the AA module running at each point in time and the SD module considering the period from each point in time to the next (Figure 1).</p>
-
-<p><img src="" alt="Figure 1 Modules and information flows simulating temporal dynamics" /></p>
-
-<p><img src="images/PECASmodules.png" alt="Figure 1 Modules and information flows simulating temporal dynamics" style="width: 600px;"/></p>
-
-<p>Source: PECAS &mdash; for Spatial Economic Modelling. Theoretical Formulation, 2009 by J.D. Hunt</p>
+<p>Source: Parsons Brickerhoff, HBA Specto Incorporated, EcoNorthwest; Oregon Statewide Integrated Model. Model Description, 2013</p>
 
 <p>Ideally, the TR module used to calculate the congested travel times and associated transport disutilities is run for each year, after the AA module has been run for that year. Based on the study case, if the overall model run times are too long and travel conditions are relatively stable, the TR module can be run less often to save computation time.</p>
 
@@ -80,9 +118,8 @@
 
 <p><img src="images/sizeutility.png" style="width: 800px;"/></p>
 
-<p>Since the lambda is in the denominator the size term becomes a more important part of the utility of the group of alternatives when lambda is lower. This is because the standard deviation (σ) of the random component&#8217;s Gumbel distribution is equal to σ=Π/(√6 * lambda) , and random terms have more variety when lambda become smaller, making it more likely that an individual option in a large zone has the highest utility for a decision maker.</p>
-
-<p>In addition to these three elements of choices shown in Figure 2 there are two other actions taking place in the AA module, imports and exports and the short term floorspace supply function. These five elements choices are summarized below: </p>
+<p>Since the <span class="math">\({\lambda}\)</span> is in the denominator the size term becomes a more important part of the utility of the group of alternatives when <span class="math">\({\lambda}\)</span> is lower. This is because the standard deviation <span class="math">\({\sigma}\)</span> of the random component&#8217;s Gumbel distribution is equal to <span class="math">\(\sigma = \frac{\Pi}{\sqrt{6(\lambda)}}\)</span> , and random terms have more variety when <span class="math">\({\lambda}\)</span> become smaller, making it more likely that an individual option in a large zone has the highest utility for a decision maker.
+In addition to these three elements of choices shown in Figure 2 there are two other actions taking place in the AA module, imports and exports and the short term floorspace supply function. These five elements choices are summarized below: </p>
 
 <h3 id="exchangelocationbuyingandsellingallocation:">Exchange location (buying and selling allocation):</h3>
 
@@ -176,25 +213,17 @@ Commuting costs are calculated, and wages adjust spatially to match supply and d
 <li><p>Transport model to interact with the PECAS model, since Transport Skims are required. If it is plan to run the model through time integration will be required</p></li>
 </ul>
 
-<h2 id="inputdataandfilesinterchange">Input data and files interchange</h2>
-
-<p>All the data components need to be organized in files, organized in folders in the structure of the PECAS model. The description of each file&#8217;s content is described in the document called &#8220;PECAS – Software User Guide&#8221; <a href="#fn:11" id="fnref:11" title="see footnote" class="footnote">[11]</a>. An image of the input and the output files is shown in Figure 6. This is also helpful to have an idea of the input files required, and which of them are related to the whole system (all years) and which ones for the base scenario.</p>
-
-<p><img src="" alt="Figure 6 File interchange and folder structure in the PECAS framework" /></p>
-
-<p><img src="images/fileinterchange&structure.png" alt="" style="width: 1000px;"/></p>
-
 <h2 id="pecascalibration">PECAS calibration</h2>
 
-<p>The PECAS calibration process involves three stages regarding the nature of the parameter values, and includes three types of calibrations: trip length, option weight and floorspace. These procedures are performed in a particular sequence of steps. </p>
-
-<p>(maybe we put here the table from the calibration chapter)</p>
+<p>The PECAS calibration process involves three stages regarding the nature of the parameter values, and includes three types of calibrations: trip length, option weight and floorspace. These procedures are performed in a particular sequence of steps.
+There are several separated documents describing this important step in the development of a PECAS model <a href="#fn:11" id="fnref:11" title="see footnote" class="footnote">[11]</a> <a href="#fn:12" id="fnref:12" title="see footnote" class="footnote">[12]</a> <a href="#fn:13" id="fnref:13" title="see footnote" class="footnote">[13]</a>.</p>
 
 <h2 id="policytestingwithpecasoutputsandinterpretation">Policy testing with PECAS, outputs and interpretation</h2>
 
 <p>In general, PECAS simulates a landscape of prices by commodity, flow matrices by commodity and the locations of the activities (business and households) in the spatial economic system. </p>
 
-<p>PECAS is suitable for policy analysis and typically these policies involve changes in: floorspace, rents, transit fares, property taxes, gas prices, tolls, parking prices, among others. A paper called &#8220;Policy Analysis using the PECAS framework&#8221; by <a href="#fn:12" id="fnref:12" title="see footnote" class="footnote">[12]</a> illustrates the changes arising in 4 policy testing scenarios: new roads, public housing, carbon tax, and government stimulus. Measures of benefits are estimated in PECAS by activities, by commodity (or group of commodities) and by zone.</p>
+<p>PECAS is suitable for policy analysis and typically these policies involve changes in: floorspace, rents, transit fares, property taxes, gas prices, tolls, parking prices, among others. A paper called &#8220;Policy Analysis using the PECAS framework&#8221; by <a href="#fn:14" id="fnref:14" title="see footnote" class="footnote">[14]</a> illustrates the changes arising in 4 policy testing scenarios: new roads, public housing, carbon tax, and government stimulus. Measures of benefits are estimated in PECAS by activities, by commodity (or group of commodities) and by zone.
+Another document illustrating policy sensitivity test using PECAS is the doctoral dissertation of G. Fuenmayor, showing the analysis of the impact of a public housing policy, and the impacts of increasing transit fare, both in Caracas <a href="#fn:11" title="see footnote" class="footnote">[11]</a>.</p>
 
 <p>Maps are the most common way to show changes in rents by space type by zone; changes in space consumption by zone; and, changes in household allocation by type and by zone. </p>
 
@@ -272,379 +301,379 @@ Commuting costs are calculated, and wages adjust spatially to match supply and d
 
 <table>
 <colgroup>
-<col style="text-align:left;"/>
-<col style="text-align:left;"/>
-<col style="text-align:left;"/>
+<col/>
+<col/>
+<col/>
 </colgroup>
 
 <thead>
 <tr>
-	<th style="text-align:left;">Parameter</th>
-	<th style="text-align:left;">Value</th>
-	<th style="text-align:left;">Description</th>
+	<th>Parameter</th>
+	<th>Value</th>
+	<th>Description</th>
 </tr>
 </thead>
 
 <tbody>
 <tr>
-	<td style="text-align:left;">local.market.world.zone</td>
-	<td style="text-align:left;">6006</td>
-	<td style="text-align:left;">The &#8220;world&#8221; external zone</td>
+	<td>local.market.world.zone</td>
+	<td>6006</td>
+	<td>The &#8220;world&#8221; external zone</td>
 </tr>
 <tr>
-	<td style="text-align:left;">port.of.portland.zone</td>
-	<td style="text-align:left;">5012</td>
-	<td style="text-align:left;">The Port of Portland zone</td>
+	<td>port.of.portland.zone</td>
+	<td>5012</td>
+	<td>The Port of Portland zone</td>
 </tr>
 <tr>
-	<td style="text-align:left;">world.to.external.distances</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.INPUTS@/t0/ WorldZoneExternalStationDistances.csv</td>
-	<td style="text-align:left;">the external zone distances file</td>
+	<td>world.to.external.distances</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.INPUTS@/t0/ WorldZoneExternalStationDistances.csv</td>
+	<td>the external zone distances file</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.09.productivity.rate</td>
-	<td style="text-align:left;">0.120753428</td>
-	<td style="text-align:left;">Base year conversion factor from dollars of labor to number of jobs</td>
+	<td>aa.09.productivity.rate</td>
+	<td>0.120753428</td>
+	<td>Base year conversion factor from dollars of labor to number of jobs</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.automaticTechnologySizeTerms</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether to calculate size terms from floorspace quantities; actually unnecessary because it defaults to TRUE and should never be FALSE</td>
+	<td>aa.automaticTechnologySizeTerms</td>
+	<td>TRUE</td>
+	<td>Whether to calculate size terms from floorspace quantities; actually unnecessary because it defaults to TRUE and should never be FALSE</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.base.data</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.INPUTS@/parameters/</td>
-	<td style="text-align:left;">Path for AA inputs applicable to all years (commodity properties, technology options etc.)</td>
+	<td>aa.base.data</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.INPUTS@/parameters/</td>
+	<td>Path for AA inputs applicable to all years (commodity properties, technology options etc.)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.calculateAveragePrices</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether to use a newer method for adjusting prices in AA; actually unnecessary because it defaults to TRUE and should never be FALSE</td>
+	<td>aa.calculateAveragePrices</td>
+	<td>TRUE</td>
+	<td>Whether to use a newer method for adjusting prices in AA; actually unnecessary because it defaults to TRUE and should never be FALSE</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.command.class</td>
-	<td style="text-align:left;">com.hbaspecto.oregon.pecas.aa.OregonAAControl</td>
-	<td style="text-align:left;">Specifies which class to use to start running AA (used to customize PECAS for Oregon)</td>
+	<td>aa.command.class</td>
+	<td>com.hbaspecto.oregon.pecas.aa.OregonAAControl</td>
+	<td>Specifies which class to use to start running AA (used to customize PECAS for Oregon)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.command.classpath</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ model/code/aa/PecasV2.7_r3650.jar; @ROOT.DIR@/@SCENARIO.NAME@/ model/code/aa/censusdata_r2348.jar; @ROOT.DIR@/@SCENARIO.NAME@/ model/code/aa/common-base_r2753.jar; @ROOT.DIR@/@SCENARIO.NAME@/ model/code/aa/or124.jar; @ROOT.DIR@/@SCENAR</td>
-	<td style="text-align:left;">AA java classpath - contains the pathnames for all the necessary JAR files, must be updated when JAR file versions change</td>
+	<td>aa.command.classpath</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ model/code/aa/PecasV2.7_r3650.jar; @ROOT.DIR@/@SCENARIO.NAME@/ model/code/aa/censusdata_r2348.jar; @ROOT.DIR@/@SCENARIO.NAME@/ model/code/aa/common-base_r2753.jar; @ROOT.DIR@/@SCENARIO.NAME@/ model/code/aa/or124.jar; @ROOT.DIR@/@SCENAR</td>
+	<td>AA java classpath - contains the pathnames for all the necessary JAR files, must be updated when JAR file versions change</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.command.java</td>
-	<td style="text-align:left;">@ROOT.DIR@/model/lib/java7/jre/bin/java.exe</td>
-	<td style="text-align:left;">AA java executable, parts of the system were not yet Java 7 compatible but AA requires Java 7</td>
+	<td>aa.command.java</td>
+	<td>@ROOT.DIR@/model/lib/java7/jre/bin/java.exe</td>
+	<td>AA java executable, parts of the system were not yet Java 7 compatible but AA requires Java 7</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.command.log4j.config.file</td>
-	<td style="text-align:left;">info_log4j_aa.xml</td>
-	<td style="text-align:left;">XML definitions for Log4j, here you can configure logging to your heart&#8217;s content</td>
+	<td>aa.command.log4j.config.file</td>
+	<td>info_log4j_aa.xml</td>
+	<td>XML definitions for Log4j, here you can configure logging to your heart&#8217;s content</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.command.max.heap.size</td>
-	<td style="text-align:left;">3000m</td>
-	<td style="text-align:left;">Amount of memory to allow Java to take up (e.g. 3000m = 3000 megabytes)</td>
+	<td>aa.command.max.heap.size</td>
+	<td>3000m</td>
+	<td>Amount of memory to allow Java to take up (e.g. 3000m = 3000 megabytes)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.ConFac</td>
-	<td style="text-align:left;">0.01</td>
-	<td style="text-align:left;">Changes the denominator in the calculation of percentage specific error; e.g. 0.01 means 1% of the global amount of a commodity is added to each denominator when calculating the zone percentage error, with aa.maxSpecificClearance; should be larger than zero otherwise very small zones receive too much importance in the convergence criteria</td>
+	<td>aa.ConFac</td>
+	<td>0.01</td>
+	<td>Changes the denominator in the calculation of percentage specific error; e.g. 0.01 means 1% of the global amount of a commodity is added to each denominator when calculating the zone percentage error, with aa.maxSpecificClearance; should be larger than zero otherwise very small zones receive too much importance in the convergence criteria</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.createCompressedFlowVisuals</td>
-	<td style="text-align:left;">FALSE</td>
-	<td style="text-align:left;">Whether AA should cluster flow matrices into a GML file showing desire lines.</td>
+	<td>aa.createCompressedFlowVisuals</td>
+	<td>FALSE</td>
+	<td>Whether AA should cluster flow matrices into a GML file showing desire lines.</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.current.data</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/</td>
-	<td style="text-align:left;">Path for miscellaneous inputs to AA for the current year</td>
+	<td>aa.current.data</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/</td>
+	<td>Path for miscellaneous inputs to AA for the current year</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.detailedCommodities</td>
-	<td style="text-align:left;">A1-Mgmt Bus, B1-Prof Specialty, B2-Education, B3-Health, B4-Technical Unskilled, C1-Sales Clerical Professionals, C2-Sales Service, C3-Clerical, C4-Sales Clerical Unskilled, D1-Production Specialists, D2-MaintConstRepair Specialists, D3-ProtectTrans Specialists, D4-Blue Collar Unskilled</td>
-	<td style="text-align:left;">List of commodities for which make and use values are needed at the alpha zone level; currently lists the occupation commodities</td>
+	<td>aa.detailedCommodities</td>
+	<td>A1-Mgmt Bus, B1-Prof Specialty, B2-Education, B3-Health, B4-Technical Unskilled, C1-Sales Clerical Professionals, C2-Sales Service, C3-Clerical, C4-Sales Clerical Unskilled, D1-Production Specialists, D2-MaintConstRepair Specialists, D3-ProtectTrans Specialists, D4-Blue Collar Unskilled</td>
+	<td>List of commodities for which make and use values are needed at the alpha zone level; currently lists the occupation commodities</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.directExcelInputs</td>
-	<td style="text-align:left;">FALSE</td>
-	<td style="text-align:left;">Not used, can remove (There used to be a way to have AA read excel files, but this has been deprecated due to bugs in the underlying library)</td>
+	<td>aa.directExcelInputs</td>
+	<td>FALSE</td>
+	<td>Not used, can remove (There used to be a way to have AA read excel files, but this has been deprecated due to bugs in the underlying library)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.externalZonesInHistogram</td>
-	<td style="text-align:left;">FALSE</td>
-	<td style="text-align:left;">Whether to include the external (gateway, rest-of-world) zones in the calculations of trip length distributions in Histograms.csv; usually leave as false so flow distances can be compared with intra-regional trip distances</td>
+	<td>aa.externalZonesInHistogram</td>
+	<td>FALSE</td>
+	<td>Whether to include the external (gateway, rest-of-world) zones in the calculations of trip length distributions in Histograms.csv; usually leave as false so flow distances can be compared with intra-regional trip distances</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.floorspace.data</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/</td>
-	<td style="text-align:left;">Path for AA floor space inputs</td>
+	<td>aa.floorspace.data</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/</td>
+	<td>Path for AA floor space inputs</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.initialStepSize</td>
-	<td style="text-align:left;">0.002</td>
-	<td style="text-align:left;">Step size to start the price search process in AA; normally we start conservative, e.g. .0002, and let AA gradually increase the step-size; 1.0 is full Newton&#8217;s Method but that is usually too agressive at the beginning of a new year</td>
+	<td>aa.initialStepSize</td>
+	<td>0.002</td>
+	<td>Step size to start the price search process in AA; normally we start conservative, e.g. .0002, and let AA gradually increase the step-size; 1.0 is full Newton&#8217;s Method but that is usually too agressive at the beginning of a new year</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.localPriceStepSizeAdjustment</td>
-	<td style="text-align:left;">1</td>
-	<td style="text-align:left;">Whether to scale the &#8220;local&#8221; price search separately from the global price search; this is rarely used (i.e. it&#8217;s usually set to 1.0 so local and global price search use the same step size)</td>
+	<td>aa.localPriceStepSizeAdjustment</td>
+	<td>1</td>
+	<td>Whether to scale the &#8220;local&#8221; price search separately from the global price search; this is rarely used (i.e. it&#8217;s usually set to 1.0 so local and global price search use the same step size)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.logFrequency</td>
-	<td style="text-align:left;">25</td>
-	<td style="text-align:left;">How often to write the minimum/maximum/average price and total surplus information by commodity to the log file. It&#8217;s difficult to debug AA if this is less than 25, usually it&#8217;s set to 10 during debug runs and 25 during production runs. Users often like to try a higher number (e.g. 100) to reduce log file sizes, but sooner or later John ends up turning it back down to 25 or 10 because he needs that level of information to debug convergence issues.</td>
+	<td>aa.logFrequency</td>
+	<td>25</td>
+	<td>How often to write the minimum/maximum/average price and total surplus information by commodity to the log file. It&#8217;s difficult to debug AA if this is less than 25, usually it&#8217;s set to 10 during debug runs and 25 during production runs. Users often like to try a higher number (e.g. 100) to reduce log file sizes, but sooner or later John ends up turning it back down to 25 or 10 because he needs that level of information to debug convergence issues.</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.makeTripMatrices</td>
-	<td style="text-align:left;">FALSE</td>
-	<td style="text-align:left;">Whether to divide economic flows in AA into truck/passenger trips as a trip list and trip matrices, not used in Oregon as PT and CT generate the trips</td>
+	<td>aa.makeTripMatrices</td>
+	<td>FALSE</td>
+	<td>Whether to divide economic flows in AA into truck/passenger trips as a trip list and trip matrices, not used in Oregon as PT and CT generate the trips</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.maximumStepSize</td>
-	<td style="text-align:left;">2.5</td>
-	<td style="text-align:left;">Biggest allowable step size in price search; AA will not go above this even if many consecutive iterations are successful</td>
+	<td>aa.maximumStepSize</td>
+	<td>2.5</td>
+	<td>Biggest allowable step size in price search; AA will not go above this even if many consecutive iterations are successful</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.maxIterations</td>
-	<td style="text-align:left;">1200</td>
-	<td style="text-align:left;">Maximum number of iterations that AA will try to run; if not converged within this many iterations, AA will write whatever it has so far as outputs and stop (in the constrained base year, it will crash instead)</td>
+	<td>aa.maxIterations</td>
+	<td>1200</td>
+	<td>Maximum number of iterations that AA will try to run; if not converged within this many iterations, AA will write whatever it has so far as outputs and stop (in the constrained base year, it will crash instead)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.maxSpecificClearance</td>
-	<td style="text-align:left;">0.02</td>
-	<td style="text-align:left;">AA convergence criterion; convergence reached when the largest surplus in any exchange (as a fraction of the exchange &#8220;size&#8221;) is smaller than aa.maxSpecificClearance</td>
+	<td>aa.maxSpecificClearance</td>
+	<td>0.02</td>
+	<td>AA convergence criterion; convergence reached when the largest surplus in any exchange (as a fraction of the exchange &#8220;size&#8221;) is smaller than aa.maxSpecificClearance</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.maxTotalClearance</td>
-	<td style="text-align:left;">0.00005</td>
-	<td style="text-align:left;">AA convergence criterion; convergence reached when the root-mean-square of surpluses in all exchanges (as a fraction of the exchange &#8220;size&#8221;) is smaller than aa.maxTotalClearance; both aa.maxTotalClearance and aa.maxSpecificClearance must be met for convergence; aa.maxTotalClearance is always set smaller than aa.maxSpecificClearance, since one exchange that fails to clear is less of a problem than an overall lack of market clearing</td>
+	<td>aa.maxTotalClearance</td>
+	<td>0.00005</td>
+	<td>AA convergence criterion; convergence reached when the root-mean-square of surpluses in all exchanges (as a fraction of the exchange &#8220;size&#8221;) is smaller than aa.maxTotalClearance; both aa.maxTotalClearance and aa.maxSpecificClearance must be met for convergence; aa.maxTotalClearance is always set smaller than aa.maxSpecificClearance, since one exchange that fails to clear is less of a problem than an overall lack of market clearing</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.minimumStepSize</td>
-	<td style="text-align:left;">0.025</td>
-	<td style="text-align:left;">Smallest allowable step size in price search; AA will not go below this even if many consecutive iterations fail (overflow or regress to a worse total error)</td>
+	<td>aa.minimumStepSize</td>
+	<td>0.025</td>
+	<td>Smallest allowable step size in price search; AA will not go below this even if many consecutive iterations fail (overflow or regress to a worse total error)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.NEDandALDInputs</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether to integrate outputs from NED and ALD into AA&#8217;s inputs</td>
+	<td>aa.NEDandALDInputs</td>
+	<td>TRUE</td>
+	<td>Whether to integrate outputs from NED and ALD into AA&#8217;s inputs</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.oregonHHtypes</td>
-	<td style="text-align:left;">HH0to8k1to2, HH0to8k3plus, HH8to15k1to2, HH8to15k3plus, HH15to23k1to2, HH15to23k3plus, HH23to32k1to2, HH23to32k3plus, HH32to46k1to2, HH32to46k3plus, HH46to61k1to2, HH46to61k3plus, HH61to76k1to2, HH61to76k3plus, HH76to106k1to2, HH76to106k3plus, HH106kUp1to2, HH106kUp3plus</td>
-	<td style="text-align:left;">Activities that are household types, for alpha zone level detailed make and use</td>
+	<td>aa.oregonHHtypes</td>
+	<td>HH0to8k1to2, HH0to8k3plus, HH8to15k1to2, HH8to15k3plus, HH15to23k1to2, HH15to23k3plus, HH23to32k1to2, HH23to32k3plus, HH32to46k1to2, HH32to46k3plus, HH46to61k1to2, HH46to61k3plus, HH61to76k1to2, HH61to76k3plus, HH76to106k1to2, HH76to106k3plus, HH106kUp1to2, HH106kUp3plus</td>
+	<td>Activities that are household types, for alpha zone level detailed make and use</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.oregonOccupations</td>
-	<td style="text-align:left;">A1-Mgmt Bus, B1-Prof Specialty, B2-Education, B3-Health, B4-Technical Unskilled, C1-Sales Clerical Professionals, C2-Sales Service, C3-Clerical, C4-Sales Clerical Unskilled, D1-Production Specialists, D2-MaintConstRepair Specialists, D3-ProtectTrans Specialists, D4-Blue Collar Unskilled</td>
-	<td style="text-align:left;">Occupation commodities for Oregon-specific make/use files (laborDollarProductionSum etc.)</td>
+	<td>aa.oregonOccupations</td>
+	<td>A1-Mgmt Bus, B1-Prof Specialty, B2-Education, B3-Health, B4-Technical Unskilled, C1-Sales Clerical Professionals, C2-Sales Service, C3-Clerical, C4-Sales Clerical Unskilled, D1-Production Specialists, D2-MaintConstRepair Specialists, D3-ProtectTrans Specialists, D4-Blue Collar Unskilled</td>
+	<td>Occupation commodities for Oregon-specific make/use files (laborDollarProductionSum etc.)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.previous.data</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@AA.LAST.RUN@/</td>
-	<td style="text-align:left;">Path for AA inputs that were written by AA itself in the previous year</td>
+	<td>aa.previous.data</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@AA.LAST.RUN@/</td>
+	<td>Path for AA inputs that were written by AA itself in the previous year</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.readActivityDollarDataForPI</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether to read forecast activity from NED</td>
+	<td>aa.readActivityDollarDataForPI</td>
+	<td>TRUE</td>
+	<td>Whether to read forecast activity from NED</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.readHouseholdsByHHCategory</td>
-	<td style="text-align:left;">FALSE (flips to TRUE after the bootstrap year)</td>
-	<td style="text-align:left;">Whether to read updated household counts from SPG</td>
+	<td>aa.readHouseholdsByHHCategory</td>
+	<td>FALSE (flips to TRUE after the bootstrap year)</td>
+	<td>Whether to read updated household counts from SPG</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.reference.data</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.INPUTS@/parameters/</td>
-	<td style="text-align:left;">Path for AA zone system inputs</td>
+	<td>aa.reference.data</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.INPUTS@/parameters/</td>
+	<td>Path for AA zone system inputs</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.splitOutputToFloorspaceZones</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether AA should write the ActivityLocations2 file detailing activities by alpha zone</td>
+	<td>aa.splitOutputToFloorspaceZones</td>
+	<td>TRUE</td>
+	<td>Whether AA should write the ActivityLocations2 file detailing activities by alpha zone</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.stringsInZonalMakeUse</td>
-	<td style="text-align:left;">FALSE</td>
-	<td style="text-align:left;">Whether to include the commodity and activity names directly in the ZonalMakeUse file, rather than their ID numbers</td>
+	<td>aa.stringsInZonalMakeUse</td>
+	<td>FALSE</td>
+	<td>Whether to include the commodity and activity names directly in the ZonalMakeUse file, rather than their ID numbers</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.updateImportsAndExports</td>
-	<td style="text-align:left;">FALSE (flips to TRUE after the bootstrap year)</td>
-	<td style="text-align:left;">Whether to read forecast trade amounts from NED to update imports and exports</td>
+	<td>aa.updateImportsAndExports</td>
+	<td>FALSE (flips to TRUE after the bootstrap year)</td>
+	<td>Whether to read forecast trade amounts from NED to update imports and exports</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.useFloorspaceZones</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether floor space zones (alpha zones) are distinct from PECAS zones (beta zones)</td>
+	<td>aa.useFloorspaceZones</td>
+	<td>TRUE</td>
+	<td>Whether floor space zones (alpha zones) are distinct from PECAS zones (beta zones)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.useLogitProduction</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Not used, can remove</td>
+	<td>aa.useLogitProduction</td>
+	<td>TRUE</td>
+	<td>Not used, can remove</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.useLogitTechnologyChoice</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Not used, can remove</td>
+	<td>aa.useLogitTechnologyChoice</td>
+	<td>TRUE</td>
+	<td>Not used, can remove</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.useSQLInputs</td>
-	<td style="text-align:left;">FALSE</td>
-	<td style="text-align:left;">Whether to have AA read its inputs from an SQL database instead of CSV files; always false for Oregon</td>
+	<td>aa.useSQLInputs</td>
+	<td>FALSE</td>
+	<td>Whether to have AA read its inputs from an SQL database instead of CSV files; always false for Oregon</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.visum</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether AA is integrated with VISUM (needed because some files are in different locations and VISUM mangles the AA activity names)</td>
+	<td>aa.visum</td>
+	<td>TRUE</td>
+	<td>Whether AA is integrated with VISUM (needed because some files are in different locations and VISUM mangles the AA activity names)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.writeAsciiZonalMakeUse</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether AA should create a plaintext ZonalMakeUse.csv file</td>
+	<td>aa.writeAsciiZonalMakeUse</td>
+	<td>TRUE</td>
+	<td>Whether AA should create a plaintext ZonalMakeUse.csv file</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.writeBinaryZonalMakeUse</td>
-	<td style="text-align:left;">FALSE</td>
-	<td style="text-align:left;">Whether AA should create a binary ZonalMakeUse.bin file</td>
+	<td>aa.writeBinaryZonalMakeUse</td>
+	<td>FALSE</td>
+	<td>Whether AA should create a binary ZonalMakeUse.bin file</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.writeExchangeDerivatives</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether AA should write the derivatives of surplus with respect to price to the ExchangeResults file</td>
+	<td>aa.writeExchangeDerivatives</td>
+	<td>TRUE</td>
+	<td>Whether AA should write the derivatives of surplus with respect to price to the ExchangeResults file</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.writeFlowMatrices</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether AA should write out commodity flow matrices and histograms</td>
+	<td>aa.writeFlowMatrices</td>
+	<td>TRUE</td>
+	<td>Whether AA should write out commodity flow matrices and histograms</td>
 </tr>
 <tr>
-	<td style="text-align:left;">aa.writeUtilityComponents</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether AA should write out to CommodityZUtilites a breakdown of how the commodity buy/sell utilities were calculated</td>
+	<td>aa.writeUtilityComponents</td>
+	<td>TRUE</td>
+	<td>Whether AA should write out to CommodityZUtilites a breakdown of how the commodity buy/sell utilities were calculated</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ald.input.data</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@ALD.LAST.RUN@/</td>
-	<td style="text-align:left;">Path for inputs to AA that are written by ALD.</td>
+	<td>ald.input.data</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@ALD.LAST.RUN@/</td>
+	<td>Path for inputs to AA that are written by ALD.</td>
 </tr>
 <tr>
-	<td style="text-align:left;">calculateExchangeSizes</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether AA should use exchange size terms</td>
+	<td>calculateExchangeSizes</td>
+	<td>TRUE</td>
+	<td>Whether AA should use exchange size terms</td>
 </tr>
 <tr>
-	<td style="text-align:left;">constrained</td>
-	<td style="text-align:left;">@AA.CONSTRAINED@</td>
-	<td style="text-align:left;">Whether to run AA constrained; this is set automatically by the run script according to constrained.years</td>
+	<td>constrained</td>
+	<td>@AA.CONSTRAINED@</td>
+	<td>Whether to run AA constrained; this is set automatically by the run script according to constrained.years</td>
 </tr>
 <tr>
-	<td style="text-align:left;">constrained.years</td>
-	<td style="text-align:left;">19</td>
-	<td style="text-align:left;">Years in which to run AA constrained to a specific activity distribution; usually only the bootstrap year</td>
+	<td>constrained.years</td>
+	<td>19</td>
+	<td>Years in which to run AA constrained to a specific activity distribution; usually only the bootstrap year</td>
 </tr>
 <tr>
-	<td style="text-align:left;">constraint.iterations</td>
-	<td style="text-align:left;">2</td>
-	<td style="text-align:left;">Not used, can remove</td>
+	<td>constraint.iterations</td>
+	<td>2</td>
+	<td>Not used, can remove</td>
 </tr>
 <tr>
-	<td style="text-align:left;">constraint.maxConstantChange</td>
-	<td style="text-align:left;">2.5</td>
-	<td style="text-align:left;">Not used, can remove</td>
+	<td>constraint.maxConstantChange</td>
+	<td>2.5</td>
+	<td>Not used, can remove</td>
 </tr>
 <tr>
-	<td style="text-align:left;">constraint.smoothing</td>
-	<td style="text-align:left;">1</td>
-	<td style="text-align:left;">Controls how quickly AA adjusts zone constants for zones containing no activity of a given type during constrained runs</td>
+	<td>constraint.smoothing</td>
+	<td>1</td>
+	<td>Controls how quickly AA adjusts zone constants for zones containing no activity of a given type during constrained runs</td>
 </tr>
 <tr>
-	<td style="text-align:left;">constraint.tolerance</td>
-	<td style="text-align:left;">0.02</td>
-	<td style="text-align:left;">How closely AA needs to meet its constraints in constrained runs; AA will report an error if it doesn&#8217;t satisfy the tolerance</td>
+	<td>constraint.tolerance</td>
+	<td>0.02</td>
+	<td>How closely AA needs to meet its constraints in constrained runs; AA will report an error if it doesn&#8217;t satisfy the tolerance</td>
 </tr>
 <tr>
-	<td style="text-align:left;">industry.occupation.to.split.industry.correspondence</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ zzIndustryOccupationSplitIndustryCorrespondence.csv</td>
-	<td style="text-align:left;">~Who knows?~</td>
+	<td>industry.occupation.to.split.industry.correspondence</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ zzIndustryOccupationSplitIndustryCorrespondence.csv</td>
+	<td>~Who knows?~</td>
 </tr>
 <tr>
-	<td style="text-align:left;">Model.skimFormat</td>
-	<td style="text-align:left;">zmx</td>
-	<td style="text-align:left;">AA skim input file format - a single CSV file, a bunch of CSV files, or a bunch of ZMX files?</td>
+	<td>Model.skimFormat</td>
+	<td>zmx</td>
+	<td>AA skim input file format - a single CSV file, a bunch of CSV files, or a bunch of ZMX files?</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ned.activity_forecast.path</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ activity_forecast.csv</td>
-	<td style="text-align:left;">NED input</td>
+	<td>ned.activity_forecast.path</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ activity_forecast.csv</td>
+	<td>NED input</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ned.construction_forecast.path</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ construction_forecast.csv</td>
-	<td style="text-align:left;">NED input</td>
+	<td>ned.construction_forecast.path</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ construction_forecast.csv</td>
+	<td>NED input</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ned.government_forecast.path</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ government_forecast.csv</td>
-	<td style="text-align:left;">NED input</td>
+	<td>ned.government_forecast.path</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ government_forecast.csv</td>
+	<td>NED input</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ned.population_forecast.path</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ population_forecast.csv</td>
-	<td style="text-align:left;">NED input</td>
+	<td>ned.population_forecast.path</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ population_forecast.csv</td>
+	<td>NED input</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ned.trade_forecast.path</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ trade_forecast.csv</td>
-	<td style="text-align:left;">NED input</td>
+	<td>ned.trade_forecast.path</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/ trade_forecast.csv</td>
+	<td>NED input</td>
 </tr>
 <tr>
-	<td style="text-align:left;">output.data</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/</td>
-	<td style="text-align:left;">AA output directory</td>
+	<td>output.data</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@CURRENT.INTERVAL@/</td>
+	<td>AA output directory</td>
 </tr>
 <tr>
-	<td style="text-align:left;">pi.oregonOutputs</td>
-	<td style="text-align:left;">TRUE</td>
-	<td style="text-align:left;">Whether to write Oregon-specific make/use files (laborDollarProductionSum etc.)</td>
+	<td>pi.oregonOutputs</td>
+	<td>TRUE</td>
+	<td>Whether to write Oregon-specific make/use files (laborDollarProductionSum etc.)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">pprocessor.class</td>
-	<td style="text-align:left;">com.hbaspecto.oregon.pecas.aa.OregonAAPProcessor</td>
-	<td style="text-align:left;">Specifies which class to use to preprocess inputs for AA (used to customize PECAS for Oregon)</td>
+	<td>pprocessor.class</td>
+	<td>com.hbaspecto.oregon.pecas.aa.OregonAAPProcessor</td>
+	<td>Specifies which class to use to preprocess inputs for AA (used to customize PECAS for Oregon)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">skim.data</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@TA.LAST.RUN@/</td>
-	<td style="text-align:left;">Path for AA skim inputs</td>
+	<td>skim.data</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@TA.LAST.RUN@/</td>
+	<td>Path for AA skim inputs</td>
 </tr>
 <tr>
-	<td style="text-align:left;">spg.income.size.conversion.factor</td>
-	<td style="text-align:left;">1</td>
-	<td style="text-align:left;">factor used to convert PUMS incomes to base year dollars</td>
+	<td>spg.income.size.conversion.factor</td>
+	<td>1</td>
+	<td>factor used to convert PUMS incomes to base year dollars</td>
 </tr>
 <tr>
-	<td style="text-align:left;">spg.income.size.hh.size.upper.bounds</td>
-	<td style="text-align:left;">2</td>
-	<td style="text-align:left;">Specify the break point for household size classification</td>
+	<td>spg.income.size.hh.size.upper.bounds</td>
+	<td>2</td>
+	<td>Specify the break point for household size classification</td>
 </tr>
 <tr>
-	<td style="text-align:left;">spg.income.size.income.upper.bounds</td>
-	<td style="text-align:left;">8000,15000,23000,32000,46000,61000,76000,106000</td>
-	<td style="text-align:left;">the upper bounds for the SPG income categories</td>
+	<td>spg.income.size.income.upper.bounds</td>
+	<td>8000,15000,23000,32000,46000,61000,76000,106000</td>
+	<td>the upper bounds for the SPG income categories</td>
 </tr>
 <tr>
-	<td style="text-align:left;">spg.input.data</td>
-	<td style="text-align:left;">@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@SPG1.LAST.RUN@/</td>
-	<td style="text-align:left;">Path for inputs to AA that are written by SPG</td>
+	<td>spg.input.data</td>
+	<td>@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@SPG1.LAST.RUN@/</td>
+	<td>Path for inputs to AA that are written by SPG</td>
 </tr>
 <tr>
-	<td style="text-align:left;">zip.extension</td>
-	<td style="text-align:left;">.zmx</td>
-	<td style="text-align:left;">File extension that AA should use when it writes ZipMatrix files</td>
+	<td>zip.extension</td>
+	<td>.zmx</td>
+	<td>File extension that AA should use when it writes ZipMatrix files</td>
 </tr>
 </tbody>
 </table>
@@ -655,69 +684,69 @@ Commuting costs are calculated, and wages adjust spatially to match supply and d
 
 <table>
 <colgroup>
-<col style="text-align:left;"/>
-<col style="text-align:left;"/>
+<col/>
+<col/>
 </colgroup>
 
 <thead>
 <tr>
-	<th style="text-align:left;">File</th>
-	<th style="text-align:left;">Description</th>
+	<th>File</th>
+	<th>Description</th>
 </tr>
 </thead>
 
 <tbody>
 <tr>
-	<td style="text-align:left;">ActivitySizeTermsI.csv</td>
-	<td style="text-align:left;">Specifies zonal &#8220;size&#8221; attractors for activities that do not use space</td>
+	<td>ActivitySizeTermsI.csv</td>
+	<td>Specifies zonal &#8220;size&#8221; attractors for activities that do not use space</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ActivityTotalsI.csv</td>
-	<td style="text-align:left;">Total amount of each activity in the entire model region</td>
+	<td>ActivityTotalsI.csv</td>
+	<td>Total amount of each activity in the entire model region</td>
 </tr>
 <tr>
-	<td style="text-align:left;">AgForestFloorspace.csv</td>
-	<td style="text-align:left;">Amounts of land dedicated to agriculture and forestry (since ALD does not update these each year)</td>
+	<td>AgForestFloorspace.csv</td>
+	<td>Amounts of land dedicated to agriculture and forestry (since ALD does not update these each year)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">CommoditiesI.csv</td>
-	<td style="text-align:left;">List of AA commodities and their attributes (dispersion parameters, transport characteristics, etc.)</td>
+	<td>CommoditiesI.csv</td>
+	<td>List of AA commodities and their attributes (dispersion parameters, transport characteristics, etc.)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ExchangeImportExportI.csv</td>
-	<td style="text-align:left;">Controls the import and export functions, and can also specify certain exchanges that should produce additional logging information to diagnose trade imbalances in the model (using the MonitorExchange column)</td>
+	<td>ExchangeImportExportI.csv</td>
+	<td>Controls the import and export functions, and can also specify certain exchanges that should produce additional logging information to diagnose trade imbalances in the model (using the MonitorExchange column)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ExchangeSizeTermTypes.csv</td>
-	<td style="text-align:left;">Indicates which space types are used as exchange locations for commodities that can be exchanged anywhere; used to control the probability of exchanging those commodities in each zone. The current model considers retail and warehouse space to be suitable exchange locations.</td>
+	<td>ExchangeSizeTermTypes.csv</td>
+	<td>Indicates which space types are used as exchange locations for commodities that can be exchanged anywhere; used to control the probability of exchanging those commodities in each zone. The current model considers retail and warehouse space to be suitable exchange locations.</td>
 </tr>
 <tr>
-	<td style="text-align:left;">FloorspaceSupplyI.csv</td>
-	<td style="text-align:left;">Specifies the &#8220;landlord functions&#8221; that control how vacancy varies with space rent</td>
+	<td>FloorspaceSupplyI.csv</td>
+	<td>Specifies the &#8220;landlord functions&#8221; that control how vacancy varies with space rent</td>
 </tr>
 <tr>
-	<td style="text-align:left;">FloorspaceZonesI.csv</td>
-	<td style="text-align:left;">Lists the floorspace zones (alpha zones)</td>
+	<td>FloorspaceZonesI.csv</td>
+	<td>Lists the floorspace zones (alpha zones)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">HistogramsI.csv</td>
-	<td style="text-align:left;">Defines the distance ranges into which commodity flows are grouped when producing the Histograms output file (see <a href="#outputfiles">Output Files</a>)</td>
+	<td>HistogramsI.csv</td>
+	<td>Defines the distance ranges into which commodity flows are grouped when producing the Histograms output file (see <a href="#outputfiles">Output Files</a>)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">PECASZonesI.csv</td>
-	<td style="text-align:left;">Lists the LUZs (beta zones)</td>
+	<td>PECASZonesI.csv</td>
+	<td>Lists the LUZs (beta zones)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">TechnologyOptionsI.csv</td>
-	<td style="text-align:left;">Defines the &#8220;technology vectors&#8221; - combinations of inputs and outputs that each activity consumes and produces</td>
+	<td>TechnologyOptionsI.csv</td>
+	<td>Defines the &#8220;technology vectors&#8221; - combinations of inputs and outputs that each activity consumes and produces</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ActivitiesI.csv</td>
-	<td style="text-align:left;">List of AA activities and their attributes (dispersion parameters, and whether the activity is an importer, exporter, or neither)</td>
+	<td>ActivitiesI.csv</td>
+	<td>List of AA activities and their attributes (dispersion parameters, and whether the activity is an importer, exporter, or neither)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ActivityConstraintsIWorldMarkets.csv</td>
-	<td style="text-align:left;">Constraints on the amount of importers and exporters in each external zone</td>
+	<td>ActivityConstraintsIWorldMarkets.csv</td>
+	<td>Constraints on the amount of importers and exporters in each external zone</td>
 </tr>
 </tbody>
 </table>
@@ -726,217 +755,217 @@ Commuting costs are calculated, and wages adjust spatially to match supply and d
 
 <table>
 <colgroup>
-<col style="text-align:left;"/>
-<col style="text-align:left;"/>
+<col/>
+<col/>
 </colgroup>
 
 <thead>
 <tr>
-	<th style="text-align:left;">File</th>
-	<th style="text-align:left;">Description</th>
+	<th>File</th>
+	<th>Description</th>
 </tr>
 </thead>
 
 <tbody>
 <tr>
-	<td style="text-align:left;">aa.properties</td>
-	<td style="text-align:left;">Properties file that contains the <a href="#modelsettings">model settings</a></td>
+	<td>aa.properties</td>
+	<td>Properties file that contains the <a href="#modelsettings">model settings</a></td>
 </tr>
 <tr>
-	<td style="text-align:left;">activity_forecast.csv</td>
-	<td style="text-align:left;">Forecast of the total amounts of production by activity, used to update TechnologyOptionsW and ActivityTotalW (see <a href="#workingfiles">Working Files</a>)</td>
+	<td>activity_forecast.csv</td>
+	<td>Forecast of the total amounts of production by activity, used to update TechnologyOptionsW and ActivityTotalW (see <a href="#workingfiles">Working Files</a>)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">alpha2beta.csv</td>
-	<td style="text-align:left;">Correspondence between the TAZs (alpha zones) and LUZs (beta zones)</td>
+	<td>alpha2beta.csv</td>
+	<td>Correspondence between the TAZs (alpha zones) and LUZs (beta zones)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">b4mcls_beta.zmx</td>
-	<td style="text-align:left;">Logsums for work-based trips, $15K-$30K income, autos &lt; persons in household</td>
+	<td>b4mcls_beta.zmx</td>
+	<td>Logsums for work-based trips, $15K-$30K income, autos &lt; persons in household</td>
 </tr>
 <tr>
-	<td style="text-align:left;">b5mcls_beta.zmx</td>
-	<td style="text-align:left;">Logsums for work-based trips, $15K-$30K income, autos ≥ persons in household</td>
+	<td>b5mcls_beta.zmx</td>
+	<td>Logsums for work-based trips, $15K-$30K income, autos ≥ persons in household</td>
 </tr>
 <tr>
-	<td style="text-align:left;">b8mcls_beta.zmx</td>
-	<td style="text-align:left;">Logsums for work-based trips, ≥ $30K income, autos ≥ persons in household</td>
+	<td>b8mcls_beta.zmx</td>
+	<td>Logsums for work-based trips, ≥ $30K income, autos ≥ persons in household</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betantautodist.zmx</td>
-	<td style="text-align:left;">Night auto distance skims</td>
+	<td>betantautodist.zmx</td>
+	<td>Night auto distance skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betantautofftime.zmx</td>
-	<td style="text-align:left;">Night auto free-flow time skims</td>
+	<td>betantautofftime.zmx</td>
+	<td>Night auto free-flow time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betantautotime.zmx</td>
-	<td style="text-align:left;">Night auto congested time skims</td>
+	<td>betantautotime.zmx</td>
+	<td>Night auto congested time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betantautotoll.zmx</td>
-	<td style="text-align:left;">Night auto toll skims</td>
+	<td>betantautotoll.zmx</td>
+	<td>Night auto toll skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betanttrk1dist.zmx</td>
-	<td style="text-align:left;">Night medium truck distance skims</td>
+	<td>betanttrk1dist.zmx</td>
+	<td>Night medium truck distance skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betanttrk1fftime.zmx</td>
-	<td style="text-align:left;">Night medium truck free-flow time skims</td>
+	<td>betanttrk1fftime.zmx</td>
+	<td>Night medium truck free-flow time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betanttrk1time.zmx</td>
-	<td style="text-align:left;">Night medium truck congested time skims</td>
+	<td>betanttrk1time.zmx</td>
+	<td>Night medium truck congested time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betanttrk1toll.zmx</td>
-	<td style="text-align:left;">Night medium truck toll skims</td>
+	<td>betanttrk1toll.zmx</td>
+	<td>Night medium truck toll skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betaopautodist.zmx</td>
-	<td style="text-align:left;">Off-peak auto distance skims</td>
+	<td>betaopautodist.zmx</td>
+	<td>Off-peak auto distance skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betaopautofftime.zmx</td>
-	<td style="text-align:left;">Off-peak auto free-flow time skims</td>
+	<td>betaopautofftime.zmx</td>
+	<td>Off-peak auto free-flow time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betaopautotime.zmx</td>
-	<td style="text-align:left;">Off-peak auto congested time skims</td>
+	<td>betaopautotime.zmx</td>
+	<td>Off-peak auto congested time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betaopautotoll.zmx</td>
-	<td style="text-align:left;">Off-peak auto toll skims</td>
+	<td>betaopautotoll.zmx</td>
+	<td>Off-peak auto toll skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betaoptrk1dist.zmx</td>
-	<td style="text-align:left;">Off-peak medium truck distance skims</td>
+	<td>betaoptrk1dist.zmx</td>
+	<td>Off-peak medium truck distance skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betaoptrk1fftime.zmx</td>
-	<td style="text-align:left;">Off-peak medium truck free-flow time skims</td>
+	<td>betaoptrk1fftime.zmx</td>
+	<td>Off-peak medium truck free-flow time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betaoptrk1time.zmx</td>
-	<td style="text-align:left;">Off-peak medium truck congested time skims</td>
+	<td>betaoptrk1time.zmx</td>
+	<td>Off-peak medium truck congested time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betaoptrk1toll.zmx</td>
-	<td style="text-align:left;">Off-peak medium truck toll skims</td>
+	<td>betaoptrk1toll.zmx</td>
+	<td>Off-peak medium truck toll skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapkautodist.zmx</td>
-	<td style="text-align:left;">AM peak auto distance skims</td>
+	<td>betapkautodist.zmx</td>
+	<td>AM peak auto distance skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapkautofftime.zmx</td>
-	<td style="text-align:left;">AM peak auto free-flow time skims</td>
+	<td>betapkautofftime.zmx</td>
+	<td>AM peak auto free-flow time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapkautotime.zmx</td>
-	<td style="text-align:left;">AM peak auto congested time skims</td>
+	<td>betapkautotime.zmx</td>
+	<td>AM peak auto congested time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapkautotoll.zmx</td>
-	<td style="text-align:left;">AM peak auto toll skims</td>
+	<td>betapkautotoll.zmx</td>
+	<td>AM peak auto toll skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapktrk1dist.zmx</td>
-	<td style="text-align:left;">AM peak medium truck distance skims</td>
+	<td>betapktrk1dist.zmx</td>
+	<td>AM peak medium truck distance skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapktrk1fftime.zmx</td>
-	<td style="text-align:left;">AM peak medium truck free-flow time skims</td>
+	<td>betapktrk1fftime.zmx</td>
+	<td>AM peak medium truck free-flow time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapktrk1time.zmx</td>
-	<td style="text-align:left;">AM peak medium truck congested time skims</td>
+	<td>betapktrk1time.zmx</td>
+	<td>AM peak medium truck congested time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapktrk1toll.zmx</td>
-	<td style="text-align:left;">AM peak medium truck toll skims</td>
+	<td>betapktrk1toll.zmx</td>
+	<td>AM peak medium truck toll skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapmautodist.zmx</td>
-	<td style="text-align:left;">PM peak auto distance skims</td>
+	<td>betapmautodist.zmx</td>
+	<td>PM peak auto distance skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapmautofftime.zmx</td>
-	<td style="text-align:left;">PM peak auto free-flow time skims</td>
+	<td>betapmautofftime.zmx</td>
+	<td>PM peak auto free-flow time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapmautotime.zmx</td>
-	<td style="text-align:left;">PM peak auto congested time skims</td>
+	<td>betapmautotime.zmx</td>
+	<td>PM peak auto congested time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapmautotoll.zmx</td>
-	<td style="text-align:left;">PM peak auto toll skims</td>
+	<td>betapmautotoll.zmx</td>
+	<td>PM peak auto toll skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapmtrk1dist.zmx</td>
-	<td style="text-align:left;">PM peak medium truck distance skims</td>
+	<td>betapmtrk1dist.zmx</td>
+	<td>PM peak medium truck distance skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapmtrk1fftime.zmx</td>
-	<td style="text-align:left;">PM peak medium truck free-flow time skims</td>
+	<td>betapmtrk1fftime.zmx</td>
+	<td>PM peak medium truck free-flow time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapmtrk1time.zmx</td>
-	<td style="text-align:left;">PM peak medium truck congested time skims</td>
+	<td>betapmtrk1time.zmx</td>
+	<td>PM peak medium truck congested time skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">betapmtrk1toll.zmx</td>
-	<td style="text-align:left;">PM peak medium truck toll skims</td>
+	<td>betapmtrk1toll.zmx</td>
+	<td>PM peak medium truck toll skims</td>
 </tr>
 <tr>
-	<td style="text-align:left;">c4mcls_beta.zmx</td>
-	<td style="text-align:left;">Logsums for school trips, $15K-$30K income, autos &lt; persons in household</td>
+	<td>c4mcls_beta.zmx</td>
+	<td>Logsums for school trips, $15K-$30K income, autos &lt; persons in household</td>
 </tr>
 <tr>
-	<td style="text-align:left;">FloorspaceI.csv</td>
-	<td style="text-align:left;">Quantity of floorspace by floorspace zone (alpha zone) as produced by ALD</td>
+	<td>FloorspaceI.csv</td>
+	<td>Quantity of floorspace by floorspace zone (alpha zone) as produced by ALD</td>
 </tr>
 <tr>
-	<td style="text-align:left;">government_forecast.csv</td>
-	<td style="text-align:left;">Forecast of the total amounts of government activity (FGOV_acct_gov, SLGOV_acct_gov, CAP_acct_gov)</td>
+	<td>government_forecast.csv</td>
+	<td>Forecast of the total amounts of government activity (FGOV_acct_gov, SLGOV_acct_gov, CAP_acct_gov)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">householdsByHHCategory.csv</td>
-	<td style="text-align:left;">Number of households in each category as produced by SPG</td>
+	<td>householdsByHHCategory.csv</td>
+	<td>Number of households in each category as produced by SPG</td>
 </tr>
 <tr>
-	<td style="text-align:left;">Increments.csv</td>
-	<td style="text-align:left;">Amounts of space constructed by ALD in each zone, used to modify zone constants for construction activities in AA</td>
+	<td>Increments.csv</td>
+	<td>Amounts of space constructed by ALD in each zone, used to modify zone constants for construction activities in AA</td>
 </tr>
 <tr>
-	<td style="text-align:left;">o4mcls_beta.zmx</td>
-	<td style="text-align:left;">Logsums for &#8220;other&#8221; purpose trips, $15K-$30K income, autos &lt; persons in household</td>
+	<td>o4mcls_beta.zmx</td>
+	<td>Logsums for &#8220;other&#8221; purpose trips, $15K-$30K income, autos &lt; persons in household</td>
 </tr>
 <tr>
-	<td style="text-align:left;">s4mcls_beta.zmx</td>
-	<td style="text-align:left;">Logsums for shopping trips, $15K-$30K income, autos &lt; persons in household</td>
+	<td>s4mcls_beta.zmx</td>
+	<td>Logsums for shopping trips, $15K-$30K income, autos &lt; persons in household</td>
 </tr>
 <tr>
-	<td style="text-align:left;">w1mcls_beta.zmx</td>
-	<td style="text-align:left;">Logsums for work trips, &lt; $15K income, no autos</td>
+	<td>w1mcls_beta.zmx</td>
+	<td>Logsums for work trips, &lt; $15K income, no autos</td>
 </tr>
 <tr>
-	<td style="text-align:left;">w4mcls_beta.zmx</td>
-	<td style="text-align:left;">Logsums for work trips, $15K-$30K income, autos &lt; persons in household</td>
+	<td>w4mcls_beta.zmx</td>
+	<td>Logsums for work trips, $15K-$30K income, autos &lt; persons in household</td>
 </tr>
 <tr>
-	<td style="text-align:left;">w7mcls_beta.zmx</td>
-	<td style="text-align:left;">Logsums for work trips, ≥ $30K income, autos &lt; persons in household</td>
+	<td>w7mcls_beta.zmx</td>
+	<td>Logsums for work trips, ≥ $30K income, autos &lt; persons in household</td>
 </tr>
 <tr>
-	<td style="text-align:left;">w8mcls_beta.zmx</td>
-	<td style="text-align:left;">Logsums for work trips, ≥ $30K income, autos ≥ persons in household</td>
+	<td>w8mcls_beta.zmx</td>
+	<td>Logsums for work trips, ≥ $30K income, autos ≥ persons in household</td>
 </tr>
 <tr>
-	<td style="text-align:left;">zzIndustryOccupationSplitIndustryCorrespondence.csv</td>
-	<td style="text-align:left;">Which occupations are &#8220;white collar&#8221; and use office space, by industry</td>
+	<td>zzIndustryOccupationSplitIndustryCorrespondence.csv</td>
+	<td>Which occupations are &#8220;white collar&#8221; and use office space, by industry</td>
 </tr>
 </tbody>
 </table>
@@ -947,37 +976,37 @@ Commuting costs are calculated, and wages adjust spatially to match supply and d
 
 <table>
 <colgroup>
-<col style="text-align:left;"/>
-<col style="text-align:left;"/>
+<col/>
+<col/>
 </colgroup>
 
 <thead>
 <tr>
-	<th style="text-align:left;">File</th>
-	<th style="text-align:left;">Description</th>
+	<th>File</th>
+	<th>Description</th>
 </tr>
 </thead>
 
 <tbody>
 <tr>
-	<td style="text-align:left;">ActivityTotalsW.csv</td>
-	<td style="text-align:left;">Derived from ActivityTotalsI, modified by: the household counts from SPG; the activity/government forecast from NED; the updated import and export amounts based on the previous year&#8217;s total production and consumption; and the office support amounts required for production activities according to TechnologyOptionsI</td>
+	<td>ActivityTotalsW.csv</td>
+	<td>Derived from ActivityTotalsI, modified by: the household counts from SPG; the activity/government forecast from NED; the updated import and export amounts based on the previous year&#8217;s total production and consumption; and the office support amounts required for production activities according to TechnologyOptionsI</td>
 </tr>
 <tr>
-	<td style="text-align:left;">FloorspaceW.csv</td>
-	<td style="text-align:left;">Derived from FloorspaceI, modified by AgForestFloorspace</td>
+	<td>FloorspaceW.csv</td>
+	<td>Derived from FloorspaceI, modified by AgForestFloorspace</td>
 </tr>
 <tr>
-	<td style="text-align:left;">TechnologyOptionsW.csv</td>
-	<td style="text-align:left;">Derived from TechnologyOptionsI, modified based on the average wages paid in the forecast year versus the base year according to the activity forecast from NED</td>
+	<td>TechnologyOptionsW.csv</td>
+	<td>Derived from TechnologyOptionsI, modified based on the average wages paid in the forecast year versus the base year according to the activity forecast from NED</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ActivitiesZonalValuesW.csv</td>
-	<td style="text-align:left;">Derived from ActivitiesZonalValuesI and the previous year&#8217;s ActivityLocations, modified by the amounts of construction activity reported in the Increments file as well as an optional decay of the zone constants over time</td>
+	<td>ActivitiesZonalValuesW.csv</td>
+	<td>Derived from ActivitiesZonalValuesI and the previous year&#8217;s ActivityLocations, modified by the amounts of construction activity reported in the Increments file as well as an optional decay of the zone constants over time</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ExchangeImportExportI.csv</td>
-	<td style="text-align:left;">Derived from the input file ExchangeImportExportI, with exchange size terms for certain commodities modified by the retexchange.py script (found in the model/code directory) to reflect the location of retail and warehouse space</td>
+	<td>ExchangeImportExportI.csv</td>
+	<td>Derived from the input file ExchangeImportExportI, with exchange size terms for certain commodities modified by the retexchange.py script (found in the model/code directory) to reflect the location of retail and warehouse space</td>
 </tr>
 </tbody>
 </table>
@@ -986,108 +1015,111 @@ Commuting costs are calculated, and wages adjust spatially to match supply and d
 
 <table>
 <colgroup>
-<col style="text-align:left;"/>
-<col style="text-align:left;"/>
+<col/>
+<col/>
 </colgroup>
 
 <thead>
 <tr>
-	<th style="text-align:left;">File</th>
-	<th style="text-align:left;">Description</th>
+	<th>File</th>
+	<th>Description</th>
 </tr>
 </thead>
 
 <tbody>
 <tr>
-	<td style="text-align:left;">ActivityLocations.csv</td>
-	<td style="text-align:left;">Activity quantities by LUZ (beta zone)</td>
+	<td>ActivityLocations.csv</td>
+	<td>Activity quantities by LUZ (beta zone)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ActivityLocations2.csv</td>
-	<td style="text-align:left;">Activity quantities by TAZ (alpha zone)</td>
+	<td>ActivityLocations2.csv</td>
+	<td>Activity quantities by TAZ (alpha zone)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ActivityNumbers.csv</td>
-	<td style="text-align:left;">Lists the numbers that AA has assigned to each activity; some output files report activities by number rather than by name</td>
+	<td>ActivityNumbers.csv</td>
+	<td>Lists the numbers that AA has assigned to each activity; some output files report activities by number rather than by name</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ActivitySummary.csv</td>
-	<td style="text-align:left;">Top-level composite utility for each activity</td>
+	<td>ActivitySummary.csv</td>
+	<td>Top-level composite utility for each activity</td>
 </tr>
 <tr>
-	<td style="text-align:left;">buying_XXX.zmx</td>
-	<td style="text-align:left;">Matrices of flows of each commodity from the exchange location to the consumer</td>
+	<td>buying_XXX.zmx</td>
+	<td>Matrices of flows of each commodity from the exchange location to the consumer</td>
 </tr>
 <tr>
-	<td style="text-align:left;">CommodityNumbers.csv</td>
-	<td style="text-align:left;">Lists the numbers that AA has assigned to each commodity; some output files report commodities by number rather than by name</td>
+	<td>CommodityNumbers.csv</td>
+	<td>Lists the numbers that AA has assigned to each commodity; some output files report commodities by number rather than by name</td>
 </tr>
 <tr>
-	<td style="text-align:left;">CommodityZUtilities.csv</td>
-	<td style="text-align:left;">Shows the components of the utility function for buying and selling each commodity in each zone</td>
+	<td>CommodityZUtilities.csv</td>
+	<td>Shows the components of the utility function for buying and selling each commodity in each zone</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ExchangeResults.csv</td>
-	<td style="text-align:left;">Shows the amounts of each commodity exchanged in each zone and their prices</td>
+	<td>ExchangeResults.csv</td>
+	<td>Shows the amounts of each commodity exchanged in each zone and their prices</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ExchangeResultsTotals.csv</td>
-	<td style="text-align:left;">ExchangeResults aggregated to the entire region (total quantities, average prices, etc.)</td>
+	<td>ExchangeResultsTotals.csv</td>
+	<td>ExchangeResults aggregated to the entire region (total quantities, average prices, etc.)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">FloorspaceZoneTotalMakeUse.csv</td>
-	<td style="text-align:left;">Total amount of each commodity produced and consumed in each floorspace zone (alpha zone)</td>
+	<td>FloorspaceZoneTotalMakeUse.csv</td>
+	<td>Total amount of each commodity produced and consumed in each floorspace zone (alpha zone)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">Histograms.csv</td>
-	<td style="text-align:left;">For each distance range defined by HistogramsI (see <a href="#inputfiles">Input Files</a>), shows how much of each commodity travels a distance within that range</td>
+	<td>Histograms.csv</td>
+	<td>For each distance range defined by HistogramsI (see <a href="#inputfiles">Input Files</a>), shows how much of each commodity travels a distance within that range</td>
 </tr>
 <tr>
-	<td style="text-align:left;">laborDollarConsumptionSum.csv</td>
-	<td style="text-align:left;">Total amount of each type of labor consumed in each zone</td>
+	<td>laborDollarConsumptionSum.csv</td>
+	<td>Total amount of each type of labor consumed in each zone</td>
 </tr>
 <tr>
-	<td style="text-align:left;">laborDollarProduction.csv</td>
-	<td style="text-align:left;">Total amount of each type of labor produced by each household category in each zone</td>
+	<td>laborDollarProduction.csv</td>
+	<td>Total amount of each type of labor produced by each household category in each zone</td>
 </tr>
 <tr>
-	<td style="text-align:left;">laborDollarProductionSum.csv</td>
-	<td style="text-align:left;">Total amount of each type of labor produced in each zone</td>
+	<td>laborDollarProductionSum.csv</td>
+	<td>Total amount of each type of labor produced in each zone</td>
 </tr>
 <tr>
-	<td style="text-align:left;">MakeUse.csv</td>
-	<td style="text-align:left;">Total amount of each commodity produced and consumed by each activity in the model region</td>
+	<td>MakeUse.csv</td>
+	<td>Total amount of each commodity produced and consumed by each activity in the model region</td>
 </tr>
 <tr>
-	<td style="text-align:left;">PctIntrazonalxCommodityxBzone.csv</td>
-	<td style="text-align:left;">For each zone, the amount of each commodity that is both bought and sold in that zone (i.e. is an intrazonal flow)</td>
+	<td>PctIntrazonalxCommodityxBzone.csv</td>
+	<td>For each zone, the amount of each commodity that is both bought and sold in that zone (i.e. is an intrazonal flow)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">selling_XXX.zmx</td>
-	<td style="text-align:left;">Matrices of flows of each commodity from the producer to the exchange location</td>
+	<td>selling_XXX.zmx</td>
+	<td>Matrices of flows of each commodity from the producer to the exchange location</td>
 </tr>
 <tr>
-	<td style="text-align:left;">TAZDetailedMake.csv</td>
-	<td style="text-align:left;">Amount of labor production by household category in each TAZ (alpha zone)</td>
+	<td>TAZDetailedMake.csv</td>
+	<td>Amount of labor production by household category in each TAZ (alpha zone)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">TAZDetailedUse.csv</td>
-	<td style="text-align:left;">Amount of labor consumption by activity in each TAZ (alpha zone)</td>
+	<td>TAZDetailedUse.csv</td>
+	<td>Amount of labor consumption by activity in each TAZ (alpha zone)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">TechnologyChoice.csv</td>
-	<td style="text-align:left;">Amount of activity that chooses each technology option (from TechnologyOptionsI)</td>
+	<td>TechnologyChoice.csv</td>
+	<td>Amount of activity that chooses each technology option (from TechnologyOptionsI)</td>
 </tr>
 <tr>
-	<td style="text-align:left;">ZonalMakeUse.csv</td>
-	<td style="text-align:left;">Total amount of each commodity produced and consumed by each activity in each zone</td>
+	<td>ZonalMakeUse.csv</td>
+	<td>Total amount of each commodity produced and consumed by each activity in each zone</td>
 </tr>
 </tbody>
 </table>
 
+<h1 id="references">References</h1>
+
 <div class="footnotes">
 <hr />
 <ol>
+
 <li id="fn:1">
 <p>Hunt, John Douglas, and John E. Abraham. 2005. &#8220;Design and Implementation of PECAS: A Generalized System for Allocating Economic Production, Exchange and Consumption Quantities.&#8221; In Integrated Land-Use and Transportation Models: Behavioural Foundations. Amsterdam; Boston: Elsevier. <a href="#fnref:1" title="return to article" class="reversefootnote">&#160;&#8617;</a></p>
 </li>
@@ -1129,13 +1161,24 @@ Commuting costs are calculated, and wages adjust spatially to match supply and d
 </li>
 
 <li id="fn:11">
-<p>HBA Specto Incorporated. 2009b. &#8220;PECAS &mdash; for Spatial Economic Modelling. Software User Guide.&#8221; <a href="#fnref:11" title="return to article" class="reversefootnote">&#160;&#8617;</a></p>
+<p>Fuenmayor, G.J. 2016. “Building a Spatial Economic Model for Caracas using PECAS” Doctoral Dissertation. University of Calgary, Calgary. <a href="#fnref:11" title="return to article" class="reversefootnote">&#160;&#8617;</a></p>
 </li>
 
 <li id="fn:12">
-<p>Abraham, John, John Douglas Hunt, and Geraldine Fuenmayor. 2013. &#8220;Policy Analysis Using the PECAS Framework.&#8221; In Compendium of Annual Papers. Washington, D.C. <a href="#fnref:12" title="return to article" class="reversefootnote">&#160;&#8617;</a></p>
+<p>Abraham, J.E., T. Weider, and J. D. HUNT. 2005. “Calibrating the Oregon Spatial Allocation Models.” In . Las Vegas, NV. <a href="#fnref:12" title="return to article" class="reversefootnote">&#160;&#8617;</a></p>
+</li>
+
+<li id="fn:13">
+<p>Abraham, J. E. 2014. Calibration Sequence for the Sacramento PECAS Model. Calgary, AB. http://www.hbaspecto.com/pecas/pecas_videos/. <a href="#fnref:13" title="return to article" class="reversefootnote">&#160;&#8617;</a></p>
+</li>
+
+<li id="fn:14">
+<p>Abraham, John, John Douglas Hunt, and Geraldine Fuenmayor. 2013. &#8220;Policy Analysis Using the PECAS Framework.&#8221; In Compendium of Annual Papers. Washington, D.C.  <a href="#fnref:14" title="return to article" class="reversefootnote">&#160;&#8617;</a></p>
 </li>
 
 </ol>
 </div>
 
+
+</body>
+</html>

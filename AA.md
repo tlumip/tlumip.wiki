@@ -1,11 +1,39 @@
-~Two-sentence summary of the AA module~
+Author: Geraldine Fuenmayor, Graham Hill and Shena Kaul
+Date: November 24, 2016
+Title: AA
+HTML header:    <script type="text/javascript"
+                src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+                </script>
 
-# Table of Contents
 
-(no contents yet)
 
 # Overview of the Activity Allocation Module
 
+# Table of Contents
+* [PECAS theoretical foundations][]
+* [PECAS theoretical foundations](https://github.com/pbsag/tlumip/wiki/AA#PECAS-theoretical-foundations)
+* [System of modules](https://github.com/pbsag/tlumip/wiki/AA#System-of-modules)
+* [AA module and its elements of choices](https://github.com/pbsag/tlumip/wiki/AA#AA-module-and-its-elements-of-choices)
+	* [Exchange location (buying and selling allocation):](https://github.com/pbsag/tlumip/wiki/AA#Exchange-location-(buying-and-selling-allocation):)
+	* [Technology Chioce:](https://github.com/pbsag/tlumip/wiki/AA#Technology-choice:)
+	* [Location choice:](https://github.com/pbsag/tlumip/wiki/AA#Location-choice:)
+	* [Imports and exports:](https://github.com/pbsag/tlumip/wiki/AA#Imports-and-exports:)
+	* [Short-term floorspace supply based on landlord behaviour:](https://github.com/pbsag/tlumip/wiki/AA#Short-term-floorspace-supply-based-on-landlord-behaviour:)
+* [PECAS's vision of the spatial economic system](https://github.com/pbsag/tlumip/wiki/AA#PECAS's-vision-of-the-spatial-economic-system)
+	* [Households and business:](https://github.com/pbsag/tlumip/wiki/AA#Households-and-business:)
+	* [Goods and services:](https://github.com/pbsag/tlumip/wiki/AA#Goods-and-services)
+	* [Labour:](https://github.com/pbsag/tlumip/wiki/AA#Labour:)
+	* [Floorspace:](https://github.com/pbsag/tlumip/wiki/AA#Floorspace:)
+	* [Transportation system, personal trips and goods movement:](https://github.com/pbsag/tlumip/wiki/AA#Transporttaion-system,-personal-trips-and-goods-movement:)
+	* [Equilibrium prices:](https://github.com/pbsag/tlumip/wiki/AA#Equilibrium-prices)
+* [Data requirement for AA](https://github.com/pbsag/tlumip/wiki/AA#Data-requirement-for-AA)
+* [PECAS calibration](https://github.com/pbsag/tlumip/wiki/AA#PECAS-calibration)
+* [PECAS calibration][]
+* [Policy testing with PECAS, outputs and interpretation](https://github.com/pbsag/tlumip/wiki/AA#Policy-testing-with-PECAS,-outputs-and-interpretation)
+	* [Understanding changes in utility components: price, transport and size](https://github.com/pbsag/tlumip/wiki/AA#Understanding-changes-in-utility-components:-price-transport-and-size)
+	* [The Size component in the PECAS software](https://github.com/pbsag/tlumip/wiki/AA#the-Size-component-in-the-PECAS-software)
+	* [Understanding changes in rents for the space](https://github.com/pbsag/tlumip/wiki/AA#Understanding-changes-in-the-rents-for-the-space)
+	
 
 ## PECAS theoretical foundations
 
@@ -52,25 +80,19 @@ PECAS is a generalization of the spatial input-output modelling approach in fram
 
 
 
-## System of modules: AA, SD, TR and ED
+## System of modules
 PECAS is an open source software distributed under the Apache 2 license (The Apache Software Fundation. 2004). It works with 4 modules to represent the complete spatial economic system. Two of them are considered PECAS modules, called Activity Allocation (AA) and Space Development (SD). These modules interact with each other and are linked together with two external modules, called Transportation (TR) and Economics and Demographics (ED). A description of these modules is provided below [^J. D. Hunt and Abraham 2009]:
 
 Activity Allocation Module (AA Module): This module represents how activities (households, industries or business and government) locate within the space provided by developers and how these activities interact with each other at a given point in time. 
 
-Space Development Module (SD Module): This module represents the actions of developers in the provision of different developed space types where activities can locate. It includes the demolition and re-development as well as new development that occur from one point in time to the next.
-
-Transport Model (TR Module): It represents the transport system connecting locations, including at a minimum a transport network, the demand (as a result of the economic interaction from AA module), and the congested times and costs for interactions between locations arising with the loading of these demands.
-
-Economic Demographic Aggregate Forecasting Module (ED Module): It gives the aggregate economic forecasts for the study area being modelled. Typically, these forecasts include projected numbers of households or population by category and employment by occupation for specific points of time in the future.
-
-The system works through time in a series of discrete time steps from one point in time to the next, with the AA module running at each point in time and the SD module considering the period from each point in time to the next (Figure 1).
+The AA module works through time in a series of discrete time steps from one point in time to the next (Figure 1).
 
 
- ![Figure 1 Modules and information flows simulating temporal dynamics]()
+ ![Figure 1 Modules and flows in the Oregon StateWide Integrated Model (SWIM2)]()
  
-<img src="images/PECASmodules.png" alt="Figure 1 Modules and information flows simulating temporal dynamics" style="width: 600px;"/>
+<img src="images/PECASmodules.png" alt="Figure 1 Modules and flows in the Oregon StateWide Integrated Model (SWIM2)" style="width: 800px;"/>
 
- Source: PECAS &mdash; for Spatial Economic Modelling. Theoretical Formulation, 2009 by J.D. Hunt
+ Source: Parsons Brickerhoff, HBA Specto Incorporated, EcoNorthwest; Oregon Statewide Integrated Model. Model Description, 2013
  
 
  
@@ -85,7 +107,6 @@ The AA module is an aggregate allocation system using a modified form of the nes
  ![Figure 2 Three level nesting structure used in the Activity Allocation module]()
 
 <img src="images/3levelnestingstructureAA.png" alt="Figure 2 Three level nesting structure used in the Activity Allocation module" style="width: 800px;"/>
-
 
  
  Source: PECAS Theoretical Structure and System Module Implementation, 2012 by J.D. Hunt
@@ -110,8 +131,7 @@ The random components in the above formula are replaced by dispersion parameters
 <img src="images/sizeutility.png" style="width: 800px;"/>
 
 
-Since the lambda is in the denominator the size term becomes a more important part of the utility of the group of alternatives when lambda is lower. This is because the standard deviation (σ) of the random component's Gumbel distribution is equal to σ=Π/(√6  * lambda)  , and random terms have more variety when lambda become smaller, making it more likely that an individual option in a large zone has the highest utility for a decision maker.
-
+Since the \\({\lambda}\\) is in the denominator the size term becomes a more important part of the utility of the group of alternatives when \\({\lambda}\\) is lower. This is because the standard deviation \\({\sigma}\\) of the random component's Gumbel distribution is equal to \\(\sigma = \frac{\Pi}{\sqrt{6(\lambda)}}\\) , and random terms have more variety when \\({\lambda}\\) become smaller, making it more likely that an individual option in a large zone has the highest utility for a decision maker.
 In addition to these three elements of choices shown in Figure 2 there are two other actions taking place in the AA module, imports and exports and the short term floorspace supply function. These five elements choices are summarized below: 
 
 ### Exchange location (buying and selling allocation):
@@ -244,37 +264,25 @@ PECAS, as any other land use model, needs data of different nature, but more pre
 -	Transport model to interact with the PECAS model, since Transport Skims are required. If it is plan to run the model through time integration will be required
 
 
-## Input data and files interchange
-
-All the data components need to be organized in files, organized in folders in the structure of the PECAS model. The description of each file's content is described in the document called "PECAS – Software User Guide" [^HBA Specto Incorporated 2009b]. An image of the input and the output files is shown in Figure 6. This is also helpful to have an idea of the input files required, and which of them are related to the whole system (all years) and which ones for the base scenario.
-
-[^HBA Specto Incorporated 2009b]: HBA Specto Incorporated. 2009b. "PECAS &mdash; for Spatial Economic Modelling. Software User Guide."
-
-
- ![Figure 6 File interchange and folder structure in the PECAS framework]()
-
-<img src="images/fileinterchange&structure.png" alt="" style="width: 1000px;"/>
-
- 
-
 
 ## PECAS calibration 
 
 The PECAS calibration process involves three stages regarding the nature of the parameter values, and includes three types of calibrations: trip length, option weight and floorspace. These procedures are performed in a particular sequence of steps. 
+There are several separated documents describing this important step in the development of a PECAS model [^Geraldine Fuenmayor 2016] [^Abraham, J.E., T. Weider, and J. D. HUNT 2005] [^Abraham, J. E. 2014].
 
-(maybe we put here the table from the calibration chapter)
-
-
-
+[^Geraldine Fuenmayor 2016]: Fuenmayor, G.J. 2016. “Building a Spatial Economic Model for Caracas using PECAS” Doctoral Dissertation. University of Calgary, Calgary.
+[^Abraham, J.E., T. Weider, and J. D. HUNT 2005]: Abraham, J.E., T. Weider, and J. D. HUNT. 2005. “Calibrating the Oregon Spatial Allocation Models.” In . Las Vegas, NV.
+[^Abraham, J. E. 2014]: Abraham, J. E. 2014. Calibration Sequence for the Sacramento PECAS Model. Calgary, AB. http://www.hbaspecto.com/pecas/pecas_videos/.
 
 ## Policy testing with PECAS, outputs and interpretation
 
 In general, PECAS simulates a landscape of prices by commodity, flow matrices by commodity and the locations of the activities (business and households) in the spatial economic system. 
 
 PECAS is suitable for policy analysis and typically these policies involve changes in: floorspace, rents, transit fares, property taxes, gas prices, tolls, parking prices, among others. A paper called "Policy Analysis using the PECAS framework" by [^J. Abraham, Hunt, and Fuenmayor 2013] illustrates the changes arising in 4 policy testing scenarios: new roads, public housing, carbon tax, and government stimulus. Measures of benefits are estimated in PECAS by activities, by commodity (or group of commodities) and by zone.
+Another document illustrating policy sensitivity test using PECAS is the doctoral dissertation of G. Fuenmayor, showing the analysis of the impact of a public housing policy, and the impacts of increasing transit fare, both in Caracas [^Geraldine Fuenmayor 2016].
 
-[^J. Abraham, Hunt, and Fuenmayor 2013]: Abraham, John, John Douglas Hunt, and Geraldine Fuenmayor. 2013. "Policy Analysis Using the PECAS Framework." In Compendium of Annual Papers. Washington, D.C.
-
+[^J. Abraham, Hunt, and Fuenmayor 2013]: Abraham, John, John Douglas Hunt, and Geraldine Fuenmayor. 2013. "Policy Analysis Using the PECAS Framework." In Compendium of Annual Papers. Washington, D.C. 
+[^Geraldine Fuenmayor 2016]: Fuenmayor, G.J. 2016. “Building a Spatial Economic Model for Caracas using PECAS” Doctoral Dissertation. University of Calgary, Calgary.
 
 Maps are the most common way to show changes in rents by space type by zone; changes in space consumption by zone; and, changes in household allocation by type and by zone. 
 
@@ -538,3 +546,7 @@ These are generated by the AA pre-processor based on the input files. The pre-pr
 |TAZDetailedUse.csv|Amount of labor consumption by activity in each TAZ (alpha zone)|
 |TechnologyChoice.csv|Amount of activity that chooses each technology option (from TechnologyOptionsI)|
 |ZonalMakeUse.csv|Total amount of each commodity produced and consumed by each activity in each zone|
+
+
+# References
+
