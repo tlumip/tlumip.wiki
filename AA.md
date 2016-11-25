@@ -84,11 +84,11 @@ Activity Allocation Module (AA Module): This module represents how activities (h
 The AA module works through time in a series of discrete time steps from one point in time to the next (Figure 1).
 
 
- ![Figure 1 Modules and flows in the Oregon StateWide Integrated Model (SWIM2)]()
+**Figure 1 Modules and flows in the Oregon StateWide Integrated Model (SWIM2)**
  
 <img src="images/PECASmodules.png" alt="Figure 1 Modules and flows in the Oregon StateWide Integrated Model (SWIM2)" style="width: 800px;"/>
 
- Source: Parsons Brickerhoff, HBA Specto Incorporated, EcoNorthwest; Oregon Statewide Integrated Model. Model Description, 2013
+Source: Parsons Brickerhoff, HBA Specto Incorporated, EcoNorthwest; Oregon Statewide Integrated Model. Model Description, 2013
  
 
 
