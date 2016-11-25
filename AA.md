@@ -29,7 +29,7 @@ HTML header:    <script type="text/javascript"
 * [Data requirement for AA](https://github.com/pbsag/tlumip/wiki/AA#Data-requirement-for-AA)
 * [PECAS calibration](https://github.com/pbsag/tlumip/wiki/AA#PECAS-calibration)
 * [PECAS calibration][]
-* [PECAS calibration](AA#pecas-calibration)
+* [PECAS calibration](#pecas-calibration)
 * [Policy testing with PECAS, outputs and interpretation](https://github.com/pbsag/tlumip/wiki/AA#Policy-testing-with-PECAS,-outputs-and-interpretation)
 	* [Understanding changes in utility components: price, transport and size](https://github.com/pbsag/tlumip/wiki/AA#Understanding-changes-in-utility-components:-price-transport-and-size)
 	* [The Size component in the PECAS software](https://github.com/pbsag/tlumip/wiki/AA#the-Size-component-in-the-PECAS-software)
@@ -38,9 +38,9 @@ HTML header:    <script type="text/javascript"
 
 ## PECAS theoretical foundations
 
-PECAS, which stands for Production, Exchange, Consumption Allocation System, is a generalized approach for simulating spatial economic systems. It is designed to provide land use simulation of the land use-transport interactive models [^John Douglas Hunt and Abraham 2005], which are suitable for policy tests in practical applications.
+PECAS, which stands for Production, Exchange, Consumption Allocation System, is a generalized approach for simulating spatial economic systems. It is designed to provide land use simulation of the land use-transport interactive models [Hunt and Abraham 2005][#John Douglas Hunt and Abraham 2005], which are suitable for policy tests in practical applications.
 
-[^John Douglas Hunt and Abraham 2005]: Hunt, John Douglas, and John E. Abraham. 2005. "Design and Implementation of PECAS: A Generalized System for Allocating Economic Production, Exchange and Consumption Quantities." In Integrated Land-Use and Transportation Models: Behavioural Foundations. Amsterdam; Boston: Elsevier.
+[#John Douglas Hunt and Abraham 2005]: Hunt, John Douglas, and John E. Abraham. 2005. "Design and Implementation of PECAS: A Generalized System for Allocating Economic Production, Exchange and Consumption Quantities." In Integrated Land-Use and Transportation Models: Behavioural Foundations. Amsterdam; Boston: Elsevier.
 
 
 
@@ -266,7 +266,7 @@ PECAS, as any other land use model, needs data of different nature, but more pre
 
 
 
-## PECAS calibration [pecas-calibration]
+## PECAS calibration
 
 The PECAS calibration process involves three stages regarding the nature of the parameter values, and includes three types of calibrations: trip length, option weight and floorspace. These procedures are performed in a particular sequence of steps. 
 There are several separated documents describing this important step in the development of a PECAS model [^Geraldine Fuenmayor 2016] [^Abraham, J.E., T. Weider, and J. D. HUNT 2005] [^Abraham, J. E. 2014].
