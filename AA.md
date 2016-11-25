@@ -29,6 +29,7 @@ HTML header:    <script type="text/javascript"
 * [Data requirement for AA](https://github.com/pbsag/tlumip/wiki/AA#Data-requirement-for-AA)
 * [PECAS calibration](https://github.com/pbsag/tlumip/wiki/AA#PECAS-calibration)
 * [PECAS calibration][]
+* [PECAS calibration](#pecascalibration)
 * [Policy testing with PECAS, outputs and interpretation](https://github.com/pbsag/tlumip/wiki/AA#Policy-testing-with-PECAS,-outputs-and-interpretation)
 	* [Understanding changes in utility components: price, transport and size](https://github.com/pbsag/tlumip/wiki/AA#Understanding-changes-in-utility-components:-price-transport-and-size)
 	* [The Size component in the PECAS software](https://github.com/pbsag/tlumip/wiki/AA#the-Size-component-in-the-PECAS-software)
