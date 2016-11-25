@@ -17,38 +17,53 @@ src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorM
 
 <ul>
 <li><a href="#pecas-theoretical-foundations">PECAS theoretical foundations</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#pecas-theoretical-foundations">PECAS theoretical foundations</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#System-of-modules">System of modules</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#AA-module-and-its-elements-of-choices">AA module and its elements of choices</a>
+<li><a href="#system-of-modules">System of modules</a></li>
+<li><a href="aa-module-and-its-elements-of-choices">AA module and its elements of choices</a>
 
 <ul>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Exchange-location-(buying-and-selling-allocation):">Exchange location (buying and selling allocation):</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Technology-choice:">Technology Chioce:</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Location-choice:">Location choice:</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Imports-and-exports:">Imports and exports:</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Short-term-floorspace-supply-based-on-landlord-behaviour:">Short-term floorspace supply based on landlord behaviour:</a></li>
+<li><a href="#exchange-location-(buying-and-selling-allocation):">Exchange location (buying and selling allocation):</a></li>
+<li><a href="#technology-choice:">Technology Chioce:</a></li>
+<li><a href="#location-choice:">Location choice:</a></li>
+<li><a href="#imports-and-exports:">Imports and exports:</a></li>
+<li><a href="#short-term-floorspace-supply-based-on-landlord-behaviour:">Short-term floorspace supply based on landlord behaviour:</a></li>
 </ul></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#PECAS's-vision-of-the-spatial-economic-system">PECAS&#8217;s vision of the spatial economic system</a>
+<li><a href="#pecas's-vision-of-the-spatial-economic-system">PECAS&#8217;s vision of the spatial economic system</a>
 
 <ul>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Households-and-business:">Households and business:</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Goods-and-services">Goods and services:</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Labour:">Labour:</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Floorspace:">Floorspace:</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Transporttaion-system,-personal-trips-and-goods-movement:">Transportation system, personal trips and goods movement:</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Equilibrium-prices">Equilibrium prices:</a></li>
+<li><a href="#households-and-business:">Households and business:</a></li>
+<li><a href="#goods-and-services">Goods and services:</a></li>
+<li><a href="#labour:">Labour:</a></li>
+<li><a href="#floorspace:">Floorspace:</a></li>
+<li><a href="#transporttaion-system,-personal-trips-and-goods-movement:">Transportation system, personal trips and goods movement:</a></li>
+<li><a href="#equilibrium-prices">Equilibrium prices:</a></li>
 </ul></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Data-requirement-for-AA">Data requirement for AA</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#PECAS-calibration">PECAS calibration</a></li>
-<li><a href="#pecascalibration">PECAS calibration</a></li>
+<li><a href="#data-requirement-for-AA">Data requirement for AA</a></li>
 <li><a href="#pecas-calibration">PECAS calibration</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Policy-testing-with-PECAS,-outputs-and-interpretation">Policy testing with PECAS, outputs and interpretation</a>
+<li><a href="#policy-testing-with-pecas,-outputs-and-interpretation">Policy testing with PECAS, outputs and interpretation</a>
 
 <ul>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Understanding-changes-in-utility-components:-price-transport-and-size">Understanding changes in utility components: price, transport and size</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#the-Size-component-in-the-PECAS-software">The Size component in the PECAS software</a></li>
-<li><a href="https://github.com/pbsag/tlumip/wiki/AA#Understanding-changes-in-the-rents-for-the-space">Understanding changes in rents for the space</a></li>
+<li><a href="#understanding-changes-in-utility-components:-price-transport-and-size">Understanding changes in utility components: price, transport and size</a></li>
+<li><a href="#the-Size-component-in-the-PECAS-software">The Size component in the PECAS software</a></li>
+<li><a href="#understanding-changes-in-the-rents-for-the-space">Understanding changes in rents for the space</a></li>
 </ul></li>
+<li><a href="#running-aa">Running AA</a>
+
+<ul>
+<li><a href="#set-up-aa">Set up AA</a></li>
+<li><a href="#run-aa">Run AA</a></li>
+</ul></li>
+<li><a href="#imputs">Inputs</a>
+
+<ul>
+<li><a href="#model-settings">Model Settings</a>
+
+<ul>
+<li><a href="#input-files">Input Files</a></li>
+<li><a href="#working-files">Working Files</a></li>
+<li><a href="#output-files">Output Files</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#references">References</a></li>
 </ul>
 
 <h2 id="pecastheoreticalfoundations">PECAS theoretical foundations</h2>
@@ -223,8 +238,9 @@ There are several separated documents describing this important step in the deve
 
 <p>In general, PECAS simulates a landscape of prices by commodity, flow matrices by commodity and the locations of the activities (business and households) in the spatial economic system. </p>
 
-<p>PECAS is suitable for policy analysis and typically these policies involve changes in: floorspace, rents, transit fares, property taxes, gas prices, tolls, parking prices, among others. A paper called &#8220;Policy Analysis using the PECAS framework&#8221; by <a href="#fn:14" id="fnref:14" title="see footnote" class="footnote">[14]</a> illustrates the changes arising in 4 policy testing scenarios: new roads, public housing, carbon tax, and government stimulus. Measures of benefits are estimated in PECAS by activities, by commodity (or group of commodities) and by zone.
-Another document illustrating policy sensitivity test using PECAS is the doctoral dissertation of G. Fuenmayor, showing the analysis of the impact of a public housing policy, and the impacts of increasing transit fare, both in Caracas <a href="#fn:11" title="see footnote" class="footnote">[11]</a>.</p>
+<p>PECAS is suitable for policy analysis and typically these policies involve changes in: floorspace, rents, transit fares, property taxes, gas prices, tolls, parking prices, among others. A paper called &#8220;Policy Analysis using the PECAS framework&#8221; by <a href="#fn:14" id="fnref:14" title="see footnote" class="footnote">[14]</a> illustrates the changes arising in 4 policy testing scenarios: new roads, public housing, carbon tax, and government stimulus. Measures of benefits are estimated in PECAS by activities, by commodity (or group of commodities) and by zone.</p>
+
+<p>Another document illustrating policy sensitivity test using PECAS is the doctoral dissertation of G. Fuenmayor, showing the analysis of the impact of a public housing policy, and the impacts of increasing transit fare, both in Caracas <a href="#fn:11" title="see footnote" class="footnote">[11]</a>.</p>
 
 <p>Maps are the most common way to show changes in rents by space type by zone; changes in space consumption by zone; and, changes in household allocation by type and by zone. </p>
 
@@ -286,8 +302,8 @@ Another document illustrating policy sensitivity test using PECAS is the doctora
 <p>To enable the property, edit the tsteps.csv file to contain a ‘1&#8217; in the AA column for each year where the user would like to run AA. Usually AA is run every year between the base year and the scenario end year. For example, the following setup runs AA in the years 19 to 25. The <a href="https://github.com/pbsag/tlumip/wiki/NED">NED</a>, <a href="https://github.com/pbsag/tlumip/wiki/ALD">ALD</a>, and <a href="https://github.com/pbsag/tlumip/wiki/SPG">SPG1</a> modules for a given year need to be run before running AA in that year.</p>
 
 <figure>
-<img src="images/tsteps_pt.png" alt="Example tsteps.csv file" />
-<figcaption>Example tsteps.csv file</figcaption>
+<img src="images/tsteps_pt.png" alt="Table 1 Example tsteps.csv file" />
+<figcaption>Table 1 Example tsteps.csv file</figcaption>
 </figure>
 
 <h2 id="runaa">Run AA</h2>

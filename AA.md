@@ -11,58 +11,53 @@ HTML header:    <script type="text/javascript"
 
 # Table of Contents
 * [PECAS theoretical foundations](#pecas-theoretical-foundations)
-* [PECAS theoretical foundations](https://github.com/pbsag/tlumip/wiki/AA#pecas-theoretical-foundations)
-* [System of modules](https://github.com/pbsag/tlumip/wiki/AA#System-of-modules)
-* [AA module and its elements of choices](https://github.com/pbsag/tlumip/wiki/AA#AA-module-and-its-elements-of-choices)
-	* [Exchange location (buying and selling allocation):](https://github.com/pbsag/tlumip/wiki/AA#Exchange-location-(buying-and-selling-allocation):)
-	* [Technology Chioce:](https://github.com/pbsag/tlumip/wiki/AA#Technology-choice:)
-	* [Location choice:](https://github.com/pbsag/tlumip/wiki/AA#Location-choice:)
-	* [Imports and exports:](https://github.com/pbsag/tlumip/wiki/AA#Imports-and-exports:)
-	* [Short-term floorspace supply based on landlord behaviour:](https://github.com/pbsag/tlumip/wiki/AA#Short-term-floorspace-supply-based-on-landlord-behaviour:)
-* [PECAS's vision of the spatial economic system](https://github.com/pbsag/tlumip/wiki/AA#PECAS's-vision-of-the-spatial-economic-system)
-	* [Households and business:](https://github.com/pbsag/tlumip/wiki/AA#Households-and-business:)
-	* [Goods and services:](https://github.com/pbsag/tlumip/wiki/AA#Goods-and-services)
-	* [Labour:](https://github.com/pbsag/tlumip/wiki/AA#Labour:)
-	* [Floorspace:](https://github.com/pbsag/tlumip/wiki/AA#Floorspace:)
-	* [Transportation system, personal trips and goods movement:](https://github.com/pbsag/tlumip/wiki/AA#Transporttaion-system,-personal-trips-and-goods-movement:)
-	* [Equilibrium prices:](https://github.com/pbsag/tlumip/wiki/AA#Equilibrium-prices)
-* [Data requirement for AA](https://github.com/pbsag/tlumip/wiki/AA#Data-requirement-for-AA)
-* [PECAS calibration](https://github.com/pbsag/tlumip/wiki/AA#PECAS-calibration)
-* [PECAS calibration][]
+* [System of modules](#system-of-modules)
+* [AA module and its elements of choices](aa-module-and-its-elements-of-choices)
+	* [Exchange location (buying and selling allocation):](#exchange-location-(buying-and-selling-allocation):)
+	* [Technology Chioce:](#technology-choice:)
+	* [Location choice:](#location-choice:)
+	* [Imports and exports:](#imports-and-exports:)
+	* [Short-term floorspace supply based on landlord behaviour:](#short-term-floorspace-supply-based-on-landlord-behaviour:)
+* [PECAS's vision of the spatial economic system](#pecas's-vision-of-the-spatial-economic-system)
+	* [Households and business:](#households-and-business:)
+	* [Goods and services:](#goods-and-services)
+	* [Labour:](#labour:)
+	* [Floorspace:](#floorspace:)
+	* [Transportation system, personal trips and goods movement:](#transporttaion-system,-personal-trips-and-goods-movement:)
+	* [Equilibrium prices:](#equilibrium-prices)
+* [Data requirement for AA](#data-requirement-for-AA)
 * [PECAS calibration](#pecas-calibration)
-* [Policy testing with PECAS, outputs and interpretation](https://github.com/pbsag/tlumip/wiki/AA#Policy-testing-with-PECAS,-outputs-and-interpretation)
-	* [Understanding changes in utility components: price, transport and size](https://github.com/pbsag/tlumip/wiki/AA#Understanding-changes-in-utility-components:-price-transport-and-size)
-	* [The Size component in the PECAS software](https://github.com/pbsag/tlumip/wiki/AA#the-Size-component-in-the-PECAS-software)
-	* [Understanding changes in rents for the space](https://github.com/pbsag/tlumip/wiki/AA#Understanding-changes-in-the-rents-for-the-space)
+* [Policy testing with PECAS, outputs and interpretation](#policy-testing-with-pecas,-outputs-and-interpretation)
+	* [Understanding changes in utility components: price, transport and size](#understanding-changes-in-utility-components:-price-transport-and-size)
+	* [The Size component in the PECAS software](#the-Size-component-in-the-PECAS-software)
+	* [Understanding changes in rents for the space](#understanding-changes-in-the-rents-for-the-space)
+* [Running AA](#running-aa)
+	* [Set up AA](#set-up-aa)
+	* [Run AA](#run-aa)
+* [Inputs](#imputs)
+	* [Model Settings](#model-settings)
+		* [Input Files](#input-files)
+		* [Working Files](#working-files)
+		* [Output Files](#output-files)
+* [References](#references)
 	
+		
+		
 
 ## PECAS theoretical foundations
 
 PECAS, which stands for Production, Exchange, Consumption Allocation System, is a generalized approach for simulating spatial economic systems. It is designed to provide land use simulation of the land use-transport interactive models [^John Douglas Hunt and Abraham 2005], which are suitable for policy tests in practical applications.
 
-
-
-
-
 PECAS was developed in Calgary by John Douglas Hunt and John E. Abraham between 1999 and 2003. They started working on formal applications using the whole system in 2005. The name of the framework comes from the Latin word pecas, which has the same root as 'pecadillo' meaning small sin or small error [^John Douglas Hunt 2012], making reference to the desirable small error in the land use forecasting. 
-
-
-
-[^John Douglas Hunt 2012]: Hunt, John Douglas. 2012. "PECAS Theoretical Structure and System Module Implementation. Lecture 8." Land Use Modelling ENCI 595, University of Calgary, March 5.
-
 
 PECAS like other land use models, uses discrete choice theory, specifically the nested logit formulation to simulate the choice behaviour of groups of actors (e.g. firms, households, industries called "activities" in PECAS) selecting from a set of discrete alternatives (e.g. zones, commodities, lifestyles). 
 
 Discrete choice models have their theoretical roots in random utility theory developed by Domenich, Mc Fadden and others [^De la Barra 1989]. Individuals are assumed to make choices in the pursuit of maximizing their utility, with representative component that can be identified and a random component that cannot, and is associated with individual idiosyncrasies, preferences and perceptions.
 
-[^De la Barra 1989]: De la Barra, Tomás. 1989. Integrated Land Use and Transport Modelling: Decision Chains and Hierarchies. Cambridge: Cambridge University Press.
-
 
 PECAS uses a modified form of the logit equation called the "Additive Logit Model" and the random term of the utility measure assumes to follow Gumbel distribution [^J.E. Abraham and Hunt 2007]. As an example, a general form of the probability of an activity choosing location in the model is [^J. D. Hunt and Abraham 2009]: 
 
-[^J.E. Abraham and Hunt 2007]: Abraham, J.E., and J. D. Hunt. 2007. "Random Utility Location, Production and Exchange Choice: Additive Logit Model and Spatial Choice Microsimulations." Transportation Research Record: Journal of the Transportation Research Board 2003: 1–6.
 
-[^J. D. Hunt and Abraham 2009]: Hunt, J. D., and John Edward Abraham. 2009. "PECAS &mdash; For Spatial Economic Modelling: Theoretical Formulation." HBA Specto Incorporated. http://www.hbaspecto.com/.
 
 
 
@@ -96,7 +91,6 @@ The AA module works through time in a series of discrete time steps from one poi
  Source: Parsons Brickerhoff, HBA Specto Incorporated, EcoNorthwest; Oregon Statewide Integrated Model. Model Description, 2013
  
 
- 
 
 Ideally, the TR module used to calculate the congested travel times and associated transport disutilities is run for each year, after the AA module has been run for that year. Based on the study case, if the overall model run times are too long and travel conditions are relatively stable, the TR module can be run less often to save computation time.
 
@@ -205,20 +199,7 @@ The term floorspace in PECAS refers to the metrics related to the space. This in
 
 Floorspace quantities by space type are handled at the zonal level for AA and at the parcel level for SD. There is no specific limit of floorspace categories in PECAS, apart from practicality. Several categories of space are normally included during the design of the application. They correspond to the space consumed by the industries, – non-residential space –and by the households, residential space. 
 
-A consistent estimation of the floorspace by space type (built form) could be estimated using a floorspace synthesizer. This is an optional intermediate step to ensure that estimations are consistent with the household and employment data at a zonal level for AA and at a parcel level for SD. This type of approach has been applied in Baltimore [^John Edward Abraham and Fuenmayor 2010], San Diego [^HBA Specto Incorporated 2010], and Atlanta [^Fuenmayor and Abraham 2013] [^Fuenmayor et al. 2014]. 
-
-
-[^John Edward Abraham and Fuenmayor 2010]: Abraham, John Edward, and Geraldine Fuenmayor. 2010. "Generating PECAS Base Year Built Form in the Baltimore Metropolitan Area."
-
-
-[^HBA Specto Incorporated 2010]: HBA Specto Incorporated. 2012. "Model Development - Trip Length Calibration Script." PECAS &mdash; for Spatial Economic Modelling. Calgary, AB. 
-
-
-[^Fuenmayor and Abraham 2013]: Fuenmayor, Geraldine, and John E. Abraham. 2013. "Generating PECAS Base Year Built Form for Clayton County in Atlanta." HBA Specto Incorporated.
-
-
-[^Fuenmayor et al. 2014]: Fuenmayor, Geraldine, John Edward Abraham, Wei Wang, and John Douglas Hunt. 2014. "Generating PECAS Base Year Built Form for Clayton County in Atlanta." In . Baltimore, Maryland: Transportation Research Board.
-
+A consistent estimation of the floorspace by space type (built form) could be estimated using a floorspace synthesizer. This is an optional intermediate step to ensure that estimations are consistent with the household and employment data at a zonal level for AA and at a parcel level for SD. This type of approach has been applied in Baltimore [^John Edward Abraham and Fuenmayor 2010], San Diego [^HBA Specto Incorporated 2012], and Atlanta [^Fuenmayor and Abraham 2013] [^Fuenmayor et al. 2014]. 
 
 
 ### Transportation system, personal trips and goods movement
@@ -234,7 +215,7 @@ PECAS also allows working with more complex functions of interchange disutilitie
 
 The sum of the space demand in a zone is compared with the space supply and the rent is adjusted to match demand and given the supply per year, and the activities and their rates of space use in their production functions are adjusted in response to these updated price signals until all the markets clear (supply matches demand for each space type) and the AA module is said to have ‘converged'. The rents are determined in the same equilibrium with the prices and flows of goods, services and labour (wages), and result in a bid-rent allocation of space to the highest bidder [^HBA Specto Incorporated 2013a].
 
-[^HBA Specto Incorporated 2013a]: HBA Specto Incorporated. 2013a. "Best Practice Review of Integrated Land Use - Transport Models. Literature Review."
+
 
 
 
@@ -271,19 +252,16 @@ PECAS, as any other land use model, needs data of different nature, but more pre
 The PECAS calibration process involves three stages regarding the nature of the parameter values, and includes three types of calibrations: trip length, option weight and floorspace. These procedures are performed in a particular sequence of steps. 
 There are several separated documents describing this important step in the development of a PECAS model [^Geraldine Fuenmayor 2016] [^Abraham, J.E., T. Weider, and J. D. HUNT 2005] [^Abraham, J. E. 2014].
 
-[^Geraldine Fuenmayor 2016]: Fuenmayor, G.J. 2016. “Building a Spatial Economic Model for Caracas using PECAS” Doctoral Dissertation. University of Calgary, Calgary.
-[^Abraham, J.E., T. Weider, and J. D. HUNT 2005]: Abraham, J.E., T. Weider, and J. D. HUNT. 2005. “Calibrating the Oregon Spatial Allocation Models.” In . Las Vegas, NV.
-[^Abraham, J. E. 2014]: Abraham, J. E. 2014. Calibration Sequence for the Sacramento PECAS Model. Calgary, AB. http://www.hbaspecto.com/pecas/pecas_videos/.
+
 
 ## Policy testing with PECAS, outputs and interpretation
 
 In general, PECAS simulates a landscape of prices by commodity, flow matrices by commodity and the locations of the activities (business and households) in the spatial economic system. 
 
 PECAS is suitable for policy analysis and typically these policies involve changes in: floorspace, rents, transit fares, property taxes, gas prices, tolls, parking prices, among others. A paper called "Policy Analysis using the PECAS framework" by [^J. Abraham, Hunt, and Fuenmayor 2013] illustrates the changes arising in 4 policy testing scenarios: new roads, public housing, carbon tax, and government stimulus. Measures of benefits are estimated in PECAS by activities, by commodity (or group of commodities) and by zone.
+
 Another document illustrating policy sensitivity test using PECAS is the doctoral dissertation of G. Fuenmayor, showing the analysis of the impact of a public housing policy, and the impacts of increasing transit fare, both in Caracas [^Geraldine Fuenmayor 2016].
 
-[^J. Abraham, Hunt, and Fuenmayor 2013]: Abraham, John, John Douglas Hunt, and Geraldine Fuenmayor. 2013. "Policy Analysis Using the PECAS Framework." In Compendium of Annual Papers. Washington, D.C. 
-[^Geraldine Fuenmayor 2016]: Fuenmayor, G.J. 2016. “Building a Spatial Economic Model for Caracas using PECAS” Doctoral Dissertation. University of Calgary, Calgary.
 
 Maps are the most common way to show changes in rents by space type by zone; changes in space consumption by zone; and, changes in household allocation by type and by zone. 
 
@@ -349,7 +327,7 @@ The AA module is set up through the tSteps.csv (under "/[scenario_name]/model/co
 
 To enable the property, edit the tsteps.csv file to contain a ‘1' in the AA column for each year where the user would like to run AA. Usually AA is run every year between the base year and the scenario end year. For example, the following setup runs  AA in the years 19 to 25. The [NED](https://github.com/pbsag/tlumip/wiki/NED), [ALD](https://github.com/pbsag/tlumip/wiki/ALD), and [SPG1](https://github.com/pbsag/tlumip/wiki/SPG) modules for a given year need to be run before running AA in that year.
 
-![Example tsteps.csv file](images/tsteps_pt.png)
+![Table 1 Example tsteps.csv file](images/tsteps_pt.png)
 
 ## Run AA
 To run the AA module, first run the "/[scenario name]/build_run.bat" script. The script creates all of the necessary output folders and configuration files, as well as the batch files "/[scenario name]/run_model.bat" and "/[scenario name]/run_model_python.bat".
@@ -551,3 +529,33 @@ These are generated by the AA pre-processor based on the input files. The pre-pr
 
 # References
 [^John Douglas Hunt and Abraham 2005]: Hunt, John Douglas, and John E. Abraham. 2005. "Design and Implementation of PECAS: A Generalized System for Allocating Economic Production, Exchange and Consumption Quantities." In Integrated Land-Use and Transportation Models: Behavioural Foundations. Amsterdam; Boston: Elsevier.
+
+[^John Douglas Hunt 2012]: Hunt, John Douglas. 2012. "PECAS Theoretical Structure and System Module Implementation. Lecture 8." Land Use Modelling ENCI 595, University of Calgary, March 5.
+
+[^De la Barra 1989]: De la Barra, Tomás. 1989. Integrated Land Use and Transport Modelling: Decision Chains and Hierarchies. Cambridge: Cambridge University Press.
+
+[^J.E. Abraham and Hunt 2007]: Abraham, J.E., and J. D. Hunt. 2007. "Random Utility Location, Production and Exchange Choice: Additive Logit Model and Spatial Choice Microsimulations." Transportation Research Record: Journal of the Transportation Research Board 2003: 1–6.
+
+[^J. D. Hunt and Abraham 2009]: Hunt, J. D., and John Edward Abraham. 2009. "PECAS &mdash; For Spatial Economic Modelling: Theoretical Formulation." HBA Specto Incorporated. http://www.hbaspecto.com/.
+
+[^John Edward Abraham and Fuenmayor 2010]: Abraham, John Edward, and Geraldine Fuenmayor. 2010. "Generating PECAS Base Year Built Form in the Baltimore Metropolitan Area."
+
+
+[^HBA Specto Incorporated 2012]: HBA Specto Incorporated. 2012. "Model Development - Trip Length Calibration Script." PECAS &mdash; for Spatial Economic Modelling. Calgary, AB. 
+
+
+[^Fuenmayor and Abraham 2013]: Fuenmayor, Geraldine, and John E. Abraham. 2013. "Generating PECAS Base Year Built Form for Clayton County in Atlanta." HBA Specto Incorporated.
+
+
+[^Fuenmayor et al. 2014]: Fuenmayor, Geraldine, John Edward Abraham, Wei Wang, and John Douglas Hunt. 2014. "Generating PECAS Base Year Built Form for Clayton County in Atlanta." In . Baltimore, Maryland: Transportation Research Board.
+
+
+[^HBA Specto Incorporated 2013a]: HBA Specto Incorporated. 2013a. "Best Practice Review of Integrated Land Use - Transport Models. Literature Review."
+
+[^Geraldine Fuenmayor 2016]: Fuenmayor, G.J. 2016. “Building a Spatial Economic Model for Caracas using PECAS” Doctoral Dissertation. University of Calgary, Calgary.
+
+[^Abraham, J.E., T. Weider, and J. D. HUNT 2005]: Abraham, J.E., T. Weider, and J. D. HUNT. 2005. “Calibrating the Oregon Spatial Allocation Models.” In . Las Vegas, NV.
+
+[^Abraham, J. E. 2014]: Abraham, J. E. 2014. Calibration Sequence for the Sacramento PECAS Model. Calgary, AB. http://www.hbaspecto.com/pecas/pecas_videos/.
+
+[^J. Abraham, Hunt, and Fuenmayor 2013]: Abraham, John, John Douglas Hunt, and Geraldine Fuenmayor. 2013. "Policy Analysis Using the PECAS Framework." In Compendium of Annual Papers. Washington, D.C. 
