@@ -11,7 +11,7 @@ HTML header:    <script type="text/javascript"
 
 # Table of Contents
 * [PECAS theoretical foundations][]
-* [PECAS theoretical foundations](https://github.com/pbsag/tlumip/wiki/AA#PECAS-theoretical-foundations)
+* [PECAS theoretical foundations](https://github.com/pbsag/tlumip/wiki/AA#pecas-theoretical-foundations)
 * [System of modules](https://github.com/pbsag/tlumip/wiki/AA#System-of-modules)
 * [AA module and its elements of choices](https://github.com/pbsag/tlumip/wiki/AA#AA-module-and-its-elements-of-choices)
 	* [Exchange location (buying and selling allocation):](https://github.com/pbsag/tlumip/wiki/AA#Exchange-location-(buying-and-selling-allocation):)
