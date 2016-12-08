@@ -24,9 +24,16 @@ The SL saves out ‘selectLinkResults.csv’ with the route share by assignment 
 An example selectLinkResults.csv is shown in Outputs section.
 
 ## Append Select Link Data to Trips
-After calculating the OD share (percent) using each select link location, the results are then appended to the SWIM trip lists for SDT, LDT, CT, and ET.  The auto (a) assignment class results are appended to the SDT and LDT tables, whereas the truck (d) assignment class results are appended to the CT and ET tables.  SelectLinkResults are joined to the trip lists by assignment class, origin zone, and destination zone.  Once joined, then the external station, percent/share, and link direction fields are also now attached to the trip lists.  Trip records are duplicated if there is more than one path for the OD pair (i.e. more than one select link result of interest).
+The select link data is appended based on the type of select link analysis:
 
-When coding the trips with subarea matrix information, each select link location becomes a new origin or destination row/column using the input station number as the zone number.  Each microsimulated trip is converted to one of the following trips types in relation to the subarea (II, IE, EI, EE, IEI, and EXE).
+1. Single link - if one link in selectLinks.csv
+1. Subarea - multiple links in selectLinks.csv enclosing a subarea
+
+### Single Link
+After calculating the OD share (percent) using each select link location ([Generate Select Link Data](https://github.com/pbsag/tlumip/wiki/SL#generate-select-link-data)), the results are then appended to the SWIM trip lists for SDT, LDT, CT, and ET.  The auto (a) assignment class results are appended to the SDT and LDT tables, whereas the truck (d) assignment class results are appended to the CT and ET tables.  Select link results are joined to the trip lists by assignment class, origin zone, and destination zone.  Once joined, then the external station, percent/share, and link direction fields are also now attached to the trip lists.  Trip records are duplicated if there is more than one path for the OD pair (i.e. more than one select link result of interest). When coding the trips, each select link location becomes a new origin or destination using the input station number as the zone number.
+
+### Subarea
+For this analysis, first select link percent data is appended to the trip lists (as described above in [Single Link](https://github.com/pbsag/tlumip/wiki/SL/#single-link)) and then subarea matrices by trip purpose, and time of day are created. Each microsimulated trip is converted to one of the following trips types in relation to the subarea (II, IE, EI, EE, IEI, and EXE).
 
 [[images/SubareaTripTypes.png]]
 
