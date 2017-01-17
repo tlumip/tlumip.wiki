@@ -23,6 +23,23 @@ The SL saves out ‘selectLinkResults.csv’ with the route share by assignment 
 
 An example selectLinkResults.csv is shown in Outputs section.
 
+The selectLinkResults.csv identifies trips that are using the select link. However, it is also important to know where would these trips go if that link was not available. To help with such analysis, this step creates separate OD matrices for select link demand and the remaining demand by vehicle class (auto or truck) and time period (peak or off-peak). The remaining demand is calculated by subtracting the select link demand from the total demand. A user could run assignment with the remaining demand segments (matrices) and see where the demand for that link is re-routed.
+ 
+The demand matrices are added to a copy of the main version file (appends "_SL" to the file name). In all, eight demand matrices are added to the new version file:
+
+|Matrix Index|Matrix Name |Description|
+|-----|-------|-----------|
+| 21 | sl_a_peak| Select link auto demand in AM peak period|
+| 22 | rem_a_peak|Remaining auto demand in AM peak period|
+| 23 | sl_d_peak|Select link truck demand in AM peak period|
+| 24 | rem_d_peak|Remaining truck demand in AM peak period|
+| 25 | sl_d_offpeak|Select link truck demand in MD off-peak period|
+| 26 | rem_d_offpeak|Remaining truck demand in MD off-peak period|
+| 27 | sl_a_offpeak|Select link auto demand in MD off-peak period|
+| 28 | rem_a_offpeak|Remaining auto demand in MD off-peak period|
+
+To generate the eight demand matrices, set 'sl.add.demand.matrices' to 'true' under select link properties in [global properties](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties).
+
 ## Append Select Link Data to Trips
 The select link data is appended based on the type of select link analysis:
 
