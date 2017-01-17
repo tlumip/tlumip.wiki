@@ -23,7 +23,7 @@ The SL saves out ‘selectLinkResults.csv’ with the route share by assignment 
 
 An example selectLinkResults.csv is shown in Outputs section.
 
-The selectLinkResults.csv identifies trips that are using the select link. However, it is also important to know where would these trips go if that link was not available. To help with such analysis, this step creates separate OD matrices for select link demand and the remaining demand by vehicle class (auto or truck) and time period (peak or off-peak). The remaining demand is calculated by subtracting the select link demand from the total demand. A user could run assignment with the remaining demand segments (matrices) and see where the demand for that link is re-routed.
+The selectLinkResults.csv identifies trips that are using the select link. However, it is also important to know where these trips would go if that link was not available. To help with such analysis, this step creates separate OD matrices for select link demand and the remaining demand by vehicle class (auto or truck) and time period (peak or off-peak). The remaining demand is calculated by subtracting the select link demand from the total demand. A user could run assignment with the remaining demand segments (matrices) and see where the demand for that link is re-routed.
  
 The demand matrices are added to a copy of the main version file (appends "_SL" to the file name). In all, eight demand matrices are added to the new version file:
 
