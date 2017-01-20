@@ -54,7 +54,7 @@ cran_repo <- c("https://cran.rstudio.com")
 install.packages("tidyverse")
 install.packages("doParallel", version = "1.0.8")
 
-#  
+# Custom R packages 
 install.packages("devtools")
 library(devtools)
 install_github("rickdonnelly/swimctr")

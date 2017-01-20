@@ -1,0 +1,100 @@
+#### [Unnamed] (2017)
+
+>Coming February 2017
+
+  - Purpose: prepare high level strategic comparison between current ODOT forecast budget and three alternative  budgets designed to preserve and maintain conditions of state highways, roads and bridges. 
+  - Analysis Approach: Use SWIM to estimate economic losses associated with deteriorating highways and bridges  associated with different levels of investment.
+  - Outcome: Deteriorating highways and bridges place Oregon at a competitive disadvantage, with potential to lose between XX0,000 jobs and $YYY billion in gross state product; and raise household  and business expenditures for vehicle operating costs from $XXM to $YYM.
+  
+#### Rough Roads Ahead: The Cost of Poor Highway Conditions to Oregon's Economy	(2014)
+
+[Project Report](http://www.oregon.gov/ODOT/COMM/Documents/RoughRoads2014.pdf) 
+[Project Memorandum](http://www.oregon.gov/ODOT/TD/TP/docs/Statewide/RoughRoadTechMemo.pdf)
+
+  - Purpose: prepare high level strategic comparison between current ODOT forecast budget and an alternative budget designed to preserve and maintain current conditions of state highways, roads and bridges. 
+  - Analysis Approach: Use SWIM to estimate economic losses associated with deteriorating highways and bridges.
+  - Outcome: Deteriorating highways and bridges place Oregon at a competitive disadvantage, with potential to lose 100,000 jobs and $94 billion in gross state product; and significantly raising vehicle operating costs for light and heavy vehicles.		
+  
+#### Oregon Highways Seismic Plus Report (2014)
+
+[Seismic Plus Report](http://www.oregon.gov/ODOT/HWY/BRIDGE/docs/2014_Seismic_Plus_Report.pdf)
+[Original Report]( http://www.oregon.gov/ODOT/TD/TP/docs/Statewide/CascadiaSubductionZoneEarthquake_EconomicImpact_2012.pdf)
+
+  - Purpose: Estimate the economic benefits associated with a bridge seismic reinforcement investment program,   revised from the original March 2013 study .
+  - Analysis Approach:  Use SWIM to estimate the avoided economic losses associated with investment made before a major seismic event occurs.
+  - Outcome: Analysis resulted in a return of investment calculation indicating the investment represents high rates of return.
+  
+#### Oregon State Highway Performance Data and Metrics Related to Freight	(2013)
+
+[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/Reports/FreightCorridorMetrics_RC_3.13.13.pdf)
+
+  - Purpose: Develop a systematic data-driven approach to reporting corridor performance.
+  - Analysis Approach: Use two statewide analysis tools, HERS and SWIM, to create an automated reporting method that supports efficient and regular updates.
+  - Outcome: Methodology using the data was produced and tested for 19 corridors across the state. This is a sound approach and work will continue to implement this reporting method.
+  
+  
+#### Economic Impact Analysis related to a Major Seismic Event for the Cascadia Subduction Zone	(2013)
+
+[Project Report 2012](http://www.oregon.gov/ODOT/TD/TP/docs/Statewide/CascadiaSubductionZoneEarthquake_EconomicImpact_2012.pdf )
+[Revised Report 2013](http://www.oregon.gov/ODOT/TD/TP/docs/Statewide/TRB_Paper_14_3017_revised.pdf)
+
+  - Purpose: Estimate the economic benefits associated with a bridge seismic reinforcement investment program aimed at implementing the findings of the Seismic Lifelines Study.
+  - Analysis Approach:  Use SWIM to estimate the avoided economic losses associated with investment made before a major seismic event occurs.
+  - Outcome: Analysis resulted in a return of investment calculation indicating the investment represents a high rate of return.
+
+#### Oregon Freight Plan Modeling Analysis	(2010)
+[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/ofp/ofpmodelingmemo.pdf)
+
+  - Purpose: Gain an understanding of the land-use and transportation implications for freight movement under   different economic conditions 
+  - Analysis Approach: SWIM2 was used to forecast three potential economic futures
+  - Outcome: Analysis demonstrated that regardless of the economic forecast, Oregon needs to accommodate significant freight flows and economic activity in the future. Strategies to support freight movement are needed whether economic growth is low or high.
+  
+
+#### Oregon Transportation Plan Policy Analysis	(2006)
+
+[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/otp/analysis.pdf) 
+
+>Winner of 2008 FHWA/FTA Transportation Planning Excellence Award - Modeling
+
+  - Purpose: Support goals and objectives of OTP
+  - Analysis Approach: Use SWIM to evaluate alternative scenarios to evaluate magnitude and direction of different policy options
+  - Outcome: Strategies for Agency policy and planning
+
+#### ODOT Economic and Bridge Options Report (2003)
+
+[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/statewide/econbridgerpt.pdf )
+
+> Winner of 2003 ODOT Excellence Award
+
+  - Purpose: Prepare a report for the Oregon Transportation Commission evaluating how to stage bridge investments over time in a manner that minimizes negative impact on the Oregon economy.
+  - Analysis Approach: Use the SWIM to evaluate the economic impacts of bridge weight restrictions over time.
+  - Outcome: Recommended ten year investment plan implemented through 5 stages designed to maximize economic benefits while minimizing construction costs. 
+
+
+#### Newberg-Dundee Bypass Induced Growth Analysis (2002)
+
+[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/statewide/newbergdundee.pdf)
+
+> Major element in agency legal defense proceedings.
+
+  - Purpose: Assess potential land-us, transportation and economic impacts of constructing a bypass
+  - Analysis Approach: prepared and evaluated two SWIM scenarios with and without a new bypass around the Newberg/Dundee area
+  - Outcome: There is no difference in growth rates for population or employment between the two scenarios for the Newberg/Dundee area. Additional growth occurs in the McMinnville area for both population and employment. This is due to the increased accessibility of McMinnville to the Portland areas created by the new bypass.
+
+
+#### Willamette Valley Forum: Modeling Analysis of Willamette Valley Transportation and Land Use Alternatives (2001)
+
+[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/statewide/smap.pdf)
+
+ - Purpose: Use newly available state-of-the-art SWIM to provide analysis to support a long range comprehensive  study on land-use and transportation
+ - Analysis Approach: Use SWIM to evaluate alternative scenarios to evaluate magnitude and direction of different policy options.
+ - Outcome: Eight transportation and land-use scenarios were evaluated and provided a broad ranges of options used to reveal trans-offs and synergies between different policy choices. Legislature requested no further action related to this proposal.
+
+
+#### Study of Eastern Oregon Freeway Alternatives (2001)
+
+[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/statewide/hb3090.pdf)
+
+  - Purpose: Evaluate effects on statewide economy and transportation system of a new North-south freeway through central Oregon, as directed by 1999 Legislature (HB 3090).
+  - Analysis Approach: Using the SWIM, evaluate and compare results of three different highway alignments connecting existing freeways between Washington and California.
+  - Outcome: The objective of transferring growth from the Willamette Valley to Central or Eastern Oregon would not be met by building a new freeway east of the Cascades.
