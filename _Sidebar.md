@@ -21,6 +21,7 @@
   1. [SWIM small](Swim-Small)
   1. [swimr](swimr)
   1. [Coding Network Revisions](Coding-Network-Revisions)
+  1. [Helper Scripts](Helper-Scripts)
   
 ## Appendix
   1. [Swim Applications](Applications)
