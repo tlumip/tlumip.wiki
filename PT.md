@@ -378,15 +378,15 @@ External long-distance trips are applied with a simplified model choice model wh
 # Running PT
 To run the PT module, the user needs to perform two steps:
 
-1. Setup PT
+1. Set up PT
 1. Run PT
 
-## Setup PT
-The PT module is setup through the tsteps.csv (under “/[scenario_name]/model/config”) file by turning on the “PT” property in the desired year.
+## Set up PT
+The PT module is set up through the tsteps.csv (under “/[scenario_name]/model/config”) file by turning on the “PT” property in the desired year.
 
 To enable the property, edit the tsteps.csv file to contain a ‘1’ in the PT column for each year where the user would like to run the PT. For example, following setup runs PT in the year 20 and year 23. The [AA](https://github.com/pbsag/tlumip/wiki/AA), [SPG2](https://github.com/pbsag/tlumip/wiki/SPG), and [TA](https://github.com/pbsag/tlumip/wiki/Traffic-Assignment) & [TR](https://github.com/pbsag/tlumip/wiki/Transit-Assignment) (in a previous year) need to be run before running the PT in each year.
 
-[[images/tsteps_pt.png]]
+![Example tsteps.csv file](images/tsteps_pt.png)
 
 ## Run PT
 To run the PT module, first run the “/[scenario name]/build_run.bat” script. The script creates all of the necessary output folders and configuration files, as well as the batch files “/[scenario name]/run_model.bat” and “/[scenario name]/run_model_python.bat”.
@@ -721,62 +721,61 @@ The above outputs are described in more detail below:
 
 | Field | Description|
 |------|------------|
-|Azone|	Alpha zone|
-|WORK_BASED6|  |	
-|WORK_BASED1|  |	
-|WORK_BASED8|  |	
-|WORK_BASED7|  |	
-|WORK_BASED5|  |	
-|WORK_BASED3|  |	
-|WORK_BASED4|  |	
-|GRADESCHOOL6|  |	
-|GRADESCHOOL1|  |	
-|GRADESCHOOL8|  |	
-|GRADESCHOOL7|  |	
-|WORK_BASED2|  |	
-|GRADESCHOOL5|  |	
-|COLLEGE6|  |	
-|WORK_BASED0|  |	
-|GRADESCHOOL3|  |	
-|COLLEGE1|  |	
-|GRADESCHOOL4|  |	
-|COLLEGE8|  |	
-|COLLEGE7|  |	
-|GRADESCHOOL2|  |	
-|COLLEGE5|  |	
-|SHOP6|  |	
-|COLLEGE3|  |	
-|SHOP1|  |	
-|GRADESCHOOL0|  |
-|COLLEGE4|  |	
-|SHOP8|  |	
-|SHOP7|  |	
-|SHOP5|  |
-|COLLEGE2|  |	
-|RECREATE6|  |	
-|RECREATE1|  |	
-|SHOP3|  |	
-|SHOP4|  |	
-|RECREATE8|  |	
-|COLLEGE0|  |	
-|RECREATE7|  |	
-|OTHER1	|  |
-|SHOP2|  |	
-|OTHER8|  |	
-|RECREATE5|  |	
-|RECREATE3|  |	
-|OTHER6|  |	
-|RECREATE4|  |	
-|OTHER7|  |	
-|SHOP0|  |	
-|RECREATE2|  |	
-|OTHER4|  |	
-|OTHER3|  |	
-|OTHER5|  |
-|RECREATE0|  |	
-|OTHER2|  |	
-|OTHER0	|  |
-
+|Azone|	Alpha zone|	
+|GRADESCHOOL0| Grade School logsums, Low (<$30k) income, autos=0 |
+|GRADESCHOOL1| Grade School logsums, Low (<$30k) income, autos<workers |	
+|GRADESCHOOL2| Grade School logsums, Low (<$30k) income, autos>=workers |	
+|GRADESCHOOL3| Grade School logsums, Medium ($30k-$60k) income, autos=0 |	
+|GRADESCHOOL4| Grade School logsums, Medium ($30k-$60k) income, autos<workers |	
+|GRADESCHOOL5| Grade School logsums, Medium ($30k-$60k) income, autos>=workers|	
+|GRADESCHOOL6| Grade School logsums, High ($60k+) income, autos=0|	
+|GRADESCHOOL7| Grade School logsums, High ($60k+) income, autos<workers|	
+|GRADESCHOOL8| Grade School logsums, High ($60k+) income, autos>=workers|	
+|COLLEGE0| College logsums, Low (<$30k) income, autos=0|	
+|COLLEGE1| College logsums, Low (<$30k) income, autos<workers |	
+|COLLEGE2| College logsums, Low (<$30k) income, autos>=workers |	
+|COLLEGE3| College logsums, Medium ($30k-$60k) income, autos=0 |	
+|COLLEGE4| College logsums, Medium ($30k-$60k) income, autos<workers|	
+|COLLEGE5| College logsums, Medium ($30k-$60k) income, autos>=workers|	
+|COLLEGE6| College logsums, High ($60k+) income, autos=0 |	
+|COLLEGE7| College logsums, High ($60k+) income, autos<workers|	
+|COLLEGE8| College logsums, High ($60k+) income, autos>=workers |	
+|SHOP0| Shop logsums, Low (<$30k) income, autos=0|	
+|SHOP1| Shop logsums, Low (<$30k) income, autos<workers |	
+|SHOP2| Shop logsums, Low (<$30k) income, autos>=workers |	
+|SHOP3| Shop logsums, Medium ($30k-$60k) income, autos=0 |	
+|SHOP4| Shop logsums, Medium ($30k-$60k) income, autos<workers |	
+|SHOP5| Shop logsums, Medium ($30k-$60k) income, autos>=workers |
+|SHOP6| Shop logsums, High ($60k+) income, autos=0 |	
+|SHOP7| Shop logsums, High ($60k+) income, autos<workers|	
+|SHOP8| Shop logsums, High ($60k+) income, autos>=workers |	
+|RECREATE0| Recreate logsums, Low (<$30k) income, autos=0 |	
+|RECREATE1| Recreate logsums, Low (<$30k) income, autos<workers |	
+|RECREATE2| Recreate logsums, Low (<$30k) income, autos>=workers |	
+|RECREATE3| Recreate logsums, Medium ($30k-$60k) income, autos=0 |	
+|RECREATE4| Recreate logsums, Medium ($30k-$60k) income, autos<workers |	
+|RECREATE5| Recreate logsums, Medium ($30k-$60k) income, autos>=workers |	
+|RECREATE6| Recreate logsums, High ($60k+) income, autos=0 |	
+|RECREATE7| Recreate logsums, High ($60k+) income, autos<workers |	
+|RECREATE8| Recreate logsums, High ($60k+) income, autos>=workers |	
+|OTHER0| Other logsums, Low (<$30k) income, autos=0 |
+|OTHER1| Other logsums, Low (<$30k) income, autos<workers |
+|OTHER2| Other logsums, Low (<$30k) income, autos>=workers |	
+|OTHER3| Other logsums, Medium ($30k-$60k) income, autos=0 |	
+|OTHER4| Other logsums, Medium ($30k-$60k) income, autos<workers|	
+|OTHER5| Other logsums, Medium ($30k-$60k) income, autos>=workers |
+|OTHER6| Other logsums, High ($60k+) income, autos=0 |	
+|OTHER7| Other logsums, High ($60k+) income, autos<workers |	
+|OTHER8| Other logsums, High ($60k+) income, autos>=workers |	
+|WORK_BASED0| Work-based logsums, Low (<$30k) income, autos=0|	
+|WORK_BASED1| Work-based logsums, Low (<$30k) income, autos<workers|	
+|WORK_BASED2| Work-based logsums, Low (<$30k) income, autos>=workers|	
+|WORK_BASED3| Work-based logsums, Medium ($30k-$60k) income, autos=0 |	
+|WORK_BASED4| Work-based logsums, Medium ($30k-$60k) income, autos<workers|
+|WORK_BASED5| Work-based logsums, Medium ($30k-$60k) income, autos>=workers|	
+|WORK_BASED6| Work-based logsums, High ($60k+) income, autos=0 |	
+|WORK_BASED7| Work-based logsums, High ($60k+) income, autos<workers|	
+|WORK_BASED8| Work-based logsums, High ($60k+) income, autos>=workers |	
 
 ## Long-Distance Travel (LDT) Output Files
 

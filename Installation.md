@@ -21,6 +21,11 @@ SWIM uses [Visum 16](http://vision-traffic.ptvgroup.com/en-us/products/ptv-visum
 
 The current version of the model requires a computer with a 64-bit Windows operating system. The computer should have 48 gigabytes or more of RAM, and at least a few hundred gigabytes of free space on the model hard drive (a given model run may take up to 100 GB or more of hard drive space when finished).
 
+## Required Python Libraries
+  - Included with Python - os, sys, zipfile, warnings, csv, gc, time, threading, datetime, shutil, struct, math, heapq
+  - Included with VISUM - pythoncom, win32com, VisumPy, numpy
+  - Third-party - [pandas](http://pandas.pydata.org/)
+
 ## File Structure
 The installed model has a general file structure as shown below (all paths relative to the installation location):
 
