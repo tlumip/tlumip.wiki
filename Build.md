@@ -47,6 +47,23 @@ SWIM uses Java Runtime Environment 7 release 4 build 22. Compiling the source co
 
 SWIM includes a distribution of R 3.3.2. Dependency libraries can be installed with the following script (in R)
 
+```r
+cran_repo <- c("https://cran.rstudio.com")
+
+# Base R packages
+install.packages("tidyverse")
+install.packages("doParallel", version = "1.0.8")
+
+#  
+install.packages("devtools")
+library(devtools)
+install_github("rickdonnelly/swimctr")
+install_github("pbsag/swimr")
+
+
+```
+
+
 
 
 
