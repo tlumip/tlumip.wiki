@@ -227,7 +227,7 @@ This model determines a primary travel mode to the entire tour. Available tour m
 
 The mode choice model is a discrete choice nested logit model and is applied by tour purpose and auto sufficiency. The nesting of the alternatives is as below:
 
-[[images/SDT_ModeChoiceNesting.png]]
+![SDT Mode Choice Nesting](images/SDT_ModeChoiceNesting.png)
 
 For a given tour purpose and auto sufficiency, a tour mode is selected based on:
 
@@ -289,7 +289,7 @@ This model predicts mode for each trips on a tour.  Available trip mode alternat
 
 The trip mode selection is constrained by tour mode, as below.
 
-[[images/TripModeAvailability.png]]
+![Trip Mode Availability](images/TripModeAvailability.png)
 
 If the tour mode is auto driver, the available trip mode choices are: drive-alone, shared ride 2 and shred ride 3+. If the tour mode is auto passenger, the available trip mode choices are: shared ride 2, shared ride 3 and walk. If the tour mode is walk, all trips on the tour are walk trips. And so on.
 
@@ -363,7 +363,7 @@ Due to unavailability of a national network and extensive external zones in the 
 ### Mode Choice Model
 This model assigns a mode to long-distance trips.  The mode choice models are applied by long-distance tour purpose (see [LDT Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)) and include four alternatives in the base year and two optional future year transit options, as below.
 
-[[images/LDT_ModeChoiceNesting.png]]
+![LDT Mode Choice Nesting](images/LDT_ModeChoiceNesting.png)
 
 The mode for an internal long-distance trip is determined using a nested logit model and the choice is based on:
 
@@ -386,7 +386,7 @@ The PT module is set up through the tsteps.csv (under “/[scenario_name]/model/
 
 To enable the property, edit the tsteps.csv file to contain a ‘1’ in the PT column for each year where the user would like to run the PT. For example, following setup runs PT in the year 20 and year 23. The [AA](https://github.com/pbsag/tlumip/wiki/AA), [SPG2](https://github.com/pbsag/tlumip/wiki/SPG), and [TA](https://github.com/pbsag/tlumip/wiki/Traffic-Assignment) & [TR](https://github.com/pbsag/tlumip/wiki/Transit-Assignment) (in a previous year) need to be run before running the PT in each year.
 
-![Example tsteps.csv file](images/tsteps_pt.png)
+![Example tsteps.csv File](images/tsteps_pt.png)
 
 ## Run PT
 To run the PT module, first run the “/[scenario name]/build_run.bat” script. The script creates all of the necessary output folders and configuration files, as well as the batch files “/[scenario name]/run_model.bat” and “/[scenario name]/run_model_python.bat”.
