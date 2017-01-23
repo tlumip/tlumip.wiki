@@ -1,7 +1,7 @@
 # Overview
 The Select Link (SL) Module appends route information to microsimulated SWIM trips in order to create subarea external matrices.  This is useful for creating external matrices for MPO models. A flow chart illustrating the SL module is shown below.
 
-[[images/SelectLinkFlowChart.png]]
+![SL Flow Chart](images/SelectLinkFlowChart.png)
 
 The select link module consists of two steps:
  
