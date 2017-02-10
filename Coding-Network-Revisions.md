@@ -147,7 +147,25 @@ Zone 5012 is the Port of Portland
 | BZONE | The Beta Zone Number  | Beta Zone Identifier |
 | ACT | The Area Commission on Transportation Area  | Area Boundary |
 | ALDREGION | The Model is divided into 15 Regions with ALD opperates (distributes construction dollars)  | Area Boundary |
+| COUNTY | The County that the Zone falls within | Area Boundary |
+| STATE | The State that the Zone falls within | Area Boundary |
+| MPO | The MPO that the Zone falls within | Area Boundary |
+| MPOMODELEDZONES | The Local Urban Model that the Zone falls within  | Area Boundary |
+| MPOCALIBRATIONZONES | Legacy description field  | marked for deletion if possible |
+| PECASNAME | Descriptive Areas defined for PECAS  | marked for deletion if possible |
+| PUMA2000 | The PUMA from 2000 Census that the Zone falls within | Area Boundary |
+| PUMA1990 | The PUMA from 1990 Census that the Zone falls within | marked for deletion if possible |
+| SERVICEAREA | The Transit Service area.  These areas need to align with the "losInfo.csv" file in inputs/parameters. | Used in Generalized Transit. The python code is hard coded to use this field. |
+| DAYPARK | Representative cost to park in the given zone for a day ($2009?) | Input to PT |
+| HOURPARK | Representative cost to park in the given zone for an hour ($2009?) | Input to PT |
+| FARE | Transit Fare Zones | Input to PT, marked for deletion if possible |
+| AREASQFT | The amount of total sqft in a zone  | marked for deletion if easily calculated by python process |
+| GRIDACRES | The amount of acres in a zone, Legacy input | marked for deletion if possible |
 | AREATYPE | A value of 1-4 where 4 represents a dense CBD and 1 is a rural area  | marked for deletion if possible |
+| COUNTYFIPS | Numeric County Identifier  | marked for deletion if possible |
+| HPMS | HPMS Region Identifier, Legacy  | marked for deletion if possible |
+| LUINTENSITYCODE | Land Use Intensity field, not sure how it might be used  | marked for deletion if possible |
+| STATEFIPS | Numeric State Identifier  | marked for deletion if possible |
 | HH0to8k1to2     | Number of Households in 0 - $7,590 ($2009)   HH size 1-2       | 1 of 18 HH Categories  |
 | HH0to8k3plus    | Number of Households in 0 - $7,590 ($2009) HH size 3+          | 2 of 18 HH Categories  |
 | HH106kUp1to2    | Number of Households in $106,260+ ($2009) HH size 1-2          | 3 of 18 HH Categories  |
