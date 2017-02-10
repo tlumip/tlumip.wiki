@@ -218,6 +218,24 @@ Zone 5012 is the Port of Portland
 | UTL_OTHR_OFF_LI    | Utilities-Other: NAICS codes: 221310-221320, 562111-562998                                                                            | 50 of 52 Industry Categories |
 | WHSL_OFFC_OFF      | Wholesale: NAICS codes: Office Emp included in main function NAICS                                                                    | 51 of 52 Industry Categories |
 | WHSL_WHSL_WARE     | Wholesale Office Support: NAICS codes: 423110-425120 (except 424710, 493190),493110-493130                                          | 52 of 52 Industry Categories |
+| FLR_Accommodation      | Accomodation - Non-Residential Floorspace              | 1 of 18 Floorspace Categories  |
+| FLR_Agriculture        | Agriculture (includes Mining) - Resource Floorspace    | 2 of 18 Floorspace Categories  |
+| FLR_AT                 | Attached Home - Residential Floorspace                 | 3 of 18 Floorspace Categories  |
+| FLR_Government_Support | Government Support - Non-Residential Floorspace        | 4 of 18 Floorspace Categories  |
+| FLR_Heavy_Industry     | Heavey Industry - Non-Residential Floorspace           | 5 of 18 Floorspace Categories  |
+| FLR_Hospital           | Hospital - Non-Residential Floorspace                  | 6 of 18 Floorspace Categories  |
+| FLR_Institutional      | Institutional - Non-Residential Floorspace             | 7 of 18 Floorspace Categories  |
+| FLR_K12                | Grade School (K12) - Non-Residential Floorspace        | 8 of 18 Floorspace Categories  |
+| FLR_Light_Industry     | Light Industry - Non-Residential Floorspace            | 9 of 18 Floorspace Categories  |
+| FLR_Logging            | Logging - Resource Floorspace                          | 10 of 18 Floorspace Categories |
+| FLR_MF                 | Multi-Family, Institutional - Residential Floorspace   | 11 of 18 Floorspace Categories |
+| FLR_MH                 | Manufactured or Mobile Home - Residential Floorspace   | 12 of 18 Floorspace Categories |
+| FLR_Office             | Ofice - Non-Residential Floorspace                     | 13 of 18 Floorspace Categories |
+| FLR_Retail             | Retail - Non-Residential Floorspace                    | 14 of 18 Floorspace Categories |
+| FLR_RRMH               | Rural Res MH - Residential Floorspace                  | 15 of 18 Floorspace Categories |
+| FLR_RRSFD              | Rural Res SFD - Residential Floorspace                 | 16 of 18 Floorspace Categories |
+| FLR_SFD                | Single Family Home (Dwelling) - Residential Floorspace | 17 of 18 Floorspace Categories |
+| FLR_Warehouse          | Warehouse - Non-Residential Floorspace                 | 18 of 18 Floorspace Categories |
 | BD    | Beaches and Dunes | 1 of 55 Zoning Categories |	
 | CC	| Commercial - Central | 2 of 55 Zoning Categories |
 | CE	| Coastal Estuarine | 3 of 55 Zoning Categories |
