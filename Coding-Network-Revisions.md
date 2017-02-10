@@ -166,6 +166,58 @@ Zone 5012 is the Port of Portland
 | HH76to106k3plus | Number of Households in$75,900 - $160,260 ($2009) HH size 3+   | 16 of 18 HH Categories |
 | HH8to15k1to2    | Number of Households in $7,590 - $15,180 ($2009) HH size 1-2   | 17 of 18 HH Categories |
 | HH8to15k3plus   | Number of Households in $7,590 - $15,180 ($2009) HH size 3+    | 18 of 18 HH Categories |
+| CNST_MAIN_XXX      | Construction-Maintenance: NAICS codes: 236115-236220, 237210                                                                        | 1 of 52 Industry Categories  |
+| CNST_NRES_XXX      | Construction-Nonresidential: NAICS codes: 236115-236220, 237210                                                                       | 2 of 52 Industry Categories  |
+| CNST_OFFC_OFF      | Construction Office Support: NAICS codes: Office Emp included in main function NAICS                                                | 3 of 52 Industry Categories  |
+| CNST_OTHR_XXX      | Construction-Other: NAICS codes: 237110-237130, 237310-237990                                                                         | 4 of 52 Industry Categories  |
+| CNST_RES_XXX       | Construction-Residential: NAICS codes: 236115-236220, 237210                                                                          | 5 of 52 Industry Categories  |
+| ENGY_ELEC_HI       | Energy-Electric: NAICS codes: 221111-221122                                                                                           | 6 of 52 Industry Categories  |
+| ENGY_NGAS_HI       | Energy-Natural Gas: NAICS codes: 221210                                                                                               | 7 of 52 Industry Categories  |
+| ENGY_OFFC_OFF      | Energy Office Support: NAICS codes: Office Emp included in main function   NAICS                                                      | 8 of 52 Industry Categories  |
+| ENGY_PTRL_HI       | Energy-Petroleum: NAICS codes: 424710, 493190                                                                                      | 9 of 52 Industry Categories  |
+| ENT_ENT_RET        | Entertainment: NAICS codes: 711110-713990                                                                                             | 10 of 52 Industry Categories |
+| FIRE_FNIN_OFF      | Finance and Insurance: NAICS codes: 521110-525990, 533110                                                                             | 11 of 52 Industry Categories |
+| FIRE_REAL_OFF      | Real Estate: NAICS codes: 531110-531390                                                                                               | 12 of 52 Industry Categories |
+| GOV_ADMN_GOV       | Government Administration Operations: NAICS codes: 921110-928120                                                                      | 13 of 52 Industry Categories |
+| GOV_OFFC_OFF       | Government Administration Office Support: NAICS codes: 921110-928120                                                                  | 14 of 52 Industry Categories |
+| HIED_HIED_OFF_INST | Education-Higher: NAICS codes: 611210-611699                                                                                          | 15 of 52 Industry Categories |
+| HLTH_CARE_INST     | Health-Care Facility: NAICS codes: 623110-623990                                                                                      | 16 of 52 Industry Categories |
+| HLTH_HOSP_HOSP     | Health-Hospital: NAICS codes: 622110-622310                                                                                           | 17 of 52 Industry Categories |
+| HLTH_OTHR_OFF_LI   | Health-Other: NAICS codes: 621111-621999                                                                                              | 18 of 52 Industry Categories |
+| HOSP_ACC_ACC       | Accommodations: NAICS codes: 721110-721310                                                                                            | 19 of 52 Industry Categories |
+| HOSP_EAT_RET_ACC   | Eating and Drinking Places: NAICS codes: 722110-722410                                                                                | 20 of 52 Industry Categories |
+| INFO_INFO_OFF      | Information Office Support: NAICS codes: 511110-519130 (except 518210)                                                                | 21 of 52 Industry Categories |
+| INFO_INFO_OFF_LI   | Information: NAICS codes: 511110-519130 (except 518210)                                                                               | 22 of 52 Industry Categories |
+| K12_K12_K12        | Education-K12: NAICS codes: 611110, 611710, 518210, 541214                                                                            | 23 of 52 Industry Categories |
+| K12_K12_OFF        | Education-K12 Office Support: NAICS codes: 611110, 611710, 518210, 541214                                                             | 24 of 52 Industry Categories |
+| MFG_FOOD_HI        | Manufacturing-Food HI: NAICS codes: 238992-312140                                                                                     | 25 of 52 Industry Categories |
+| MFG_FOOD_LI        | Manufacturing-Food LI: NAICS codes: 238992-312140                                                                                     | 26 of 52 Industry Categories |
+| MFG_HTEC_HI        | Manufacturing-High Tech HI: NAICS codes: Not sure on NAICS yet                                                                        | 27 of 52 Industry Categories |
+| MFG_HTEC_LI        | Manufacturing-High Tech  LI: NAICS codes: Not sure on NAICS yet                                                                     | 28 of 52 Industry Categories |
+| MFG_HVTW_HI        | Manufacturing-High VTW HI: NAICS codes: 313111-316999, 322211-323122, 325411-325414, 326111-326299, 332111-333999, 335110-339999    | 29 of 52 Industry Categories |
+| MFG_HVTW_LI        | Manufacturing-High VTW  LI: NAICS   codes: 313111-316999, 322211-323122, 325411-325414, 326111-326299,   332111-333999, 335110-339999 | 30 of 52 Industry Categories |
+| MFG_LVTW_HI        | Manufacturing-Low VTW HI: NAICS codes: 324110-325320, 325510-325998, 327111-331528, 334111-334612                                   | 31 of 52 Industry Categories |
+| MFG_OFFC_OFF       | Manufacturing Office Support: NAICS codes: Office Emp included in main function NAICS                                               | 32 of 52 Industry Categories |
+| MFG_WDPPR_HI       | Manufacturing-Wood and Paper HI: NAICS codes: 32113-322130                                                                            | 33 of 52 Industry Categories |
+| RES_AGMIN_AG       | Resource-Ag and Mining: NAICS codes: 111120-112990, 114111-213115                                                                     | 34 of 52 Industry Categories |
+| RES_FORST_LOG      | Resource-Forest: NAICS codes: 113110-113310                                                                                           | 35 of 52 Industry Categories |
+| RES_OFFC_OFF       | Resource Office Support: NAICS codes: Office Emp included in main function NAICS                                                    | 36 of 52 Industry Categories |
+| RET_AUTO_RET       | Retail-Automotive+services: NAICS codes: 441110-441320, 447110, 447190, 454111-454390, 532111-532120, 811111-811198   | 37 of 52 Industry Categories |
+| RET_NSTOR_OFF      | Retail-Nonstore: NAICS codes: Not sure on NAICS yet                                                                                   | 38 of 52 Industry Categories |
+| RET_STOR_OFF       | Retail-Store Office Support: NAICS codes: Office Emp included in main function NAICS                                                | 39 of 52 Industry Categories |
+| RET_STOR_RET       | Retail-Store: NAICS codes: 442110-453998 (except 447110, 447190)                                                                      | 40 of 52 Industry Categories |
+| SERV_BUS_OFF       | Services-Business: NAICS codes: 551112-561210, 561410-561622, 561910-561990                                                         | 41 of 52 Industry Categories |
+| SERV_HOME_XXX      | Services-at Customer's House: NAICS codes: 814110                                                                                     | 42 of 52 Industry Categories |
+| SERV_NONP_OFF_INST | Services-Nonprofit: NAICS codes: 624110-624310, 813110-813990                                                                         | 43 of 52 Industry Categories |
+| SERV_SITE_LI       | Services-at Customer's Business: NAICS codes: 532411-532490, 561710-561790, 811211-811490                                           | 44 of 52 Industry Categories |
+| SERV_STOR_RET      | Services-Storefront: NAICS codes: 532210-532310, 624410, 812111-812990                                                                | 45 of 52 Industry Categories |
+| SERV_TECH_OFF      | Services-Professional and Technical: NAICS codes: 541110-541990 (except 541214), 561311-561330                                      | 46 of 52 Industry Categories |
+| TRNS_TRNS_OFF      | Transport Office Support: NAICS codes: Office Emp included in main   function NAICS                                                   | 47 of 52 Industry Categories |
+| TRNS_TRNS_WARE     | Transport: NAICS codes: 481111-492210                                                                                                 | 48 of 52 Industry Categories |
+| UTL_OTHR_OFF       | Utilities-Other Office Support: NAICS codes: Office Emp included in main   function NAICS                                             | 49 of 52 Industry Categories |
+| UTL_OTHR_OFF_LI    | Utilities-Other: NAICS codes: 221310-221320, 562111-562998                                                                            | 50 of 52 Industry Categories |
+| WHSL_OFFC_OFF      | Wholesale: NAICS codes: Office Emp included in main function NAICS                                                                    | 51 of 52 Industry Categories |
+| WHSL_WHSL_WARE     | Wholesale Office Support: NAICS codes: 423110-425120 (except 424710, 493190),493110-493130                                          | 52 of 52 Industry Categories |
 | BD    | Beaches and Dunes | 1 of 55 Zoning Categories |	
 | CC	| Commercial - Central | 2 of 55 Zoning Categories |
 | CE	| Coastal Estuarine | 3 of 55 Zoning Categories |
