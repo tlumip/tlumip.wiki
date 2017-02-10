@@ -138,3 +138,69 @@ Zone 5012 is the Port of Portland
 | 17 | Urban Collector | |
 | 19 | Urban Local | |
 | 18 | Ramps | |
+
+## Zone Fields
+
+| Name| Description       | Comment |
+|------------------|-------------------|----------|
+| NO | The Alpha Zone Number  | Zone Identifier |
+| BZONE | The Beta Zone Number  | Beta Zone Identifier |
+| ACT | The Area Commission on Transportation Area  | Area Boundary |
+| ALDREGION | The Model is divided into 15 Regions with ALD opperates (distributes construction dollars)  | Area Boundary |
+| AREATYPE | A value of 1-4 where 4 represents a dense CBD and 1 is a rural area  | marked for deletion if possible |
+| BD    | Beaches and Dunes | 1 of 55 Zoning Categories |	
+| CC	| Commercial - Central | 2 of 55 Zoning Categories |
+| CE	| Coastal Estuarine | 3 of 55 Zoning Categories |
+| CEE	| Combo equal emphasis | 4 of 55 Zoning Categories |
+| CG	| Commercial - General | 5 of 55 Zoning Categories |
+| CN	| Commercial - Neighborhood | 6 of 55 Zoning Categories |
+| CO	| Commercial - Office | 7 of 55 Zoning Categories |
+| CPE	| Combo with priority emphasis | 8 of 55 Zoning Categories |
+| CS	| Coastal Shorelands | 9 of 55 Zoning Categories |
+| EFU160	| Exclusive Farm Use 160+ | 10 of 55 Zoning Categories |
+| EFU20	| Exclusive Farm Use 20+ | 11 of 55 Zoning Categories |
+| EFU40	| Exclusive Farm Use 40+ | 12 of 55 Zoning Categories |
+| EFU80	| Exclusive Farm Use 80 | 13 of 55 Zoning Categories |
+| FF160	| Mixed Farm-Forest 160+ | 14 of 55 Zoning Categories |
+| FF20	| Mixed Farm-Forest 20 | 15 of 55 Zoning Categories |
+| FF40	| Mixed Farm-Forest 40 | 16 of 55 Zoning Categories |
+| FF80	| Mixed Farm-Forest 80 | 17 of 55 Zoning Categories |
+| FOR	| Federal Forest | 18 of 55 Zoning Categories |
+| FUD	| Future Urban Development | 19 of 55 Zoning Categories |
+| HDR	| High-density Res. | 20 of 55 Zoning Categories |
+| IC	| Industrial Campus | 21 of 55 Zoning Categories |
+| IH	| Industral - Heavy | 22 of 55 Zoning Categories |
+| IL	| Industral - Light | 23 of 55 Zoning Categories |
+| IO	| Industrial Office | 24 of 55 Zoning Categories |
+| IRM	| Indian reservation/tribal trust | 25 of 55 Zoning Categories |
+| LDR	| Low-density Res. | 26 of 55 Zoning Categories |
+| MA	| Mineral and Aggregate | 27 of 55 Zoning Categories |
+| MDR	| Medium-density Res. | 28 of 55 Zoning Categories |
+| MFL10	| Marginal Farm Land 10+ | 29 of 55 Zoning Categories |
+| MHDR	| Medium High-density Res. | 30 of 55 Zoning Categories |
+| MLDR	| Medium Low-density Res. | 31 of 55 Zoning Categories |
+| MUREH	| Mixed-Use Com. & Res. Extremely High | 32 of 55 Zoning Categories |
+| MURH	| Mixed-Use Com. & Res. High | 33 of 55 Zoning Categories |
+| MURL	| Mixed-Use Com. & Res. Low | 34 of 55 Zoning Categories |
+| MURM	| Mixed-Use Com. & Res. Medium | 35 of 55 Zoning Categories |
+| MURMH	| Mixed-Use Com. & Res. Med-high | 36 of 55 Zoning Categories |
+| MURVH	| Mixed-Use Com. & Res. V.High | 37 of 55 Zoning Categories |
+| O	| Other | 38 of 55 Zoning Categories |
+| OSC	| Open Space/Conservation | 39 of 55 Zoning Categories |
+| PF	| Public & semi-public Uses | 40 of 55 Zoning Categories |
+| PF80	| Prime Forest 80 | 41 of 55 Zoning Categories |
+| POS	| Parks & Open Space | 42 of 55 Zoning Categories |
+| RC	| Rural Commercial | 43 of 55 Zoning Categories |
+| RI	| Rural Industrial | 44 of 55 Zoning Categories |
+| RNG	| Federal Range | 45 of 55 Zoning Categories |
+| RR1	| Rural Residential 1 acre | 46 of 55 Zoning Categories |
+| RR10	| Rural Residential 10 acres | 47 of 55 Zoning Categories |
+| RR2	| Rural Residential 2-4 acres | 48 of 55 Zoning Categories |
+| RR5	| Rural Residential 5 acres | 49 of 55 Zoning Categories |
+| SF80	| Secondary Forest 80 | 50 of 55 Zoning Categories |
+| UCRC	| UC Rural Commercial | 51 of 55 Zoning Categories |
+| UCRI	|UC Rural Industrial | 52 of 55 Zoning Categories |
+| VHDR	| Very High-density Res. | 53 of 55 Zoning Categories |
+| VLDR	| Very Low-density Res. | 54 of 55 Zoning Categories |
+| WATER	| Water | 55 of 55 Zoning Categories |
+
