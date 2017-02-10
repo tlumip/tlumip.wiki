@@ -148,6 +148,24 @@ Zone 5012 is the Port of Portland
 | ACT | The Area Commission on Transportation Area  | Area Boundary |
 | ALDREGION | The Model is divided into 15 Regions with ALD opperates (distributes construction dollars)  | Area Boundary |
 | AREATYPE | A value of 1-4 where 4 represents a dense CBD and 1 is a rural area  | marked for deletion if possible |
+| HH0to8k1to2     | Number of Households in 0 - $7,590 ($2009)   HH size 1-2       | 1 of 18 HH Categories  |
+| HH0to8k3plus    | Number of Households in 0 - $7,590 ($2009) HH size 3+          | 2 of 18 HH Categories  |
+| HH106kUp1to2    | Number of Households in $106,260+ ($2009) HH size 1-2          | 3 of 18 HH Categories  |
+| HH106kUp3plus   | Number of Households in $106,260+ ($2009) HH size 3+           | 4 of 18 HH Categories  |
+| HH15to23k1to2   | Number of Households in $15,180 - $22,770 ($2009) HH size 1-2  | 5 of 18 HH Categories  |
+| HH15to23k3plus  | Number of Households in $15,180 - $22,770 ($2009) HH size 3+   | 6 of 18 HH Categories  |
+| HH23to32k1to2   | Number of Households in $22,770 - $30,360 ($2009) HH size 1-2  | 7 of 18 HH Categories  |
+| HH23to32k3plus  | Number of Households in $22,770 - $30,360 ($2009) HH size 3+   | 8 of 18 HH Categories  |
+| HH32to46k1to2   | Number of Households in $30,360 - $45,540 ($2009) HH size 1-2  | 9 of 18 HH Categories  |
+| HH32to46k3plus  | Number of Households in $30,360 - $45,540 ($2009) HH size 3+   | 10 of 18 HH Categories |
+| HH46to61k1to2   | Number of Households in $45,540 - $60,720 ($2009) HH size 1-2  | 11 of 18 HH Categories |
+| HH46to61k3plus  | Number of Households in $45,540 - $60,720 ($2009) HH size 3+   | 12 of 18 HH Categories |
+| HH61to76k1to2   | Number of Households in $60,720 - $75,900 ($2009) HH size 1-2  | 13 of 18 HH Categories |
+| HH61to76k3plus  | Number of Households in $60,720 - $75,900 ($2009) HH size 3+   | 14 of 18 HH Categories |
+| HH76to106k1to2  | Number of Households in $75,900 - $160,260 ($2009) HH size 1-2 | 15 of 18 HH Categories |
+| HH76to106k3plus | Number of Households in$75,900 - $160,260 ($2009) HH size 3+   | 16 of 18 HH Categories |
+| HH8to15k1to2    | Number of Households in $7,590 - $15,180 ($2009) HH size 1-2   | 17 of 18 HH Categories |
+| HH8to15k3plus   | Number of Households in $7,590 - $15,180 ($2009) HH size 3+    | 18 of 18 HH Categories |
 | BD    | Beaches and Dunes | 1 of 55 Zoning Categories |	
 | CC	| Commercial - Central | 2 of 55 Zoning Categories |
 | CE	| Coastal Estuarine | 3 of 55 Zoning Categories |
