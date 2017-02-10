@@ -165,6 +165,7 @@ Zone 5012 is the Port of Portland
 | COUNTYFIPS | Numeric County Identifier  | marked for deletion if possible |
 | HPMS | HPMS Region Identifier, Legacy  | marked for deletion if possible |
 | LUINTENSITYCODE | Land Use Intensity field, not sure how it might be used  | marked for deletion if possible |
+| NORTHCOLUMBIA | A Field to identify Metro zones in RTC (north of the Columbia), Legacy | marked for deletion if possible |
 | STATEFIPS | Numeric State Identifier  | marked for deletion if possible |
 | HH0to8k1to2     | Number of Households in 0 - $7,590 ($2009)   HH size 1-2       | 1 of 18 HH Categories  |
 | HH0to8k3plus    | Number of Households in 0 - $7,590 ($2009) HH size 3+          | 2 of 18 HH Categories  |
