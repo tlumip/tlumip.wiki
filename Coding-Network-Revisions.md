@@ -66,10 +66,12 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
 9. If local transit LOS is expected to change significantly, update the [`inputs\parameters\losInfo.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/losInfo.csv) file.  This is the Local Transit Function (LTF) transit service area level-of-service definition file.
 
 # Zones
+When editing the zone system in SWIM, there are approximately ~200 zone fields that need to be updated at the time that zone boundaries are edited.  The [`zone fields`] (https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#zone-fields) are listed and described below.  When zone numbers are to be edited or added, they must conform to the zone number ranges in the following table:  
 
 | Range| Description       |
 |------------------|-------------------|
 | 1-3999                |     Oregon   |
+| 970 - 1244            | Metro MPO, Clark County Washington Side |
 | 4000-4999                | Halo  |
 | 5000-5999                | External stations |
 | 6000+                | World markets  |
@@ -81,6 +83,12 @@ Zone 5012 is the Port of Portland
 
 ## World Markets
 `SWIM_VISUM_Main.py` expects world markets to be coded as POI category 7 in the version file.  The POIs contain user defined attributes for import/export commodity flows.
+
+## Beta Zones
+Beta zone boundaries and numbering is stored in the "Main Zones" object in Visum, which is linked to the Zone object (alpha zones).  There are no zone attributes retained in the Main zone object.  All of the zone data for Main (Beta) zones is aggregated from the alpha zone (zones object) dataset.  While there is no data stored at the beta zone layer, it is Very Important to note that the boundaries nor numbering for Beta zones can not be altered at this time.  This is because Beta zones are used for the land use model, [`PECAS-AA`] (https://github.com/pbsag/tlumip/wiki/AA), in SWIM.  The AA land use module is highly calibrated.  The calibration was specified for the beta zone layer and base year data aggregated to that beta zone layer.  Additionally, there are 26 beta zone skim matrices that have been developed as starting point matrices for the land use models.  Altering, the beta zone structure would require the starting point matrices to be redeveloped and for the calibration of the AA module of SWIM to be checked - an expensive and time consuming endeavor. Therefore, while it is theoretically possible to change the Beta Zone structure, practically it is basically impossible.
+
+## Starting Skims - t19
+The SWIM repository has 58 alpha level skims in the [`t19 folder`] (https://github.com/pbsag/tlumip/tree/master/root/scenario/outputs/t19).  If the zone structure is ever edited or altered, special care needs to be taken to evaluate and update the starting skims.  If new zone numbers are introduce to the zone layer (zone numbers that wouldn't have previously existed in the skims), near by zones to the new zones need to be duplicated in the starting skims, so that the starting skims zone numbering perfectly aligns with the new zone numbering system.  This is needed to get the model to run through time.  Once the model successfully runs through time, the t20 (2010) skims that are output need to be taken and placed in the t19 output folder to overwrite and update the original starting skims to the revised zone structure.  This has to be done for all 84 starting skims (58 alpha, 26 beta).  The user needs to iterate on this run and overwrite step several times, until the difference between the t19 and t20 skims is negligible.  Note that due to SWIM's size and time to run, specific "convergence" criteria has not been developed.  To this point, the approach has been to run about 3 times, checking each time and reviewing the differences in skims (specifically for cells of revised zones across skims) to determine when the skim values have reach an acceptable level of difference.  (Again, acceptable is not yet defined).
 
 ## Other Input Files
 1. `inputs\parameters\air_inputs.csv` - Air network skims (such as travel time, distance, fare)
