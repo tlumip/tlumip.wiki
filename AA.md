@@ -341,7 +341,7 @@ Next, run the "run_model.bat" to start a model run. Running either of the two ba
 ## Model Settings
 
 |Parameter|Value|Description|
-|-|-|-|
+|----|----|----|
 |local.market.world.zone|6006|The "world" external zone|
 |port.of.portland.zone|5012|The Port of Portland zone|
 |world.to.external.distances|@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.INPUTS@/t0/ WorldZoneExternalStationDistances.csv|the external zone distances file
