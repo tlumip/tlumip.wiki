@@ -4,7 +4,7 @@ This page briefly lists and describes the "helper functions" (or scripts) that h
 * [RunRestart.R](https://github.com/pbsag/tlumip/wiki/Helper-Scripts#runrestartr)
 * [check_SWIM_Skims.R](https://github.com/pbsag/tlumip/wiki/Helper-Scripts#check_swim_skimsr)
 * [zmx](https://github.com/pbsag/tlumip/wiki/Helper-Scripts#zmx)
-* [Average_Viz_DB.R](https://github.com/pbsag/tlumip/wiki/Helper-Scripts#average_viz_db)
+* [Average_Viz_DB.R](https://github.com/pbsag/tlumip/wiki/Helper-Scripts#average_viz_dbr)
 
 ## AA_Converge_Check.R 
 This is a short set of lines that helps a user determine if any AA years in a given run did not converge.  For several years, SWIM was having an issue with final SWIM years not converging.  This script was developed to quickly point to an "main_event.log" file and pull out any "FATAL" errors that identified a flag from AA where it did not converge.  To operate simply drag into an open R window and point to the "main_event.log" file in the root directory of the scenario of interest.  The script will report the time stamp of any AA runs that failed to converge.  More than one time-stamp means that AA failed more than one time.  To figure out specifically which years failed, compare the time-stamp reported by R to the time-stamps in the scenarios "model_report.txt" record.  This quick manual step will allow the user to determine which AA years failed to converge.
