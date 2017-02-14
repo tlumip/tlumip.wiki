@@ -16,7 +16,12 @@ This script automates the manual restart process listed out here - [`Restarting 
 This script provide R functions and examples for how to read in swim skims and pull out skim specific data for analyzing and understanding the trends and detail inside the many SWIM skims that are produced by a given run.  This script is not a "drag and run" like the examples "helpers" above.  This script serves as an example.  The user is meant to open the script, modify based on the needs of the specific question or analysis and operate likely in a line-by-line, or command prompt type of fashion.
 
 ## zmx
-This folder, [`zmx`] (https://github.com/pbsag/tlumip/tree/master/root/scenario/model/helper_scripts/zmx), contains four scripts all related to reading and writing SWIM matrix files, which are in zmx.  There are two self explanatory files; readZMXFile.R and writeZMXFile.R.  Additionally, the folder contains; convertZMXtoOMX.R and omx.r.  The long term plan is to move SWIM from zmx to omx.  OMX is currently a more universal format (in the cases where the SWIM skims need to be analyzed in additional software like Visum), and so it can be helpful to convert SWIM ZMX matrices to OMX format in some cases for additional analysis.
+This folder, [`zmx`] (https://github.com/pbsag/tlumip/tree/master/root/scenario/model/helper_scripts/zmx), contains four scripts all related to reading and writing SWIM matrix files, which are in ZMX.  
+  - readZMXFile.R
+  - writeZMXFile.R
+  - convertZMXtoOMX.R
+  - omx.r
+The long term plan is to move SWIM from ZMX to OMX.  [OMX](https://github.com/osplanning/omx) is a more universal format (in the cases where the SWIM skims need to be analyzed in additional software like VISUM), and so it can be helpful to convert SWIM ZMX matrices to OMX format in some cases for additional analysis.
 
 ## Average_Viz_DB.R
 This script creates a single database with specified data fields averaged from multiple SWIM VIZ databases. The data fields to average are specified in a ".csv" file (input to the script). The script also provides an option to write a list of tables and fields from the databases, from which the above ".csv" file is created.
