@@ -25,8 +25,7 @@ The TLUMIP dependencies are:
   
 Both pasaat_swim and tlumip include copies of the dependent jars since the souce code is private.  
 
-*Note that the AA model uses its own pecas jar that is stored here 
-[tlumip/tree/master/root/scenario/model/code/aa](https://github.com/pbsag/tlumip/tree/master/root/scenario/model/code/aa)
+*Note that the AA model uses its own pecas jar that is stored [here](https://github.com/pbsag/tlumip/tree/master/root/scenario/model/code/aa)
 
 ### Build Instructions
 1. Download Eclipse Luna
