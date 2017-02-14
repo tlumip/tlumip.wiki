@@ -17,7 +17,7 @@ The TLUMIP dependencies are:
   - [pasaat_swim](https://github.com/pbsag/pasaat_swim)
   - [CMF (common base)](https://github.com/pbsag/cmf) (this is a private repo)
   - [censusdata](https://github.com/pbsag/censusdata) (this is a private repo)
-  - [pecas (some old required code that is separate from AA*)](https://github.com/pbsag/pecas) (this is a private repo)
+  - [pecas](https://github.com/pbsag/pecas) (this is a private repo, and is old required code that is separate from AA*)
   - [reference](https://github.com/pbsag/reference) (this is a private repo)
   - [synpop](https://github.com/pbsag/synpop) (this is a private repo)
   - [utils](https://github.com/pbsag/utils) (this is a private repo)
