@@ -17,14 +17,15 @@ The TLUMIP dependencies are:
   - [pasaat_swim](https://github.com/pbsag/pasaat_swim)
   - [CMF (common base)](https://github.com/pbsag/cmf) (this is a private repo)
   - [censusdata](https://github.com/pbsag/censusdata) (this is a private repo)
-  - [pecas](https://github.com/pbsag/pecas) (this is a private repo)
+  - [pecas (some old required code that is separate from AA*)](https://github.com/pbsag/pecas) (this is a private repo)
   - [reference](https://github.com/pbsag/reference) (this is a private repo)
   - [synpop](https://github.com/pbsag/synpop) (this is a private repo)
   - [utils](https://github.com/pbsag/utils) (this is a private repo)
   - log4j
   
-Both pasaat_swim and tlumip include copies of the dependent jars since the souce code is private.  Note that
-the AA model uses its own pecas jar that is stored here 
+Both pasaat_swim and tlumip include copies of the dependent jars since the souce code is private.  
+
+*Note that the AA model uses its own pecas jar that is stored here 
 [tlumip/tree/master/root/scenario/model/code/aa](https://github.com/pbsag/tlumip/tree/master/root/scenario/model/code/aa)
 
 ### Build Instructions
