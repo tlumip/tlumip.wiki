@@ -27,9 +27,9 @@ Both pasaat_swim and tlumip include copies of the dependent jars since the souce
 
 ### Build Instructions
 1. Download Eclipse Luna
-2. If necessary, build [passat_swim](https://github.com/pbsag/pasaat_swim) and copy pasaat.jar to the tlumip project's src folder
+2. If changes to PT are required, then modify and build [passat_swim](https://github.com/pbsag/pasaat_swim) and copy pasaat.jar to the tlumip project's src folder
 3. Import tlumip as an Eclipse project
-4. If needed, update .classpath references to external required jars stored in the src folder
+4. Update .classpath references to the external required jars stored in the src folder
 5. Build with Ant
   1. Right click on build.xml and select Run As and then Ant Build.  This should fail, but will setup a default Ant Build configuration
   2. Right click on build.xml and select Run As and then External tools configurations
