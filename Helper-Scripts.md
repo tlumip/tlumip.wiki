@@ -21,6 +21,7 @@ This folder, [`zmx`] (https://github.com/pbsag/tlumip/tree/master/root/scenario/
   - writeZMXFile.R
   - convertZMXtoOMX.R
   - omx.r  
+
 The long term plan is to move SWIM from ZMX to OMX.  [OMX](https://github.com/osplanning/omx) is a more universal format (in the cases where the SWIM skims need to be analyzed in additional software like VISUM), and so it can be helpful to convert SWIM ZMX matrices to OMX format in some cases for additional analysis.
 
 ## Average_Viz_DB.R
