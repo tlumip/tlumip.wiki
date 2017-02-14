@@ -23,11 +23,14 @@ The TLUMIP dependencies are:
   - [utils](https://github.com/pbsag/utils) (this is a private repo)
   - log4j
   
-Both pasaat_swim and tlumip include copies of the dependent jars since the souce code is private.
+Both pasaat_swim and tlumip include copies of the dependent jars since the souce code is private.  Note that
+the AA model uses its own pecas jar that is stored here 
+[tlumip/tree/master/root/scenario/model/code/aa](https://github.com/pbsag/tlumip/tree/master/root/scenario/model/code/aa)
 
 ### Build Instructions
 1. Download Eclipse Luna
 2. If changes to PT are required, then modify and build [passat_swim](https://github.com/pbsag/pasaat_swim) and copy pasaat.jar to the tlumip project's src folder
+3. If changes to PECAS are required, then modify and build pecas and 
 3. Import tlumip as an Eclipse project
 4. Update .classpath references to the external required jars stored in the src folder
 5. Build with Ant
@@ -36,6 +39,7 @@ Both pasaat_swim and tlumip include copies of the dependent jars since the souce
   2. Go to the Targets tab and check "release"
   3. Click Run to build 
 6. tlumip.jar in the release folder is the release version
+7. Copy tlumip.jar to tlumip\root\scenario\model\code before running the model
 
 ### Java Version
 SWIM uses Java Runtime Environment 7 release 4 build 22. Make sure to compile the source code with Java 7.
