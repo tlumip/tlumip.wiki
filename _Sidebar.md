@@ -5,7 +5,7 @@
   1. [Running Scenarios](running-scenarios)
   1. [Building TLUMIP](build)
   1. [SWIM small](Swim-Small)
-  1. [swimr](swimr)
+  1. [Visualizing Outputs](Visualizing-Outputs)
   1. [Coding Network Revisions](Coding-Network-Revisions)
   
 ## Modules
