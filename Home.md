@@ -2,6 +2,14 @@
 
 # The official SWIM User's Guide
 
+###Guides
+  1. [Installation](Installation)
+  1. [Running and Modifying Scenarios](Running-Scenarios)
+  1. [Building TLUMIP](build)
+  1. [SWIM small](Swim-Small) - small scale version for testing
+  1. [swimr](swimr) - reporting module
+  1. [Coding Network Revisions](Coding-Network-Revisions)
+  
 ###Modules
   1. SWIM Inputs – [SI](SI)
   1. New Economics & Demographics – [NED](NED)
@@ -14,13 +22,6 @@
   1. Select Link (sub area matrices) – [SL](SL)
   1. Reporting Database - [SWIM VIZ](swim-viz)
 
-###Guides
-  1. [Installation](Installation)
-  1. [Running and Modifying Scenarios](Running-Scenarios)
-  1. [Building TLUMIP](build)
-  1. [SWIM small](Swim-Small) - small scale version for testing
-  1. [swimr](swimr) - reporting module
-  1. [Coding Network Revisions](Coding-Network-Revisions)
 
 # About SWIM TLUMIP
 Since the mid-1990s, ODOT has led the ground-breaking Transportation Land use Model Improvement Program (TLUMIP) with the help of a top notch consultant team and guidance from an internationally acclaimed Peer Review panel.  The forward-looking TLUMIP program has spun off two land use models (PECAS and UrbanSim) and exercised one of the first tour-based simulation models (first use at a statewide level), among other innovations. The evolving statewide model has been used on many key state and regional policy studies in Oregon, The program’s contributions to national research & practice were evident in five Symposia over the years which brought together leading experts to share integrated modeling experience.

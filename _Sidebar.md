@@ -1,5 +1,13 @@
 [Home](Home)
 
+## Guides
+  1. [Installation](Installation)
+  1. [Running Scenarios](running-scenarios)
+  1. [Building TLUMIP](build)
+  1. [SWIM small](Swim-Small)
+  1. [swimr](swimr)
+  1. [Coding Network Revisions](Coding-Network-Revisions)
+  
 ## Modules
 
   1. [SI - SWIM Inputs](SI)
@@ -14,13 +22,6 @@
   1. [SL - Select Link](SL)
   1. [SWIM VIZ - Reporting DB](SWIM-VIZ)
 
-## Guides
-  1. [Installation](Installation)
-  1. [Running Scenarios](running-scenarios)
-  1. [Building TLUMIP](build)
-  1. [SWIM small](Swim-Small)
-  1. [swimr](swimr)
-  1. [Coding Network Revisions](Coding-Network-Revisions)
   
 ## Appendix
   1. [Swim Applications](Applications)
