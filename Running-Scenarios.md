@@ -91,7 +91,7 @@ ta.base.version.file = @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/t@CURRENT.IN
 
 Makes sense?  Great.  Now go get her Ray!
 
-### Template Scenarios
+### Scenario Setup Examples
 
 The SWIM acceptance testing resulted in a handful of new scenarios that can be adapted for other studies. These scenarios are described on their own page:
 

@@ -66,10 +66,12 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
 9. If local transit LOS is expected to change significantly, update the [`inputs\parameters\losInfo.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/losInfo.csv) file.  This is the Local Transit Function (LTF) transit service area level-of-service definition file.
 
 # Zones
+When editing the zone system in SWIM, there are approximately ~200 zone fields that need to be updated at the time that zone boundaries are edited.  The [`zone fields`] (https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#zone-fields) are listed and described below.  When zone numbers are to be edited or added, they must conform to the zone number ranges in the following table:  
 
 | Range| Description       |
 |------------------|-------------------|
 | 1-3999                |     Oregon   |
+| 970 - 1244            | Metro MPO, Clark County Washington Side |
 | 4000-4999                | Halo  |
 | 5000-5999                | External stations |
 | 6000+                | World markets  |
@@ -81,6 +83,12 @@ Zone 5012 is the Port of Portland
 
 ## World Markets
 `SWIM_VISUM_Main.py` expects world markets to be coded as POI category 7 in the version file.  The POIs contain user defined attributes for import/export commodity flows.
+
+## Beta Zones
+Beta zone boundaries and numbering is stored in the "Main Zones" object in Visum, which is linked to the Zone object (alpha zones).  There are no zone attributes retained in the Main zone object.  All of the zone data for Main (Beta) zones is aggregated from the alpha zone (zones object) dataset.  While there is no data stored at the beta zone layer, it is Very Important to note that the boundaries nor numbering for Beta zones can not be altered at this time.  This is because Beta zones are used for the land use model, [`PECAS-AA`] (https://github.com/pbsag/tlumip/wiki/AA), in SWIM.  The AA land use module is highly calibrated.  The calibration was specified for the beta zone layer and base year data aggregated to that beta zone layer.  Additionally, there are 26 beta zone skim matrices that have been developed as starting point matrices for the land use models.  Altering, the beta zone structure would require the starting point matrices to be redeveloped and for the calibration of the AA module of SWIM to be checked - an expensive and time consuming endeavor. Therefore, while it is theoretically possible to change the Beta Zone structure, practically it is basically impossible.
+
+## Starting Skims - t19
+The SWIM repository has 58 alpha level skims in the [`t19 folder`] (https://github.com/pbsag/tlumip/tree/master/root/scenario/outputs/t19).  If the zone structure is ever edited or altered, special care needs to be taken to evaluate and update the starting skims.  If new zone numbers are introduce to the zone layer (zone numbers that wouldn't have previously existed in the skims), near by zones to the new zones need to be duplicated in the starting skims, so that the starting skims zone numbering perfectly aligns with the new zone numbering system.  This is needed to get the model to run through time.  Once the model successfully runs through time, the t20 (2010) skims that are output need to be taken and placed in the t19 output folder to overwrite and update the original starting skims to the revised zone structure.  This has to be done for all 84 starting skims (58 alpha, 26 beta).  The user needs to iterate on this run and overwrite step several times, until the difference between the t19 and t20 skims is negligible.  Note that due to SWIM's size and time to run, specific "convergence" criteria has not been developed.  To this point, the approach has been to run about 3 times, checking each time and reviewing the differences in skims (specifically for cells of revised zones across skims) to determine when the skim values have reach an acceptable level of difference.  (Again, acceptable is not yet defined).
 
 ## Other Input Files
 1. `inputs\parameters\air_inputs.csv` - Air network skims (such as travel time, distance, fare)
@@ -138,3 +146,176 @@ Zone 5012 is the Port of Portland
 | 17 | Urban Collector | |
 | 19 | Urban Local | |
 | 18 | Ramps | |
+
+## Zone Fields
+
+| Name| Description       | Comment |
+|------------------|-------------------|----------|
+| NO | The Alpha Zone Number  | Zone Identifier |
+| BZONE | The Beta Zone Number  | Beta Zone Identifier |
+| ACT | The Area Commission on Transportation Area  | Area Boundary |
+| ALDREGION | The Model is divided into 15 Regions with ALD opperates (distributes construction dollars)  | Area Boundary |
+| COUNTY | The County that the Zone falls within | Area Boundary |
+| STATE | The State that the Zone falls within | Area Boundary |
+| MPO | The MPO that the Zone falls within | Area Boundary |
+| MPOMODELEDZONES | The Local Urban Model that the Zone falls within  | Area Boundary |
+| MPOCALIBRATIONZONES | Legacy description field  | marked for deletion if possible |
+| PECASNAME | Descriptive Areas defined for PECAS  | marked for deletion if possible |
+| PUMA2000 | The PUMA from 2000 Census that the Zone falls within | Area Boundary |
+| PUMA1990 | The PUMA from 1990 Census that the Zone falls within | marked for deletion if possible |
+| SERVICEAREA | The Transit Service area.  These areas need to align with the "losInfo.csv" file in inputs/parameters. | Used in Generalized Transit. The python code is hard coded to use this field. |
+| DAYPARK | Representative cost to park in the given zone for a day ($2009?) | Input to PT |
+| HOURPARK | Representative cost to park in the given zone for an hour ($2009?) | Input to PT |
+| FARE | Transit Fare Zones | Input to PT, marked for deletion if possible |
+| AREASQFT | The amount of total sqft in a zone  | marked for deletion if easily calculated by python process |
+| GRIDACRES | The amount of acres in a zone, Legacy input | marked for deletion if possible |
+| AREATYPE | A value of 1-4 where 4 represents a dense CBD and 1 is a rural area  | marked for deletion if possible |
+| COUNTYFIPS | Numeric County Identifier  | marked for deletion if possible |
+| HPMS | HPMS Region Identifier, Legacy  | marked for deletion if possible |
+| LUINTENSITYCODE | Land Use Intensity field, not sure how it might be used  | marked for deletion if possible |
+| NORTHCOLUMBIA | A Field to identify Metro zones in RTC (north of the Columbia), Legacy | marked for deletion if possible |
+| STATEFIPS | Numeric State Identifier  | marked for deletion if possible |
+| HH0to8k1to2     | Number of Households in 0 - $7,590 ($2009)   HH size 1-2       | 1 of 18 HH Categories  |
+| HH0to8k3plus    | Number of Households in 0 - $7,590 ($2009) HH size 3+          | 2 of 18 HH Categories  |
+| HH106kUp1to2    | Number of Households in $106,260+ ($2009) HH size 1-2          | 3 of 18 HH Categories  |
+| HH106kUp3plus   | Number of Households in $106,260+ ($2009) HH size 3+           | 4 of 18 HH Categories  |
+| HH15to23k1to2   | Number of Households in $15,180 - $22,770 ($2009) HH size 1-2  | 5 of 18 HH Categories  |
+| HH15to23k3plus  | Number of Households in $15,180 - $22,770 ($2009) HH size 3+   | 6 of 18 HH Categories  |
+| HH23to32k1to2   | Number of Households in $22,770 - $30,360 ($2009) HH size 1-2  | 7 of 18 HH Categories  |
+| HH23to32k3plus  | Number of Households in $22,770 - $30,360 ($2009) HH size 3+   | 8 of 18 HH Categories  |
+| HH32to46k1to2   | Number of Households in $30,360 - $45,540 ($2009) HH size 1-2  | 9 of 18 HH Categories  |
+| HH32to46k3plus  | Number of Households in $30,360 - $45,540 ($2009) HH size 3+   | 10 of 18 HH Categories |
+| HH46to61k1to2   | Number of Households in $45,540 - $60,720 ($2009) HH size 1-2  | 11 of 18 HH Categories |
+| HH46to61k3plus  | Number of Households in $45,540 - $60,720 ($2009) HH size 3+   | 12 of 18 HH Categories |
+| HH61to76k1to2   | Number of Households in $60,720 - $75,900 ($2009) HH size 1-2  | 13 of 18 HH Categories |
+| HH61to76k3plus  | Number of Households in $60,720 - $75,900 ($2009) HH size 3+   | 14 of 18 HH Categories |
+| HH76to106k1to2  | Number of Households in $75,900 - $160,260 ($2009) HH size 1-2 | 15 of 18 HH Categories |
+| HH76to106k3plus | Number of Households in$75,900 - $160,260 ($2009) HH size 3+   | 16 of 18 HH Categories |
+| HH8to15k1to2    | Number of Households in $7,590 - $15,180 ($2009) HH size 1-2   | 17 of 18 HH Categories |
+| HH8to15k3plus   | Number of Households in $7,590 - $15,180 ($2009) HH size 3+    | 18 of 18 HH Categories |
+| CNST_MAIN_XXX      | Construction-Maintenance: NAICS codes: 236115-236220, 237210                                                                        | 1 of 52 Industry Categories  |
+| CNST_NRES_XXX      | Construction-Nonresidential: NAICS codes: 236115-236220, 237210                                                                       | 2 of 52 Industry Categories  |
+| CNST_OFFC_OFF      | Construction Office Support: NAICS codes: Office Emp included in main function NAICS                                                | 3 of 52 Industry Categories  |
+| CNST_OTHR_XXX      | Construction-Other: NAICS codes: 237110-237130, 237310-237990                                                                         | 4 of 52 Industry Categories  |
+| CNST_RES_XXX       | Construction-Residential: NAICS codes: 236115-236220, 237210                                                                          | 5 of 52 Industry Categories  |
+| ENGY_ELEC_HI       | Energy-Electric: NAICS codes: 221111-221122                                                                                           | 6 of 52 Industry Categories  |
+| ENGY_NGAS_HI       | Energy-Natural Gas: NAICS codes: 221210                                                                                               | 7 of 52 Industry Categories  |
+| ENGY_OFFC_OFF      | Energy Office Support: NAICS codes: Office Emp included in main function   NAICS                                                      | 8 of 52 Industry Categories  |
+| ENGY_PTRL_HI       | Energy-Petroleum: NAICS codes: 424710, 493190                                                                                      | 9 of 52 Industry Categories  |
+| ENT_ENT_RET        | Entertainment: NAICS codes: 711110-713990                                                                                             | 10 of 52 Industry Categories |
+| FIRE_FNIN_OFF      | Finance and Insurance: NAICS codes: 521110-525990, 533110                                                                             | 11 of 52 Industry Categories |
+| FIRE_REAL_OFF      | Real Estate: NAICS codes: 531110-531390                                                                                               | 12 of 52 Industry Categories |
+| GOV_ADMN_GOV       | Government Administration Operations: NAICS codes: 921110-928120                                                                      | 13 of 52 Industry Categories |
+| GOV_OFFC_OFF       | Government Administration Office Support: NAICS codes: 921110-928120                                                                  | 14 of 52 Industry Categories |
+| HIED_HIED_OFF_INST | Education-Higher: NAICS codes: 611210-611699                                                                                          | 15 of 52 Industry Categories |
+| HLTH_CARE_INST     | Health-Care Facility: NAICS codes: 623110-623990                                                                                      | 16 of 52 Industry Categories |
+| HLTH_HOSP_HOSP     | Health-Hospital: NAICS codes: 622110-622310                                                                                           | 17 of 52 Industry Categories |
+| HLTH_OTHR_OFF_LI   | Health-Other: NAICS codes: 621111-621999                                                                                              | 18 of 52 Industry Categories |
+| HOSP_ACC_ACC       | Accommodations: NAICS codes: 721110-721310                                                                                            | 19 of 52 Industry Categories |
+| HOSP_EAT_RET_ACC   | Eating and Drinking Places: NAICS codes: 722110-722410                                                                                | 20 of 52 Industry Categories |
+| INFO_INFO_OFF      | Information Office Support: NAICS codes: 511110-519130 (except 518210)                                                                | 21 of 52 Industry Categories |
+| INFO_INFO_OFF_LI   | Information: NAICS codes: 511110-519130 (except 518210)                                                                               | 22 of 52 Industry Categories |
+| K12_K12_K12        | Education-K12: NAICS codes: 611110, 611710, 518210, 541214                                                                            | 23 of 52 Industry Categories |
+| K12_K12_OFF        | Education-K12 Office Support: NAICS codes: 611110, 611710, 518210, 541214                                                             | 24 of 52 Industry Categories |
+| MFG_FOOD_HI        | Manufacturing-Food HI: NAICS codes: 238992-312140                                                                                     | 25 of 52 Industry Categories |
+| MFG_FOOD_LI        | Manufacturing-Food LI: NAICS codes: 238992-312140                                                                                     | 26 of 52 Industry Categories |
+| MFG_HTEC_HI        | Manufacturing-High Tech HI: NAICS codes: Not sure on NAICS yet                                                                        | 27 of 52 Industry Categories |
+| MFG_HTEC_LI        | Manufacturing-High Tech  LI: NAICS codes: Not sure on NAICS yet                                                                     | 28 of 52 Industry Categories |
+| MFG_HVTW_HI        | Manufacturing-High VTW HI: NAICS codes: 313111-316999, 322211-323122, 325411-325414, 326111-326299, 332111-333999, 335110-339999    | 29 of 52 Industry Categories |
+| MFG_HVTW_LI        | Manufacturing-High VTW  LI: NAICS   codes: 313111-316999, 322211-323122, 325411-325414, 326111-326299,   332111-333999, 335110-339999 | 30 of 52 Industry Categories |
+| MFG_LVTW_HI        | Manufacturing-Low VTW HI: NAICS codes: 324110-325320, 325510-325998, 327111-331528, 334111-334612                                   | 31 of 52 Industry Categories |
+| MFG_OFFC_OFF       | Manufacturing Office Support: NAICS codes: Office Emp included in main function NAICS                                               | 32 of 52 Industry Categories |
+| MFG_WDPPR_HI       | Manufacturing-Wood and Paper HI: NAICS codes: 32113-322130                                                                            | 33 of 52 Industry Categories |
+| RES_AGMIN_AG       | Resource-Ag and Mining: NAICS codes: 111120-112990, 114111-213115                                                                     | 34 of 52 Industry Categories |
+| RES_FORST_LOG      | Resource-Forest: NAICS codes: 113110-113310                                                                                           | 35 of 52 Industry Categories |
+| RES_OFFC_OFF       | Resource Office Support: NAICS codes: Office Emp included in main function NAICS                                                    | 36 of 52 Industry Categories |
+| RET_AUTO_RET       | Retail-Automotive+services: NAICS codes: 441110-441320, 447110, 447190, 454111-454390, 532111-532120, 811111-811198   | 37 of 52 Industry Categories |
+| RET_NSTOR_OFF      | Retail-Nonstore: NAICS codes: Not sure on NAICS yet                                                                                   | 38 of 52 Industry Categories |
+| RET_STOR_OFF       | Retail-Store Office Support: NAICS codes: Office Emp included in main function NAICS                                                | 39 of 52 Industry Categories |
+| RET_STOR_RET       | Retail-Store: NAICS codes: 442110-453998 (except 447110, 447190)                                                                      | 40 of 52 Industry Categories |
+| SERV_BUS_OFF       | Services-Business: NAICS codes: 551112-561210, 561410-561622, 561910-561990                                                         | 41 of 52 Industry Categories |
+| SERV_HOME_XXX      | Services-at Customer's House: NAICS codes: 814110                                                                                     | 42 of 52 Industry Categories |
+| SERV_NONP_OFF_INST | Services-Nonprofit: NAICS codes: 624110-624310, 813110-813990                                                                         | 43 of 52 Industry Categories |
+| SERV_SITE_LI       | Services-at Customer's Business: NAICS codes: 532411-532490, 561710-561790, 811211-811490                                           | 44 of 52 Industry Categories |
+| SERV_STOR_RET      | Services-Storefront: NAICS codes: 532210-532310, 624410, 812111-812990                                                                | 45 of 52 Industry Categories |
+| SERV_TECH_OFF      | Services-Professional and Technical: NAICS codes: 541110-541990 (except 541214), 561311-561330                                      | 46 of 52 Industry Categories |
+| TRNS_TRNS_OFF      | Transport Office Support: NAICS codes: Office Emp included in main   function NAICS                                                   | 47 of 52 Industry Categories |
+| TRNS_TRNS_WARE     | Transport: NAICS codes: 481111-492210                                                                                                 | 48 of 52 Industry Categories |
+| UTL_OTHR_OFF       | Utilities-Other Office Support: NAICS codes: Office Emp included in main   function NAICS                                             | 49 of 52 Industry Categories |
+| UTL_OTHR_OFF_LI    | Utilities-Other: NAICS codes: 221310-221320, 562111-562998                                                                            | 50 of 52 Industry Categories |
+| WHSL_OFFC_OFF      | Wholesale: NAICS codes: Office Emp included in main function NAICS                                                                    | 51 of 52 Industry Categories |
+| WHSL_WHSL_WARE     | Wholesale Office Support: NAICS codes: 423110-425120 (except 424710, 493190),493110-493130                                          | 52 of 52 Industry Categories |
+| FLR_Accommodation      | Accomodation - Non-Residential Floorspace              | 1 of 18 Floorspace Categories  |
+| FLR_Agriculture        | Agriculture (includes Mining) - Resource Floorspace    | 2 of 18 Floorspace Categories  |
+| FLR_AT                 | Attached Home - Residential Floorspace                 | 3 of 18 Floorspace Categories  |
+| FLR_Government_Support | Government Support - Non-Residential Floorspace        | 4 of 18 Floorspace Categories  |
+| FLR_Heavy_Industry     | Heavey Industry - Non-Residential Floorspace           | 5 of 18 Floorspace Categories  |
+| FLR_Hospital           | Hospital - Non-Residential Floorspace                  | 6 of 18 Floorspace Categories  |
+| FLR_Institutional      | Institutional - Non-Residential Floorspace             | 7 of 18 Floorspace Categories  |
+| FLR_K12                | Grade School (K12) - Non-Residential Floorspace        | 8 of 18 Floorspace Categories  |
+| FLR_Light_Industry     | Light Industry - Non-Residential Floorspace            | 9 of 18 Floorspace Categories  |
+| FLR_Logging            | Logging - Resource Floorspace                          | 10 of 18 Floorspace Categories |
+| FLR_MF                 | Multi-Family, Institutional - Residential Floorspace   | 11 of 18 Floorspace Categories |
+| FLR_MH                 | Manufactured or Mobile Home - Residential Floorspace   | 12 of 18 Floorspace Categories |
+| FLR_Office             | Ofice - Non-Residential Floorspace                     | 13 of 18 Floorspace Categories |
+| FLR_Retail             | Retail - Non-Residential Floorspace                    | 14 of 18 Floorspace Categories |
+| FLR_RRMH               | Rural Res MH - Residential Floorspace                  | 15 of 18 Floorspace Categories |
+| FLR_RRSFD              | Rural Res SFD - Residential Floorspace                 | 16 of 18 Floorspace Categories |
+| FLR_SFD                | Single Family Home (Dwelling) - Residential Floorspace | 17 of 18 Floorspace Categories |
+| FLR_Warehouse          | Warehouse - Non-Residential Floorspace                 | 18 of 18 Floorspace Categories |
+| BD    | Beaches and Dunes | 1 of 55 Zoning Categories |	
+| CC	| Commercial - Central | 2 of 55 Zoning Categories |
+| CE	| Coastal Estuarine | 3 of 55 Zoning Categories |
+| CEE	| Combo equal emphasis | 4 of 55 Zoning Categories |
+| CG	| Commercial - General | 5 of 55 Zoning Categories |
+| CN	| Commercial - Neighborhood | 6 of 55 Zoning Categories |
+| CO	| Commercial - Office | 7 of 55 Zoning Categories |
+| CPE	| Combo with priority emphasis | 8 of 55 Zoning Categories |
+| CS	| Coastal Shorelands | 9 of 55 Zoning Categories |
+| EFU160	| Exclusive Farm Use 160+ | 10 of 55 Zoning Categories |
+| EFU20	| Exclusive Farm Use 20+ | 11 of 55 Zoning Categories |
+| EFU40	| Exclusive Farm Use 40+ | 12 of 55 Zoning Categories |
+| EFU80	| Exclusive Farm Use 80 | 13 of 55 Zoning Categories |
+| FF160	| Mixed Farm-Forest 160+ | 14 of 55 Zoning Categories |
+| FF20	| Mixed Farm-Forest 20 | 15 of 55 Zoning Categories |
+| FF40	| Mixed Farm-Forest 40 | 16 of 55 Zoning Categories |
+| FF80	| Mixed Farm-Forest 80 | 17 of 55 Zoning Categories |
+| FOR	| Federal Forest | 18 of 55 Zoning Categories |
+| FUD	| Future Urban Development | 19 of 55 Zoning Categories |
+| HDR	| High-density Res. | 20 of 55 Zoning Categories |
+| IC	| Industrial Campus | 21 of 55 Zoning Categories |
+| IH	| Industral - Heavy | 22 of 55 Zoning Categories |
+| IL	| Industral - Light | 23 of 55 Zoning Categories |
+| IO	| Industrial Office | 24 of 55 Zoning Categories |
+| IRM	| Indian reservation/tribal trust | 25 of 55 Zoning Categories |
+| LDR	| Low-density Res. | 26 of 55 Zoning Categories |
+| MA	| Mineral and Aggregate | 27 of 55 Zoning Categories |
+| MDR	| Medium-density Res. | 28 of 55 Zoning Categories |
+| MFL10	| Marginal Farm Land 10+ | 29 of 55 Zoning Categories |
+| MHDR	| Medium High-density Res. | 30 of 55 Zoning Categories |
+| MLDR	| Medium Low-density Res. | 31 of 55 Zoning Categories |
+| MUREH	| Mixed-Use Com. & Res. Extremely High | 32 of 55 Zoning Categories |
+| MURH	| Mixed-Use Com. & Res. High | 33 of 55 Zoning Categories |
+| MURL	| Mixed-Use Com. & Res. Low | 34 of 55 Zoning Categories |
+| MURM	| Mixed-Use Com. & Res. Medium | 35 of 55 Zoning Categories |
+| MURMH	| Mixed-Use Com. & Res. Med-high | 36 of 55 Zoning Categories |
+| MURVH	| Mixed-Use Com. & Res. V.High | 37 of 55 Zoning Categories |
+| O	| Other | 38 of 55 Zoning Categories |
+| OSC	| Open Space/Conservation | 39 of 55 Zoning Categories |
+| PF	| Public & semi-public Uses | 40 of 55 Zoning Categories |
+| PF80	| Prime Forest 80 | 41 of 55 Zoning Categories |
+| POS	| Parks & Open Space | 42 of 55 Zoning Categories |
+| RC	| Rural Commercial | 43 of 55 Zoning Categories |
+| RI	| Rural Industrial | 44 of 55 Zoning Categories |
+| RNG	| Federal Range | 45 of 55 Zoning Categories |
+| RR1	| Rural Residential 1 acre | 46 of 55 Zoning Categories |
+| RR10	| Rural Residential 10 acres | 47 of 55 Zoning Categories |
+| RR2	| Rural Residential 2-4 acres | 48 of 55 Zoning Categories |
+| RR5	| Rural Residential 5 acres | 49 of 55 Zoning Categories |
+| SF80	| Secondary Forest 80 | 50 of 55 Zoning Categories |
+| UCRC	| UC Rural Commercial | 51 of 55 Zoning Categories |
+| UCRI	|UC Rural Industrial | 52 of 55 Zoning Categories |
+| VHDR	| Very High-density Res. | 53 of 55 Zoning Categories |
+| VLDR	| Very Low-density Res. | 54 of 55 Zoning Categories |
+| WATER	| Water | 55 of 55 Zoning Categories |
+
