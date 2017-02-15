@@ -7,7 +7,7 @@
   1. [Running and Modifying Scenarios](Running-Scenarios)
   1. [Building TLUMIP](build)
   1. [SWIM small](Swim-Small) - small scale version for testing
-  1. [swimr](swimr) - reporting module
+  1. [Visualizing Outputs](Visualizing-Outputs) - reporting module
   1. [Coding Network Revisions](Coding-Network-Revisions)
   
 ###Modules
