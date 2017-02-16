@@ -3,13 +3,10 @@
 ## Guides
   1. [Installation](Installation)
   1. [Running Scenarios](running-scenarios)
-  1. [Building TLUMIP](build)
-  1. [SWIM small](Swim-Small)
-  1. [Visualizing Outputs](Visualizing-Outputs)
   1. [Coding Network Revisions](Coding-Network-Revisions)
+  1. [Analyzing SWIM](Visualizing-Outputs)
   
 ## Modules
-
   1. [SI - SWIM Inputs](SI)
   1. [NED - New Economic Demographics](NED)
   1. [ALD - Aggregate Land Development](ALD)
@@ -24,3 +21,6 @@
 
 ## Appendix
   1. [Swim Applications](Applications)
+  1. [Helper Scripts](Helper-Scripts)
+  1. [SWIM small](Swim-Small)
+  1. [Building TLUMIP](build)

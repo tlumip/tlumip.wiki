@@ -1,4 +1,5 @@
 
+> In addition to these tools, analysts should consult the [Helper Scripts](Helper-Scripts) page.
 
 # swimr
 
