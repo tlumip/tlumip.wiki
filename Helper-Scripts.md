@@ -47,7 +47,7 @@ The user needs to specify the path and file names for the following settings:
 * `onlyCommonTstep`: A flag (T or F) to only compare common TSTEPs across databases
 * `outCheckFile`: Output file for the database checker
 
-![User Settings](user_options.png)
+![User Settings](images/user_options.png)
 
 ### Methodology
 The script performs three tasks:
@@ -60,7 +60,7 @@ The script performs three tasks:
 
 In this task, the script checks and compares the contents of the databases. It also writes out an indicator field with TRUE or FALSE indicating whether the structure of the tables and content of the fields are of the same dimensions between the databases. All of the databases are compared with the first database specified in the dbFileNames list. The contents of the checker file are as shown below. 
 
-![Checker File](Figure_Checker_File.png)
+![Checker File](images/checker_file.png)
 
 The fields in the output checker file are described in table below.
 
@@ -90,7 +90,7 @@ This step is run only when the user specifies the option `masterTable = T`. Duri
 
 An example setup is shown below, where the ActivityLocations fields QUANTITY, LABORUSEQTY, and EMPLOYMENT are averaged by BZONE, ACTIVITY, and TSTEP.  When this option, masterTable = T, is selected the script ends here after writing the outMasterTable.csv file. 
 
-![Master Table](master_table.png)
+![Master Table](images/master_table.png)
 
 Description of the fields in the master file are provided below:
 
@@ -106,12 +106,12 @@ Description of the fields in the master file are provided below:
 
 After the user has specified the data fields in the output master table produced by the script, the script can be run by setting `masterTable = F`. The script reads the user specified master table to query the data tables according to the key fields. Some example queries for averaging are shown below. 
 
-![Example Average Queries](example_average_queries.png)
+![Example Average Queries](images/example_average_queries.png)
 
 The script loops through each query and collects the data to a temporary file. As the scripts loops through the list of queries, the temporary file is constantly updated with the corresponding table and field values from the other databases. Once all of the listed databases have been read, the temporary file contains all the required fields and values to average.  
 
 The script then averages the values and writes the output database as below.
 
-![Averaging Databases](averaging_databases.png)
+![Averaging Databases](images/averaging_databases.png)
 
 
