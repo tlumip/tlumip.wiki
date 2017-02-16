@@ -47,7 +47,7 @@ The user needs to specify the path and file names for the following settings:
 * `onlyCommonTstep`: A flag (T or F) to only compare common TSTEPs across databases
 * `outCheckFile`: Output file for the database checker
 
-![User Settings](Figure_User_Settings.png)
+![User Settings](user_options.png)
 
 ### Methodology
 The script performs three tasks:
@@ -90,7 +90,7 @@ This step is run only when the user specifies the option `masterTable = T`. Duri
 
 An example setup is shown below, where the ActivityLocations fields QUANTITY, LABORUSEQTY, and EMPLOYMENT are averaged by BZONE, ACTIVITY, and TSTEP.  When this option, masterTable = T, is selected the script ends here after writing the outMasterTable.csv file. 
 
-![Master Table](figure_master_table.png)
+![Master Table](master_table.png)
 
 Description of the fields in the master file are provided below:
 
@@ -100,7 +100,7 @@ Description of the fields in the master file are provided below:
 |tname|	table name in the first database|	ALLZONES
 |fnum|	field number in the first database|	1
 |fname|	field name in the first database|	AZONE
-|KEYS_FLDS|	Key fields and value fields to use in the averaging process|	KEYS, FLDS
+|KEYS_FLDS|	Key fields and value fields to use in the averaging process|	KEYS, FLDS, or NULL
 
 **Average Databases**
 
@@ -110,12 +110,8 @@ After the user has specified the data fields in the output master table produced
 
 The script loops through each query and collects the data to a temporary file. As the scripts loops through the list of queries, the temporary file is constantly updated with the corresponding table and field values from the other databases. Once all of the listed databases have been read, the temporary file contains all the required fields and values to average.  
 
-The figure below shows the logic and code applied in the script.
-
-![Temporary Database](figure_temporary_database.png)
-
 The script then averages the values and writes the output database as below.
 
-![Averaging Databases](figure_averaging_databases)
+![Averaging Databases](averaging_databases.png)
 
 
