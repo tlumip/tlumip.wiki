@@ -23,7 +23,7 @@ The SL saves out ‘selectLinkResults.csv’ with the route share by assignment 
 
 An example selectLinkResults.csv is shown in Outputs section.
 
-The selectLinkResults.csv identifies trips that are using the select link. However, it is also important to know where these trips would go if that link was not available. To help with such analysis, this step creates separate OD matrices for select link demand and the remaining demand by vehicle class (auto or truck) and time period (peak or off-peak). The remaining demand is calculated by subtracting the select link demand from the total demand. A user could disable the link and run assignment with the remaining demand segments (matrices) and see where the demand for that link is re-routed.
+The 'selectLinkResults.csv' identifies trips that are using the select link. However, it is also important to know where these trips would go if that link was not available. To help with such analysis, this step creates (`sl.add.demand.matrices = true`) separate OD matrices for select link demand and the remaining demand by vehicle class (auto or truck) and time period (peak, off-peak, pm, or ni). The remaining demand is calculated by subtracting the select link demand from the total demand. A user could disable the link and run assignment with the remaining demand segments (matrices) and see where the demand for that link is re-routed.
  
 The demand matrices are added to a copy of the main version file (appends "_SL" to the file name). In all, 16 demand matrices are added to the new version file:
 
@@ -31,22 +31,22 @@ The demand matrices are added to a copy of the main version file (appends "_SL" 
 |-----|-------|-----------|
 | 21 | sl_d_offpeak| Select link truck demand in MD off-peak period|
 | 22 | rem_d_offpeak|Remaining truck demand in MD off-peak period|
-| 23 | sl_d_pm|Select link truck demand in PM peak period|
-| 24 | rem_d_pm|Remaining truck demand in AM peak period|
+| 23 | sl_d_pm|Select link truck demand in PM period|
+| 24 | rem_d_pm|Remaining truck demand in PM period|
 | 25 | sl_a_peak|Select link auto demand in AM peak period|
 | 26 | rem_a_peak|Remaining auto demand in AM peak period|
-| 27 | sl_a_pm|Select link auto demand in PM peak period|
-| 28 | rem_a_pm|Remaining auto demand in PM peak period|
+| 27 | sl_a_pm|Select link auto demand in PM period|
+| 28 | rem_a_pm|Remaining auto demand in PM period|
 | 29 | sl_a_offpeak| Select link auto demand in MD off-peak period|
 | 30 | rem_a_offpeak|Remaining auto demand in MD off-peak period|
-| 31 | sl_d_ni|Select link truck demand in NI off-peak period|
-| 32 | rem_d_ni|Remaining truck demand in NI off-peak period|
+| 31 | sl_d_ni|Select link truck demand in NI period|
+| 32 | rem_d_ni|Remaining truck demand in NI period|
 | 33 | sl_d_peak|Select link truck demand in AM peak period|
 | 34 | rem_d_peak|Remaining truck demand in AM peak period|
-| 35 | sl_a_ni|Select link auto demand in NI off-peak period|
-| 36 | rem_a_ni|Remaining auto demand in NI off-peak period|
+| 35 | sl_a_ni|Select link auto demand in NI period|
+| 36 | rem_a_ni|Remaining auto demand in NI period|
 
-To generate the eight demand matrices, set 'sl.add.demand.matrices' to 'true' under select link properties in [global properties](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties).
+To generate the 16 demand matrices, set 'sl.add.demand.matrices' to 'true' under select link properties in [global properties](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties).
 
 ## Append Select Link Data to Trips
 The select link data is appended based on the type of select link analysis:
@@ -56,6 +56,8 @@ The select link data is appended based on the type of select link analysis:
 
 ### Single Link
 After calculating the OD share (percent) using each select link location ([Generate Select Link Data](https://github.com/pbsag/tlumip/wiki/SL#generate-select-link-data)), the results are then appended to the SWIM trip lists for SDT, LDT, CT, and ET.  The auto (a) assignment class results are appended to the SDT and LDT tables, whereas the truck (d) assignment class results are appended to the CT and ET tables.  Select link results are joined to the trip lists by assignment class, origin zone, and destination zone.  Once joined, then the external station, percent/share, and link direction fields are also now attached to the trip lists.  Trip records are duplicated if there is more than one path for the OD pair (i.e. more than one select link result of interest). When coding the trips, each select link location becomes a new origin or destination using the input station number as the zone number.
+
+A summary of appended select link trips is also produced (`sl.output.file.select.link.summary = sl_summary.csv`). The summary contains OD counts from selectLinkResults.csv and trip counts of the appended trips. The counts are summarized by time period (peak, offpeak, pm, ni), mode (auto, truck), station, and direction (IN, OUT).
 
 ### Subarea
 For this analysis, first select link percent data is appended to the trip lists (as described above in [Single Link](https://github.com/pbsag/tlumip/wiki/SL/#single-link)) and then subarea matrices by trip purpose, and time of day are created. Each microsimulated trip is converted to one of the following trips types in relation to the subarea (II, IE, EI, EE, IEI, and EXE).
