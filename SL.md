@@ -111,6 +111,14 @@ To enable the two properties, edit the tsteps.csv file to contain a ‘1’ in t
 
 ![tsteps file](images/tstepsfile.png)
 
+Also, in the [properties file](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties) make sure that select link settings have demand segments and mode (auto and truck) segments set to four time periods, as below:
+
+```
+sl.visum.demand.segment.mapping = {'a_peak':1,'a_offpeak':2,'a_ni':3,'a_pm':4,'d_peak':5,'d_offpeak':6,'d_ni':7,'d_pm':8}
+sl.auto.classes = a_peak,a_offpeak,a_pm,a_ni
+sl.truck.classes = d_peak,d_offpeak,d_pm,d_ni
+```
+
 ## Run Select Link
 To run select link, first  run the “/[scenario name]/build_run.bat” script. The script creates all of the necessary output folders and configuration files, as well as the batch files “/[scenario name]/run_model.bat” and “/[scenario name]/run_model_python.bat”.
 
