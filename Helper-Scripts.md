@@ -30,7 +30,7 @@ This script creates a single database with specified data fields averaged from m
 The script works in two parts and at any given time only one part is run. The **first part** is run by setting `masterTable = T`, this  writes out the contents of the databases to a ".csv" file. Then the user would need to edit the file and specify the fields to query in "key_fld" column with values "KEYS", "FLDS" and "NULL" (the fields are described under [methodology](https://github.com/pbsag/tlumip/wiki/Helper-Scripts#methodology) section). The **second part** is run by setting `masterTable = F`, this outputs a database with averaged values of the data fields specified in the ".csv" file from the first part. The script also checks and compares the contents of the databases and writes out an indicator field with TRUE or FALSE indicating whether the structure of the tables and content of the fields are of the same dimensions between the databases.
 
 ### Required Packages
-“RSQLite” libraries are required to read SQL databases in R.  To install this package:
+“RSQLite” libraries (3.11.1 or higher) are required to read SQL databases in R.  To install this package:
 
 * Open programs and then select R 
 * Enter >  utils:::menuInstallPkgs() , this will open a list of mirror sites from which libraries can be downloaded
