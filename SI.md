@@ -1,8 +1,8 @@
 The SI module is run from the same Python program used to run traffic and
 transit assignment -
-[`SWIM_VISUM_Main.py`](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/visum/SWIM_VISUM_Main.py),
+[`SWIM_VISUM_Main.py`](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/code/visum/SWIM_VISUM_Main.py),
 which is located in
-[`scenario_name/model/code/visum`](https://github.com/pbsag/tlumip/tree/master/root/scenario/model/code/visum)
+[`scenario_name/model/code/visum`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code/visum)
 folder. This module simply copies the base VISUM version file to a local copy in
 `scenario_name/outputs/tXX/`, and then extracts year-specific model inputs from
 the version file into files used by other modules.

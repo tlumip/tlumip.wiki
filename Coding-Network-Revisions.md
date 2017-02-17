@@ -4,7 +4,7 @@ All network and zone (including world market) related inputs are stored in a mas
 
 There can be multiple versions of this file in the inputs because the networks can vary be year.  The base network input file is in `t0` and any additional year specific input files are stored in their respective `tyear` folders.  
 
-When SWIM runs, the `SI` module calls [`SWIM_VISUM_Main.py`](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/visum/SWIM_VISUM_Main.py), which looks in the current year input folder for a VISUM version file, and if it does not find one, then it looks in the next earlier year input folder, and continues to do so until t0.  
+When SWIM runs, the `SI` module calls [`SWIM_VISUM_Main.py`](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/code/visum/SWIM_VISUM_Main.py), which looks in the current year input folder for a VISUM version file, and if it does not find one, then it looks in the next earlier year input folder, and continues to do so until t0.  
 
 # Highway
 Almost all of the required highway network edits can be done on links.  
@@ -13,16 +13,16 @@ Almost all of the required highway network edits can be done on links.
 1. Copy the base year input version file to the input folder for the year of the network change.
 2. Load the version file into VISUM and start editing the network.
 3. Make sure to edit the following link attributes:
-    1. `TSys Set` - allowed user classes [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#transport-systems)
+    1. `TSys Set` - allowed user classes [(see below)](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems)
     2. `Length` (auto populated by VISUM) - link length in miles
     3. `Speed` (v0-Prt) - free flow speed
     4. `Lanes` - number of lanes
     5. `Capacity PrT` - capacity for shortest path tests (will be overridden by assignment preparation procedures)
-    6. `Plan no.` - functional class [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#functional-class)
+    6. `Plan no.` - functional class [(see below)](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#functional-class)
     7. `Toll_PrTSys(A)` - a class toll in dollars
     8. `Toll_PrTSys(D)` - d class toll in dollars
     8. `CAP_PER_LANE` - hourly link capacity per lane; used to calculated CapacityPrT
-    9. `TypeNo` - link VDF code [(see below)](https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#vdfs).  Also TypeNo references the max speed by mode from the link types table.
+    9. `TypeNo` - link VDF code [(see below)](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#vdfs).  Also TypeNo references the max speed by mode from the link types table.
     10. `LRS` - (Linear Referencing System) Exists currently, but poorly maintained - will be improved on - needs to be considered whenever link edits / additions are made.
     11. `BEG_MP` - Exists currently, but poorly maintained - will be improved on with the update of LRS - needs to be considered whenever link edits / additions are made.
     12. `END_MP` - Exists currently, but poorly maintained - will be improved on with the update of LRS - needs to be considered whenever link edits / additions are made.
@@ -62,11 +62,11 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
   5.  Set the headways for peak and offpeak under User-defined attributes: Time profiles.  The headways are in seconds.  
   6.  You can modify a line route by selecting a line route and then clicking the Edit Course button
 7. Transit connectors are automatically coded by `SWIM_VISUM_Main.py`
-8. If making transit fare changes, update the [`inputs\t0\IntraCityTransitFares.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/t0/IntraCityTransitFares.csv) file. This file includes the district to district transit fares in year 2007 dollars.  
-9. If local transit LOS is expected to change significantly, update the [`inputs\parameters\losInfo.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/losInfo.csv) file.  This is the Local Transit Function (LTF) transit service area level-of-service definition file.
+8. If making transit fare changes, update the [`inputs\t0\IntraCityTransitFares.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/t0/IntraCityTransitFares.csv) file. This file includes the district to district transit fares in year 2007 dollars.  
+9. If local transit LOS is expected to change significantly, update the [`inputs\parameters\losInfo.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/losInfo.csv) file.  This is the Local Transit Function (LTF) transit service area level-of-service definition file.
 
 # Zones
-When editing the zone system in SWIM, there are approximately ~200 zone fields that need to be updated at the time that zone boundaries are edited.  The [`zone fields`] (https://github.com/pbsag/tlumip/wiki/Coding-Network-Revisions#zone-fields) are listed and described below.  When zone numbers are to be edited or added, they must conform to the zone number ranges in the following table:  
+When editing the zone system in SWIM, there are approximately ~200 zone fields that need to be updated at the time that zone boundaries are edited.  The [`zone fields`] (https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#zone-fields) are listed and described below.  When zone numbers are to be edited or added, they must conform to the zone number ranges in the following table:  
 
 | Range| Description       |
 |------------------|-------------------|
@@ -77,7 +77,7 @@ When editing the zone system in SWIM, there are approximately ~200 zone fields t
 | 6000+                | World markets  |
 
 ## External Stations
-[`inputs\parameters\ExternalStationVolumes.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ExternalStationVolumes.csv) contains the external station volumes for use by the LDT model.
+[`inputs\parameters\ExternalStationVolumes.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ExternalStationVolumes.csv) contains the external station volumes for use by the LDT model.
 
 Zone 5012 is the Port of Portland
 
@@ -85,14 +85,14 @@ Zone 5012 is the Port of Portland
 `SWIM_VISUM_Main.py` expects world markets to be coded as POI category 7 in the version file.  The POIs contain user defined attributes for import/export commodity flows.
 
 ## Beta Zones
-Beta zone boundaries and numbering is stored in the "Main Zones" object in Visum, which is linked to the Zone object (alpha zones).  There are no zone attributes retained in the Main zone object.  All of the zone data for Main (Beta) zones is aggregated from the alpha zone (zones object) dataset.  While there is no data stored at the beta zone layer, it is Very Important to note that the boundaries nor numbering for Beta zones can not be altered at this time.  This is because Beta zones are used for the land use model, [`PECAS-AA`] (https://github.com/pbsag/tlumip/wiki/AA), in SWIM.  The AA land use module is highly calibrated.  The calibration was specified for the beta zone layer and base year data aggregated to that beta zone layer.  Additionally, there are 26 beta zone skim matrices that have been developed as starting point matrices for the land use models.  Altering, the beta zone structure would require the starting point matrices to be redeveloped and for the calibration of the AA module of SWIM to be checked - an expensive and time consuming endeavor. Therefore, while it is theoretically possible to change the Beta Zone structure, practically it is basically impossible.
+Beta zone boundaries and numbering is stored in the "Main Zones" object in Visum, which is linked to the Zone object (alpha zones).  There are no zone attributes retained in the Main zone object.  All of the zone data for Main (Beta) zones is aggregated from the alpha zone (zones object) dataset.  While there is no data stored at the beta zone layer, it is Very Important to note that the boundaries nor numbering for Beta zones can not be altered at this time.  This is because Beta zones are used for the land use model, [`PECAS-AA`] (https://github.com/tlumip/tlumip/wiki/AA), in SWIM.  The AA land use module is highly calibrated.  The calibration was specified for the beta zone layer and base year data aggregated to that beta zone layer.  Additionally, there are 26 beta zone skim matrices that have been developed as starting point matrices for the land use models.  Altering, the beta zone structure would require the starting point matrices to be redeveloped and for the calibration of the AA module of SWIM to be checked - an expensive and time consuming endeavor. Therefore, while it is theoretically possible to change the Beta Zone structure, practically it is basically impossible.
 
 ## Starting Skims - t19
-The SWIM repository has 58 alpha level skims in the [`t19 folder`] (https://github.com/pbsag/tlumip/tree/master/root/scenario/outputs/t19).  If the zone structure is ever edited or altered, special care needs to be taken to evaluate and update the starting skims.  If new zone numbers are introduce to the zone layer (zone numbers that wouldn't have previously existed in the skims), near by zones to the new zones need to be duplicated in the starting skims, so that the starting skims zone numbering perfectly aligns with the new zone numbering system.  This is needed to get the model to run through time.  Once the model successfully runs through time, the t20 (2010) skims that are output need to be taken and placed in the t19 output folder to overwrite and update the original starting skims to the revised zone structure.  This has to be done for all 84 starting skims (58 alpha, 26 beta).  The user needs to iterate on this run and overwrite step several times, until the difference between the t19 and t20 skims is negligible.  Note that due to SWIM's size and time to run, specific "convergence" criteria has not been developed.  To this point, the approach has been to run about 3 times, checking each time and reviewing the differences in skims (specifically for cells of revised zones across skims) to determine when the skim values have reach an acceptable level of difference.  (Again, acceptable is not yet defined).
+The SWIM repository has 58 alpha level skims in the [`t19 folder`] (https://github.com/tlumip/tlumip/tree/master/root/scenario/outputs/t19).  If the zone structure is ever edited or altered, special care needs to be taken to evaluate and update the starting skims.  If new zone numbers are introduce to the zone layer (zone numbers that wouldn't have previously existed in the skims), near by zones to the new zones need to be duplicated in the starting skims, so that the starting skims zone numbering perfectly aligns with the new zone numbering system.  This is needed to get the model to run through time.  Once the model successfully runs through time, the t20 (2010) skims that are output need to be taken and placed in the t19 output folder to overwrite and update the original starting skims to the revised zone structure.  This has to be done for all 84 starting skims (58 alpha, 26 beta).  The user needs to iterate on this run and overwrite step several times, until the difference between the t19 and t20 skims is negligible.  Note that due to SWIM's size and time to run, specific "convergence" criteria has not been developed.  To this point, the approach has been to run about 3 times, checking each time and reviewing the differences in skims (specifically for cells of revised zones across skims) to determine when the skim values have reach an acceptable level of difference.  (Again, acceptable is not yet defined).
 
 ## Other Input Files
 1. `inputs\parameters\air_inputs.csv` - Air network skims (such as travel time, distance, fare)
-2. [`inputs\parameters\worldZoneDistances.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/worldZoneDistances.csv) - Distances from external station zones to world markets.  This does not need to be changed.
+2. [`inputs\parameters\worldZoneDistances.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/worldZoneDistances.csv) - Distances from external station zones to world markets.  This does not need to be changed.
 
 # Reference Tables
 

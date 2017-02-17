@@ -325,7 +325,7 @@ To run the AA module, the user needs to perform two steps:
 ## Set up AA
 The AA module is set up through the tSteps.csv (under "/[scenario_name]/model/config") file by turning on the "AA" property in the desired year.
 
-To enable the property, edit the tsteps.csv file to contain a ‘1' in the AA column for each year where the user would like to run AA. Usually AA is run every year between the base year and the scenario end year. For example, the following setup runs  AA in the years 19 to 25. The [NED](https://github.com/pbsag/tlumip/wiki/NED), [ALD](https://github.com/pbsag/tlumip/wiki/ALD), and [SPG1](https://github.com/pbsag/tlumip/wiki/SPG) modules for a given year need to be run before running AA in that year.
+To enable the property, edit the tsteps.csv file to contain a ‘1' in the AA column for each year where the user would like to run AA. Usually AA is run every year between the base year and the scenario end year. For example, the following setup runs  AA in the years 19 to 25. The [NED](https://github.com/tlumip/tlumip/wiki/NED), [ALD](https://github.com/tlumip/tlumip/wiki/ALD), and [SPG1](https://github.com/tlumip/tlumip/wiki/SPG) modules for a given year need to be run before running AA in that year.
 
 **Table 1 Example tsteps.csv file**
 

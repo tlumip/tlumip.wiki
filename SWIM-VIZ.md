@@ -6,9 +6,9 @@ The SWIM microsimulation reporting and visualization database is an extension to
 The SWIM VIZ database is implemented in [SQLite](https://www.sqlite.org/).  SQLite was chosen as the database platform since it is easy to use, open source, fast, familiar to ODOT, and has both an R and Adobe Flex interface.
 
 R was chosen as the programming language for the database creation process since R is a high level language for data manipulation with many built-in features useful for this task, is familiar to ODOT, is interpreted so the script can be more easily modified/updated in the future, and because the performance is acceptable for the task.  There are three R scripts:
-  - [build_Viz_DB.R](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/viz/build_Viz_DB.R) - run to create a SQLite database for each year for each scenario. This database will include transport outputs only for transport years by looking for `PK_PATHS.ver` in the year directory.
-  - [all_Viz_DBs.R](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/viz/all_Viz_DB.R) - calls the first script to generate a SQLite database for each year of a scenario.  The script runs the build_Viz.DB.R script for each year and then merges all the databases into one database with a table for each year.  For example, the table Trips_SDT_t16 represents the Trips_SDT time step 16 table (2006).
-  - [build_MicroViz_DB.R](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/viz/build_MicroViz_DB.R) - run to create a SQLite micro viz db for each year for each scenario
+  - [build_Viz_DB.R](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/code/viz/build_Viz_DB.R) - run to create a SQLite database for each year for each scenario. This database will include transport outputs only for transport years by looking for `PK_PATHS.ver` in the year directory.
+  - [all_Viz_DBs.R](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/code/viz/all_Viz_DB.R) - calls the first script to generate a SQLite database for each year of a scenario.  The script runs the build_Viz.DB.R script for each year and then merges all the databases into one database with a table for each year.  For example, the table Trips_SDT_t16 represents the Trips_SDT time step 16 table (2006).
+  - [build_MicroViz_DB.R](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/code/viz/build_MicroViz_DB.R) - run to create a SQLite micro viz db for each year for each scenario
 
 In addition, the AllZones.csv file is required and defines the ALLZONES table, which is a comprehensive list of all zones in the model, including some additional attributes.  Refer to the ALLZONES table for more information.
 
@@ -58,7 +58,7 @@ ALLZONESFILENAME="Z:/viz/allzones.csv" SPATIALONLY=F
   - TRIPS_CT_Home - stores aggregated trips, trip distances, and commodity weights by tour production BZONE, TRUCKCLASS and COMMODITY.  There is a column of trips for each time period.  There is a column of weights for each time period.  
   - TRIPMATRIX - stores total vehicle trip OD matrices for each BZONE OD pair for each time period and mode from SDT, LDT, CT, and ET.  Note that the SR2 and SR3P modes are vehicle trips not person trips.
   - SKIM - stores for each BZONE OD pair the following network indicator skim matrices: distance, travel time, and toll for peak and offpeak for auto and truck.  The skims are collapsed from AZONES to BZONES by a weighted average of drive alone or truck trips for each OD pair for the time period.
-  - LINK_DATA - contains all of the link-level variables export from VISUM. [`AllLinks.csv contents`] (https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/linkFieldNames.csv)
+  - LINK_DATA - contains all of the link-level variables export from VISUM. [`AllLinks.csv contents`] (https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/linkFieldNames.csv)
   - COUNTLOCATIONS - contains the VISUM count locations table.
   - MODELWIDE - contains various data points such as composite utilities and size by activity and total construction dollars.  
   - TSTEP - contains information on the time steps modeled in the scenario.

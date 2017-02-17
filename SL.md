@@ -1,15 +1,15 @@
 # Table of Contents
-* [Overview](https://github.com/pbsag/tlumip/wiki/SL#overview)
-  * [Generate Select Link Data](https://github.com/pbsag/tlumip/wiki/SL#generate-select-link-data)
-  * [Append Select Link Data to Trips](https://github.com/pbsag/tlumip/wiki/SL#append-select-link-data-to-trips)
-    * [Single Link](https://github.com/pbsag/tlumip/wiki/SL#single-link)
-    * [Subarea](https://github.com/pbsag/tlumip/wiki/SL#subarea)
-* [Running Select Link](https://github.com/pbsag/tlumip/wiki/SL#running-select-link)
-  * [Setup Select Link](https://github.com/pbsag/tlumip/wiki/SL#setup-select-link)
-  * [Run Select Link](https://github.com/pbsag/tlumip/wiki/SL#run-select-link)
-* [Inputs](https://github.com/pbsag/tlumip/wiki/SL#inputs)
-* [Outputs](https://github.com/pbsag/tlumip/wiki/SL#outputs)
-* [Select Link Example](https://github.com/pbsag/tlumip/wiki/SL#select-link-example)
+* [Overview](https://github.com/tlumip/tlumip/wiki/SL#overview)
+  * [Generate Select Link Data](https://github.com/tlumip/tlumip/wiki/SL#generate-select-link-data)
+  * [Append Select Link Data to Trips](https://github.com/tlumip/tlumip/wiki/SL#append-select-link-data-to-trips)
+    * [Single Link](https://github.com/tlumip/tlumip/wiki/SL#single-link)
+    * [Subarea](https://github.com/tlumip/tlumip/wiki/SL#subarea)
+* [Running Select Link](https://github.com/tlumip/tlumip/wiki/SL#running-select-link)
+  * [Setup Select Link](https://github.com/tlumip/tlumip/wiki/SL#setup-select-link)
+  * [Run Select Link](https://github.com/tlumip/tlumip/wiki/SL#run-select-link)
+* [Inputs](https://github.com/tlumip/tlumip/wiki/SL#inputs)
+* [Outputs](https://github.com/tlumip/tlumip/wiki/SL#outputs)
+* [Select Link Example](https://github.com/tlumip/tlumip/wiki/SL#select-link-example)
 
 # Overview
 The Select Link (SL) Module appends route information to microsimulated SWIM trips in order to create subarea external matrices.  This is useful for creating external matrices for MPO models. A flow chart illustrating the SL module is shown below.
@@ -59,7 +59,7 @@ The demand matrices are added to a copy of the main version file (appends "_SL" 
 | 35 | sl_a_ni|Select link auto demand in NI period|
 | 36 | rem_a_ni|Remaining auto demand in NI period|
 
-To generate the 16 demand matrices, set 'sl.add.demand.matrices' to 'true' under select link properties in [global properties](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties).
+To generate the 16 demand matrices, set 'sl.add.demand.matrices' to 'true' under select link properties in [global properties](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties).
 
 ## Append Select Link Data to Trips
 The select link data is appended based on the type of select link analysis:
@@ -68,12 +68,12 @@ The select link data is appended based on the type of select link analysis:
 1. Subarea - multiple links in selectLinks.csv enclosing a subarea
 
 ### Single Link
-After calculating the OD share (percent) using each select link location ([Generate Select Link Data](https://github.com/pbsag/tlumip/wiki/SL#generate-select-link-data)), the results are then appended to the SWIM trip lists for SDT, LDT, CT, and ET.  The auto (a) assignment class results are appended to the SDT and LDT tables, whereas the truck (d) assignment class results are appended to the CT and ET tables.  Select link results are joined to the trip lists by assignment class, origin zone, and destination zone.  Once joined, then the external station, percent/share, and link direction fields are also now attached to the trip lists.  Trip records are duplicated if there is more than one path for the OD pair (i.e. more than one select link result of interest). When coding the trips, each select link location becomes a new origin or destination using the input station number as the zone number.
+After calculating the OD share (percent) using each select link location ([Generate Select Link Data](https://github.com/tlumip/tlumip/wiki/SL#generate-select-link-data)), the results are then appended to the SWIM trip lists for SDT, LDT, CT, and ET.  The auto (a) assignment class results are appended to the SDT and LDT tables, whereas the truck (d) assignment class results are appended to the CT and ET tables.  Select link results are joined to the trip lists by assignment class, origin zone, and destination zone.  Once joined, then the external station, percent/share, and link direction fields are also now attached to the trip lists.  Trip records are duplicated if there is more than one path for the OD pair (i.e. more than one select link result of interest). When coding the trips, each select link location becomes a new origin or destination using the input station number as the zone number.
 
 A summary of appended select link trips is also produced (`sl.output.file.select.link.summary = sl_summary.csv`). The summary contains OD counts from selectLinkResults.csv and trip counts of the appended trips. The counts are summarized by time period (peak, offpeak, pm, ni), mode (auto, truck), station, and direction (IN, OUT).
 
 ### Subarea
-For this analysis, first select link percent data is appended to the trip lists (as described above in [Single Link](https://github.com/pbsag/tlumip/wiki/SL/#single-link)) and then subarea matrices by trip purpose, and time of day are created. Each microsimulated trip is converted to one of the following trips types in relation to the subarea (II, IE, EI, EE, IEI, and EXE).
+For this analysis, first select link percent data is appended to the trip lists (as described above in [Single Link](https://github.com/tlumip/tlumip/wiki/SL/#single-link)) and then subarea matrices by trip purpose, and time of day are created. Each microsimulated trip is converted to one of the following trips types in relation to the subarea (II, IE, EI, EE, IEI, and EXE).
 
 ![Subarea Trip Types](images/SubareaTripTypes.png)
 
@@ -93,7 +93,7 @@ The weaving example (W) requires knowledge of the select link ordering in order 
 
 The sequence of links for a given path between OD pairs are obtained from the path files generated by the TA module. Based on the link sequence, the link ordering is determined and the subarea matrix information can be coded. Currently only the shortest path between an OD given the calculated path set is used to determine the link ordering. This is almost always correct, but not guaranteed to be correct.
 
-As illustrated in [Outputs](https://github.com/pbsag/tlumip/wiki/SL#outputs), the result is a zip file of SWIM trip lists with subarea matrix information appended to each record.
+As illustrated in [Outputs](https://github.com/tlumip/tlumip/wiki/SL#outputs), the result is a zip file of SWIM trip lists with subarea matrix information appended to each record.
 
 #Running Select Link
 To run Select Link, the user needs to perform two steps:
@@ -111,7 +111,7 @@ To enable the two properties, edit the tsteps.csv file to contain a ‘1’ in t
 
 ![tsteps file](images/tstepsfile.png)
 
-Also, in the [properties file](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties) make sure that select link settings have demand segments and mode (auto and truck) segments set to four time periods, as below:
+Also, in the [properties file](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties) make sure that select link settings have demand segments and mode (auto and truck) segments set to four time periods, as below:
 
 ```
 sl.visum.demand.segment.mapping = {'a_peak':1,'a_offpeak':2,'a_ni':3,'a_pm':4,'d_peak':5,'d_offpeak':6,'d_ni':7,'d_pm':8}
@@ -145,7 +145,7 @@ FROMNODE and TONODE are SWIM links. The DIRECTION field means that the link is g
 
 There may be subarea external stations that do not map to a SWIM link. This may occur because SWIM statewide model has a coarser network and zone density than many urban models. Those links can be left out of the SWIM file. However, all SWIM links that enter/exit the subarea must be mapped to an external station or else trips will be lost.
 
-The InternalZones.txt text file is an optional input that identifies the SWIM zones internal to the subarea. The format of the file is one zone number per row.  It is used in the [Append Select Link To Trips](https://github.com/pbsag/tlumip/wiki/SL#append-select-link-data-to-trips) step to help define the subarea and to export II trips from SWIM for the subarea zones listed in the file.  As a result, all SWIM zones that are internal to the subarea should be listed in the file if the II portion of the SWIM trip tables is desired.
+The InternalZones.txt text file is an optional input that identifies the SWIM zones internal to the subarea. The format of the file is one zone number per row.  It is used in the [Append Select Link To Trips](https://github.com/tlumip/tlumip/wiki/SL#append-select-link-data-to-trips) step to help define the subarea and to export II trips from SWIM for the subarea zones listed in the file.  As a result, all SWIM zones that are internal to the subarea should be listed in the file if the II portion of the SWIM trip tables is desired.
 
 # Outputs
 Select link outputs are put in the scenario year-specific folder for each year: "[scenario name]\outputs\[tstep]". The module outputs two files:

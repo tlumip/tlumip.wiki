@@ -3,7 +3,7 @@ Check out the repository. This repository uses [`git-lfs`](https://git-lfs.githu
 
 ```sh
 # with git-lfs installed
-git clone https://username@github.com/pbsag/tlumip
+git clone https://username@github.com/tlumip/tlumip
 ```
 
 If you clone the repository before installing `git-lfs`, you can download the large file resources with
@@ -53,12 +53,12 @@ root/scenario_name/
   outputs/
     t[year]/
 ```
-The `build` and `src` directories are used in compiling the TLUMIP Java archive. This archive is stored in [`root/scenario/model/code/tlumip.jar`](https://github.com/pbsag/tlumip/blob/master/root/scenario/model/code/tlumip.jar), and details of building it are given in [`Building TLUMIP`](Build)
+The `build` and `src` directories are used in compiling the TLUMIP Java archive. This archive is stored in [`root/scenario/model/code/tlumip.jar`](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/code/tlumip.jar), and details of building it are given in [`Building TLUMIP`](Build)
 
-The main [`root/model/`](https://github.com/pbsag/tlumip/tree/master/root/model) directory contains large files which are too onerous to copy for every scenario. These include the Census ACS PUMS files and the external provided program executables for Java, Python, etc. Though outside of the main scenario directories, it is an essential part of the model distribution and should be included when transferring the model.
+The main [`root/model/`](https://github.com/tlumip/tlumip/tree/master/root/model) directory contains large files which are too onerous to copy for every scenario. These include the Census ACS PUMS files and the external provided program executables for Java, Python, etc. Though outside of the main scenario directories, it is an essential part of the model distribution and should be included when transferring the model.
 
 Every scenario is contained within its own folder, with a unique name. The folder name is the same as the scenario name. Within the scenario, the `inputs/` folder contains the input files for a model run (i.e. those files that are an input to the model before it has started running). This includes parameters, template configuration properties, and bootstrap files (these latter files are held in the `t[year]/` directories). The `output/` folder holds the outputs of the model in the appropriate `t[year]/` directories.
 
-The [`model/`](https://github.com/pbsag/tlumip/tree/master/root/scenario/model) directory holds the model files used to control the actually running and runtime configuration of the model. The `config/` directory contains the logging and DAF configuration files, and the runtime specification file. The details of these files are in [Running Scenarios](Running-Scenarios.md).
+The [`model/`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model) directory holds the model files used to control the actually running and runtime configuration of the model. The `config/` directory contains the logging and DAF configuration files, and the runtime specification file. The details of these files are in [Running Scenarios](Running-Scenarios.md).
 
-The [`model/code/`](https://github.com/pbsag/tlumip/tree/master/root/scenario/model/code) directory holds all of the code, scripts, and compiled Java executables to run the model. The details of these submodules are given in the individual sections.
+The [`model/code/`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code) directory holds all of the code, scripts, and compiled Java executables to run the model. The details of these submodules are given in the individual sections.

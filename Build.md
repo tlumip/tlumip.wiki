@@ -7,7 +7,7 @@ is included in the `root/model/lib/` directory.  All required third-party packag
 
 ## How To Build tlumip.jar
 The core TLUMIP modules are written in Java and compiled into 
-[`tlumip.jar`](https:github.com/pbsag/tlumip/tree/root/scenario/model/code/tlumip.jar).
+[`tlumip.jar`](https:github.com/tlumip/tlumip/tree/root/scenario/model/code/tlumip.jar).
 This bundle of Java programs depends on multiple third-party libraries, including 
 [passat_swim](https://github.com/pbsag/pasaat_swim), which includes the PT (person transport) module.
 
@@ -25,7 +25,7 @@ The TLUMIP dependencies are:
   
 Both pasaat_swim and tlumip include copies of the dependent jars since the souce code is private.  
 
-*Note that the AA model uses its own pecas jar that is stored [here](https://github.com/pbsag/tlumip/tree/master/root/scenario/model/code/aa)
+*Note that the AA model uses its own pecas jar that is stored [here](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code/aa)
 
 ### Build Instructions
 1. Download Eclipse Luna

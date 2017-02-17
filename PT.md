@@ -1,64 +1,64 @@
-The Person Transport (PT) module generates travel for all residents in Oregon and the halo region. The PT module consists of two jointly run sub-components: [Short-Distance Travel (SDT)](https://github.com/pbsag/tlumip/wiki/PT#short-distance-travel-sdt) and [Long-Distance Travel (LDT)](https://github.com/pbsag/tlumip/wiki/PT#long-distance-travel-ldt).
+The Person Transport (PT) module generates travel for all residents in Oregon and the halo region. The PT module consists of two jointly run sub-components: [Short-Distance Travel (SDT)](https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt) and [Long-Distance Travel (LDT)](https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt).
 
 # Table of Contents
-* [Overview](https://github.com/pbsag/tlumip/wiki/PT#overview)
-    * [Short-Distance Travel (SDT)](https://github.com/pbsag/tlumip/wiki/PT#short-distance-travel-sdt)
-        * [Accessibilities (Tour Mode Choice and Destination Choice Logsums)](https://github.com/pbsag/tlumip/wiki/PT#accessibilities-tour-mode-choice-and-destination-choice-logsums)
-        * [Auto Ownership Model](https://github.com/pbsag/tlumip/wiki/PT#auto-ownership-model)
-        * [Workplace Location Choice Model](https://github.com/pbsag/tlumip/wiki/PT#workplace-location-choice-model)
-        * [Day Pattern Models](https://github.com/pbsag/tlumip/wiki/PT#day-pattern-models)
-        * [Tour Scheduling Model](https://github.com/pbsag/tlumip/wiki/PT#tour-scheduling-model)
-        * [Primary Tour Destination Choice Model](https://github.com/pbsag/tlumip/wiki/PT#primary-tour-destination-choice-model)
-        * [Tour Primary Mode Choice Model](https://github.com/pbsag/tlumip/wiki/PT#tour-primary-mode-choice-model)
-        * [Intermediate Stop Location Model](https://github.com/pbsag/tlumip/wiki/PT#intermediate-stop-location-model)
-        * [Intermediate Stop Duration Model](https://github.com/pbsag/tlumip/wiki/PT#intermediate-stop-duration-model)
-        * [Work-Based Activity Duration Model](https://github.com/pbsag/tlumip/wiki/PT#work-based-activity-duration-model)
-        * [Trip Mode Choice Model](https://github.com/pbsag/tlumip/wiki/PT#trip-mode-choice-model)
-    * [Long-Distance Travel (LDT)](https://github.com/pbsag/tlumip/wiki/PT#long-distance-travel-ldt)
-       * [Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)
-       * [Day Pattern Choice Model](https://github.com/pbsag/tlumip/wiki/PT#day-pattern-choice-model)
-       * [Scheduling Model](https://github.com/pbsag/tlumip/wiki/PT#scheduling-model)
-       * [Internal-External Choice Model](https://github.com/pbsag/tlumip/wiki/PT#internal-external-choice-model)
-       * [Destination Choice Model](https://github.com/pbsag/tlumip/wiki/PT#destination-choice-model)
-       * [Mode Choice Model](https://github.com/pbsag/tlumip/wiki/PT#mode-choice-model)
-* [Running PT](https://github.com/pbsag/tlumip/wiki/PT#running-pt)
-   * [Setup PT](https://github.com/pbsag/tlumip/wiki/PT#setup-pt)
-   * [Run PT](https://github.com/pbsag/tlumip/wiki/PT#run-pt)
-* [Inputs](https://github.com/pbsag/tlumip/wiki/PT#inputs)
-    * [Short-Distance Travel (SDT)](https://github.com/pbsag/tlumip/wiki/PT#short-distance-travel-sdt-1)
-    * [Long-Distance Travel (LDT)](https://github.com/pbsag/tlumip/wiki/PT#long-distance-travel-ldt-1)
-* [Outputs](https://github.com/pbsag/tlumip/wiki/PT#outputs)
-    * [Short-Distance Travel (SDT)](https://github.com/pbsag/tlumip/wiki/PT#short-distance-travel-sdt-output-files)
-    * [Long-Distance Travel (LDT)](https://github.com/pbsag/tlumip/wiki/PT#long-distance-travel-ldt-output-files)
+* [Overview](https://github.com/tlumip/tlumip/wiki/PT#overview)
+    * [Short-Distance Travel (SDT)](https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt)
+        * [Accessibilities (Tour Mode Choice and Destination Choice Logsums)](https://github.com/tlumip/tlumip/wiki/PT#accessibilities-tour-mode-choice-and-destination-choice-logsums)
+        * [Auto Ownership Model](https://github.com/tlumip/tlumip/wiki/PT#auto-ownership-model)
+        * [Workplace Location Choice Model](https://github.com/tlumip/tlumip/wiki/PT#workplace-location-choice-model)
+        * [Day Pattern Models](https://github.com/tlumip/tlumip/wiki/PT#day-pattern-models)
+        * [Tour Scheduling Model](https://github.com/tlumip/tlumip/wiki/PT#tour-scheduling-model)
+        * [Primary Tour Destination Choice Model](https://github.com/tlumip/tlumip/wiki/PT#primary-tour-destination-choice-model)
+        * [Tour Primary Mode Choice Model](https://github.com/tlumip/tlumip/wiki/PT#tour-primary-mode-choice-model)
+        * [Intermediate Stop Location Model](https://github.com/tlumip/tlumip/wiki/PT#intermediate-stop-location-model)
+        * [Intermediate Stop Duration Model](https://github.com/tlumip/tlumip/wiki/PT#intermediate-stop-duration-model)
+        * [Work-Based Activity Duration Model](https://github.com/tlumip/tlumip/wiki/PT#work-based-activity-duration-model)
+        * [Trip Mode Choice Model](https://github.com/tlumip/tlumip/wiki/PT#trip-mode-choice-model)
+    * [Long-Distance Travel (LDT)](https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt)
+       * [Binary Choice Model](https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model)
+       * [Day Pattern Choice Model](https://github.com/tlumip/tlumip/wiki/PT#day-pattern-choice-model)
+       * [Scheduling Model](https://github.com/tlumip/tlumip/wiki/PT#scheduling-model)
+       * [Internal-External Choice Model](https://github.com/tlumip/tlumip/wiki/PT#internal-external-choice-model)
+       * [Destination Choice Model](https://github.com/tlumip/tlumip/wiki/PT#destination-choice-model)
+       * [Mode Choice Model](https://github.com/tlumip/tlumip/wiki/PT#mode-choice-model)
+* [Running PT](https://github.com/tlumip/tlumip/wiki/PT#running-pt)
+   * [Setup PT](https://github.com/tlumip/tlumip/wiki/PT#setup-pt)
+   * [Run PT](https://github.com/tlumip/tlumip/wiki/PT#run-pt)
+* [Inputs](https://github.com/tlumip/tlumip/wiki/PT#inputs)
+    * [Short-Distance Travel (SDT)](https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt-1)
+    * [Long-Distance Travel (LDT)](https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt-1)
+* [Outputs](https://github.com/tlumip/tlumip/wiki/PT#outputs)
+    * [Short-Distance Travel (SDT)](https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt-output-files)
+    * [Long-Distance Travel (LDT)](https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt-output-files)
 
 # Overview
 PT consists of two jointly run sub-components: 
 
-1. [Short-Distance Travel (SDT)](https://github.com/pbsag/tlumip/wiki/PT#short-distance-travel-sdt) - predicts all regular work commutes regardless of length and non-commute travel patterns less than or equal to 50 miles in length.
-1. [Long-Distance Travel (LDT)](https://github.com/pbsag/tlumip/wiki/PT#long-distance-travel-ldt) - predicts non-commute travel patterns greater than 50 miles.
+1. [Short-Distance Travel (SDT)](https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt) - predicts all regular work commutes regardless of length and non-commute travel patterns less than or equal to 50 miles in length.
+1. [Long-Distance Travel (LDT)](https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt) - predicts non-commute travel patterns greater than 50 miles.
 
-PT returns a list of short- and long-distance tours and trips with attributes including origin and destination alphazone, start time, duration and mode.  PT also provides zone-to-zone O-D matrices for person auto and (inter- and intra-city) transit trips by time period and short distance tour mode choice and destination choice logsums by household category. More details about the outputs are provided in [Outputs](https://github.com/pbsag/tlumip/wiki/PT#outputs).
+PT returns a list of short- and long-distance tours and trips with attributes including origin and destination alphazone, start time, duration and mode.  PT also provides zone-to-zone O-D matrices for person auto and (inter- and intra-city) transit trips by time period and short distance tour mode choice and destination choice logsums by household category. More details about the outputs are provided in [Outputs](https://github.com/tlumip/tlumip/wiki/PT#outputs).
 
 A flow chart illustrating the PT module is shown below.
 
 ![PT Flow Chart](images/ModuleFlow_PT.png)
 
-Both SDT and LDT components operate in a micro-simulation framework and rely on the attributes of the synthetic population (from [SPG2](https://github.com/pbsag/tlumip/wiki/SPG)) and travel skims (from [Traffic Assignment-TA](https://github.com/pbsag/tlumip/wiki/Traffic-Assignment) and [Transit Assignment-TR](https://github.com/pbsag/tlumip/wiki/Transit-Assignment)). The SDT component also uses labor flows from the [Activity Allocation (AA)](https://github.com/pbsag/tlumip/wiki/AA) module.
+Both SDT and LDT components operate in a micro-simulation framework and rely on the attributes of the synthetic population (from [SPG2](https://github.com/tlumip/tlumip/wiki/SPG)) and travel skims (from [Traffic Assignment-TA](https://github.com/tlumip/tlumip/wiki/Traffic-Assignment) and [Transit Assignment-TR](https://github.com/tlumip/tlumip/wiki/Transit-Assignment)). The SDT component also uses labor flows from the [Activity Allocation (AA)](https://github.com/tlumip/tlumip/wiki/AA) module.
 
-First, the SDT pre-calculates [mode choice and destination choice logsums] (https://github.com/pbsag/tlumip/wiki/PT#accessibilities-tour-mode-choice-and-destination-choice-logsums) as measures of travel accessibilities, expressed in utiles. Mode choice logsums represent the utility of travel across all modes of transportation for a given combination of purpose, [auto sufficiency and household income](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment) for each origin and destination alpha zone. Mode choice logsums for certain combinations of purpose, auto sufficiency and income are ‘squeezed’, or collapsed, from an alpha zone level to a beta zone level for use in [AA](https://github.com/pbsag/tlumip/wiki/AA).  This is done by simply averaging all alpha zone pairs within each beta zone pair, and adding a fixed dis-utility for travel to beta zones representing world markets.
+First, the SDT pre-calculates [mode choice and destination choice logsums] (https://github.com/tlumip/tlumip/wiki/PT#accessibilities-tour-mode-choice-and-destination-choice-logsums) as measures of travel accessibilities, expressed in utiles. Mode choice logsums represent the utility of travel across all modes of transportation for a given combination of purpose, [auto sufficiency and household income](https://github.com/tlumip/tlumip/wiki/PT#household-market-segment) for each origin and destination alpha zone. Mode choice logsums for certain combinations of purpose, auto sufficiency and income are ‘squeezed’, or collapsed, from an alpha zone level to a beta zone level for use in [AA](https://github.com/tlumip/tlumip/wiki/AA).  This is done by simply averaging all alpha zone pairs within each beta zone pair, and adding a fixed dis-utility for travel to beta zones representing world markets.
 
-The destination choice logsums represent the overall ability of travelers to access all potential destination zones for a given purpose, [auto sufficiency, and income](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment) across all transportation modes from each origin zone. Destination choice utilities reflect accessibility as a utility value from each origin zone to all destinations, where the accessibility is weighted by the cost of travel across all modes of transportation and the  number of activities (or size) of each destination zone.
+The destination choice logsums represent the overall ability of travelers to access all potential destination zones for a given purpose, [auto sufficiency, and income](https://github.com/tlumip/tlumip/wiki/PT#household-market-segment) across all transportation modes from each origin zone. Destination choice utilities reflect accessibility as a utility value from each origin zone to all destinations, where the accessibility is weighted by the cost of travel across all modes of transportation and the  number of activities (or size) of each destination zone.
 
-The [SDT Auto Ownership Model](https://github.com/pbsag/tlumip/wiki/PT#auto-ownership-model) uses destination choice accessibilities and household attributes to predict the total number of vehicles owned by each household in the population. Next, the [SDT Workplace Location Choice Model](https://github.com/pbsag/tlumip/wiki/PT#workplace-location-choice-model) assigns a workplace location for every worker in the population using the labor flows from the [AA module](https://github.com/pbsag/tlumip/wiki/AA) and the relevant mode choice logsum for the worker.
+The [SDT Auto Ownership Model](https://github.com/tlumip/tlumip/wiki/PT#auto-ownership-model) uses destination choice accessibilities and household attributes to predict the total number of vehicles owned by each household in the population. Next, the [SDT Workplace Location Choice Model](https://github.com/tlumip/tlumip/wiki/PT#workplace-location-choice-model) assigns a workplace location for every worker in the population using the labor flows from the [AA module](https://github.com/tlumip/tlumip/wiki/AA) and the relevant mode choice logsum for the worker.
 
-The destination choice logsums calculated by SDT are also input to the [LDT Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model) to predict the probability of engaging in long-distance travel. The accessibilities allow the model to capture the effect that people who have access to many destinations within a short distance are less likely to need to make long distance trips. Given the long-term choice of travel, the [LDT Pattern Choice Model](https://github.com/pbsag/tlumip/wiki/PT#day-pattern-choice-model) then determines if travel occurs on the simulation day and if so [what type] (https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns). The long-distance travel choice patterns are provided back to the SDT to determine eligibility to generate short-distance travel; persons who are making out-of-town long-distance travel are prohibited from generating short-distance travel. 
+The destination choice logsums calculated by SDT are also input to the [LDT Binary Choice Model](https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model) to predict the probability of engaging in long-distance travel. The accessibilities allow the model to capture the effect that people who have access to many destinations within a short distance are less likely to need to make long distance trips. Given the long-term choice of travel, the [LDT Pattern Choice Model](https://github.com/tlumip/tlumip/wiki/PT#day-pattern-choice-model) then determines if travel occurs on the simulation day and if so [what type] (https://github.com/tlumip/tlumip/wiki/PT#ldt-day-patterns). The long-distance travel choice patterns are provided back to the SDT to determine eligibility to generate short-distance travel; persons who are making out-of-town long-distance travel are prohibited from generating short-distance travel. 
 
-At this stage, short-distance and long-distance tours are identified and are modeled independently by [SDT](https://github.com/pbsag/tlumip/wiki/PT#short-distance-travel-sdt) and [LDT](https://github.com/pbsag/tlumip/wiki/PT#long-distance-travel-ldt). 
+At this stage, short-distance and long-distance tours are identified and are modeled independently by [SDT](https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt) and [LDT](https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt). 
 
-For the short-distance tours, first, the SDT constructs a daily activity pattern by predicting the number, purpose, and sequence of activities ([SDT Day Pattern Choice Model](https://github.com/pbsag/tlumip/wiki/PT#day-pattern-models)). Next, for all tours in a day pattern, departure-from-home and arrival-back-home times are determined ([SDT Tour Scheduling Model](https://github.com/pbsag/tlumip/wiki/PT#tour-scheduling-model)). A location (alpha zone) of the primary destination of a non-work tour is assigned in the [SDT Primary Tour Destination Choice Model](https://github.com/pbsag/tlumip/wiki/PT#primary-tour-destination-choice-model). The [SDT Tour Mode Choice Model](https://github.com/pbsag/tlumip/wiki/PT#tour-primary-mode-choice-model) then chooses a primary mode to the entire tour.  Next, the alpha zone location and the duration of intermediate stops are predicted in the [SDT Intermediate Stop Location Model](https://github.com/pbsag/tlumip/wiki/PT#intermediate-stop-location-model) and the [SDT Intermediate Stop Duration Model](https://github.com/pbsag/tlumip/wiki/PT#intermediate-stop-duration-model) respectively. The [SDT Work-Based Activity Duration Model](https://github.com/pbsag/tlumip/wiki/PT#work-based-activity-duration-model) then forecasts duration of the work-based sub-tour activities. Lastly, contingent on the tour mode, trip modes are chosen in the [SDT Trip Model Choice Model](https://github.com/pbsag/tlumip/wiki/PT#trip-mode-choice-model). The SDT person trips are written out in the “Trips_SDTPerson.csv” file.
+For the short-distance tours, first, the SDT constructs a daily activity pattern by predicting the number, purpose, and sequence of activities ([SDT Day Pattern Choice Model](https://github.com/tlumip/tlumip/wiki/PT#day-pattern-models)). Next, for all tours in a day pattern, departure-from-home and arrival-back-home times are determined ([SDT Tour Scheduling Model](https://github.com/tlumip/tlumip/wiki/PT#tour-scheduling-model)). A location (alpha zone) of the primary destination of a non-work tour is assigned in the [SDT Primary Tour Destination Choice Model](https://github.com/tlumip/tlumip/wiki/PT#primary-tour-destination-choice-model). The [SDT Tour Mode Choice Model](https://github.com/tlumip/tlumip/wiki/PT#tour-primary-mode-choice-model) then chooses a primary mode to the entire tour.  Next, the alpha zone location and the duration of intermediate stops are predicted in the [SDT Intermediate Stop Location Model](https://github.com/tlumip/tlumip/wiki/PT#intermediate-stop-location-model) and the [SDT Intermediate Stop Duration Model](https://github.com/tlumip/tlumip/wiki/PT#intermediate-stop-duration-model) respectively. The [SDT Work-Based Activity Duration Model](https://github.com/tlumip/tlumip/wiki/PT#work-based-activity-duration-model) then forecasts duration of the work-based sub-tour activities. Lastly, contingent on the tour mode, trip modes are chosen in the [SDT Trip Model Choice Model](https://github.com/tlumip/tlumip/wiki/PT#trip-mode-choice-model). The SDT person trips are written out in the “Trips_SDTPerson.csv” file.
 
-For the long-distance tours, first, the [LDT Scheduling Model](https://github.com/pbsag/tlumip/wiki/PT#scheduling-model) assigns departure time, arrival time, and duration to fully define tours’ schedule. Next, the [LDT Internal-External Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#internal-external-choice-model) predicts whether a tour’s destination will be within or beyond the bound of the model area. Tours’ destination zones are then selected in the [LDT Destination Choice Model](https://github.com/pbsag/tlumip/wiki/PT#destination-choice-model). Lastly, the [LDT Mode Choice Model](https://github.com/pbsag/tlumip/wiki/PT#mode-choice-model) chooses trips modes. The LDT person trips are written out in the “Trips_LDTPerson.csv” file.
-The person trips out of the two PT components are assigned together to the model network in the [Traffic Assignment (TA)](https://github.com/pbsag/tlumip/wiki/Traffic-Assignment) and [Transit Assignment (TR)](https://github.com/pbsag/tlumip/wiki/Transit-Assignment) modules.
+For the long-distance tours, first, the [LDT Scheduling Model](https://github.com/tlumip/tlumip/wiki/PT#scheduling-model) assigns departure time, arrival time, and duration to fully define tours’ schedule. Next, the [LDT Internal-External Binary Choice Model](https://github.com/tlumip/tlumip/wiki/PT#internal-external-choice-model) predicts whether a tour’s destination will be within or beyond the bound of the model area. Tours’ destination zones are then selected in the [LDT Destination Choice Model](https://github.com/tlumip/tlumip/wiki/PT#destination-choice-model). Lastly, the [LDT Mode Choice Model](https://github.com/tlumip/tlumip/wiki/PT#mode-choice-model) chooses trips modes. The LDT person trips are written out in the “Trips_LDTPerson.csv” file.
+The person trips out of the two PT components are assigned together to the model network in the [Traffic Assignment (TA)](https://github.com/tlumip/tlumip/wiki/Traffic-Assignment) and [Transit Assignment (TR)](https://github.com/tlumip/tlumip/wiki/Transit-Assignment) modules.
 
 The two PT components are described in more detail below.
 
@@ -82,11 +82,11 @@ The SDT first pre-calculates tour model choice and tour destination choice logsu
 |7|	High ($60k+)| autos<workers|
 |8|	High ($60k+)| autos>=workers|
 
-In the LDT component, the destination choice accessibilities are used in the [Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model) to predict the probability of engaging in long-distance travel. The people who have access to many destinations within a short distance are less likely to make long-distance trips.  In the SDT component, the accessibilities influence the [Auto Ownership Model](https://github.com/pbsag/tlumip/wiki/PT#auto-ownership-model), the [Day Pattern Model](https://github.com/pbsag/tlumip/wiki/PT#day-pattern-models), the [Tour Destination Choice Model](https://github.com/pbsag/tlumip/wiki/PT#primary-tour-destination-choice-model), and the [Tour Scheduling Model](https://github.com/pbsag/tlumip/wiki/PT#tour-scheduling-model).
+In the LDT component, the destination choice accessibilities are used in the [Binary Choice Model](https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model) to predict the probability of engaging in long-distance travel. The people who have access to many destinations within a short distance are less likely to make long-distance trips.  In the SDT component, the accessibilities influence the [Auto Ownership Model](https://github.com/tlumip/tlumip/wiki/PT#auto-ownership-model), the [Day Pattern Model](https://github.com/tlumip/tlumip/wiki/PT#day-pattern-models), the [Tour Destination Choice Model](https://github.com/tlumip/tlumip/wiki/PT#primary-tour-destination-choice-model), and the [Tour Scheduling Model](https://github.com/tlumip/tlumip/wiki/PT#tour-scheduling-model).
 
 ### Auto Ownership Model
 
-Since the Synthetic Population ([SPG2](https://github.com/pbsag/tlumip/wiki/SPG)) does not contain auto ownership information, the SDT Auto Ownership Model predicts the total number of vehicles owned by each household in the population. It is a discrete choice multinomial logit model applied to each resident household in the synthetic population. A household is assigned one of the following values:
+Since the Synthetic Population ([SPG2](https://github.com/tlumip/tlumip/wiki/SPG)) does not contain auto ownership information, the SDT Auto Ownership Model predicts the total number of vehicles owned by each household in the population. It is a discrete choice multinomial logit model applied to each resident household in the synthetic population. A household is assigned one of the following values:
 
 |Value|	Description|
 |-----|------------|
@@ -106,8 +106,8 @@ Once the auto ownership information is generated, the SDT Workplace Location Cho
 
 A workplace location is determined based on:
 
-* Labor dollars flows by occupation between beta zones (output of [AA](https://github.com/pbsag/tlumip/wiki/AA))
-* Quantity of labor produced and consumed in each alpha zones (output of [AA](https://github.com/pbsag/tlumip/wiki/AA))
+* Labor dollars flows by occupation between beta zones (output of [AA](https://github.com/tlumip/tlumip/wiki/AA))
+* Quantity of labor produced and consumed in each alpha zones (output of [AA](https://github.com/tlumip/tlumip/wiki/AA))
 * Mode choice logsum
 
 First, based on the three variables above, the labor flows by occupation between beta zones are converted to flows between alpha zones. The resulting flows are then used to compute flow probabilities between alpha zones. Lastly, a Monte Carlo process selects a workplace location by sampling from these flow probabilities.
@@ -116,7 +116,7 @@ The model outputs a zonal summary of person’s employment by occupation in “E
 
 ### Day Pattern Models
 
-For persons eligible for short-distance travel patterns (see [LDT Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)), this model generates a day pattern of activities by predicting the number, purpose, and sequence of activities for each person in the population. A day pattern consists of sequence of activities and a trip is required between each pair of activities in the pattern. 
+For persons eligible for short-distance travel patterns (see [LDT Binary Choice Model](https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model)), this model generates a day pattern of activities by predicting the number, purpose, and sequence of activities for each person in the population. A day pattern consists of sequence of activities and a trip is required between each pair of activities in the pattern. 
 
 Following seven activity types are considered:
 
@@ -317,7 +317,7 @@ The presence of long-distance travel is determined based on the linear utility f
 
 ### Day Pattern Choice Model
 
-Given the presence of travel ([LDT Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)), the LDT Day Pattern Choice Model determines the type of travel on the simulation day. The model draws a day pattern from the observed frequency (the Ohio Home Interview Survey data) of the following five travel patterns:
+Given the presence of travel ([LDT Binary Choice Model](https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model)), the LDT Day Pattern Choice Model determines the type of travel on the simulation day. The model draws a day pattern from the observed frequency (the Ohio Home Interview Survey data) of the following five travel patterns:
 
 #### LDT Day Patterns
 |Pattern|	Description|
@@ -328,7 +328,7 @@ Given the presence of travel ([LDT Binary Choice Model](https://github.com/pbsag
 |Away|	Person is out-of-town on the simulation day|
 |No Tour|	Travel occurs on a different day|
 
-While deciding day pattern for a [LDT travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes), the decision-making agent for household travel is household and the decision making agent for work-related and other travel is the person.
+While deciding day pattern for a [LDT travel purpose](https://github.com/tlumip/tlumip/wiki/PT#ldt-purposes), the decision-making agent for household travel is household and the decision making agent for work-related and other travel is the person.
 
 The LDT model predicts behavior on a typical weekday, Monday through Thursday and as more than one long-distance tours on a single day are rare, the model does not allow multiple long-distance tours on the simulation day.
 
@@ -361,7 +361,7 @@ Due to unavailability of a national network and extensive external zones in the 
 * Total traffic volume at the external station
 
 ### Mode Choice Model
-This model assigns a mode to long-distance trips.  The mode choice models are applied by long-distance tour purpose (see [LDT Binary Choice Model](https://github.com/pbsag/tlumip/wiki/PT#binary-choice-model)) and include four alternatives in the base year and two optional future year transit options, as below.
+This model assigns a mode to long-distance trips.  The mode choice models are applied by long-distance tour purpose (see [LDT Binary Choice Model](https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model)) and include four alternatives in the base year and two optional future year transit options, as below.
 
 ![LDT Mode Choice Nesting](images/LDT_ModeChoiceNesting.png)
 
@@ -384,7 +384,7 @@ To run the PT module, the user needs to perform two steps:
 ## Set up PT
 The PT module is set up through the tsteps.csv (under “/[scenario_name]/model/config”) file by turning on the “PT” property in the desired year.
 
-To enable the property, edit the tsteps.csv file to contain a ‘1’ in the PT column for each year where the user would like to run the PT. For example, following setup runs PT in the year 20 and year 23. The [AA](https://github.com/pbsag/tlumip/wiki/AA), [SPG2](https://github.com/pbsag/tlumip/wiki/SPG), and [TA](https://github.com/pbsag/tlumip/wiki/Traffic-Assignment) & [TR](https://github.com/pbsag/tlumip/wiki/Transit-Assignment) (in a previous year) need to be run before running the PT in each year.
+To enable the property, edit the tsteps.csv file to contain a ‘1’ in the PT column for each year where the user would like to run the PT. For example, following setup runs PT in the year 20 and year 23. The [AA](https://github.com/tlumip/tlumip/wiki/AA), [SPG2](https://github.com/tlumip/tlumip/wiki/SPG), and [TA](https://github.com/tlumip/tlumip/wiki/Traffic-Assignment) & [TR](https://github.com/tlumip/tlumip/wiki/Transit-Assignment) (in a previous year) need to be run before running the PT in each year.
 
 ![Example tsteps.csv File](images/tsteps_pt.png)
 
@@ -504,17 +504,17 @@ Outputs from the PT module can be found in “scenario_name/inputs/glabalTemplat
 
 |File|	Description|
 |-----|------------|
-|[Trips_SDTPerson.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_sdtpersoncsv)|	PT SDT Person Trips and attributes|
-|[Tours_SDT.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_sdtpersoncsv)|	PT SDT Person Tours and attributes|
-|[Patterns_SDT.csv](https://github.com/pbsag/tlumip/wiki/PT#patterns_sdtcsv)|	PT SDT Activity patterns and attributes|
-|[sdtTODTrips.csv](https://github.com/pbsag/tlumip/wiki/PT#patterns_sdtcsv)|	Table listing SDT VMT by trip start time period|
-|[householdData.csv](https://github.com/pbsag/tlumip/wiki/PT#patterns_sdtcsv)|	PT summary of household SynPopH data|
-|[personData.csv](https://github.com/pbsag/tlumip/wiki/PT#persondatacsv)|	PT summary of person SynPopP data|
-|[Employment.csv](https://github.com/pbsag/tlumip/wiki/PT#employmentcsv)|	PT SDT Alpha zone employment by industry summary|
+|[Trips_SDTPerson.csv](https://github.com/tlumip/tlumip/wiki/PT#trips_sdtpersoncsv)|	PT SDT Person Trips and attributes|
+|[Tours_SDT.csv](https://github.com/tlumip/tlumip/wiki/PT#trips_sdtpersoncsv)|	PT SDT Person Tours and attributes|
+|[Patterns_SDT.csv](https://github.com/tlumip/tlumip/wiki/PT#patterns_sdtcsv)|	PT SDT Activity patterns and attributes|
+|[sdtTODTrips.csv](https://github.com/tlumip/tlumip/wiki/PT#patterns_sdtcsv)|	Table listing SDT VMT by trip start time period|
+|[householdData.csv](https://github.com/tlumip/tlumip/wiki/PT#patterns_sdtcsv)|	PT summary of household SynPopH data|
+|[personData.csv](https://github.com/tlumip/tlumip/wiki/PT#persondatacsv)|	PT summary of person SynPopP data|
+|[Employment.csv](https://github.com/tlumip/tlumip/wiki/PT#employmentcsv)|	PT SDT Alpha zone employment by industry summary|
 |workPlaceLocations.csv|	|
-|[dcLogsums.csv](https://github.com/pbsag/tlumip/wiki/PT#dclogsumscsv)|	PT SDT destination choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
-|*mcls.zmx|	PT SDT mode choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment))|
-|*mcls_beta.zmx|	PT SDT mode choice logsums between Beta Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/pbsag/tlumip/wiki/PT#household-market-segment)): b4, b5, b8, c4, o4, s4, w1, w4, w7, w8|
+|[dcLogsums.csv](https://github.com/tlumip/tlumip/wiki/PT#dclogsumscsv)|	PT SDT destination choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/tlumip/tlumip/wiki/PT#household-market-segment))|
+|*mcls.zmx|	PT SDT mode choice logsums between Alpha Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/tlumip/tlumip/wiki/PT#household-market-segment))|
+|*mcls_beta.zmx|	PT SDT mode choice logsums between Beta Zones for market segment (purpose, [HHincome, auto sufficiency](https://github.com/tlumip/tlumip/wiki/PT#household-market-segment)): b4, b5, b8, c4, o4, s4, w1, w4, w7, w8|
 
 The above outputs are described in more detail below:
 
@@ -626,7 +626,7 @@ The above outputs are described in more detail below:
 |AUTOS|	Number of autos owned|
 |HINC|	Household income|
 |LD_HOUSEHOLD_TOUR|	Is long distance household travel tour? (1-yes, 0-no)|
-|LD_HOUSEHOLD_PATTERN|	Long distance household [travel day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_HOUSEHOLD_PATTERN|	Long distance household [travel day pattern](https://github.com/tlumip/tlumip/wiki/PT#ldt-day-patterns) (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
 
 ### personData.csv
 
@@ -642,12 +642,12 @@ The above outputs are described in more detail below:
 |SW_SPLIT_IND|	SWIM2 split industry - based on census occupation and industry (0-52)|
 |SW_OCCUP| SWIM2 occupation (NONE, HEALTH, MANAGER, NON_OFFICE, PROFESSIONAL, RETAIL, OTHER_ED, OTHER) |
 |WORK_TAZ|	Work location alpha zone|
-|LD_INDICATOR_HOUSEHOLD|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) Household? (1-yes, 0-no)|
-|LD_INDICATOR_WORKRELATED|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) Work-related? (1-yes, 0-no)|
-|LD_INDICATOR_OTHER|	Is [long distance travel purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) Other? (1-yes, 0-no)|
-|LD_TOUR_PATTERN_HOUSEHOLD|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Household (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
-|LD_TOUR_PATTERN_WORKRELATED|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Work-Related (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
-|LD_TOUR_PATTERN_OTHER|	long distance travel [day pattern](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Other (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_INDICATOR_HOUSEHOLD|	Is [long distance travel purpose](https://github.com/tlumip/tlumip/wiki/PT#ldt-purposes) Household? (1-yes, 0-no)|
+|LD_INDICATOR_WORKRELATED|	Is [long distance travel purpose](https://github.com/tlumip/tlumip/wiki/PT#ldt-purposes) Work-related? (1-yes, 0-no)|
+|LD_INDICATOR_OTHER|	Is [long distance travel purpose](https://github.com/tlumip/tlumip/wiki/PT#ldt-purposes) Other? (1-yes, 0-no)|
+|LD_TOUR_PATTERN_HOUSEHOLD|	long distance travel [day pattern](https://github.com/tlumip/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Household (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_TOUR_PATTERN_WORKRELATED|	long distance travel [day pattern](https://github.com/tlumip/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Work-Related (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
+|LD_TOUR_PATTERN_OTHER|	long distance travel [day pattern](https://github.com/tlumip/tlumip/wiki/PT#ldt-day-patterns) if travel purpose is Other (0-No Tour, 1-Complete Tour, 2-Begin Tour, 3-End Tour, 4-Away)|
 |generalPattern|	General day pattern - activity chain (ex. HSWSH)|
 |completePattern|	Complete day pattern - activity chain (ex. HswsH)|
 |nWeekdayTours|	Number of weekday tours|
@@ -781,9 +781,9 @@ The above outputs are described in more detail below:
 
 | File | Description|
 |------|------------|
-|[Tours_LDT.csv](https://github.com/pbsag/tlumip/wiki/PT#tours_ldtcsv)|	PT LDT Person Tours and attributes|
-|[Trips_LDTPerson.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_ldtpersoncsv)|	PT LDT Person Trips by mode|
-|[Trips_LDTVehicle.csv](https://github.com/pbsag/tlumip/wiki/PT#trips_ldtvehiclecsv)|	PT LDT Vehicle Trips and attributes|
+|[Tours_LDT.csv](https://github.com/tlumip/tlumip/wiki/PT#tours_ldtcsv)|	PT LDT Person Tours and attributes|
+|[Trips_LDTPerson.csv](https://github.com/tlumip/tlumip/wiki/PT#trips_ldtpersoncsv)|	PT LDT Person Trips by mode|
+|[Trips_LDTVehicle.csv](https://github.com/tlumip/tlumip/wiki/PT#trips_ldtvehiclecsv)|	PT LDT Vehicle Trips and attributes|
 
 The above outputs are described in more detail below:
 
@@ -795,9 +795,9 @@ The above outputs are described in more detail below:
 |memberID| Member ID |
 |tourID| Tour ID |
 |income| Household income |
-|tourPurpose| [Tour purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tourPurpose| [Tour purpose](https://github.com/tlumip/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
 |tourMode| Tour mode (AUTO, TRANSIT_WALK, AIR)|
-|patternType| [Day pattern type](https://github.com/pbsag/tlumip/wiki/PT#ldt-day-patterns) (COMPLETE_TOUR, BEGIN_TOUR, END_TOUR) |
+|patternType| [Day pattern type](https://github.com/tlumip/tlumip/wiki/PT#ldt-day-patterns) (COMPLETE_TOUR, BEGIN_TOUR, END_TOUR) |
 |destinationType| Tour destination type (INTERNAL or EXTERNAL) |
 |home| Home location alpha zone |
 |destination| Tour destination alpha zone |
@@ -818,14 +818,14 @@ The above outputs are described in more detail below:
 |memberID| Member ID |
 |tourID| Tour ID |
 |income| Household income |
-|tourPurpose| [Tour purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER) |
+|tourPurpose| [Tour purpose](https://github.com/tlumip/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER) |
 |tourMode| Tour mode (AUTO, TRANSIT_WALK, AIR) |
 |origin| Trip origin alpha zone |
 |destination| Trip destination alpha zone|
 |distance| Trip distance |
 |time| Trip time |
 |tripStartTime| Trip start time |
-|tripPurpose| [Trip purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tripPurpose| [Trip purpose](https://github.com/tlumip/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
 |tripMode| Trip mode (DA, SR2, SR3P, TRANSIT_WALK, AIR)|
 |vehicleTrip| Is vehicle trip? (TRUE or FALSE) |
 
@@ -837,14 +837,14 @@ The above outputs are described in more detail below:
 |memberID| Member ID |
 |tourID| Tour ID |
 |income| Household Income |
-|tourPurpose| [Tour purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tourPurpose| [Tour purpose](https://github.com/tlumip/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
 |tourMode| Tour mode (AUTO, TRANSIT_WALK, AIR)|
 |origin| Trip origin alpha zone |
 |destination| Trip destination alpha zone|
 |distance| Trip distance  |
 |time| Trip time |
 |tripStartTime| Trip start time |
-|tripPurpose| [Trip purpose](https://github.com/pbsag/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
+|tripPurpose| [Trip purpose](https://github.com/tlumip/tlumip/wiki/PT#ldt-purposes) (HOUSEHOLD, WORKRELATED, OTHER)|
 |tripMode| Trip mode (DA, SR2, SR3P, TRANSIT_WALK, AIR)|
 |vehicleTrip| Is vehicle trip? (TRUE or FALSE) |
 

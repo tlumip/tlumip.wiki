@@ -53,7 +53,7 @@ The baseline scenario generator requires Python (version 2.7 recommended) and th
 
 To generate the input files the NED module in SWIM2 needs to run, place all of the data files listed above into a folder with the python script (make_base_scenario.py) and, from the DOS command line, change directory (cd) to that folder, and run the script.  The output files will be placed into the same folder. 
  
-For use in SWIM2, all but one of these multi-year files should be copied to the [`scenario_name/inputs/t0`](https://github.com/pbsag/tlumip/tree/master/root/scenario/inputs/t0) folder prior to a SWIM2 full model run. The output files and their contents are below; note that “productivity_ratios.csv” does not need to be placed in this folder with the other input files.
+For use in SWIM2, all but one of these multi-year files should be copied to the [`scenario_name/inputs/t0`](https://github.com/tlumip/tlumip/tree/master/root/scenario/inputs/t0) folder prior to a SWIM2 full model run. The output files and their contents are below; note that “productivity_ratios.csv” does not need to be placed in this folder with the other input files.
 
 
 |    Output File           |	Contents                                                        |

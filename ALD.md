@@ -6,19 +6,19 @@ The ALD module is an R program located in /[scenario_name]/model/code/ and consi
   - ALD_Functions.R
 
 The input files for ALD are listed in the following table.  The properties for ALD are fully listed in the last table.
-  - `scenario_name\inputs\parameters\`:[`ALDAsc1.RgFn.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc1.RgFn.csv) Non Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Increases
-  - `scenario_name\inputs\parameters\`:[`ALDAsc1.RgFr.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc1.RgFr.csv) Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Increases
-  - `scenario_name\inputs\parameters\`:[`ALDAsc2.RgFn.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc2.RgFn.csv) Non Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Decreases
-  - `scenario_name\inputs\parameters\`:[`ALDAsc2.RgFr.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc2.RgFr.csv) Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Decreases
-  - `scenario_name\inputs\parameters\`:[`ALDAsc3.RgFc.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc3.RgFc.csv) ALD Allocation to Floorspace Types Alternative Specific Constants for Increases
-  - `scenario_name\inputs\parameters\`:[`ALDAsc4.RgFc.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc4.RgFc.csv) ALD Allocation to Floorspace Types Alternative Specific Constants for Decreases
-  - `scenario_name\inputs\parameters\`:[`ALDNresCoefficients.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDNresCoefficients.csv) ALD Parameters for Allocation to Non Residential Floorspace Types
-  - `scenario_name\inputs\parameters\`:[`ALDResCoefficients.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ALDResCoefficients.csv) ALD Parameters for Allocation to Residential Floorspace Types
-  - `scenario_name\inputs\parameters\`:[`ConstructionCosts.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/ConstructionCosts.csv) Modelwide space construction costs by floorspace type
-  - `scenario_name\inputs\parameters\`:[`LandSQFTxFLR.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/LandSQFTxFLR.csv) Land Capacity Size term values
-  - `scenario_name\inputs\parameters\`:[`zoning_definitions.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/parameters/zoning_definitions.csv) A table (crosswalk) with a description of the 55 different zoning categories
-  - `scenario_name\inputs\t0\`:[`far.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/t0/far.csv) Matrix of floor to area ratios by floorspace type (rows) and zoning category (cols)
-  - `scenario_name\inputs\t0\`:[`zoning_compatibility.csv`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/t0/zoning_compatibility.csv) Matrix of compatibility values (0 to 1=best) by floorspace type (row) and zoning category (col)
+  - `scenario_name\inputs\parameters\`:[`ALDAsc1.RgFn.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc1.RgFn.csv) Non Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Increases
+  - `scenario_name\inputs\parameters\`:[`ALDAsc1.RgFr.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc1.RgFr.csv) Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Increases
+  - `scenario_name\inputs\parameters\`:[`ALDAsc2.RgFn.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc2.RgFn.csv) Non Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Decreases
+  - `scenario_name\inputs\parameters\`:[`ALDAsc2.RgFr.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc2.RgFr.csv) Residential Alternative Specific Constants to Allocate Regional Construction Dollars to Floorspace Types Decreases
+  - `scenario_name\inputs\parameters\`:[`ALDAsc3.RgFc.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc3.RgFc.csv) ALD Allocation to Floorspace Types Alternative Specific Constants for Increases
+  - `scenario_name\inputs\parameters\`:[`ALDAsc4.RgFc.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ALDAsc4.RgFc.csv) ALD Allocation to Floorspace Types Alternative Specific Constants for Decreases
+  - `scenario_name\inputs\parameters\`:[`ALDNresCoefficients.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ALDNresCoefficients.csv) ALD Parameters for Allocation to Non Residential Floorspace Types
+  - `scenario_name\inputs\parameters\`:[`ALDResCoefficients.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ALDResCoefficients.csv) ALD Parameters for Allocation to Residential Floorspace Types
+  - `scenario_name\inputs\parameters\`:[`ConstructionCosts.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ConstructionCosts.csv) Modelwide space construction costs by floorspace type
+  - `scenario_name\inputs\parameters\`:[`LandSQFTxFLR.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/LandSQFTxFLR.csv) Land Capacity Size term values
+  - `scenario_name\inputs\parameters\`:[`zoning_definitions.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/zoning_definitions.csv) A table (crosswalk) with a description of the 55 different zoning categories
+  - `scenario_name\inputs\t0\`:[`far.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/t0/far.csv) Matrix of floor to area ratios by floorspace type (rows) and zoning category (cols)
+  - `scenario_name\inputs\t0\`:[`zoning_compatibility.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/t0/zoning_compatibility.csv) Matrix of compatibility values (0 to 1=best) by floorspace type (row) and zoning category (col)
 
 For additional information on any of these inputs, please refer to chapter 5 of the full model documentation at: http://www.oregon.gov/ODOT/TD/TP/docs/statewide/swim2.pdf
 
@@ -26,7 +26,7 @@ The ModelEntry ALD instance calls the com.pb.tlumip.ald.ALDModel class, which
 initiates the R program as a process, redirects its console output to the
 appropriate loggers, and indicates if the module finished normally or not. The
 specifics of how the process commands are formed come from the following
-property file keys which are all found in the [`globalTemplate.properties`](https://github.com/pbsag/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties) file :
+property file keys which are all found in the [`globalTemplate.properties`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties) file :
 
 - `r.executable`:`@root.dir@/model/lib/r-3.1.2/bin/x64/r.exe` the full path to the r program executable
 - `ald.alphabetacorrespondence`:`@root.dir@/@scenario.name@/@scenario.outputs@/t@current.interval@/alpha2beta.csv` ald input from visum, used to inform ald on counties, ald regions, and other zonal groupings
