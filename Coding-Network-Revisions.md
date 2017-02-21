@@ -133,8 +133,8 @@ The SWIM repository has 58 alpha level skims in the [`t19 folder`] (https://gith
 
 | Code| Description       | Status |
 |------------------|-------------------|----------|
-| 1 | Rural Principal Arterial-Interstate | |
-| 2 | Rural Principal Arterial | |
+| 1 | Rural Freeway-Interstate | |
+| 2 | Rural Principle Arterial | |
 | 3 | Rural Major Arterial | |
 | 4 | Rural Minor Arterial | |
 | 5 | Rural Major Collector | |
@@ -142,8 +142,8 @@ The SWIM repository has 58 alpha level skims in the [`t19 folder`] (https://gith
 | 7 | Rural Local | |
 | 8 | Rural Freeway Ramp | |
 | 9 | Rural Centroid Connector | |
-| 11 | Urban Principal Arterial – Interstate | |
-| 12 | Urban Principal Arterial | |
+| 11 | Urban Freeway – Interstate | |
+| 12 | Urban Principle Arterial | |
 | 13 | Urban Major Arterial | |
 | 14 | Urban Minor Arterial | |
 | 15 | Urban Major Collector | |
