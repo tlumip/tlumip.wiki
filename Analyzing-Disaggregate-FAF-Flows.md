@@ -6,4 +6,14 @@ The [`CT`](https://github.com/tlumip/tlumip/wiki/CT) module creates discrete tru
 
 Because FAF is a trusted data set used across the country for a variety of transportation analysis questions, it is natural to want to gain information about how the FAF dataset is flowing across Oregon's road ways.  The process within CT takes the FAF dataset and disaggregates it to the SWIM zones (~3000), allowing for FAF flows to be modeled and analyzed along Oregon's roadways.  The process described below instructs how a SWIM user may pull out detailed FAF value and tonnage by commodity for a given link (repeat this process for as many locations you might be interested in).
 
-## Step 1 - Run the select link process 
+# Analysis Steps
+
+## Step 1 - Identify the model link(s) of interest
+First, open up either the input Visum network version file at "inputs\t0" or open up a resulting Visum network, which has auto and truck volumes at - "outputs\ year of choice \ "NT_PATHS.ver".  Note that t0 is 1990 for SWIM, so t20 is 2010. Also Note that "NT_PATHS.csv" is suggested as it is the final period run for the day in SWIM, and therefore the field "DAILY_VOL_TOTAL" is populated.  This is the field one would typically want to use to understand what type of traffic has been modeled in SWIM across the network (volumes by period can also be reviewed). After reviewing the network, make note of the From-To node number combinations for the link(s) of interest.
+
+## Step 2 - Run the select link process in SWIM
+Take the link From-To numbers from Step 1 and code them in the "selectLinks.csv" file found in "inputs\t0", example:
+
+| FROMNODE | TONODE | DIRECTION | STATIONNUMBER |
+|----------|--------|------------|---------------|
+| 29684 | 29469 | IN | 1_NB |
