@@ -1,1 +1,1 @@
-The [`CT`]("https://github.com/tlumip/tlumip/wiki/CT") module creates discrete truck trips.  It creates these truck trips from two sources, [`FAF`] ("http://faf.ornl.gov/fafweb/") and [`AA (Local)`]("https://github.com/tlumip/tlumip/wiki/AA") results from within SWIM.
+The [`CT`](https://github.com/tlumip/tlumip/wiki/CT) module creates discrete truck trips.  It creates these truck trips from two sources, [`FAF`] (http://faf.ornl.gov/fafweb/) and [`AA (Local)`](https://github.com/tlumip/tlumip/wiki/AA) results from within SWIM.
