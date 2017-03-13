@@ -6,7 +6,7 @@
   1. [Installation](Installation)
   1. [Running and Modifying Scenarios](Running-Scenarios)
   1. [Coding Network Revisions](Coding-Network-Revisions)
-  1. [Analyzing SWIM](Visualizing-Outputs)
+  1. [Analyzing SWIM](SWIM-Data-Processing-and-Analysis)
   
 ### Modules
   1. [SI - SWIM Inputs](SI)
