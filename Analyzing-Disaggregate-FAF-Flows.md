@@ -17,3 +17,13 @@ Take the link From-To numbers from Step 1 and code them in the "selectLinks.csv"
 | FROMNODE | TONODE | DIRECTION | STATIONNUMBER |
 |----------|--------|------------|---------------|
 | 29684 | 29469 | IN | 1_NB |
+
+(Note that Direction can be either IN or OUT, it doesn't matter for a single link location, and Station number can be any identifier meaningful to the analysis - I like to use a number and a direction, as shown in the example).
+
+It is important to be aware that truck flows must be extracted one location at a time, so even though the input file "selectLinks.csv" is designed to work with multiple locations, for this analysis only one location at a time may be coded.
+
+After the selectLinks.csv file is updated, the user needs to navigate to "model\config\tsteps.csv".  Alter the file so that only select link is to be run.  And update the year to the year or years of interest:
+
+| Year | SL - Generate Select Link Data |	SL - Append Select Link To Trips|
+|----------|--------|------------|
+| 20 | 1 | 1 |
