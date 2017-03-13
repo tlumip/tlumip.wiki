@@ -1,6 +1,3 @@
-
-> In addition to these tools, analysts should consult the [Helper Scripts](Helper-Scripts) page.
-
 # swimr
 
 We have developed an R package, [`swimr`](https://github.com/pbsag/swimr) that
