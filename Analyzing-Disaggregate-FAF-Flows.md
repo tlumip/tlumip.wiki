@@ -35,3 +35,10 @@ Every third year of SWIM runs the transport model (typically; 2010, 2013, 2016..
 
 ## Step 4 - Tabulating Value and Ton Data
 From the "Trips_CTTruck" select link copies (should be named as followed by the select link process "Trips_CTTruck_select_link.csv", and then renamed under Step 3), the user has all of the FAF ton and value data by commodity that travels through a given link on the SWIM network.  In a program like R, these OD truck trips can be quickly tabulated to total FAF tons and value for a given link with lines like the examples below:
+
+```r
+    # summarize values and tons
+    value.sctg <- tapply(ct..$value, ct..$sctg2, sum)
+    tons.sctg <- tapply(ct..$tons, ct..$sctg2, sum)
+```
+
