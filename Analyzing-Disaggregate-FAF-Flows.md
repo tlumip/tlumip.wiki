@@ -46,7 +46,7 @@ Once the data has been summed by commodity, those values can either be reported 
 
 This process can be repeated for as many select link locations as desired.  If more than a handful of locations, it is advised that a series of automation scripts be setup to automated this list of relatively simple steps.
 
-| Commodity | Description                                                                                    | Commodity Group-7                        |
+| Commodity | Description                                                                                    | Commodity Group                        |
 |-----------|------------------------------------------------------------------------------------------------|------------------------------------------|
 | SCTG01    | Live animals and live fish                                                                     | Food or Kindred Products                 |
 | SCTG02    | Cereal grains                                                                                  | Food or Kindred Products                 |
