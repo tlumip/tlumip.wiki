@@ -42,3 +42,52 @@ From the "Trips_CTTruck" select link copies (should be named as followed by the 
     tons.sctg <- tapply(ct..$tons, ct..$sctg2, sum)
 ```
 
+Once the data has been summed by commodity, those values can either be reported by the 42~43 commodity catogories, or aggregated into commodity groupings.  For SWIM work, the commodity categories are currently being summarized into 7 groups as defined in the table below.
+
+This process can be repeated for as many select link locations as desired.  If more than a handful of locations, it is advised that a series of automation scripts be setup to automated this list of relatively simple steps.
+
+| Commodity | Description                                                                                    | Commodity Group-7                        |
+|-----------|------------------------------------------------------------------------------------------------|------------------------------------------|
+| SCTG01    | Live animals and live fish                                                                     | Food or Kindred Products                 |
+| SCTG02    | Cereal grains                                                                                  | Food or Kindred Products                 |
+| SCTG03    | Other agricultural products                                                                    | Food or Kindred Products                 |
+| SCTG04    | Animal feed and products of animal origin, n.e.c.                                              | Food or Kindred Products                 |
+| SCTG05    | Meat, fish, seafood, and their preparations                                                    | Food or Kindred Products                 |
+| SCTG06    | Milled grain products and preparations, and bakery products                                    | Food or Kindred Products                 |
+| SCTG07    | Other prepared foodstuffs and fats and oils                                                    | Food or Kindred Products                 |
+| SCTG08    | Alcoholic beverages                                                                            | Food or Kindred Products                 |
+| SCTG09    | Tobacco products                                                                               | Food or Kindred Products                 |
+| SCTG10    | Monumental or building stone                                                                   | Clay, minerals, stone                    |
+| SCTG11    | Natural sands                                                                                  | Clay, minerals, stone                    |
+| SCTG12    | Gravel and crushed stone                                                                       | Clay, minerals, stone                    |
+| SCTG13    | Nonmetallic minerals, n.e.c.                                                                   | Clay, minerals, stone                    |
+| SCTG14    | Metallic ores and concentrates                                                                 | Clay, minerals, stone                    |
+| SCTG15    | Coal                                                                                           | Petroleum, Coal, Chemicals               |
+| SCTG16    | Crude Petroleum                                                                                | Petroleum, Coal, Chemicals               |
+| SCTG17    | Gasoline and aviation turbine fuel                                                             | Petroleum, Coal, Chemicals               |
+| SCTG18    | Fuel oils                                                                                      | Petroleum, Coal, Chemicals               |
+| SCTG19    | Coal and petroleum products, n.e.c.                                                            | Petroleum, Coal, Chemicals               |
+| SCTG20    | Basic chemicals                                                                                | Petroleum, Coal, Chemicals               |
+| SCTG21    | Pharmaceutical products                                                                        | Petroleum, Coal, Chemicals               |
+| SCTG22    | Fertilizers                                                                                    | Petroleum, Coal, Chemicals               |
+| SCTG23    | Chemical products and preparations, n.e.c.                                                     | Petroleum, Coal, Chemicals               |
+| SCTG24    | Plastics and rubber                                                                            | Petroleum, Coal, Chemicals               |
+| SCTG25    | Logs and other wood in the rough                                                               | Forest or Wood Products                  |
+| SCTG26    | Wood products                                                                                  | Forest or Wood Products                  |
+| SCTG27    | Pulp, newsprint, paper, and paperboard                                                         | Pulp or Paper products                   |
+| SCTG28    | Paper or paperboard articles                                                                   | Pulp or Paper products                   |
+| SCTG29    | Printed products                                                                               | Pulp or Paper products                   |
+| SCTG30    | Textiles, leather, and articles of textiles or leather                                         | Other/Misc                               |
+| SCTG31    | Nonmetallic mineral products                                                                   | Clay, minerals, stone                    |
+| SCTG32    | Base metal in primary or semi-finished forms and in finished basic   shapes                    | Machinery, Instrum, Transp Equip, Metals |
+| SCTG33    | Articles of base metal                                                                         | Machinery, Instrum, Transp Equip, Metals |
+| SCTG34    | Machinery                                                                                      | Machinery, Instrum, Transp Equip, Metals |
+| SCTG35    | Electronic and other electrical equipment and components, and office   equipment               | Machinery, Instrum, Transp Equip, Metals |
+| SCTG36    | Motorized and other vehicles (including parts)                                                 | Machinery, Instrum, Transp Equip, Metals |
+| SCTG37    | Transportation equipment, n.e.c.                                                               | Machinery, Instrum, Transp Equip, Metals |
+| SCTG38    | Precision instruments and apparatus                                                            | Machinery, Instrum, Transp Equip, Metals |
+| SCTG39    | Furniture, mattresses and mattress supports, lamps, lighting fittings,   and illuminated signs | Other/Misc                               |
+| SCTG40    | Miscellaneous manufactured products                                                            | Other/Misc                               |
+| SCTG41    | Waste and scrap                                                                                | Other/Misc                               |
+| SCTG42    | Unknown Commodity (also coded as 99)                                                           | Other/Misc                               |
+| SCTG43    | Mixed Freight                                                                                  | Other/Misc                               |
