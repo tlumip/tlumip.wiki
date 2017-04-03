@@ -2,7 +2,7 @@
 
 # The official SWIM User's Guide
 
-###Guides
+### Guides
   1. [Installation](Installation)
   1. [Running and Modifying Scenarios](Running-Scenarios)
   1. [Coding Network Revisions](Coding-Network-Revisions)
