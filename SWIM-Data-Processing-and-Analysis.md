@@ -4,3 +4,4 @@ This page is intended to contain instructions for how common SWIM data processin
 
  - [swimr - Visualizing Output](https://github.com/tlumip/tlumip/wiki/Visualizing-Outputs)
  - [Analyzing disaggregate FAF flows (Commodity and Freight Movement)](https://github.com/tlumip/tlumip/wiki/Analyzing-Disaggregate-FAF-Flows)
+ - [Assessing Local Land-Use Growth Patterns](https://github.com/tlumip/tlumip/wiki/Assessing-Local-Land-Use-Growth-Patterns)
