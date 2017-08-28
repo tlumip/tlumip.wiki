@@ -16,4 +16,67 @@ This first step specifies the location of the scenario and the year of interest.
 dataDir <- "L:/D_Copy/swim2/Reference/outputs/t26"
 ```
 
-Once the scenario and year are identified the following lines can be used to pull in the three trip tables of interest.  For those less-familiar with SWIM; [PT](https://github.com/tlumip/tlumip/wiki/PT) runs a short-distance travel ([SDT](https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt)) and a long-distance travel([LDT](https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt)) component.  The model handles each of these types of travel separately, and therefore the output (trip tables) are found in two different files which need to be summarized and assessed separately.
+Once the scenario and year are identified the following lines can be used to pull in the three trip tables of interest.  For those less-familiar with SWIM; [PT](https://github.com/tlumip/tlumip/wiki/PT) runs a short-distance travel ([SDT](https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt)) and a long-distance travel ([LDT](https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt)) component.  The model handles each of these types of travel separately, and therefore the output (trip tables) are found in two different files which need to be summarized and assessed separately.
+
+The Commercial Transport ([CT](https://github.com/tlumip/tlumip/wiki/CT) or truck) also runs and produces it's output separately.
+
+```r
+# read the trip records - note that sdt is a large file and takes several minutes to read
+sdt <- read.csv(paste(dataDir,"/Trips_SDTPerson.csv",sep=""),as.is=T)
+ldt <- read.csv(paste(dataDir,"/Trips_LDTVehicle.csv",sep=""),as.is=T)
+ct <- read.csv(paste(dataDir,"/Trips_CTTruck.csv",sep=""),as.is=T)
+```
+
+Once the raw trip records are read in, there are different types of analysis that can be conducted.  One typical process is to filter out just trips in vehicles and convert the person vehicle trips to vehicles.  This can be done by creating a "Vehicle Factor" or fraction field based on the model traveled as in this example:
+
+```r
+# Add a Vehicle Factor or Fraction field to the data
+sdt$VehFac <- c("DA"=1,"SR2"=0.5,"SR3P"=.3, "BIKE"=0,"SCHOOL_BUS"=0,"WALK"=0,"WK_TRAN"=0)[as.character(sdt$tripMode)] 
+ldt$VehFac <- c("DA"=1,"SR2"=0.5,"SR3P"=.3, "BIKE"=0,"SCHOOL_BUS"=0,"WALK"=0,"WK_TRAN"=0)[as.character(ldt$tripMode)] 
+```
+
+Those factors can then be used to build zone by purpose matrices or similar tabulations (note that CT doesn't need a vehicle factor field added, because all trips in the CT trip table are individual truck trips).
+
+```r
+# build trips by zone and purpose tables
+sdt.ZnPu <- tapply(sdt$VehFac,list(sdt$destination,sdt$tripPurpose),sum)
+sdt.ZnPu[is.na(sdt.ZnPu)] <- 0
+
+ldt.ZnPu <- tapply(ldt$VehFac,list(ldt$destination,ldt$tripPurpose),sum)
+ldt.ZnPu[is.na(ldt.ZnPu)] <- 0
+
+ct.ZnPu <- table(ct$destination,ct$tripMode)
+ct.ZnPu[is.na(ct.ZnPu)] <- 0
+```
+
+It is important not to forget that any summary datasets from SDT, LDT, or CT will likely have differing dimensions.  As an example, there might not be commercial truck trips or long-distance trips that go to every zone in the model.  Similarly, SDT does not deal with any travel to/from the external zones (5001-5012), so the example data sets above can not be simply added together, the user first needs to create a common zone system set and data "tabulator" object that has all the zones and dimensions across the different summary objects:
+
+```r
+# create a common zone list
+zns <- sort(unique(c(sdt$destination,ldt$destination,ct$destination)))
+
+# empty object to hold trip data 
+trips.ZnPu <- array(0, dim=c(length(zns), length(unique(sdt$tripPurpose))+1), dimnames=list(zns,c(sort(unique(sdt$tripPurpose)),"TRUCK")))    
+```
+
+When summing up the trips from the three different datasets, some care needs to be taken to ensure that the purposes line up as intended (see example, note truck mode from above is collapsed in this example).
+
+```r
+# add in sdt trips
+trips.ZnPu[rownames(sdt.ZnPu),colnames(sdt.ZnPu)] <- trips.ZnPu[rownames(sdt.ZnPu),colnames(sdt.ZnPu)] + sdt.ZnPu 
+# add in ldt trips
+trips.ZnPu[rownames(ldt.ZnPu),c("OTHER"="OTHER","WORKRELATED"="WORK","HOUSEHOLD"="HOME")[colnames(ldt.ZnPu)]] <- trips.ZnPu[rownames(ldt.ZnPu),c("OTHER"="OTHER","WORKRELATED"="WORK","HOUSEHOLD"="HOME")[colnames(ldt.ZnPu)]] + ldt.ZnPu 
+# add in ct trips
+trips.ZnPu[rownames(ct.ZnPu),"TRUCK"] <- rowSums(ct.ZnPu) 
+``` 
+
+In addition to tallying up information such as trips, vehicles, VMT... by zone, another common summary / report is to compile OD patterns from the trip data.  
+
+A typical first step to develop OD patterns is to bring in a project specific zone "district" aggregation layer.  This is done because it typically does not make sense to look at a ~3000 x 3000 OD matrix, so first the TAZs need to be grouped into meaningful districts.  One typical grouping is the County system.  To do this, a zone table with the County field by zone needs to be brought in.  Every scenario and output folder has a file called "alpha2beta.csv" which can be brought in to the R workspace to help aggregate zones.
+
+```r
+# Add alpha2beta.csv table for zone-to-county reference
+a2b <- read.csv(paste(dataDir,"/alpha2beta.csv",sep=""),as.is=T)
+```
+
+With the "a2b" file the County-to-County flow information can be brought over to the three trip tables as new Count specific origin and destination fields.
