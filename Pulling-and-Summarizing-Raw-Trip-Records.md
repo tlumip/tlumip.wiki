@@ -15,3 +15,5 @@ This first step specifies the location of the scenario and the year of interest.
 # in this case the reference scenario, year t26 (2016)
 dataDir <- "L:/D_Copy/swim2/Reference/outputs/t26"
 ```
+
+Once the scenario and year are identified the following lines can be used to pull in the three trip tables of interest.  For those less-familiar with SWIM; [PT](https://github.com/tlumip/tlumip/wiki/PT) runs a short-distance travel ([SDT](https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt)) and a long-distance travel([LDT](https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt)) component.  The model handles each of these types of travel separately, and therefore the output (trip tables) are found in two different files which need to be summarized and assessed separately.
