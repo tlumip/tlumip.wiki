@@ -114,12 +114,12 @@ The SWIM repository has 58 alpha level skims in the [`t19 folder`] (https://gith
 
 ## VDFs
 
-| Link Type        | VDF Field Code       | VDF Settings |
-|-------------------|-------------------|----------|
-| 00,10,20,...,90 and 01,11,21,...,91   | 1 |     Conical(7,0.98)     |
-| 02,12,22,...,92   | 2 | Conical(4,1.21)         |
-| 03,13,23,...,93   | 3 | BPR (0.6,3.5,1) |
-| 04,14,24,...,94   | 4 | BPR (0.83,2.5,1.35) |
+| Link Type        | VDF Field Code       | VDF Settings |  Road Type |
+|-------------------|-------------------|----------|------------|
+| 00,10,20,...,90 and 01,11,21,...,91   | 1 |     Conical(7,0.98)     | Urban Interstates |
+| 02,12,22,...,92   | 2 | Conical(4,1.21)         | Urban Other |
+| 03,13,23,...,93   | 3 | BPR (0.6,3.5,1) | Rural Interstates |
+| 04,14,24,...,94   | 4 | BPR (0.83,2.5,1.35) | Rural Other |
 | All other values  | 5 | Constant |
 
 | Link Type Series | Description       |
