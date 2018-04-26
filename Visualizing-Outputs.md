@@ -7,7 +7,7 @@ environment, generally the following command is sufficient:
 
 ```r
 # install.packages("devtools") # if the devtools package is not  installed
-devtools::install_github("pbsag/swimr")
+devtools::install_github("tlumip/swimr")
 ```
 
 If you happen to be missing other dependencies, see the package
