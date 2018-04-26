@@ -13,6 +13,15 @@ devtools::install_github("tlumip/swimr")
 If you happen to be missing other dependencies, see the package
 [README](https://github.com/pbsag/swimr/).
 
+If you are working inside a proxy (like if you're ODOT staff), you will need to
+configure your proxy for GitHub installs.
+
+```r
+library(httr)
+set_config(use_proxy(url="proxynew.odot.state.or.us", port=8080)) 
+set_config( config( ssl_verifypeer = 0L ) )
+```
+
 `swimr` is a library of functions that operate on one or more scenario SQLite
 databases that the model places in `outputs/`. To set up a `swimr` environment,
 the user connects to this database using the `dplyr::src_sqlite` function.
