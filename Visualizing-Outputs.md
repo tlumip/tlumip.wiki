@@ -6,7 +6,7 @@ comparison with other scenarios. To install this package in the user's R
 environment, generally the following command is sufficient: 
 
 ```r
-# install.packages("devtools") # if the devtools package is not  installed
+# install.packages("devtools") # if the devtools package is not installed
 devtools::install_github("tlumip/swimr")
 ```
 
