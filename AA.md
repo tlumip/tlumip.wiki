@@ -1,11 +1,6 @@
 Author: John Abraham, Geraldine Fuenmayor, Graham Hill and Shena Kaul
 Date: November 24, 2016
 Title: AA
-HTML header:    <script type="text/javascript"
-                src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-                </script>
-
-
 
 # Overview of the Activity Allocation Module
 
