@@ -29,7 +29,7 @@ HTML header:    <script type="text/javascript"
 * [PECAS calibration](#pecas-calibration)
 * [Policy testing with PECAS, outputs and interpretation](#policy-testing-with-pecas,-outputs-and-interpretation)
 	* [Understanding changes in utility components: price, transport and size](#understanding-changes-in-utility-components-price-transport-and-size)
-	* [The Size component in the PECAS software](#the-Size-component-in-the-PECAS-software)
+	* [The Size component in the PECAS software](#the-size-component-in-the-pecas-software)
 	* [Understanding changes in rents for the space](#understanding-changes-in-the-rents-for-the-space)
 * [Running AA](#running-aa)
 	* [Set up AA](#set-up-aa)
