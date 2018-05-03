@@ -16,7 +16,7 @@ This script automates the manual restart process listed out here - [`Restarting 
 This script provide R functions and examples for how to read in swim skims and pull out skim specific data for analyzing and understanding the trends and detail inside the many SWIM skims that are produced by a given run.  This script is not a "drag and run" like the examples "helpers" above.  This script serves as an example.  The user is meant to open the script, modify based on the needs of the specific question or analysis and operate likely in a line-by-line, or command prompt type of fashion.
 
 ## zmx
-This folder, [`zmx`] (https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts/zmx), contains four scripts all related to reading and writing SWIM matrix files, which are in ZMX.  
+This folder, [`zmx`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts/zmx), contains four scripts all related to reading and writing SWIM matrix files, which are in ZMX.  
   - readZMXFile.R
   - writeZMXFile.R
   - convertZMXtoOMX.R
