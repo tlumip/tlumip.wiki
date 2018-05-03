@@ -1,6 +1,4 @@
-Author: John Abraham, Geraldine Fuenmayor, Graham Hill and Shena Kaul
-Date: November 24, 2016
-Title: AA
+Author: John Abraham, Geraldine Fuenmayor, Graham Hill and Shena Kaul, November 24, 2016 
 
 # Overview of the Activity Allocation Module
 
