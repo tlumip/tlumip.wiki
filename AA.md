@@ -1,6 +1,5 @@
+# Activity Allocation Module
 Author: John Abraham, Geraldine Fuenmayor, Graham Hill and Shena Kaul, November 24, 2016 
-
-# Overview of the Activity Allocation Module
 
 # Table of Contents
 * [PECAS theoretical foundations](#pecas-theoretical-foundations)
