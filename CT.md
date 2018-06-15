@@ -22,3 +22,38 @@ The CT module uses data produced by the AA module and skim matrices produced by 
 
 The value of time (VOT) is often used in route choice and project economic appraisal calculations. The concept is relatively straightforward when considering commuters, but is significantly more complicated and difficult to interpret with respect to commercial vehicles. The VOT is tied to an average or median wage rate of the traveler, which corresponds to the driver of a commercial vehicle. There are considerable difference between reported VOT of salaried versus for-hire drivers, especially in cases where the latter are paid by the mile or number of pickups and deliveries during their shift. Moreover, the shipper's VOT may dictate both mode and route choice rather than that of the driver, especially for high-value shipments where the driver's salary is only a small portion of the value of the shipment(s) or services associated with the CV trips.
 
+The literature abounds with studies that report driver VOT. Different methods and definitions are used to estimate the VOT, ranging from empirical derivations to stated preference surveys to econometric models. Most of the estimates presented are from North America, and studies published over the past two decades. Note that in most cases the VOT was pegged to a different year than publication, as shown in the Table below. Most only report values for all trucks combined, although some provided separate estimates for medium and heavy trucks.
+
+| category | document              | $ year | medium | heavy | all trucks |
+|----------|-----------------------|:------:|-------:|------:|-----------:|
+| Study    | Halse                 | 2010   |        |       | 11.30      |
+| Academic | Sadabadi              | 2012   |        |       | 22.43      |
+| Academic | Rudel                 | 2000   |        |       | 26.84      |
+| Guidance | NYSDOT guidance       | 2012   |        |       | 29.68      |
+| Guidance | [Apex 2018](https://www.th.gov.bc.ca/publications/planning/Guidelines/Business%20Case%20Guidelines/DefaultValues-BenefitCostAnalysis.pdf) | 2018   |        |       | 31.25      |
+| Academic | Wang                  | 2014   |        |       | 31.88      |
+| Guidance | Oregon DOT            | 2013   | 24.17  | 34.22 | 32.21      |
+| Academic | [Yoko 2014](https://www.rieti.go.jp/en/publications/rd/010.html)                | 2014   |        |       | 33.04      |
+| Guidance | HERS                  | 2000   |        |       | 33.72      |
+| Academic | [Rudra 2014](https://www.sciencedirect.com/science/article/pii/S1877042814014955)                 | 2010   |        |       | 33.86      |
+| Guidance | [TxDOT 2018](https://www.txdot.gov/inside-txdot/division/construction/road-user-costs.html)        | 2017   |        |       | 33.88      |
+| Guidance | [BITRE 2015](https://bitre.gov.au/publications/2015/files/is_074.pdf)                 | 2010   | 23.33  | 37.27 | 34.48      |
+| Academic | [Toledo 2013](https://www.emeraldinsight.com/doi/abs/10.1108/9781781902868-012)                | 2010   |        |       | 34.83      |
+| Study    | Miao[^miao]           | 2010   |        |       | 38.61      |
+| Academic | Shams                 | 2016   |        |       | 39.29      |
+| Study    | Jin                   | 2016   |        |       | 39.29      |
+| Study    | [Wilbur Smith 2014](https://www.wsdot.wa.gov/sites/default/files/2012/05/04/SR520BridgeInvestmentGradeTrafficandRevenueStudyUpdate_April14.pdf)         | 2010   | 34.83  | 41.8  | 40.41      |
+| Academic | Kawamura              | 1998   |        |       | 46.39      |
+| Academic | deJong09              | 2002   |        |       | 51.01      |
+| Academic | deJong14              | 2010   |        |       | 54.38      |
+| Study    | Ellis                 | 2016   |        |       | 57.01      |
+| Academic | Smalkoski             | 2005   |        |       | 65.20      |
+| Study    | I-93 SEIS toll        | 2008   | 45.89  | 90.59 | 81.65      |
+|          | Mean                  |        | 32.06  | 50.97 | 39.25      |
+|          | Median                |        | 29.50  | 39.54 | 34.48      |
+
+The values shown have all been scaled to 2018 dollars using [consumer price index (CPI) calculator](https://data.bls.gov/cgi-bin/cpicalc.pl) provided by the Bureau of Labor Statistics. The use of CPI deflators is appropriate in this case, as the values of time were expressed either wholly or mostly in terms of driver wage rates or assumed annual income levels. Data in other currencies were covered to U.S. dollars using the annual average of the corresponding year using historical [currency exchange rate data](https://xe.com/currencytables/).
+
+The mean and median values shown ($39.25 and $34.48, respectively) appear in line with the majority of the data points. However, these values omit the value of reliability (VOR) and value of shipment (VOS). The former is considered important in route choice behavior, while the latter affects both it and economic evaluations. The VOR is typically estimated at 80-90 percent of VOT, but is not reflected in the SWIM model. The latter is attributed to long-distance travel, although approaches for how to incorporate VOS into route choice have yet to emerge. Finally, it is worth noting that context matters, as suggested by Ellis. Drivers on tight schedules or operating in congested areas have a higher willingness to pay for tolls, suggesting that VOT might increase faster than wages over the next two decades. Miao et al. also found that long-distance drivers were willing to pay twice that of urban drivers for tolls. Thus, it might be appropriate to use twice the mean VOT reported above for long-distance truck travel. 
+
+[^miao]: Miao, Q., Wang, B. and Adams, T. (2011), "Assessing the value of delay to short-haul carriers," _Journal of Applied Research and Technology_, vol. 12, issue 4, pages 642-653. 
