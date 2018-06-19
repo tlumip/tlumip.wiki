@@ -39,7 +39,7 @@ Transit access connectors for assignment are built that represent the local bus 
   1. numTransitConnectors = 2 #number of transit connectors per zone
   1. walkSpeed = 3 #connector walk speed in mph
 
-#Local Transit Functions
+# Local Transit Functions
 The LTFs require a P2E variable for calculating the out-of-vehicle time.  The method aggregates population and employment by service area to create the variable P2E density (Population + 2*Employment). It reads the SPG2 TAZ level summary data file for the current year.
 
 The LTFs require transit service area LOS, which is computed as the Population Served / Annual Vehicle Service Miles (in thousands).  A higher value of LOS reflects poorer transit service. The max LOS value for an OD pair is specified by the maxLOS parameter, which is currently set to the highest value for an urban area with transit service.
