@@ -12,4 +12,18 @@ The steps are still more complicated than you might initially anticipate either 
 
 ## Steps to Update Zones When Isolating Changes to Just the Alpha Level
 
-A good way to work towards improving SWIM while trying to avoid opening [Pandora's box](https://github.com/tlumip/tlumip/wiki/AA) is to leave beta zones unaltered and just work on refining the zone structure within each Beta zone; editing the alpha zone level.
+A good way to work towards improving SWIM while trying to avoid opening [Pandora's box](https://github.com/tlumip/tlumip/wiki/AA) is to leave beta zones unaltered and just work on refining the zone structure within each Beta zone; editing the alpha zone level.  Working at just the alpha zone level, and keeping the beta zone information as-is removes a fair amount of the complication but it doesn't fully simplify the process.  Those who attempt will still need to work through:
+  - Keeping zone totals unchanged at the beta zone level 
+  - Updating and iterating seed skims until stable
+  - Updating other "seed" zonal inputs that deal with information by zone
+  - Rebuilding the alpha (and possibly beta) zone structure for all years with SWIM network (version) files
+  - Updating the alpha connectors for all years with SWIM networks.
+
+While this is a lot of work, there are several good reasons to consider these steps:
+  - Helping urban models nest properly in SWIM zones,
+  - Finding SWIM zones that are too big or too small to be represented properly,
+  - Finding a SWIM zone that simply cannot be fixed by connector placement.
+
+The following sections will walk through the steps to modify SWIM zones at the alpha zone level.
+
+### Revising Alphas While Keeping Beta Totals Unchanged
