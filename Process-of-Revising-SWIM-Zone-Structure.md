@@ -9,3 +9,5 @@ For people (like myself) with travel demand modeling experience, you might think
   - Making zone changes that impact both the alpha and the beta (land use model) level zones
 
 The steps are still more complicated than you might initially anticipate either way you choose, but there are more details to be aware of if impacting the beta level (land use model) zones in addition to just the alpha.  Before you go any further with editing zones, make sure you are aware of some of the SWIM basics.  I would start with the [Coding Network Revisions Page](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions) and then build from there.
+
+## Steps to Update Zones When Isolating Changes to Just the Alpha Level
