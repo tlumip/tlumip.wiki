@@ -1,1 +1,5 @@
 # So You've Decided to Revise the Zones in SWIM
+
+Hopefully you didn't come to this decision lightly.  A lot of work and endlessly complicated steps are now in your future.  You might be saying, "well, why don't we simplify the process, and make it easier".  Good thought my friend, that's what I said too. 
+
+Under the Gen2 SWIM version, land use data (zonal data) was spread out over a seemingly endless number of differing input files with differing formats.  The very idea of changing the zone structure was laughable and never attempted under Gen2.  A lot of thought and energy went into properly capturing all the input files that were related to zone attributes and changing their storage to a single location in SWIM 2.5 (where we stand today).  Therefore, a user can currently go to the SWIM version file (typically for the starting year, t0, but any network year will work), and review all ~160-170 (zone attributes)[https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions].
