@@ -27,3 +27,18 @@ While this is a lot of work, there are several good reasons to consider these st
 The following sections will walk through the steps to modify SWIM zones at the alpha zone level.
 
 ### Revising Alphas While Keeping Beta Totals Unchanged
+
+Step one, take a breath in.. and out.  Now that you have fresh oxygen, you can start hacking the existing alpha zone structure.  For me, I chose to use existing shapes (like urban model zones) to split alpha zones.  I used the "Split Polygons" function in ArcMap.  
+  - First you turn the polygons you want to split with into polylines with Data Management Tools -> Features -> Feature to Line.  Note that sometimes I had to hand extend the polylines I wanted to split with, to properly extend fully across the alpha zone I intended to split.
+  - The user then selects the series of polylines that they intend to represent the new boundary for the split alpha zone. and uses the "Split Polygons" button in ArcMap.  This is an advanced function and requires a higher end license, for ODOT that means, Programs -> ArcGIS -> ArcGIS administrator -> Desktop -> choose “Advanced (ArcInfo) Concurrent Use.  Remember to set the license back to "Basic (ArcView) Concurrent Use" when you are done using the advanced features.
+
+For help in splitting alpha zones, I would typically have census or employment density maps, road networks, or geographic figures (like rivers) in the background to help choose the best lines to split on.  If I felt a feature like a river was the best place to split.  I would turn that river shape into a polyline (if it wasn't already a line) and select that line to split the alpha zone.
+
+While completing the splits one also needs to renumber the new alpha zones that are created.  To do this, I had a full list of all existing alpha zone numbers in use and would choose new alpha zone numbers accordingly (based on numbers that were available).  I kept a table on the slide to reference which old alpha zone numbers were split into which new alpha zone numbers.  This was very helpful in re-calculating zonal attributes and helped keep a good accounting as the process got more complicated, which it does immediately in the following steps.
+
+Spiting Alpha zones is the easiest edit that can be made.  The total information is known for all zonal attributes within that alpha, the only thing left to do is determine the percentage of each attribute that goes to each new zone.  The problem starts to become increasingly complicated if split zones need to be merged into other splits of other alpha zones, which is a pretty likely case given the size and existing shaping of the SWIM zones.
+
+The process is similar as is laid out above, however now two alphas (or more) are getting split and then pieces of each are getting merged together.  A separate table was kept to keep a record of how each alpha zone sections were being combined versus split.  As opposed to trying to keep track of what percentage needed to come from which zone to another zone, these zones were marked as needing a total re-calculation of attributes, versus a simple split.  The full totals for the total model area for each attribute were still held true, but all manipulated zones (beyond just getting split) were tagged with a full re-allocation, to be distributed within the model area (untouched zones retained all their attributes).
+
+Besides tracking merged zones in a different way; additional zone attributes also need to be considered when merging sections of alpha zones.
+  -  Beta
