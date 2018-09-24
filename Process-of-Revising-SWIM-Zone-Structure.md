@@ -14,10 +14,10 @@ The steps are still more complicated than you might initially anticipate either 
 
 A good way to work towards improving SWIM while trying to avoid opening [Pandora's box](https://github.com/tlumip/tlumip/wiki/AA) is to leave beta zones unaltered and just work on refining the zone structure within each Beta zone; editing the alpha zone level.  Working at just the alpha zone level, and keeping the beta zone information as-is removes a fair amount of the complication but it doesn't fully simplify the process.  Those who attempt will still need to work through:
   - Keeping zone totals unchanged at the beta zone level 
-  - Updating and iterating seed skims until stable
-  - Updating other "seed" zonal inputs that deal with information by zone
   - Rebuilding the alpha (and possibly beta) zone structure for all years with SWIM network (version) files
   - Updating the alpha connectors for all years with SWIM networks.
+  - Updating and iterating seed skims until stable
+  - Updating other "seed" zonal inputs that deal with information by zone
 
 While this is a lot of work, there are several good reasons to consider these steps:
   - Helping urban models nest properly in SWIM zones,
@@ -48,4 +48,82 @@ Besides tracking merged zones in a different way; additional zone attributes als
 
 Basically, one needs to verify that the process of merging alpha zones isn't going to accidentally create new regions, districts, or aggregations working at higher levels of the model... unless you really mean to.
 
-#### Re Initializing Skims
+### Rebuilding the alpha (and possibly beta) zone structure for all years with SWIM network (version) files
+
+### Updating the alpha connectors for all years with SWIM networks.
+
+### Updating and iterating seed skims until stable
+
+One of the major "boot-strapped" inputs to SWIM is the large set of skims required by the land use model [AA](https://github.com/tlumip/tlumip/wiki/AA).  In the [outputs/t19](https://github.com/tlumip/tlumip/tree/master/root/scenario/outputs/t19) folder there are 84 matrices that are needed to get the model running.  Of these 84 matrices, 58 are at the alpha zone level and the remaining 26 are the beta zone level.  So if only alpha zones have been changed, only 58 matrices need to be updated (said with a smile).  One could approach this by using Visum (the traffic assignment software in SWIM) to create new free flow travel matrices for the area, and using those to seed.  The issue with this method is that the land use model sees no congestion either for the whole system or just those altered zones.  No congestion for the entire model area would create a very poor starting point for the model, so the analyst will need to keep track of which zones were altered so that only those cells in the old matrices get added or updated, leaving all unchanged zones with their original congested travel times.  The other aspect that complicates this, is that there are many matrices for many different modes, and it would be very difficult to try and develop free flow versions for all 58 different matrices, and then switch out the information for only the new zones from new matrices to the old original matrices.
+
+Because of these complications, the method I chose (and am recommending) is to associate each new or altered zone with a near by zone.  The matrices are then updated to duplicate rows and cells for new or altered zones with information from near by or similar zones.  This information will be rough, but it makes for an easier process and (I would argue) a better starting point for the land use model.  
+
+Either way you choose, one still needs to iterate the first two years of the model (currently 2009 and 2010).  The way it currently works is that:
+  - the updated matrices are placed into t19 (2009),
+  - the model is run until the end of t20 (2010) which generates a complete set of new matrices with correct travel times and distances based on the land use provided,
+  - that land use wasn't perfect, so the 2010 skims (which are close enough to congested travel in 2009) are input into t19 and the model is run again through t20.  
+
+This process is repeated several times, usually 3-5 depending on how much time is available.  No specific convergence criteria has been developed at this point given 84 total matrices to be reviewed, so the practice is just to run this loop for as many times as can be done in a week or so (or a reasonable number given available time constraints).
+
+Here is the R coded provided to update the 58 matrices:
+
+```r
+source("readWriteZMXFile.R")
+
+##################
+# Alpha zone loop
+##################
+
+# Matrix files to work on 
+Files <- c(paste(apply(expand.grid(c("op","pk"),c("auto","trk1"),c("fftime","dist","time","toll")),1,paste,collapse=""),".zmx", sep=""),
+           paste(apply(expand.grid(c("op","pk"),c("dair"),c("drv","far","fwt","ivt")),1,paste,collapse=""),".zmx", sep=""),
+           paste(apply(expand.grid(c("op","pk"),c("wicr"),c("awk","ewk","far","fwt","ivt","twt","xwk")),1,paste,collapse=""),".zmx", sep=""),
+           paste(apply(expand.grid(c("op","pk"),c("wt"),c("awk","brd","ewk","far","fwt","ivt","twt","xwk")),1,paste,collapse=""),".zmx", sep=""),
+           paste(apply(expand.grid(c("op","pk"),c("wltf"),c("ivt","ovt")),1,paste,collapse=""),".zmx", sep=""))
+
+# linkage from old zones to the new splits
+Splits <- read.csv("Revised_Alpha/PendletonEdits/SplitZonesRecord.csv", as.is=T)
+# Only capture new zone numbers
+Splits <- Splits[Splits[,1] != Splits[,2],1:2]
+
+
+for(f in Files){
+   x <- readZipMat(paste("t19_Update/",f,sep=""))
+
+   # clear deleted Betas:
+  # x <- x[!rownames(x) %in% as.character(Rm),!colnames(x) %in% as.character(Rm)]
+
+   # create new zone name vector
+   nameUpdate <- rownames(x)
+   names(nameUpdate) <- rownames(x)
+   #nameUpdate[names(Rn)] <- Rn
+   
+   # switch beta zone numbering to updated vector
+   #rownames(x) <- colnames(x) <- nameUpdate
+   
+   # verify that none of the new zone numbers exist in the previous zone system
+   Splits[as.character(Splits[,2]) %in% rownames(x),]
+   # duplicate all split rows
+   sum(!as.character(Splits[,1]) %in% rownames(x))
+   
+   # Create a full set of new names
+   FullNames <- c(nameUpdate, as.character(Splits[,1]))
+   names(FullNames) <- c(nameUpdate, as.character(Splits[,2]))   
+   FullNames <- FullNames[order(as.numeric(names(FullNames)))]
+   
+   # quick check to make sure no new alphas are missing
+   #if(length(a2b$NO[!a2b$NO %in% names(FullNames)])>0) stop("You have new betas missing from your beta matrix")
+   #names(FullNames)[!names(FullNames) %in% a2b$NO]
+   
+   # build new Full Matrix and rename
+   x <- x[FullNames,FullNames]
+   rownames(x) <- colnames(x) <- names(FullNames)
+   
+   # Write out final full matrix
+   writeZipMat(x,paste("t19_Update2/",f,sep=""))
+}
+```
+
+### Updating other "seed" zonal inputs that deal with information by zone
+
+
