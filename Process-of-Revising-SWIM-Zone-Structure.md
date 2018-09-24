@@ -82,7 +82,7 @@ Files <- c(paste(apply(expand.grid(c("op","pk"),c("auto","trk1"),c("fftime","dis
            paste(apply(expand.grid(c("op","pk"),c("wltf"),c("ivt","ovt")),1,paste,collapse=""),".zmx", sep=""))
 
 # linkage from old zones to the new splits
-Splits <- read.csv("Revised_Alpha/PendletonEdits/SplitZonesRecord.csv", as.is=T)
+Splits <- read.csv("/SplitZonesRecord.csv", as.is=T)
 # Only capture new zone numbers
 Splits <- Splits[Splits[,1] != Splits[,2],1:2]
 
@@ -123,6 +123,19 @@ for(f in Files){
    writeZipMat(x,paste("t19_Update2/",f,sep=""))
 }
 ```
+
+Here's the "SplitZonesRecord.csv" table referenced in the code above:
+
+| SplitZone | NewNumber | Area      |
+|-----------|-----------|-----------|
+| 3267      | 3267      | Pendleton |
+| 3267      | 3065      | Pendleton |
+| 3277      | 3277      | Pendleton |
+| 3277      | 3276      | Pendleton |
+| 3277      | 3076      | Pendleton |
+
+Read / write functions for ZMX format can be found here:
+https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts/zmx
 
 ### Updating other "seed" zonal inputs that deal with information by zone
 
