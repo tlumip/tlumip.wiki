@@ -40,5 +40,12 @@ Spiting Alpha zones is the easiest edit that can be made.  The total information
 
 The process is similar as is laid out above, however now two alphas (or more) are getting split and then pieces of each are getting merged together.  A separate table was kept to keep a record of how each alpha zone sections were being combined versus split.  As opposed to trying to keep track of what percentage needed to come from which zone to another zone, these zones were marked as needing a total re-calculation of attributes, versus a simple split.  The full totals for the total model area for each attribute were still held true, but all manipulated zones (beyond just getting split) were tagged with a full re-allocation, to be distributed within the model area (untouched zones retained all their attributes).
 
-Besides tracking merged zones in a different way; additional zone attributes also need to be considered when merging sections of alpha zones.
+Besides tracking merged zones in a different way; additional zone attributes also need to be considered when merging sections of alpha zones:
   -  Beta
+  -  PUMA
+  -  County
+  -  ALD regions
+
+Basically, one needs to verify that the process of merging alpha zones isn't going to accidentally create new regions, districts, or aggregations working at higher levels of the model... unless you really mean to.
+
+#### Re Initializing Skims
