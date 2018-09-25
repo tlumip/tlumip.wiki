@@ -29,7 +29,15 @@ The following sections will walk through the steps to modify SWIM zones at the a
 
 ### Saving Existing Zone Data 
 
-Prior to any zone edits the original zone attributes need to be saved, example - “ZoneOrigAttributes.csv”.  Additionally, the connector “net” file (example, “Orig_Connector.net”) and the zone centroid coordinates need to be saved out.  This is done because a large percentage of the zones will likely not get altered in any zone revision, and saving out the original information will make it easier to add in revisions while retaining much of the network (zones) unchanged.
+Prior to any zone edits the original zone attributes need to be saved, example - “ZoneOrigAttributes.csv”.  Additionally, the connector “net” file (example, “Orig_Connector.net” and "Orig_ZoneCoordinates.csv") and the zone centroid coordinates need to be saved out.  This is done because a large percentage of the zones will likely not get altered in any zone revision, and saving out the original information will make it easier to add in revisions while retaining much of the network (zones) unchanged.
+
+Here is the top three rows example for "Orig_ZoneCoordinates.csv":
+
+| $ZONE:NO | XCOORD   | YCOORD  |
+|----------|----------|---------|
+| 1        | 754548.8 | 1381558 |
+| 2        | 755783.8 | 1381248 |
+| 3        | 756201.4 | 1383425 |
 
 ### Revising Alphas While Keeping Beta Totals Unchanged
 
@@ -39,7 +47,7 @@ Step one, take a breath in.. and out.  Now that you have fresh oxygen, you can s
 
 For help in splitting alpha zones, I would typically have census or employment density maps, road networks, or geographic figures (like rivers) in the background to help choose the best lines to split on.  If I felt a feature like a river was the best place to split.  I would turn that river shape into a polyline (if it wasn't already a line) and select that line to split the alpha zone.
 
-While completing the splits one also needs to renumber the new alpha zones that are created.  To do this, I had a full list of all existing alpha zone numbers in use and would choose new alpha zone numbers accordingly (based on numbers that were available).  I kept a table on the slide to reference which old alpha zone numbers were split into which new alpha zone numbers.  This was very helpful in re-calculating zonal attributes and helped keep a good accounting as the process got more complicated, which it does immediately in the following steps.  Additionally, a master list should also be kept, here is an example that was titled "TextRecrodOfZoneChanges.txt" and will appear in script snipets below:
+While completing the splits one also needs to renumber the new alpha zones that are created.  To do this, I had a full list of all existing alpha zone numbers in use and would choose new alpha zone numbers accordingly (based on numbers that were available).  I kept a table on the slide to reference which old alpha zone numbers were split into which new alpha zone numbers.  This was very helpful in re-calculating zonal attributes and helped keep a good accounting as the process got more complicated, which it does immediately in the following steps.  Additionally, a master list should also be kept, here is an example that was titled "TextRecrodOfZoneChanges.txt" and will appear in script snipets below (this file was used to identify which zones need new information; new zone attributes, new connectors, new zone centroids):
 
 ```txt
 # Alphas to remove
