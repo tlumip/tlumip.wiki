@@ -50,6 +50,8 @@ Basically, one needs to verify that the process of merging alpha zones isn't goi
 
 ### Rebuilding the alpha (and possibly beta) zone structure for all years with SWIM network (version) files
 
+After all the zone edits have been made and finalized in ArcGIS (or whatever software is being used to manage the zone boundary revisions), the changes will need to be brought back into Visum (the network and input management software for SWIM).
+
 ### Updating the alpha connectors for all years with SWIM networks.
 
 ### Updating and iterating seed skims until stable
