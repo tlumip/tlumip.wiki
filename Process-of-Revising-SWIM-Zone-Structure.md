@@ -223,6 +223,308 @@ table(unlist(lapply(d@polygons,function(x) length(x@Polygons))))  # all zones sh
 
 At this point, a number of zone boundaries have been re-drawn, the shapes and zone numbers have been checked to verify that they are correct.  Old zones structures have been removed from the Visum version files and the revised zone boundaries have been loaded back in.  Now, the version files should have clean zone boundaries, but largely empty zone attribution data.
 
+When dealing with any number of zone edits beyond a small handful (like less than 5 zones altered), it is highly recommended (basically required) that scripting be brought in to properly keep track of all the 160+ zone attributes.  An example script is provided below.  For those within ODOT, the script ("AttributeUpdate.R") and related files can be found on the 6420Only at:  \\s6000e\6420only\Statewide\Tools\SWIM\SWIM_2_5\ModelBuild\CalibrationWork\2017_reducedHalo_NetworkAndSkims 
+
+Overall the script deals with several major components:
+  - Removes and renumbers zones as identified during the zone edits for proper attribute transfer
+  - 
+
+```r
+# Alex Bettinardi
+# 5-22-17
+
+# A script to create the new Alpha Zone level attributes for the Visum file (for internal zones)
+ library(maptools)
+ library(mgcv)
+
+# Read in original attribution information:
+atts <- read.csv("ZoneOrigAttributes.csv", as.is=T) # original 2998 zones minus 13 removed Halo zones (total = 2985)
+rownames(atts) <- atts$NO
+
+# read in completed zone attributes under "Revised_Alpha/alpha_to_beta.R"
+NewAtts <- read.csv("Revised_Alpha/NewAlphaAttributes.csv", as.is=T)
+# quickly add GRIDACRES to this table off of the SQFT calc'd
+NewAtts$GRIDACRES <- NewAtts$AREASQFT / 43560
+rownames(NewAtts) <- NewAtts$NO
+#sum(NewAtts$AREASQFT)/sum(atts$AREASQFT )
+
+# Identify the Fields to update (to append to the fields already calculated
+FullUpdateList <- names(atts)[!names(atts) %in% names(NewAtts)] # 143
+# Break the update list into four categories, HH, FLR, Zoning, and Emp
+HHnames <- FullUpdateList[grep("^HH", FullUpdateList)] #18 
+FLRnames <- FullUpdateList[grep("^FLR", FullUpdateList)]  #18
+ZoningNames <- sort(c(FullUpdateList[nchar(FullUpdateList)<6],"EFU160"))  #55
+EmpNames <- FullUpdateList[!FullUpdateList %in% c(HHnames,FLRnames,ZoningNames)]  #52
+#sum(atts[,ZoningNames])/sum(atts$AREASQFT)
+#sum(atts[atts$STATE=="OR",HHnames])/1518938
+
+# zoning Layer incomplete
+zoningIncomplete <- T
+
+  if(zoningIncomplete){  # only do this step if there are adjusted zones that are missing zoning data.
+     # new zones                                                     # these were all perfect, just missing roads... gives confidence, that we reached a good threashold
+                                                                     #,1827,2690,2679,2681,1824,2688)                                                                2945,2946,2950,2942
+     noZoningZones        <- c(2079,2820,2256,2649,2075,2629,2084,2182,2134,3064,2607,2623,2136,2606,3059,2159,2622,2133,2256,2081,2807,2077,3055,2801,3065,3068,3071,2152,3062,3267,3277,3277,3075,3067)
+     #switching order - now the bottom (names) are the new zones, the upper (vector) are the old zones - this allows the old zone to get more than one zone
+     names(noZoningZones) <- c(2080,2820,2256,2627,2075,2632,2084,2126,2134,3064,2607,2624,2136,2605,3060,2158,2622,2132,2246,2082,2807,2077,3054,2802,3057,3062,3071,2150,3056,3276,3277,3076,3075,3067)
+    
+     # update remove zones with plenty of coverage in the latest file    
+     noZoningZones <- noZoningZones[!names(noZoningZones) %in% as.character(c(2136,2134,2075,2080,2150,2084,2082,2256,2126,2077,2246,2132))]   
+  
+     # pull out the zoning detail for the empty-ish zones
+     zoningGaps.. <- atts[as.character(noZoningZones),ZoningNames]
+     rownames(zoningGaps..) <- names(noZoningZones)
+     rm(noZoningZones)
+  }
+
+# Calc and save total col sums for all fields, so we can get roughtly the same total
+TotalsSave <- colSums(atts[,FullUpdateList])
+
+# Assemble list of all zones to remove 
+# Alphas re-numbered
+Rn <-        c(2818,3055,2338,1470,2670,2861,2846)#,2779) Special case, zone 2780 handled below
+names(Rn) <- c(3818,3855,3838,3870,3873,3861,3846)#,2780)
+# switch the Alpha numbering
+atts[names(Rn),"NO"] <- Rn
+atts <- atts[!rownames(atts) %in% as.character(Rn),]
+rownames(atts) <- atts$NO
+
+# Alphas to remove
+source("TextRecordOfZoneChanges.txt")  # creates the object "Rm" (for zones to remove)      
+        
+# remove all zones that have been shifted in some way
+as.character(Rm)[!as.character(Rm) %in% rownames(atts)]
+atts <- atts[!rownames(atts) %in% as.character(Rm),]
+rm(Rm, Rn)
+
+# seperate externals
+ext <- atts[as.character(5001:5012),]
+atts <- atts[!rownames(atts) %in% rownames(ext),]
+
+# verify all "keep" zones exist in the new structure
+rownames(atts)[!rownames(atts) %in% rownames(NewAtts)]
+# Develop the list of zones to update
+update.Zn <- rownames(NewAtts)[!rownames(NewAtts) %in% rownames(atts)] # length(update.Zn) is 339 which is good - correct
+
+# Complete New zone data "container"
+for(Name in FullUpdateList){
+   NewAtts$temp <- 0
+   names(NewAtts)[length(names(NewAtts))] <- Name
+}
+rm(Name)
+NewAtts <- NewAtts[,names(atts)]
+# populate the "keep" zones and append the external zones
+NewAtts[rownames(atts),FullUpdateList] <- atts[,FullUpdateList]
+NewAtts <- rbind(NewAtts,ext[,names(NewAtts)])
+
+# a couple of checks
+sum(NewAtts[rownames(atts),"AREASQFT"])/sum(atts$AREASQFT )
+sum(NewAtts[,HHnames])/sum(atts[,HHnames])
+sum(NewAtts[,EmpNames])/sum(atts[,EmpNames])
+sum(NewAtts[,ZoningNames])/sum(atts[,ZoningNames])
+sum(NewAtts[,FLRnames])/sum(atts[,FLRnames])
+
+rm(atts, ext)
+
+# for each "update" zone:
+# Read shapes to be used in the for loop
+# 1. SWIM zone boundaries
+  SWIM_ <- readShapePoly("//s6000e/6420only/Statewide/Tools/SWIM/SWIM_2_5/ModelBuild/CalibrationWork/2017_reducedHalo_NetworkAndSkims/Revised_Alpha/NewAlpha.shp")
+# 2. Statewide population 
+  pop_ <- readShapePoints("//s6000e/6420only/Data/Census/Census2010/Censusshapes/OregonBlocks/stateblock_points.shp")
+  # read statewide pop syn..
+  source("PopSyn_2_SWIM.R")  
+  # create an empty vector of all hh categories to fill by zone
+  HHVec <- rep(0, length(HHnames))
+  names(HHVec) <- HHnames 
+
+# 3. Something with zoning...
+# read my instructions -  "Steps_2build_SWIM_ZoningLayer.docx"  
+  #zoning <- read.csv("MidtermShapes/ZoningByAlphaZone.txt", as.is=T)
+  # updated this section 5-4-17 to read the latest zoning data
+  # zoning <- read.csv("MidtermShapes/ZoningByAlphaZone_2ndUpdate.txt", as.is=T)
+  # updated this section 9-22-17 to align with Pendleton edits
+  zoning <- read.csv("MidtermShapes/ZoningByAlphaZone_3rdUpdate.txt", as.is=T)
+  sqft.AzZc <- tapply(as.numeric(gsub(",","",zoning$Shape_Area)), list(as.numeric(gsub(",","",zoning$NO)),zoning$orZCode),sum)
+  sqft.AzZc[is.na(sqft.AzZc)] <- 0
+  sqft.AzZc <- sqft.AzZc[rownames(sqft.AzZc) != "0",colnames(sqft.AzZc) != ""]
+  sqft.AzZc <- sqft.AzZc[,colnames(sqft.AzZc) %in% ZoningNames]
+  #colnames(sqft.AzZc)[!colnames(sqft.AzZc) %in% ZoningNames]
+  #ZoningNames[!ZoningNames %in% colnames(sqft.AzZc)]
+  rm(zoning)
+  
+  # check to see which zones that need zoning information don't have any, or don't have enough:
+  #temp<-sort(round(100*rowSums(sqft.AzZc[update.Zn,])/NewAtts[update.Zn,"AREASQFT"]))
+  #names(temp)[temp<80][!names(temp)[temp<80] %in% rownames(zoningGaps..)]
+  #sort(round(rowSums(sqft.AzZc)[rownames(zoningGaps..)]/NewAtts[rownames(zoningGaps..),"AREASQFT"],2))
+  #rm(temp)
+  # zones with less than 80% coverage:
+  # insert the percenatages from the surrogate zones, here...
+  
+  if(zoningIncomplete){  # only do this step if there are adjusted zones that are missing zoning data.
+     
+     # now add the old zone data to the zones that have zoning data gaps
+     sqft.AzZc[rownames(zoningGaps..),] <- sqft.AzZc[rownames(zoningGaps..),] + as.matrix(zoningGaps..[,colnames(sqft.AzZc)])
+     rm(zoningGaps..)
+  }
+  # after investigation (zone 3877) it was noted that the zoning layer has some duplicate polygons
+  # so in the small handful of cases where the sqft totals to greater than 100% 
+  # factor all sq-footage back to total and trusted AREASQFT, from the original zones
+  sqft.AzZc[update.Zn,] <- sqft.AzZc[update.Zn,]*(NewAtts[update.Zn,"AREASQFT"]/rowSums(sqft.AzZc[update.Zn,]))
+
+  # update zoning fields
+  NewAtts[update.Zn,ZoningNames] <- sqft.AzZc[update.Zn,ZoningNames]
+  #sum(NewAtts[,ZoningNames])/sum(TotalsSave[ZoningNames])
+  #sum(NewAtts[,ZoningNames])/sum(NewAtts$AREASQFT)
+  
+  #rm(sqft.AzZc)
+
+# 4. Statewide employment
+  emp_ <- readShapePoints("//s6000e/6420only/Statewide/Tools/SWIM/SWIM_2_5/ModelBuild/CalibrationWork/2017_reducedHalo_NetworkAndSkims/MidtermShapes/EmpReference.shp")
+
+# Emp crosswalk processing
+# read in crosswalk, expand and look for any numbers that aren't 6 digits, overlap and missing
+  empCW <- read.csv("cw_NAICS.csv", as.is=T)
+  table(c(nchar(empCW$MinNAICS),nchar(empCW$MaxNAICS)) )  # all equal 6
+  naicsCW <- sapply(1:nrow(empCW), function(i) seq(empCW[i,1],empCW[i,2],1))
+  length(unlist(naicsCW)) ==  length(unique(unlist(naicsCW)))
+  naicsCW. <- unlist(naicsCW)
+  naicsCW <- unlist(sapply(1:nrow(empCW), function(i) rep(empCW[i,3],length(naicsCW[[i]]))))
+  names(naicsCW) <- naicsCW.
+  rm(empCW, naicsCW.)
+  sort(unique(emp_$NAICS)[!unique(emp_$NAICS) %in% names(naicsCW)] )  # all NAICS accounted for 
+  
+  # create an empty vector of all employment categories to fill by zone
+  EmpVec <- rep(0, length(EmpNames))
+  names(EmpVec) <- EmpNames 
+  
+# non-res floorspace cw
+  nresFLRcw <- read.csv("cw_EMP2FLR.csv", as.is=T)
+  nresFLRcw[,3] <- toupper(gsub(" ", "_",nresFLRcw[,3]))
+  nresFLRcw[,3][!nresFLRcw[,3] %in% FLRnames] 
+  nresFLRcw[,1][!nresFLRcw[,1] %in% EmpNames]
+  #FLRnames[!FLRnames %in% nresFLRcw[,3]]   
+
+# res floorspace cw
+  far <- as.matrix(read.csv("far.csv",as.is=T, row.names=1)[1:6,] )
+  rownames(far) <- gsub(" ", "_", rownames(far))
+
+for(Zn in as.numeric(update.Zn)){   #rownames(NewAtts)[NewAtts$STATE=="OR" & NewAtts$NO<4000]){#
+# Recalc HH based on block points and syn pop
+     blocks <- as.character(pop_$GEOID10[in.out(SWIM_@polygons[[match(Zn,SWIM_$NO)]]@Polygons[[1]]@coords, pop_@coords)])
+     hh.Zn <- table(toupper(hh[hh$GEOID10 %in% blocks,"ind"]))
+     # zero out HH Vector
+     HHVec[] = 0
+     HHVec[names(hh.Zn)] <- hh.Zn
+     NewAtts[as.character(Zn),HHnames] <- HHVec[HHnames]
+    
+# Recalc Emp based on emp points and NACIS crosswalk  (see "MidtermShapes/EmpReference")
+     Eind <- in.out(SWIM_@polygons[[match(Zn,SWIM_$NO)]]@Polygons[[1]]@coords, emp_@coords)
+     emp.Zn <- tapply(emp_$AVGEMP[Eind],naicsCW[as.character(emp_$NAICS[Eind])],sum)
+     #names(emp.Zn)[!names(emp.Zn) %in% EmpNames]
+     if(is.na(emp.Zn["CNST"])){ 
+        emp.Zn <- c(0,emp.Zn)
+        names(emp.Zn)[1] <- "CNST"
+     }
+     # zero out Employment Vector
+     EmpVec[] = 0
+     # fill Employment Vector
+     EmpVec[names(emp.Zn)[names(emp.Zn) %in% EmpNames]] <- emp.Zn[names(emp.Zn)[names(emp.Zn) %in% EmpNames]]
+     
+     #special cases fills
+     # note that employment is duplicated, but we are only using employment to allocate emp dollars by category, 
+     # so these are just relatative numbers by zone within a given employment category, so there actual value doesn't matter
+     # just their share in relation to the other zones being editied.
+     # CNST
+     EmpVec[c("CNST_MAIN_XXX","CNST_NRES_XXX","CNST_OFFC_OFF","CNST_RES_XXX")] <- emp.Zn["CNST"]
+     # ENGY_OFFC_OFF just gets  ENG emp in the area
+     EmpVec[c("ENGY_OFFC_OFF")] <- sum(EmpVec[grep("ENGY",names(EmpVec))])
+     # GOV_OFFC_OFF just gets GOV_ADMN_GOV
+     EmpVec[c("GOV_OFFC_OFF")] <- EmpVec["GOV_ADMN_GOV"]
+     # INFO_INFO_OFF_LI gets INFO_INFO_OFF
+     EmpVec[c("INFO_INFO_OFF_LI")] <- EmpVec["INFO_INFO_OFF"]
+     # K12_K12_OFF gets K12_K12_K12
+     EmpVec[c("K12_K12_OFF")] <- EmpVec["K12_K12_K12"]
+     # MFG_HTEC_LI gets MFG_HTEC_HI
+     EmpVec[c("MFG_HTEC_LI","MFG_HTEC_HI")] <- EmpVec["MFG_HTEC_HI"]/2
+     # MFG_FOOD_LI gets MFG_FOOD_HI
+     EmpVec[c("MFG_FOOD_LI","MFG_FOOD_HI")] <- EmpVec["MFG_FOOD_HI"]/2
+     # MFG_HVTW_LI gets MFG_HVTW_HI
+     EmpVec[c("MFG_HVTW_LI","MFG_HVTW_HI")] <- EmpVec["MFG_HVTW_HI"]/2
+     # MFG_OFFC_OFF just the total MFG emp in the area
+     EmpVec[c("MFG_OFFC_OFF")] <- sum(EmpVec[grep("MFG",names(EmpVec))])
+     # RES_OFFC_OFF gets  RES_FORST_LOG
+     EmpVec[c("RES_OFFC_OFF")] <- EmpVec["RES_FORST_LOG"]
+     # RET_STOR_OFF and RET_NSTOR_OFF get RET_STOR_RET
+     EmpVec[c("RET_STOR_OFF","RET_NSTOR_OFF")] <- EmpVec["RET_STOR_RET"]
+     # TRNS_TRNS_OFF gets TRNS_TRNS_WARE
+     EmpVec[c("TRNS_TRNS_OFF")] <- EmpVec["TRNS_TRNS_WARE"]
+     # UTL_OTHR_OFF gets UTL_OTHR_OFF_LI
+     EmpVec[c("UTL_OTHR_OFF")] <- EmpVec["UTL_OTHR_OFF_LI"]
+     # WHSL_OFFC_OFF gets WHSL_WHSL_WARE
+     EmpVec[c("WHSL_OFFC_OFF")] <- EmpVec["WHSL_WHSL_WARE"]
+     
+     # fill employment values into the full table - after the for loop these will be factored up to dollars as opposed to employees 
+     NewAtts[as.character(Zn),EmpNames] <- EmpVec[EmpNames]
+
+# think about away to fumble together FLR starting data. (in sqft)  
+# Will likely need to be from previous zone total and then aligning with coverage data 
+# in some intellgent way - good luck
+
+# answer see employment-> no-res and zoning-> res crosswalks above this for loop
+# use those to assign FLR like-ish activity, then after the for loop use "activity" to propotion displaced FLR sqft
+     for(flr in unique(nresFLRcw$Floorspace.options)) NewAtts[as.character(Zn),flr] <- sum(NewAtts[as.character(Zn),nresFLRcw[nresFLRcw[,3] == flr,1]])
+     NewAtts[as.character(Zn),rownames(far)] <- rowSums(sweep(far,2,as.numeric(NewAtts[as.character(Zn),colnames(far)]),"*"))
+
+} # end for loop
+
+# clean up
+rm(hh.Zn, hh, blocks, naicsCW, emp.Zn, Eind, HHVec, EmpVec, Zn, flr, zoningIncomplete)
+
+# factor employment to dollars
+emp.Dol <- TotalsSave[EmpNames] - colSums(NewAtts[!rownames(NewAtts) %in% update.Zn,EmpNames])
+NewAtts[update.Zn,EmpNames] <- sweep(NewAtts[update.Zn,EmpNames],2, emp.Dol/colSums(NewAtts[update.Zn,EmpNames]),"*")
+summary(colSums(NewAtts[,EmpNames])- TotalsSave[EmpNames])
+
+rm(emp.Dol, EmpNames)
+
+# factor update built FLR for udpated zones
+flr.Sq <- TotalsSave[FLRnames] - colSums(NewAtts[!rownames(NewAtts) %in% update.Zn,FLRnames])
+NewAtts[update.Zn,FLRnames] <- sweep(NewAtts[update.Zn,FLRnames],2, flr.Sq/colSums(NewAtts[update.Zn,FLRnames]),"*")
+summary(colSums(NewAtts[,FLRnames])- TotalsSave[FLRnames])
+
+rm(flr.Sq, FLRnames,nresFLRcw, far)
+
+summary(colSums(NewAtts[,HHnames])-TotalsSave[HHnames] )
+colSums(NewAtts[,HHnames])-TotalsSave[HHnames]
+sum(NewAtts[update.Zn,HHnames])   
+sum(colSums(NewAtts[,HHnames])-TotalsSave[HHnames])/ sum(NewAtts[update.Zn,HHnames])  
+
+# final check on any zones with wackey space
+temp <- cbind(as.numeric(rownames(NewAtts)[abs(rowSums(NewAtts[,ZoningNames])-NewAtts$AREASQFT)>1000000]),abs(rowSums(NewAtts[,ZoningNames])-NewAtts$AREASQFT)[abs(rowSums(NewAtts[,ZoningNames])-NewAtts$AREASQFT)>1000000],(rowSums(NewAtts[,ZoningNames])/NewAtts$AREASQFT)[abs(rowSums(NewAtts[,ZoningNames])-NewAtts$AREASQFT)>1000000])
+#temp[order(temp[,3]),]
+#temp[,1][as.character(temp[,1]) %in% update.Zn]
+temp <- cbind(NewAtts[(100*rowSums(NewAtts[,ZoningNames])/NewAtts$AREASQFT) < 90, c("NO","MPO","AREASQFT")] , ZoningSQFT=rowSums(NewAtts[,ZoningNames])[(100*rowSums(NewAtts[,ZoningNames])/NewAtts$AREASQFT) < 90 ])
+temp <- temp[!is.na(temp$NO),]
+temp$Per <- round(100*temp[,4]/temp[,3]) 
+temp <- temp[order(temp$Per),]
+temp$newTot <- rowSums(sqft.AzZc[rownames(temp),])
+temp$NewPer <-  round(100*temp$newTot/temp[,3])
+#temp[order(abs(temp$NewPer-temp$Per)),]
+fill.Zn <- as.character(sort(temp[abs(temp$NewPer-temp$Per)>8,"NO"]))
+
+sqft.AzZc[fill.Zn,] <- sqft.AzZc[fill.Zn,]*(NewAtts[fill.Zn,"AREASQFT"]/rowSums(sqft.AzZc[fill.Zn,]))
+NewAtts[fill.Zn,ZoningNames] <- sqft.AzZc[fill.Zn,ZoningNames]
+
+#when the updated zoning layer comes from DLCD - we will need to udpate all Oregon zones that have 
+# ~60-70% complete coverage under the new layer (found some pretty bad wholes (see jeffereson and brookings) in the current zoning data.
+
+# smashed all back together, export and the attribution should be done, 
+write.csv(NewAtts,"RevisedAlphaAttributes.csv",row.names=F)
+
+# then move on to connector / network update for the new zones 
+``` 
+
 ### Updating the alpha connectors for all years with SWIM networks.
 
 
