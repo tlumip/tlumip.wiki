@@ -13,6 +13,7 @@ The steps are still more complicated than you might initially anticipate either 
 ## Steps to Update Zones When Isolating Changes to Just the Alpha Level
 
 A good way to work towards improving SWIM while trying to avoid opening [Pandora's box](https://github.com/tlumip/tlumip/wiki/AA) is to leave beta zones unaltered and just work on refining the zone structure within each Beta zone; editing the alpha zone level.  Working at just the alpha zone level, and keeping the beta zone information as-is removes a fair amount of the complication but it doesn't fully simplify the process.  Those who attempt will still need to work through:
+  - Saving existing zone data (for zones that aren't altered)
   - Keeping zone totals unchanged at the beta zone level 
   - Rebuilding the alpha (and possibly beta) zone structure for all years with SWIM network (version) files
   - Updating the alpha connectors for all years with SWIM networks.
@@ -25,6 +26,9 @@ While this is a lot of work, there are several good reasons to consider these st
   - Finding a SWIM zone that simply cannot be fixed by connector placement.
 
 The following sections will walk through the steps to modify SWIM zones at the alpha zone level.
+
+### Saving Existing Zone Data 
+Prior to any zone edits the original zone attributes need to be saved, example - “ZoneOrigAttributes.csv”.  Additionally, the connector “net” file (example, “Orig_Connector.net”) and the zone centroid coordinates need to be saved out.  This is done because a large percentage of the zones will likely not get altered in any zone revision, and saving out the original information will make it easier to add in revisions while retaining much of the network (zones) unchanged.
 
 ### Revising Alphas While Keeping Beta Totals Unchanged
 
@@ -58,7 +62,9 @@ After all the zone edits have been made and finalized in ArcGIS (or whatever sof
   - Ensuring that none of the alpha (and then the creation of the beta layer) have mutli-part elements in the polygons - no overlaps or holes.
   - The script also provides examples of edits that can be documented and made in R as opposed to by hand in ArcGIS.
 
-Note that the script pulls in a SWIM shapefile and an attribute csv that are not included here - however the path to where they sit on ODOT's "6420Only" drive is provided for those within ODOT.  An example of the "SplitZonesRecord.csv" that is called into the script is shown down in:  .  However, note that the example provided just shows the format.  The actual file used in the example script has many more zones identified.
+After these steps are completed either manually or with something like the script provided below, then the old zones and main zones can be deleted in Visum and the new alpha and beta shapefiles can be imported as zones and main zones into the Visum version files for all the reference networks (however many different networks exist for the different time periods; currently just 2010 and then a 2016+, but soon there will at least be a third future network).
+
+Note that the script pulls in a SWIM shapefile and an attribute csv that are not included here - however the path to where they sit on ODOT's "6420Only" drive is provided for those within ODOT.  An example of the "SplitZonesRecord.csv" that is called into the script is shown down in: [Updating and iterating seed skims until stable](https://github.com/tlumip/tlumip/wiki/Process-of-Revising-SWIM-Zone-Structure#updating-and-iterating-seed-skims-until-stable).  However, note that the example provided just shows the format.  The actual file used in the example script has many more zones identified.
 
 ```r
 # 3-29-17
@@ -166,6 +172,8 @@ table(unlist(lapply(d@polygons,function(x) length(x@Polygons))))  # all zones sh
 ```
 
 ### Updating the alpha connectors for all years with SWIM networks.
+
+
 
 ### Updating and iterating seed skims until stable
 
