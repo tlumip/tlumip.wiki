@@ -537,7 +537,7 @@ write.csv(NewAtts,"RevisedAlphaAttributes.csv",row.names=F)
 # then move on to connector / network update for the new zones 
 ``` 
 
-Once all this is complete, the process creates "RevisedAlphaAttriutes.csv"  The user can alter the header to add an initial row to the file and alter the first two cells to:
+Once all this is complete, the process creates "RevisedAlphaAttriutes.csv"  The user can alter the header to add an initial row to the file and alter the first two cells to.
 
 Cell A1 = $VISION
 Cell A2 = $ZONE:NO
@@ -587,7 +587,7 @@ names(centers)[1] <- "$ZONE:NO"
 write.csv(centers[!centers[,1] %in% Rm,],"Orig_ZoneCoordinates_WithNoEdits.csv",row.names=F)
 ```
 
-With the two files that are output from these lines "*WithNoEdits*", the user can drag the "Orig_Connectors_WithNoEdits.net" file into an open Visum SWIM network and have the old connectors re-established.  And similarly, can open "Orig_ZoneCoordinates_WithNoEdits.csv", add a header row, alter cells A1 and A2:
+With the two files that are output from these lines "*WithNoEdits*", the user can drag the "Orig_Connectors_WithNoEdits.net" file into an open Visum SWIM network and have the old connectors re-established.  And similarly, can open "Orig_ZoneCoordinates_WithNoEdits.csv", add a header row, alter cells A1 and A2.
 
 Cell A1 = $VISION
 Cell A2 = $ZONE:NO
