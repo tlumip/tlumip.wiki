@@ -537,8 +537,75 @@ write.csv(NewAtts,"RevisedAlphaAttributes.csv",row.names=F)
 # then move on to connector / network update for the new zones 
 ``` 
 
+Once all this is complete, the process creates "RevisedAlphaAttriutes.csv"  The user can alter the header to add an initial row to the file and alter the first two cells to:
+
+Cell A1 - $VISION
+Cell A2 - $ZONE:NO
+
+These changes will allow the table to be easily copied and pasted into the revised SWIM Version files (networks).  In Visum this is completed by copying the altered attribute table to the clipboard, opening the Visum version file of interest, listing the zones table in Visum and then pressing the paste button and following the dialogue.
+
+After the copy and paste is complete, the version file can be saved and updating the zone attribution is complete.
+
 ### Updating the Alpha Connectors for All Years with SWIM Networks.
 
+So far the edited zone boundaries and and revised (re-tabulated) zone attributes have been added back into the Visum version files.  Now the new zones have to be re-connected to the highway network.  At this point all of the zones that were originally deleted from Visum (if following these instructions, that's all zones except for the 5000 series) are no longer connected to the network.  As part of the first step, the instructions had the user save out the original connectors and zone centriods.  The following script quickly process those files, removing the information for edited zones, so that all un-edited zones can be quickly reconnected:
+
+```r
+#Alex Bettinardi
+# 4-27-17
+
+# A script to help process the connectors to be used... (kept)
+# new connectors will be built by hand.
+
+# Alphas to remove (to create new connectors for:
+source("TextRecordOfZoneChanges.txt")  # creates the object "Rm" (for zones to remove)
+
+# look for any additional zone names that I might be missing in my list
+New.Zn <- as.numeric(read.csv("Revised_Alpha/NewAlphaAttributes.csv", as.is=T)[,1]) 
+Orig.Zn <- as.numeric(read.csv("ZoneOrigAttributes.csv", as.is=T)[,1]) 
+NewNumbs <- New.Zn[!New.Zn %in% Orig.Zn]
+
+# Add beta zone number shifts to the Rm list
+Rm <-   c(Rm,2818,3055,2338,1470,2670,2861,2846,3818,3855,3838,3870,3873,3861,3846)
+
+# there area new zone numbers not in the Rm record that need to have new connectors
+Rm <- unique(c(Rm,NewNumbs[!NewNumbs %in% Rm]))
+rm(NewNumbs, New.Zn, Orig.Zn)
+
+#The external stations will not be removed, so those connectors need to be removed from the import list - since they will still be in Visum
+
+# read in original connector net file to be edited.  
+conn <- readLines("Orig_Connector.net")
+conn.Zn <- as.numeric(unlist(lapply(strsplit(substring(conn,1,5),";"), function(x) x[1]))[14:length(conn)])
+writeLines(conn[c(1:13,13+(1:length(conn.Zn))[!conn.Zn %in% Rm])],"Orig_Connectors_WithNoEdits.net")
+rm(conn.Zn)
+
+# read in zone centriods and remove zones that need to be re-addressed (any zone that has been edited, the RM list)
+centers <- read.csv("Orig_ZoneCoordinates.csv",as.is=T)
+names(centers)[1] <- "$ZONE:NO"
+
+write.csv(centers[!centers[,1] %in% Rm,],"Orig_ZoneCoordinates_WithNoEdits.csv",row.names=F)
+```
+
+With the two files that are output from these lines "*WithNoEdits*", the user can drag the "Orig_Connectors_WithNoEdits.net" file into an open Visum SWIM network and have the old connectors re-established.  And similarly, can open "Orig_ZoneCoordinates_WithNoEdits.csv", add a header row, alter cells A1 and A2:
+
+Cell A1 - $VISION
+Cell A2 - $ZONE:NO
+
+And then paste the connector centriod update into the Visum zone listing table to bring those original zone centriods back to their original positions.  The remaining work of connecting revised zones requires manual review.  In theory the connectors could be automatically generated or scripted, but best practice is to review each zone and hand place the connectors as a lot of judgement goes into properly placing connectors.  Judgment on elements like:
+
+ - How is the activity in the zone centered?
+ - What are the main access points to the zone?
+ - Are there any physical boundaries (rivers, rail, mts.) blocking certain ways into the zone?
+
+Additionally for SWIM, since there is a truck and a personal vehicle network, special care and consideration needs to be taken to ensure that all zones are connected so that both cars (vehicle class "a") and trucks (vehicle class "d") have access to all other zones (the full network).  In some rural and forest zones, the analyst may need to display the network that is available to trucks ("d") to ensure that they are building connections to for all zones that have access to both cars and trucks.
+
+Another tip, applying a filter to the zones is a good way to see how many zones have not yet been connected to the highway network.  In this case the zones can be tagged (by applying a filter of zones with zero connectors and giving all those zones an “AddVal1” value of 1).  Then each zone identified is reviewed by hand and is reconnected and the center shifted as needed.  A record of the changes can then be exported using the AddVal1 flag and ported over to the future year (like 2016).  This is done using a similar methodology as the first step.  In this case the connectors are filtered to only flagged zones, then those connectors can be exported to a net file and the edited centriods can be saved into a csv.  Then the steps above can be followed to copy those edits into other future versions of the SWIM network, so the hand edits / review only has to occur once.
+
+However, before moving the connectors over, an important step is to recalculate the lengths and travel time on all connectors.   
+
+Any zone with only one connector will uses the length of the connector to calculate the travel time for all the modes.  Zones with more than one connector have the connectors travel time zeroed out.  This is because zones with multiple connectors are typically representing a zone that has two significantly different population centers or access points and having a travel time to the center of that zone does not correctly represent the real travel time to that population (activity center). Noting, for the most part zones with only one connector have had their zone centroid moved to the activity center of that zone, so having a travel time on the connector is correct in those cases.
+For September 2017’s edits, this work was done prior to writing out the connector network file.  So the travel time changes are in the connector network file, therefore this step is not repeated (completed in Step 3).
 
 
 ### Updating and Iterating Seed Skims Until Stable
