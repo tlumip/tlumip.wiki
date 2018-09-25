@@ -920,3 +920,35 @@ However, worse than a cold hard model crash because a region no longer exists, i
 
 ### Unanticipated Issues with AA
 
+Unanticipated probably isn't the right word.  If you are impacting the beta zone boundaries, you should anticipate that some issues in the AA model will occur.  The team has not gone through this process enough to have a full accounting of all the issues and check lists to consider, but here is a least one that we are aware of.  The following steps relate to an issue where the assumed internal office workforce for employment types like construction is no longer in balance.  These office employment totals are calculated inside AA (they are not direct inputs), so it can be tricky to figure out what to adjust.  Here are the steps if this is occurring:
+
+ - The files ActivityConstrainsI.csv and ActivityTotalsW.csv are needed to find the imbalance, however, you can't get these files without running AA.  Therefore, first go through all the steps above (which you likely already have) and generate all the input files needed and run them through the model and allow it to crash.
+ - The model will crash in AA t19 and generate the two files above.  Using ActivityConstrainsI.csv the t0 NED files need to be recreated using the controls out of ActivityConstraints (script history missing, but from the beta changes script above, ActivityConstrainsI.csv needs to be used to calculate TotsRm, at least that's what my notes say).
+ - The the model is allowed to run and crash again, which again creates the two files above.
+Both of those new files are used to build the file - t0_VisumFieldUpdate.csv - and the data in that files is pasted into the version files (using the copy and paste process described above).
+
+Here is the script that helps execute that last step:
+
+```r
+Fields2Balance <- c("RES_offc_off","ENGY_offc_off","CNST_offc_off","MFG_offc_off",
+                    "WHSL_offc_off","RET_stor_off","TRNS_trns_off","INFO_info_off","GOV_offc_off")
+
+y <- read.csv("ActivityConstraintsI.csv",as.is=T)
+TotsUpdate <- tapply(y$quantity, y$activity,sum)
+TotsUpdate <- TotsUpdate[Fields2Balance]
+
+x <- read.csv("ActivityTotalsW.csv",as.is=T)
+x <- x[x[,1] %in% Fields2Balance,]
+rownames(x) <- x[,1]
+TotsUpdate <- x[names(TotsUpdate),2]/TotsUpdate
+
+Zn <- sort(unique(y$Azone))
+Zn <- as.character(Zn[Zn<6000])
+
+Out <- sapply(Fields2Balance, function(x) { z=y[y$activity == x,3]; names(z) = y[y$activity == x,1]; z = z[Zn]; z*TotsUpdate[x]   })
+write.csv(Out,"t0_VisumFieldUpdate.csv")
+```
+
+The updated version files are pasted into the SWIM directory and the model is run again.  This time it should run successfully - although AA may not converge - still working on how to correct that. 
+
+### New NED Files Added into the Mix
