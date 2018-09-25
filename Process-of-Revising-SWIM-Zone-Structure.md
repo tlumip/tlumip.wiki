@@ -81,6 +81,20 @@ Files <- c(paste(apply(expand.grid(c("op","pk"),c("auto","trk1"),c("fftime","dis
            paste(apply(expand.grid(c("op","pk"),c("wt"),c("awk","brd","ewk","far","fwt","ivt","twt","xwk")),1,paste,collapse=""),".zmx", sep=""),
            paste(apply(expand.grid(c("op","pk"),c("wltf"),c("ivt","ovt")),1,paste,collapse=""),".zmx", sep=""))
 
+# Alphas to remove
+Rm <- c(4001,4004,4010,4011,4026,4071,4072,4073,4093,4094,4096,4140,4141, # halo cut
+        3068,3076,3069,3058,3059,3063,3066,3065,3070,3906,3910,3902,2913,2159, # combined list
+        2917,2902,2904,2939,2935,2916,2936,2941,2937,2947,2943,2948,2949,2183,
+        3909,2923,2919,2933,2928,2924,2931,2932,2801,2813,2814,2808,2803,2575,
+        2809,2081,2079,3276,2083,2651,2649,2629,2623,2626,2606,2635,2636,303,
+        2625,2612,2152,2142,2128,2127,2133,2135,2013,1387,2673,2880,2171,
+        3848,3819,3816,3898,2844,3847,3241,3193,3291,3273,2864,2645, # Beta merges  
+        2818,3055,2338,1470,2670,2861,2846,2779) # Remove the hand moved betas
+
+# Alphas re-numbered
+Rn <- as.character(c(2818,3055,2338,1470,2670,2861,2846,2779))
+names(Rn) <-       c(3818,3855,3838,3870,3873,3861,3846,2780)
+
 # linkage from old zones to the new splits
 Splits <- read.csv("/SplitZonesRecord.csv", as.is=T)
 # Only capture new zone numbers
@@ -91,15 +105,15 @@ for(f in Files){
    x <- readZipMat(paste("t19_Update/",f,sep=""))
 
    # clear deleted Betas:
-  # x <- x[!rownames(x) %in% as.character(Rm),!colnames(x) %in% as.character(Rm)]
+   x <- x[!rownames(x) %in% as.character(Rm),!colnames(x) %in% as.character(Rm)]
 
    # create new zone name vector
    nameUpdate <- rownames(x)
    names(nameUpdate) <- rownames(x)
-   #nameUpdate[names(Rn)] <- Rn
+   nameUpdate[names(Rn)] <- Rn
    
    # switch beta zone numbering to updated vector
-   #rownames(x) <- colnames(x) <- nameUpdate
+   rownames(x) <- colnames(x) <- nameUpdate
    
    # verify that none of the new zone numbers exist in the previous zone system
    Splits[as.character(Splits[,2]) %in% rownames(x),]
@@ -110,10 +124,6 @@ for(f in Files){
    FullNames <- c(nameUpdate, as.character(Splits[,1]))
    names(FullNames) <- c(nameUpdate, as.character(Splits[,2]))   
    FullNames <- FullNames[order(as.numeric(names(FullNames)))]
-   
-   # quick check to make sure no new alphas are missing
-   #if(length(a2b$NO[!a2b$NO %in% names(FullNames)])>0) stop("You have new betas missing from your beta matrix")
-   #names(FullNames)[!names(FullNames) %in% a2b$NO]
    
    # build new Full Matrix and rename
    x <- x[FullNames,FullNames]
