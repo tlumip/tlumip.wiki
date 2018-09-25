@@ -751,9 +751,172 @@ write.csv(x,"parameters_Update/ActivityConstraintsIWorldMarkets2.csv", row.names
 
 **And you've done it**, ["Now that wasn't such a chore now was it"](https://yarn.co/yarn-clip/89a7cc04-7d83-4911-a3ba-d361eb89fe25).  Hopefully you have checked and triple checked all your steps.  If so, you just copy your updated version files, t19 files, and parameters into the appropriate folders in a new SWIM application and press [run](https://github.com/tlumip/tlumip/wiki/running-scenarios).  Here are the locations just for clarity:
 
+```
 t19 files -> outputs\t19
 parameters file -> inputs\parameters
 2010 version file -> inputs\t0
 20XX version files -> inputs\tXX+10 (t26 is 2016, 16+10)
+```
 
-## It Wasn't Enough to Just Edit Alpha's, You Need to Alter Beta's as well.
+## It Wasn't Enough to Just Edit Alpha, You Need to Alter Beta as Well.
+
+Don't say I didn't warn you.  On the face of it, altering Beta's probably won't seem that much worse when reading these instructions, and it doesn't have to be.  Minor edits and alterations will likely have little to no impact.  However, any sizable removals or re-establishing of beta zone boundaries will likely kick your [land use model](https://github.com/tlumip/tlumip/wiki/AA) out of calibration, which is a whole process in itself, not covered on this page. 
+
+So your going to cross your fingers and hope that your calibration holds after altering the beta zones.  In addition to the intensive process that you have to go through to edit the alpha zone layer (which needs to be completed as well for beta zone edits), here are the minimal steps that need to be completed if the beta zone layer is altered.  There actually aren't that many of them:
+
+ - Update the 26 beta zones matrices in t19 (in addition to the 58 alpha zone matrices)
+ - Update two "boot strap" files in t18 (2008), the only two files in t18
+ - Update one additional file in "parameters"
+
+The example script below shows the steps needed to process each of these files.  As was described when discussing alpha zone matrices, read / write functions for ZMX format can be found here:
+https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts/zmx
+
+```r
+# Alex Bettinardi
+# 3-31-17
+
+# This script is used to re-establish all the skims for the new zone structure
+# first load the zmx reader functions
+source("readWriteZMXFile.R")
+
+# optional - read new zone structure alpha-beta crosswalk for checking and reference
+a2b <- read.csv("Revised_Alpha/NewAlphaAttributes.csv", as.is=T)
+newBs <- sort(unique(a2b$BZONE))
+
+
+##########################
+# Beta zone loop
+#####################
+
+# Matrix files to work on 
+Files <- c(paste("beta", apply(expand.grid(c("op","pk"),c("auto","trk1"),c("fftime","dist","time","toll")),1,paste,collapse=""),".zmx", sep=""),
+           paste(c("b4","b5","b8","c4","o4","s4","w1","w4","w7","w8"),"mcls_beta.zmx",sep=""))
+
+# Betas to remove
+Rm <- c(4001,4004,4010,4011,4026,4071,4072,4073,4093,4094,4096,4140,4141)
+
+# Betas re-numbered
+Rn <- as.character(c(1330,1523,2062,2101,2104,2480,2757,2145,2019))
+names(Rn) <-       c(1318,1505,1736,1774,1775,2475,2727,2122,2009)
+
+for(f in Files){
+   x <- readZipMat(paste("t19/",f,sep=""))
+
+   # clear deleted Betas:
+   x <- x[!rownames(x) %in% as.character(Rm),!colnames(x) %in% as.character(Rm)]
+
+   # create new zone name vector
+   nameUpdate <- rownames(x)
+   names(nameUpdate) <- rownames(x)
+   nameUpdate[names(Rn)] <- Rn
+   
+   # switch beta zone numbering to updated vector
+   rownames(x) <- colnames(x) <- nameUpdate
+   
+   # quick check to make sure no new Betas are missing
+   if(length(newBs[!newBs %in% nameUpdate])>0) stop("You have new betas missing from your beta matrix")
+   #nameUpdate[!nameUpdate %in% newBs]
+   
+   writeZipMat(x,paste("t19_Update/",f,sep=""))
+}
+
+# Three "boot strap" beta zone files that need to be updated inaddition to the beta skims
+
+x <- read.csv("t18/ActivityLocations.csv")
+# save total activity to factor NED
+Tots <- tapply(x$Quantity, x$Activity,sum)
+
+# keep processing Activity Locations
+x <- x[!x$ZoneNumber %in% Rm,]
+names(nameUpdate)[!names(nameUpdate) %in% as.character(unique(x$ZoneNumber))]
+x$ZoneNumber <- as.numeric(nameUpdate[as.character(x$ZoneNumber)])
+# speical format for -Infinity
+x$TechnologyLogsum <- gsub("-Inf","-Infinity",x$TechnologyLogsum)
+x$LocationUtility <- gsub("-Inf","-Infinity",x$LocationUtility)
+# special processing for fields that require a double
+TotsRm <- tapply(x$Quantity, x$Activity,sum)
+x$Quantity[!(1:nrow(x) %in% grep("\\.",as.character(x$Quantity)))] <- paste(x$Quantity[!(1:nrow(x) %in% grep("\\.",as.character(x$Quantity)))],".0",sep="")
+x$ConstraintValue[!(1:nrow(x) %in% grep("\\.",as.character(x$ConstraintValue)))] <- paste(x$ConstraintValue[!(1:nrow(x) %in% grep("\\.",as.character(x$ConstraintValue)))],".0",sep="")
+x$SizeUtility <- paste(x$SizeUtility,".0",sep="")
+x$ZoneConstant <- paste(x$ZoneConstant,".0",sep="")
+x$Size <- paste(x$Size,".0",sep="")
+write.csv(x,"t18_Update/ActivityLocations.csv", row.names=F, quote=F)
+
+x <- read.csv("t18/ExchangeResults.csv")
+x <- x[!x$ZoneNumber %in% Rm,]
+names(nameUpdate)[!names(nameUpdate) %in% as.character(unique(x$ZoneNumber))]
+x$ZoneNumber <- as.numeric(nameUpdate[as.character(x$ZoneNumber)])
+write.csv(x,"t18_Update/ExchangeResults.csv", row.names=F, quote=F)
+
+x <- read.csv("parameters/ExchangeImportExportI.csv")
+x <- x[!x$ZoneNumber %in% Rm,]
+names(nameUpdate)[!names(nameUpdate) %in% as.character(unique(x$ZoneNumber))]
+x$ZoneNumber[x$ZoneNumber>0] <- as.numeric(nameUpdate[as.character(x$ZoneNumber[x$ZoneNumber>0])])
+write.csv(x,"parameters_Update/ExchangeImportExportI.csv", row.names=F, quote=F)
+```
+
+### Other Elements (files) that May Need to Be Revised
+
+Again, for minor edits Beta zone changes might not be that much larger of a lift than alpha zones edits, just a small handful of additional files that need editing.  However, if the changes are large enough, other changes may be needed.  And the bigger the change, the more likely the land use model needs to be re-calibrated, which is the extra work that one would typically want to avoid.
+
+If the edits to the beta zone level include removal of sections of the model, which the examples throughout include, then the overall economic inputs to the model (economic inputs at the model region level) need to be changed (in this case reduced).  There are 5 [NED](https://github.com/tlumip/tlumip/wiki/NED) files in inputs\t0 that will need to be edited.  Below is a section of script that re tabulates the five NED files.  Note that this script builds off of the beta zone section of script above, so one would add this to that script if NED files need to be edited.  The "Tots" and "TotsRm" activity regional total R objects are created in those steps above.  Those R objects are used to scale the overall economic inputs down or up depending on how the Beta's have been revised.
+
+```r
+####
+# update NED files:
+x <- read.csv("t0_NED/activity_forecast.csv",as.is=T)
+x$employment <- round(x$employment*TotsRm[x$activity]/Tots[x$activity])
+x$output <- round(x$output*TotsRm[x$activity]/Tots[x$activity])
+write.csv(x,"t0_Update/activity_forecast.csv", row.names=F, quote=F)
+
+x <- read.csv("t0_NED/construction_forecast.csv",as.is=T)
+x$dollars[x$res_or_non_res=="residential"] <- round(x$dollars[x$res_or_non_res=="residential"]*TotsRm["CNST_res_xxx"]/Tots["CNST_res_xxx"])
+x$dollars[x$res_or_non_res=="non_residential"] <- round(x$dollars[x$res_or_non_res=="non_residential"]*TotsRm["CNST_nres_xxx"]/Tots["CNST_nres_xxx"])
+write.csv(x,"t0_Update/construction_forecast.csv", row.names=F, quote=F)
+
+x <- read.csv("t0_NED/government_forecast.csv",as.is=T)
+x$dollars <- round(x$dollars*TotsRm[x$activity]/Tots[x$activity])
+write.csv(x,"t0_Update/government_forecast.csv", row.names=F, quote=F)
+
+x <- read.csv("t0_NED/population_forecast.csv",as.is=T)
+x$population <- round(x$population*sum(TotsRm)/sum(Tots))
+write.csv(x,"t0_Update/population_forecast.csv", row.names=F, quote=F)
+
+x <- read.csv("t0_NED/trade_forecast.csv",as.is=T)
+TraAct <- x$trade_activity
+TraAct <- gsub(" ", "_", TraAct)
+unique(TraAct)[!unique(TraAct) %in% names(Tots)]
+x$dollars <- round(x$dollars*TotsRm[TraAct]/Tots[TraAct])
+write.csv(x,"t0_Update/trade_forecast.csv", row.names=F, quote=F)
+```
+
+Similar to the process for just alpha revision, in the case of impacting both beta zones and alpha zones the analyst needs to check and triple check all their steps.  And then just copy the updated version files, t19 files, parameter files, t18, and t0 files into the appropriate folders in a new SWIM application and press [run](https://github.com/tlumip/tlumip/wiki/running-scenarios).  Here are the locations again for clarity:
+
+```
+t18 files -> outputs\t18
+t19 files -> outputs\t19
+parameters file -> inputs\parameters
+NED files (t0) -> inputs\t0
+2010 version file -> inputs\t0
+20XX version files -> inputs\tXX+10 (t26 is 2016, 16+10)
+```
+
+## But Wait, Something is Still Not Working
+
+[I Warned You](https://www.youtube.com/watch?v=7Q8hAb230OE).  I tried to tell you that editing Beta zones is a thread you really don't want to pull.  Enough "I told you so"; on to solutions.
+
+### Unanticipated Issues with ALD
+
+One thing that may have been impacted is changing or removing an [ALD](https://github.com/tlumip/tlumip/wiki/ALD) Regions.  If you reduced the SWIM boundary enough you may have removed an ALD region.  If that's the case you will need to identify which region was removed and then remove it from these 6 ALD inputs (all of these files are found in inputs\parameters):
+
+* ALDAsc1.RgFn.csv
+* ALDAsc1.RgFr.csv
+* ALDAsc2.RgFn.csv
+* ALDAsc2.RgFr.csv
+* ALDAsc3.RgFc.csv
+* ALDAsc4.RgFc.csv
+
+However, worse than a cold hard model crash because a region no longer exists, is not having the model crash.  The coefficients and calibration factors in these ALD parameters were carefully adjusted based on the original information from the land use model and land inventory from the unaltered zone structure.  If the edits of beta zones impacted the ALD regions as well, then there will likely need to be a step to revisit the parameters in these files and make sure that the model is still producing sensible results.  The simplest way to do this is to generate an html reference summary using [swimr](https://github.com/tlumip/tlumip/wiki/Visualizing-Outputs), and try and assess if rents or land development seems to be behaving as anticipated.  Any further instruction beyond that will require another wiki page, probably just as long as this one, as well as better documentation on ALD in general.
+
+### Unanticipated Issues with AA
+
