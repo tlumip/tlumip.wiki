@@ -106,6 +106,7 @@ After all the zone edits have been made and finalized in ArcGIS (or whatever sof
   - Ensuring that no zone numbers are repeated
   - Verifying that the total number of zones is the anticipated amount
   - Ensuring that none of the alpha (and then the creation of the beta layer) have mutli-part elements in the polygons - no overlaps or holes.
+  - Pulls over a handful of geographic fields like County, PUMA, ALDRegion...
   - The script also provides examples of edits that can be documented and made in R as opposed to by hand in ArcGIS.
 
 After these steps are completed either manually or with something like the script provided below, then the old zones and main zones can be deleted in Visum and the new alpha and beta shapefiles can be imported as zones and main zones into the Visum version files for all the reference networks (however many different networks exist for the different time periods; currently just 2010 and then a 2016+, but soon there will at least be a third future network).  
@@ -226,8 +227,19 @@ At this point, a number of zone boundaries have been re-drawn, the shapes and zo
 When dealing with any number of zone edits beyond a small handful (like less than 5 zones altered), it is highly recommended (basically required) that scripting be brought in to properly keep track of all the 160+ zone attributes.  An example script is provided below.  For those within ODOT, the script ("AttributeUpdate.R") and related files can be found on the 6420Only at:  \\s6000e\6420only\Statewide\Tools\SWIM\SWIM_2_5\ModelBuild\CalibrationWork\2017_reducedHalo_NetworkAndSkims 
 
 Overall the script deals with several major components:
-  - Removes and renumbers zones as identified during the zone edits for proper attribute transfer
-  - 
+  - Ensures that the number of base (2010) households remains the same and works to reallocate households to revised zones using "PopSyn_2_SWIM.R" (18 fields)
+  - Ensures that base dollars by employment categories remains the same and works to reallocate employment dollars in revised zones using a statewide 2010 employment layer (52 Fields). 
+  - For altered zones, available land by 55 zoning categories is re tabulated from "ZoningByAlphaZone.txt" file (55 fields)
+  - Ensures that the base level of sqft by floorspace type remains the same and reallocates floorspace by household and employment allocation (18 fields)
+
+Before getting into the script it's important to note that in the bullets above a series of significant prep steps are completed or assumed complete.  
+
+  1. The process of reallocating households relies on a census block layer existing for the state, and that a synthetic population has been generated for the State of Oregon (assuming no zone changes outside of Oregon).  The synthetic population result is relied on to tabulate the joint distribution of base year households by revised alpha zone for the 18 income and household size categories.
+  2. The process of re-tabulating build able land (zoned land) requires that the user has split the latest statewide zoning layer with the revised zone structure.  The process to do this is laid out in "Steps_2build_SWIM_ZoningLayer.docx" but can be summarized as:
+    - Union the Statewide Zoning Layer with the Statewide Water Layer
+    - Union the Resulting Database with the Revised SWIM alpha zones
+    - Output the resulting union for processing in R (script below)
+  3. The process for re-tabulating employment dollars assumes that you have an employment point file for the state (or at least the region where the zones are being revised in SWIM).
 
 ```r
 # Alex Bettinardi
@@ -297,7 +309,7 @@ as.character(Rm)[!as.character(Rm) %in% rownames(atts)]
 atts <- atts[!rownames(atts) %in% as.character(Rm),]
 rm(Rm, Rn)
 
-# seperate externals
+# separate externals
 ext <- atts[as.character(5001:5012),]
 atts <- atts[!rownames(atts) %in% rownames(ext),]
 
