@@ -28,6 +28,7 @@ While this is a lot of work, there are several good reasons to consider these st
 The following sections will walk through the steps to modify SWIM zones at the alpha zone level.
 
 ### Saving Existing Zone Data 
+
 Prior to any zone edits the original zone attributes need to be saved, example - “ZoneOrigAttributes.csv”.  Additionally, the connector “net” file (example, “Orig_Connector.net”) and the zone centroid coordinates need to be saved out.  This is done because a large percentage of the zones will likely not get altered in any zone revision, and saving out the original information will make it easier to add in revisions while retaining much of the network (zones) unchanged.
 
 ### Revising Alphas While Keeping Beta Totals Unchanged
@@ -38,7 +39,43 @@ Step one, take a breath in.. and out.  Now that you have fresh oxygen, you can s
 
 For help in splitting alpha zones, I would typically have census or employment density maps, road networks, or geographic figures (like rivers) in the background to help choose the best lines to split on.  If I felt a feature like a river was the best place to split.  I would turn that river shape into a polyline (if it wasn't already a line) and select that line to split the alpha zone.
 
-While completing the splits one also needs to renumber the new alpha zones that are created.  To do this, I had a full list of all existing alpha zone numbers in use and would choose new alpha zone numbers accordingly (based on numbers that were available).  I kept a table on the slide to reference which old alpha zone numbers were split into which new alpha zone numbers.  This was very helpful in re-calculating zonal attributes and helped keep a good accounting as the process got more complicated, which it does immediately in the following steps.
+While completing the splits one also needs to renumber the new alpha zones that are created.  To do this, I had a full list of all existing alpha zone numbers in use and would choose new alpha zone numbers accordingly (based on numbers that were available).  I kept a table on the slide to reference which old alpha zone numbers were split into which new alpha zone numbers.  This was very helpful in re-calculating zonal attributes and helped keep a good accounting as the process got more complicated, which it does immediately in the following steps.  Additionally, a master list should also be kept, here is an example that was titled "TextRecrodOfZoneChanges.txt" and will appear in script snipets below:
+
+```txt
+# Alphas to remove
+Rm <- c(#4001,4004,4010,4011,4026,4071,4072,4073,4093,4094,4096,4140,4141, # halo cut
+        3068,3076,3069,3058,3059,3063,3066,3065,3070,3906,3910,3902,2913,2159, # combined list
+        2917,2902,2904,2939,2935,2916,2936,2941,2937,2947,2943,2948,2949,2183,
+        3909,2923,2919,2933,2928,2924,2931,2932,2801,2813,2814,2808,2803,2575,
+        2809,2081,2079,3276,2083,2651,2649,2629,2623,2626,2606,2635,2636,303,
+        2625,2612,2152,2142,2128,2127,2133,2135,2013,1387,2673,2880,2171,
+        3848,3819,3816,3898,2844,3847,3241,3193,3291,3273,2864,2645, # Beta merges  
+        2818,3055,2338,1470,2670,2861,2846,2779, # Remove the hand moved betas
+
+        # From readme  (shape edited in some way, so data needs to be re-calc-ed)
+        3054, #duplicates 2846,1470,2338,2670,2818,2844,3193,3241,3273,3291,3819,3816,3847,3848,3898
+        2971,2772,2800,2802,2807,3071,3907,2856,2848,2423,2121, #duplicates 2846,2848,2645,2861,2864
+        1319,2190,2297,2674,2273,2972,2867,2598,2759,2756,2781,2765,2758, #duplicates 2772,2781,2780
+        2774,2766,1724,1729,2777,2778,2275,2776,2768,2767,2008,1731,2761,1826,1730, #duplicates 2774
+        1824,1827,1725,1726,1727,2747,2748,2751,2752,2753,2750,2749,1716,1708, #duplicates 1724,1729
+        2717,2718,2713,2757,2006,2007,2721,2727,2725,2711,2729,2730,2715,2716,2760,2676,
+        2678,2684,2695,2712,2719,1704,2672,2734,2733,2697,2969,2683,2688, #duplicates 1708,2695,2676
+        2700,2701,2702,2699,2706,2708,2732,2735,2709,2710,2707,2704,2703,2690,2691,2692,
+        2705,2679,2680,2681,2682,2862,2860,3007,3011,3010,3009,3003,3008,2986,2989,3006,
+        3004,3001,2968,3000,2998,2999,2995,2996,2997,2994,2993,2992,2990,2983,2985, #duplicates 2969
+        2982,2981,2984,2987,2976,2977,2978,2980,2979,2966,2964,2965,2875,2874, #duplicates 2867,2972
+        2866,2870,2314,2312,2313,2311,2080,2075,2613,2622,2621,
+        2780, # one more special case (see Rn above), where the zone was re-numbered, but then edited so extremely, that it needed to be re-worked entirely
+        3040, # extra zone from the Alpha zone to New Beta and 
+        535,521,553,537,538,1290,1291,1292,281,282,283,285,273,2256,2299, #SplitZones
+        1559,1588,2896,2838,2830,2877,2881,3860,2878,2696,2893,2973,2974, #SplitZones
+        3062,3075,3060,3064,3057,2907,2899,2901,2910,2918,2905,2911,2915,2945,2934, # the following rows identified combined zones
+        2946,2942,2950,2953,2921,2920,2926,2925,2929,2930,2820,2806,2804,2082,2077,
+        2084,2630,2627,2632,2624,2605,2607,2610,2150,2134,2126,2132,2136,1392,2879,
+        2172,2158,2182,2576,302,
+        2285:2290,2292:2296, # woodburn zones 2297 already covered in beta zone edits above
+        3840,3056,3067,3277) # additional zones impacted in Pendelton edits
+```
 
 Spiting Alpha zones is the easiest edit that can be made.  The total information is known for all zonal attributes within that alpha, the only thing left to do is determine the percentage of each attribute that goes to each new zone.  The problem starts to become increasingly complicated if split zones need to be merged into other splits of other alpha zones, which is a pretty likely case given the size and existing shaping of the SWIM zones.
 
