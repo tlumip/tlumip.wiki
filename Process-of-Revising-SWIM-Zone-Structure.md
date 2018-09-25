@@ -98,7 +98,7 @@ Besides tracking merged zones in a different way; additional zone attributes als
 
 Basically, one needs to verify that the process of merging alpha zones isn't going to accidentally create new regions, districts, or aggregations working at higher levels of the model... unless you really mean to.
 
-### Rebuilding the alpha (and possibly beta) zone structure for all years with SWIM network (version) files
+### Rebuilding the Alpha (and possibly beta) Zone Structure for All Years with SWIM Network (version) Files
 
 After all the zone edits have been made and finalized in ArcGIS (or whatever software is being used to manage the zone boundary revisions), the changes will need to be brought back into Visum (the network and input management software for SWIM).  It's typically not just as simple as deleting the previous zones (alpha) and main zones (beta) layers in Visum and importing the revised shapefiles; although those are the basic steps.  Before that delete and import can occur (for both the alpha and beta zone layers), the alpha layer needs to be checked, the beta layer needs to be re-built from the revised alpha zone layer, and the resulting beta zone layer needs to be checked.  The example script below does this layer creation and basic checking (cleaning and checking is also completed in ArcGIS manually).  Here are some of the steps that the provided script below completes:
 
@@ -236,9 +236,9 @@ Before getting into the script it's important to note that in the bullets above 
 
   1. The process of reallocating households relies on a census block layer existing for the state, and that a synthetic population has been generated for the State of Oregon (assuming no zone changes outside of Oregon).  The synthetic population result is relied on to tabulate the joint distribution of base year households by revised alpha zone for the 18 income and household size categories.
   2. The process of re-tabulating build able land (zoned land) requires that the user has split the latest statewide zoning layer with the revised zone structure.  The process to do this is laid out in "Steps_2build_SWIM_ZoningLayer.docx" but can be summarized as:
-    - Union the Statewide Zoning Layer with the Statewide Water Layer
-    - Union the Resulting Database with the Revised SWIM alpha zones
-    - Output the resulting union for processing in R (script below)
+    1. Union the Statewide Zoning Layer with the Statewide Water Layer
+    2. Union the Resulting Database with the Revised SWIM alpha zones
+    3. Output the resulting union for processing in R (script below)
   3. The process for re-tabulating employment dollars assumes that you have an employment point file for the state (or at least the region where the zones are being revised in SWIM).
 
 ```r
@@ -537,11 +537,11 @@ write.csv(NewAtts,"RevisedAlphaAttributes.csv",row.names=F)
 # then move on to connector / network update for the new zones 
 ``` 
 
-### Updating the alpha connectors for all years with SWIM networks.
+### Updating the Alpha Connectors for All Years with SWIM Networks.
 
 
 
-### Updating and iterating seed skims until stable
+### Updating and Iterating Seed Skims Until Stable
 
 One of the major "boot-strapped" inputs to SWIM is the large set of skims required by the land use model [AA](https://github.com/tlumip/tlumip/wiki/AA).  In the [outputs/t19](https://github.com/tlumip/tlumip/tree/master/root/scenario/outputs/t19) folder there are 84 matrices that are needed to get the model running.  Of these 84 matrices, 58 are at the alpha zone level and the remaining 26 are the beta zone level.  So if only alpha zones have been changed, only 58 matrices need to be updated (said with a smile).  One could approach this by using Visum (the traffic assignment software in SWIM) to create new free flow travel matrices for the area, and using those to seed.  The issue with this method is that the land use model sees no congestion either for the whole system or just those altered zones.  No congestion for the entire model area would create a very poor starting point for the model, so the analyst will need to keep track of which zones were altered so that only those cells in the old matrices get added or updated, leaving all unchanged zones with their original congested travel times.  The other aspect that complicates this, is that there are many matrices for many different modes, and it would be very difficult to try and develop free flow versions for all 58 different matrices, and then switch out the information for only the new zones from new matrices to the old original matrices.
 
@@ -636,6 +636,6 @@ Here's the "SplitZonesRecord.csv" table referenced in the code above:
 Read / write functions for ZMX format can be found here:
 https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts/zmx
 
-### Updating other "seed" zonal inputs that deal with information by zone
+### Updating Other "Seed" Zonal Inputs that Deal with Information by Zone
 
 
