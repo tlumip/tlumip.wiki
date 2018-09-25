@@ -236,9 +236,9 @@ Before getting into the script it's important to note that in the bullets above 
 
 1. The process of reallocating households relies on a census block layer existing for the state, and that a synthetic population has been generated for the State of Oregon (assuming no zone changes outside of Oregon).  The synthetic population result is relied on to tabulate the joint distribution of base year households by revised alpha zone for the 18 income and household size categories.
 2. The process of re-tabulating build able land (zoned land) requires that the user has split the latest statewide zoning layer with the revised zone structure.  The process to do this is laid out in "Steps_2build_SWIM_ZoningLayer.docx" but can be summarized as:
-  * Union the Statewide Zoning Layer with the Statewide Water Layer
-  * Union the Resulting Database with the Revised SWIM alpha zones
-  * Output the resulting union for processing in R (script below)
+    * Union the Statewide Zoning Layer with the Statewide Water Layer
+    * Union the Resulting Database with the Revised SWIM alpha zones
+    * Output the resulting union for processing in R (script below)
 3. The process for re-tabulating employment dollars assumes that you have an employment point file for the state (or at least the region where the zones are being revised in SWIM).
 
 ```r
