@@ -50,7 +50,120 @@ Basically, one needs to verify that the process of merging alpha zones isn't goi
 
 ### Rebuilding the alpha (and possibly beta) zone structure for all years with SWIM network (version) files
 
-After all the zone edits have been made and finalized in ArcGIS (or whatever software is being used to manage the zone boundary revisions), the changes will need to be brought back into Visum (the network and input management software for SWIM).
+After all the zone edits have been made and finalized in ArcGIS (or whatever software is being used to manage the zone boundary revisions), the changes will need to be brought back into Visum (the network and input management software for SWIM).  It's typically not just as simple as deleting the previous zones (alpha) and main zones (beta) layers in Visum and importing the revised shapefiles; although those are the basic steps.  Before that delete and import can occur (for both the alpha and beta zone layers), the alpha layer needs to be checked, the beta layer needs to be re-built from the revised alpha zone layer, and the resulting beta zone layer needs to be checked.  The example script below does this layer creation and basic checking (cleaning and checking is also completed in ArcGIS manually).  Here are some of the steps that the provided script below completes:
+
+  - Ensuring that all zones have numbers
+  - Ensuring that no zone numbers are repeated
+  - Verifying that the total number of zones is the anticipated amount
+  - Ensuring that none of the alpha (and then the creation of the beta layer) have mutli-part elements in the polygons - no overlaps or holes.
+  - The script also provides examples of edits that can be documented and made in R as opposed to by hand in ArcGIS.
+
+Note that the script pulls in a SWIM shapefile and an attribute csv that are not included here - however the path to where they sit on ODOT's "6420Only" drive is provided for those within ODOT.  An example of the "SplitZonesRecord.csv" that is called into the script is shown down in:  .  However, note that the example provided just shows the format.  The actual file used in the example script has many more zones identified.
+
+```r
+# 3-29-17
+# This script is a record for how the zone revisions (in the alpha zone layer) were used to create a new Beta zone layer.
+
+library(rgeos)
+library(rgdal)
+
+a <- readOGR(dsn="//s6000e/6420only/Statewide/Tools/SWIM/SWIM_2_5/ModelBuild/CalibrationWork/2017_reducedHalo_NetworkAndSkims/Revised_Alpha", layer="NewAlpha")
+
+# Update fields taken from GIS
+a@data <- a@data[,c("OBJECTID","NO","Shape_Area")]
+names(a@data)[3] <- "AREASQFT"
+
+# verify that no zone numbers are repeated, max should be = 1
+max(table(a@data$NO))
+# verify no NA's, sum should be zero
+sum(is.na(as.numeric(a@data$NO)))
+
+# verify no multi point polgons exist
+table(unlist(lapply(a@polygons,function(x) length(x@Polygons)))) # all zones should have one part
+
+# read in pre-existing data and linkages to new zones
+atts <- read.csv("ZoneOrigAttributes.csv", as.is=T)
+# get rid of combined zones:
+atts <- atts[!atts$NO %in% c(3068,3076,3069,3058,3059,3063,3066,3065,3070,3906,3910,3902,2913,2917,2902,2904,2939,2935,2916,2936,2941,2937,2947,2943,2948,2949,3909,2923,2919,2933,2928,2924,2931,2932,2801, 
+                             2813,2814,2808,2803,2809,2081,2079,3276,2083,2651,2649,2629,2623,2626,2606,2635,2636,2625,2612,2152,2142,2128,2127,2133,2135,2013,1387,2673,2880,2171,2159,2183,2575,303),]  
+# beta zone merge list
+atts <- atts[!atts$NO %in% c(3848,3819,3816,3898,2844,3847,3241,3193,3291,3273,2864,2645),]  
+
+# remove numbers for zones hand moved
+atts <- atts[!atts$NO %in% c(2818,3055,2338,1470,2670,2861,2846,2779),]
+for(i in 1:8) atts[atts$NO==c(3818,3855,3838,3870,3873,3861,3846,2780)[i], "NO"] = c(2818,3055,2338,1470,2670,2861,2846,2779)[i]
+
+# shift "NO" to rownames
+rownames(atts) <- atts$NO
+
+# need to hand switch a handful of Beta zone tags so that we don't create multi-part beta zone shapes
+atts["2138","BZONE"] <- 2139 # was 2134
+atts["2122","BZONE"] <- 2123 # was 2122
+atts[atts$BZONE==2122,"BZONE"] <- 2145 # shifting to the centered zone on the correct side of the bay
+atts["1043","BZONE"] <- 1000 # was 1025
+# I don't like this solution for Beta 2009 (Astoria-Warrenton), but it's the best I have right now
+atts[c("2009","2010"),"BZONE"] <- 2011 # was 2009
+atts[atts$BZONE==2009,"BZONE"] <- 2019 # shifting to main Warrenton Zone
+
+# Woodburn hand shift
+atts["2285","BZONE"] <- 2286 # was 2283
+atts["2289","BZONE"] <- 2287 # was 2288
+
+# check Beta count, should be 517 (518 - 13 = 505, but plus 12 externals = 517
+length(unique(atts$BZONE))  #517
+
+# linkage from old zones to the new splits
+Splits <- read.csv("SplitZonesRecord.csv", as.is=T)
+# Only capture new zone numbers
+Splits <- Splits[Splits[,1] != Splits[,2],1:2]
+# verify that none of the new zone numbers exist in the previous zone system
+Splits[as.character(Splits[,2]) %in% rownames(atts),]
+# duplicate all split rows
+sum(!as.character(Splits[,1]) %in% rownames(atts)) # needs to be zero, meaning that all zones are avaliable in the listing
+temp <- atts[as.character(Splits[,1]),]
+rownames(temp) <- temp$NO <- Splits[,2]
+length(unique(rownames(temp)))==nrow(Splits) # needs to be true 
+# combine the split list with the atts list
+atts <- rbind(atts, temp)
+rm(temp,i, Splits)
+
+# find any zones that don't belong and hunt them down with murderess vengence.
+atts$NO[!atts$NO %in% a@data$NO]   # 5000 series (external zones) can stay)
+a@data$NO[!a@data$NO %in% atts$NO ]
+
+# merge additional zone attributes to the 
+NewAtts <- cbind(a@data[,2:3],atts[as.character(a@data$NO),names(atts)[names(atts)!= "NO"]]) 
+write.csv(NewAtts[order(NewAtts[,1]),], "NewAlphaAttributes.csv", row.names=F)
+
+# Add Beta zone data to shape, to aggregate up
+a@data$BZONE <- atts[as.character(a@data$NO),"BZONE"]
+
+# write out updated Alpha
+writeOGR(a, "//s6000e/6420only/Statewide/Tools/SWIM/SWIM_2_5/ModelBuild/CalibrationWork/2017_reducedHalo_NetworkAndSkims/Revised_Alpha", "Alpha", driver="ESRI Shapefile")
+
+# create a new Beta zone shape
+b <- gUnaryUnion(a, a@data$BZONE)
+DATA <- as.data.frame(unlist(lapply(b@polygons,function(x)x@ID)))
+rownames(DATA) <- unlist(lapply(b@polygons,function(x)x@ID))
+names(DATA) <- "NO"
+b <- SpatialPolygonsDataFrame(b, DATA)
+ plot(b)
+ length(sort(table(b@data$NO)) )
+table(unlist(lapply(b@polygons,function(x) length(x@Polygons))))  # all zones should have one part
+b@data[which(unlist(lapply(b@polygons,function(x) length(x@Polygons)))>1),]
+writeOGR(b, "//s6000e/6420only/Statewide/Tools/SWIM/SWIM_2_5/ModelBuild/CalibrationWork/2017_reducedHalo_NetworkAndSkims/Revised_Alpha", "NewBeta", driver="ESRI Shapefile")
+
+# did manual cleaning, now checking the beta layer
+
+d <- readOGR(dsn="//s6000e/6420only/Statewide/Tools/SWIM/SWIM_2_5/ModelBuild/CalibrationWork/2017_reducedHalo_NetworkAndSkims/Revised_Alpha", layer="NewBeta")
+# verify that no zone numbers are repeated, max should be = 1
+max(table(d@data$NO))
+# verify no NA's, sum should be zero
+sum(is.na(as.numeric(d@data$NO)))
+
+# verify no multi point polgons exist
+table(unlist(lapply(d@polygons,function(x) length(x@Polygons))))  # all zones should have one part
+```
 
 ### Updating the alpha connectors for all years with SWIM networks.
 
