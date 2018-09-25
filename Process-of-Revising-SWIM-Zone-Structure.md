@@ -16,6 +16,7 @@ A good way to work towards improving SWIM while trying to avoid opening [Pandora
   - Saving existing zone data (for zones that aren't altered)
   - Keeping zone totals unchanged at the beta zone level 
   - Rebuilding the alpha (and possibly beta) zone structure for all years with SWIM network (version) files
+  - Re-tabulate and load all zone attributes
   - Updating the alpha connectors for all years with SWIM networks.
   - Updating and iterating seed skims until stable
   - Updating other "seed" zonal inputs that deal with information by zone
@@ -107,9 +108,11 @@ After all the zone edits have been made and finalized in ArcGIS (or whatever sof
   - Ensuring that none of the alpha (and then the creation of the beta layer) have mutli-part elements in the polygons - no overlaps or holes.
   - The script also provides examples of edits that can be documented and made in R as opposed to by hand in ArcGIS.
 
-After these steps are completed either manually or with something like the script provided below, then the old zones and main zones can be deleted in Visum and the new alpha and beta shapefiles can be imported as zones and main zones into the Visum version files for all the reference networks (however many different networks exist for the different time periods; currently just 2010 and then a 2016+, but soon there will at least be a third future network).
+After these steps are completed either manually or with something like the script provided below, then the old zones and main zones can be deleted in Visum and the new alpha and beta shapefiles can be imported as zones and main zones into the Visum version files for all the reference networks (however many different networks exist for the different time periods; currently just 2010 and then a 2016+, but soon there will at least be a third future network).  
 
-Note that the script pulls in a SWIM shapefile and an attribute csv that are not included here - however the path to where they sit on ODOT's "6420Only" drive is provided for those within ODOT.  An example of the "SplitZonesRecord.csv" that is called into the script is shown down in: [Updating and iterating seed skims until stable](https://github.com/tlumip/tlumip/wiki/Process-of-Revising-SWIM-Zone-Structure#updating-and-iterating-seed-skims-until-stable).  However, note that the example provided just shows the format.  The actual file used in the example script has many more zones identified.
+Important reminder - the external station series is the 5000 series in the alpha zone layer.  Unless the intention is to alter the external stations, when zones are being deleted from the given Version file, filter the zones so that the 5000 series (zones greater than or equal to 5000) are kept (not deleted).  The development and import process laid out in these steps is only focused on the internal zones (4999 and less).
+
+Also note that the script pulls in a SWIM shapefile and an attribute csv that are not included here - however the path to where they sit on ODOT's "6420Only" drive is provided for those within ODOT.  An example of the "SplitZonesRecord.csv" that is called into the script is shown down in: [Updating and iterating seed skims until stable](https://github.com/tlumip/tlumip/wiki/Process-of-Revising-SWIM-Zone-Structure#updating-and-iterating-seed-skims-until-stable).  However, note that the example provided just shows the format.  The actual file used in the example script has many more zones identified.
 
 ```r
 # 3-29-17
@@ -215,6 +218,10 @@ sum(is.na(as.numeric(d@data$NO)))
 # verify no multi point polgons exist
 table(unlist(lapply(d@polygons,function(x) length(x@Polygons))))  # all zones should have one part
 ```
+
+### Re-Tabulate and Load All Zone Attributes
+
+At this point, a number of zone boundaries have been re-drawn, the shapes and zone numbers have been checked to verify that they are correct.  Old zones structures have been removed from the Visum version files and the revised zone boundaries have been loaded back in.  Now, the version files should have clean zone boundaries, but largely empty zone attribution data.
 
 ### Updating the alpha connectors for all years with SWIM networks.
 
