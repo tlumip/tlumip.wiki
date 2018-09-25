@@ -701,4 +701,52 @@ https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts/
 
 ### Updating Other "Seed" Zonal Inputs that Deal with Information by Zone
 
+In addition to the skims in the t19 (2009) input folder, there are also three other "boot strap" inputs that are related to the specific alpha zones.  These files help kick-off the land use model; they're supposed to represent previous (base) year information.  So even though they are related to specific alpha zones, it wouldn't make sense to try and put this information into the Visum version file with the other zone fields.  It would make the SWIM version file unnecessarily complicated.  These version files just need to be edited enough to get the land use model to run.  Given that the beta zones have not been altered, these files will simply be summed up to the beta zone level.  So even if the alpha zone information is off, as long as the beta zone information still sums correctly, the land use model should correctly run for the kick-off (t19) year, and then roll along in future years with fully updated information.  Here are example steps to update the three files (two in t19 and one in parameters):
 
+```r
+# Alphas to remove
+Rm <- c(4001,4004,4010,4011,4026,4071,4072,4073,4093,4094,4096,4140,4141, # halo cut
+        3068,3076,3069,3058,3059,3063,3066,3065,3070,3906,3910,3902,2913,2159, # combined list
+        2917,2902,2904,2939,2935,2916,2936,2941,2937,2947,2943,2948,2949,2183,
+        3909,2923,2919,2933,2928,2924,2931,2932,2801,2813,2814,2808,2803,2575,
+        2809,2081,2079,3276,2083,2651,2649,2629,2623,2626,2606,2635,2636,303,
+        2625,2612,2152,2142,2128,2127,2133,2135,2013,1387,2673,2880,2171,
+        3848,3819,3816,3898,2844,3847,3241,3193,3291,3273,2864,2645, # Beta merges  
+        2818,3055,2338,1470,2670,2861,2846,2779) # Remove the hand moved betas
+
+# Three "boot strap" alpha zone files that need to be updated in addition to the alpha skims
+
+x <- read.csv("t19_Update/Employment.csv")  
+x <- x[!x$Azone %in% Rm,]
+names(nameUpdate)[!names(nameUpdate) %in% as.character(unique(x$Azone))]
+x$Azone <- as.numeric(nameUpdate[as.character(x$Azone)])
+rownames(x) <- x$Azone
+FullNames <- FullNames[FullNames %in% rownames(x)]
+x <- x[FullNames,]
+x$Azone <- as.numeric(names(FullNames))
+write.csv(x,"t19_Update2/Employment.csv", row.names=F, quote=F)
+
+
+x <- read.csv("t19_Update/Increments.csv")
+x <- x[!x$AZone %in% Rm,]
+names(nameUpdate)[!names(nameUpdate) %in% as.character(unique(x$AZone))]
+x$AZone <- as.numeric(nameUpdate[as.character(x$AZone)])
+rownames(x) <- paste(x$AZone,x$FLRName)
+FullNames.Inc <- FullNames[FullNames %in% unique(x$AZone)]
+FullNames.Inc <- apply(expand.grid(FullNames.Inc, unique(x$FLRName)),1, paste, collapse=" ")
+x <- x[FullNames.Inc,]
+x$AZone <- as.numeric(rep(names(FullNames),length(unique(x$FLRName))))
+write.csv(x,"t19_Update2/Increments.csv", row.names=F, quote=F)
+rm(FullNames.Inc)
+
+x <- read.csv("parameters_Update/ActivityConstraintsIWorldMarkets.csv", as.is=T)
+FullActs <- as.character(unique(x$activity))
+x <- x[x$azone>5999,]
+Extra <- expand.grid(as.numeric(names(FullNames)),FullActs[!FullActs %in% unique(x$activity)], KEEP.OUT.ATTRS=F, stringsAsFactors=F)
+Extra$quantity <- 0
+names(Extra) <- names(x)
+x <- rbind(x,Extra)
+write.csv(x,"parameters_Update/ActivityConstraintsIWorldMarkets2.csv", row.names=F, quote=F)
+```
+
+And you've done it, ["Now that wasn't such a chore now was it"](https://yarn.co/yarn-clip/89a7cc04-7d83-4911-a3ba-d361eb89fe25).  Hopefully you have checked and triple checked all your steps.  If so, you just copy your updated version files, t19 files, and parameters into the appropriate folders in a new SWIM application and press [run]().
