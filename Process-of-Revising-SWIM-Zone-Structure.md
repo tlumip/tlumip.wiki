@@ -537,11 +537,11 @@ write.csv(NewAtts,"RevisedAlphaAttributes.csv",row.names=F)
 # then move on to connector / network update for the new zones 
 ``` 
 
-Once all this is complete, the process creates "RevisedAlphaAttriutes.csv"  The user can alter the header to add an initial row to the file and alter the first two cells to.
-
+Once all this is complete, the process creates "RevisedAlphaAttriutes.csv"  The user can alter the header to add an initial row to the file and alter the first two cells to:
+```
 Cell A1 = $VISION
 Cell A2 = $ZONE:NO
-
+```
 These changes will allow the table to be easily copied and pasted into the revised SWIM Version files (networks).  In Visum this is completed by copying the altered attribute table to the clipboard, opening the Visum version file of interest, listing the zones table in Visum and then pressing the paste button and following the dialogue.
 
 After the copy and paste is complete, the version file can be saved and updating the zone attribution is complete.
@@ -587,11 +587,11 @@ names(centers)[1] <- "$ZONE:NO"
 write.csv(centers[!centers[,1] %in% Rm,],"Orig_ZoneCoordinates_WithNoEdits.csv",row.names=F)
 ```
 
-With the two files that are output from these lines "*WithNoEdits*", the user can drag the "Orig_Connectors_WithNoEdits.net" file into an open Visum SWIM network and have the old connectors re-established.  And similarly, can open "Orig_ZoneCoordinates_WithNoEdits.csv", add a header row, alter cells A1 and A2.
-
+With the two files that are output from these lines "*WithNoEdits*", the user can drag the "Orig_Connectors_WithNoEdits.net" file into an open Visum SWIM network and have the old connectors re-established.  And similarly, can open "Orig_ZoneCoordinates_WithNoEdits.csv", add a header row, alter cells A1 and A2:
+```
 Cell A1 = $VISION
 Cell A2 = $ZONE:NO
-
+```
 And then paste the connector centriod update into the Visum zone listing table to bring those original zone centriods back to their original positions.  The remaining work of connecting revised zones requires manual review.  In theory the connectors could be automatically generated or scripted, but best practice is to review each zone and hand place the connectors as a lot of judgement goes into properly placing connectors.  Judgment on elements like:
 
  - How is the activity in the zone centered?
