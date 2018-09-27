@@ -952,3 +952,5 @@ write.csv(Out,"t0_VisumFieldUpdate.csv")
 The updated version files are pasted into the SWIM directory and the model is run again.  This time it should run successfully - although AA may not converge - still working on how to correct that. 
 
 ### New NED Files Added into the Mix
+
+When a zone structure change is made that impacts the overall size of the model (shrinks or grows the model boundary) than, in addition to all the steps above, the five NED files should be regenerated.  The specifics on how to regenrate the five NED "forecast" files and on NED in general can be found [here](https://github.com/tlumip/tlumip/wiki/NED).
