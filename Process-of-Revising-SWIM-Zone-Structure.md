@@ -943,8 +943,11 @@ Both of those new files are used to build the file - t0_VisumFieldUpdate.csv - a
 Here is the script that helps execute that last step:
 
 ```r
-Fields2Balance <- c("RES_offc_off","ENGY_offc_off","CNST_offc_off","MFG_offc_off",
-                    "WHSL_offc_off","RET_stor_off","TRNS_trns_off","INFO_info_off","GOV_offc_off")
+# AA failed in t19 -  "ActivityConstraintsI.csv" and "ActivityTotalsW.csv" are copied over 
+# Or this can be run in the t19 folder of a failed run.
+
+Fields2Balance <- c("RES_offc_off","ENGY_offc_off","CNST_offc_off","MFG_offc_off","WHSL_offc_off",
+                    "RET_stor_off","TRNS_trns_off","INFO_info_off","GOV_offc_off","K12_k12_off", "UTL_othr_off")
 
 y <- read.csv("ActivityConstraintsI.csv",as.is=T)
 TotsUpdate <- tapply(y$quantity, y$activity,sum)
@@ -995,4 +998,14 @@ Act. <- Act.[Act.>0]
 write.csv(round(sweep(Dol.ZnCo[,names(Act.)], 2, Act./Dol.Co[names(Act.)], "*")), "Adj_AlphaDollars_back2Visum.csv")
 ```
 
-The result from that script can be pasted back into the Visum version files and all of the activity totals will be imbalance.  However, 
+The result from that script can be pasted back into the Visum version files and all of the activity totals will be imbalance.  However, just as is discussed in [Unanticipated Issues with AA](https://github.com/tlumip/tlumip/wiki/Process-of-Revising-SWIM-Zone-Structure#unanticipated-issues-with-aa) above, the office categories will likely be imbalance and will need to be adjusted as well.  You will know this is the case if you get a warning similar to the one captured in [Unanticipated Issues with AA](https://github.com/tlumip/tlumip/wiki/Process-of-Revising-SWIM-Zone-Structure#unanticipated-issues-with-aa) when trying to run SWIM with the new NED files and the adjusted zonal totals in Visum.
+
+The solution is very similar to the one discussed above.  However, above we assumed that NED files needed to be adjusted, in this case we just recalculated the NED files, so we want to retain those and instead adjust the zonal totals.  So the only step is the final one, the coded required is provided above.
+
+That code produces "t0_VisumFieldUpdate.csv".  The result in that file can be pasted into Visum after add a header row is added and the cells A1 and A2 are updated accordingly:
+```
+Cell A1 = $VISION
+Cell A2 = $ZONE:NO
+```
+
+With any luck your model is now running after those significant (or minor) zone improvements, and hopefully AA is converging.  If not, maybe another wiki page has been added that can help you, otherwise... contact [HBA](http://www.hbaspecto.com/pecas/). 
