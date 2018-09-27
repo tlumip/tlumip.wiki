@@ -920,7 +920,20 @@ However, worse than a cold hard model crash because a region no longer exists, i
 
 ### Unanticipated Issues with AA
 
-Unanticipated probably isn't the right word.  If you are impacting the beta zone boundaries, you should anticipate that some issues in the AA model will occur.  The team has not gone through this process enough to have a full accounting of all the issues and check lists to consider, but here is a least one that we are aware of.  The following steps relate to an issue where the assumed internal office workforce for employment types like construction is no longer in balance.  These office employment totals are calculated inside AA (they are not direct inputs), so it can be tricky to figure out what to adjust.  Here are the steps if this is occurring:
+Unanticipated probably isn't the right word.  If you are impacting the beta zone boundaries, you should anticipate that some issues in the AA model will occur.  The team has not gone through this process enough to have a full accounting of all the issues and check lists to consider, but here is a least one that we are aware of.  The following steps relate to an issue where the assumed internal office workforce for employment types like construction is no longer in balance.  These office employment totals are calculated inside AA (they are not direct inputs), so it can be tricky to figure out what to adjust.  
+
+Here is an error similar to the one you might find in "model_run_output.txt":
+
+```txt
+27-Sep-2018 13:24, INFO, 27-Sep-2018 13:24, ERROR, All zones constrained for RES_offc_off but constraints do not match total within 0.1%, this should be fixed so that ActivityConstraintsI total up to match ActivityTotalsI
+27-Sep-2018 13:24, INFO, 27-Sep-2018 13:24, ERROR, All zones constrained for ENGY_offc_off but constraints do not match total within 0.1%, this should be fixed so that ActivityConstraintsI total up to match ActivityTotalsI
+27-Sep-2018 13:24, INFO, 27-Sep-2018 13:24, ERROR, All zones constrained for CNST_offc_off but constraints do not match total within 0.1%, this should be fixed so that ActivityConstraintsI total up to match ActivityTotalsI
+27-Sep-2018 13:24, INFO, 27-Sep-2018 13:24, ERROR, Allocating 1.5429881270963593E9 of MFG_offc_off amongst unconstrained zones, but utility of every unconstrained zone is negative infinity
+27-Sep-2018 13:24, INFO, 27-Sep-2018 13:24, ERROR, This can happen if the unconstrained zones have no suitable space, in which case the solution is to enter a constraint of zero in any zone with no suitable space
+27-Sep-2018 13:24, INFO, 27-Sep-2018 13:24, ERROR, The first unconstrained zone is MFG_offc_off in PECASZone:
+```
+
+Here are the steps if this is occurring:
 
  - The files ActivityConstrainsI.csv and ActivityTotalsW.csv are needed to find the imbalance, however, you can't get these files without running AA.  Therefore, first go through all the steps above (which you likely already have) and generate all the input files needed and run them through the model and allow it to crash.
  - The model will crash in AA t19 and generate the two files above.  Using ActivityConstrainsI.csv the t0 NED files need to be recreated using the controls out of ActivityConstraints (script history missing, but from the beta changes script above, ActivityConstrainsI.csv needs to be used to calculate TotsRm, at least that's what my notes say).
@@ -953,4 +966,33 @@ The updated version files are pasted into the SWIM directory and the model is ru
 
 ### New NED Files Added into the Mix
 
-When a zone structure change is made that impacts the overall size of the model (shrinks or grows the model boundary) than, in addition to all the steps above, the five NED files should be regenerated.  The specifics on how to regenrate the five NED "forecast" files and on NED in general can be found [here](https://github.com/tlumip/tlumip/wiki/NED).
+When a zone structure change is made that impacts the overall size of the model (shrinks or grows the model boundary) than, in addition to all the steps above, the five NED files should be regenerated.  The specifics on how to regenerate the five NED "forecast" files and specifics on NED in general can be found [here](https://github.com/tlumip/tlumip/wiki/NED).
+
+So the five NED files have been regenerated.  There's a good chance that activity forecasts totals for the model area (from NED) will not match up with the dollars (activity) by zone stored in Visum.  The zonal totals for the base year (currently 2009) need to be summed up compared to the NED activity totals, and then factored through all the zones, so that the zone totals match the model totals from NED in [activity_forecast.csv](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/t0/activity_forecast.csv).  Below is some example code to do this comparison.  It assumes that the user has exported the 52 activity fields out of Visum into the file referenced as "PreviousAlphaDollars.csv":
+
+```r
+# Alex Bettinardi
+# 9-27-18
+
+# Script to re-factor the 2009 zonal totals in SWIM to align with the NED inputs
+
+# read in existing dollars by zone
+Dol.ZnCo <- read.csv("PreviousAlphaDollars.csv", as.is=T,row.names=1)
+# total up dollars by commodity for the model region
+Dol.Co <- colSums(Dol.ZnCo)
+
+# read in the NED dollar forcast
+Act.. <- read.csv("activity_forecast.csv", as.is=T)
+Act.. <- Act..[Act..$year==2009,]
+Act. <- Act..$output
+names(Act.) <- toupper(Act..$activity)
+rm(Act..)
+
+# Create set to adjust
+Act. <- Act.[Act.>0]
+
+# Create the adjusted file back to Visum and write out answer
+write.csv(round(sweep(Dol.ZnCo[,names(Act.)], 2, Act./Dol.Co[names(Act.)], "*")), "Adj_AlphaDollars_back2Visum.csv")
+```
+
+The result from that script can be pasted back into the Visum version files and all of the activity totals will be imbalance.  However, 
