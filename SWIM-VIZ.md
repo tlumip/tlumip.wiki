@@ -40,7 +40,7 @@ ALLZONESFILENAME="Z:/viz/allzones.csv" SPATIALONLY=F
       - MICRO – “T” to tell the script to generate the microsimulation VIZ DB
 
 # VIZ DB Tables
-  - ALLZONES - all the zones in the model
+  - ALLZONES - all the zones in the model, including a WKT version of the zone polygons export from VISUM
   - BZONE - land use beta zones
   - ACTIVITYLOCATIONS - quantity of activity generated in the BZONE.  The quantities are in 1990$ except for Household activities which are in Households.  It also contains the quantity of labor used by activity and the employment.
   - BUYSELLMATRIX - relevant Buy or Sell matrix from PI for each BZONE OD pair for each COMMODITY.  The Sell matrix is stored for labor and the Buy matrix is stored for goods and services.  
