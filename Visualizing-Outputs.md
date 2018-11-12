@@ -36,11 +36,10 @@ reference <- src_sqlite(reference_db_path)
 
 The package manual contains detailed instructions on using the functions, and 
 this is not intended to be a complete guide. Nevertheless, there are two basic
-classes of functions: single scenario and scenario comparison.
+classes of functions: single scenario and scenario comparison.  These functions include both line graphs and maps.
 
-A single scenario function plots a variable, usually segmented by at least one
-other dimension and broken up by regions, through the model process. For example,
-you can plot the scenario rent price for the Portland and Salem MPO area with 
+A single scenario function typically shows change over time within a single scenario.  The line graph plots a variable, usually segmented by at least one
+other dimension and broken up by regions, over the course of the simulation. For example, you can plot the scenario rent price over time for the Portland and Salem MPO area with 
 
 ```r 
 plot_floorspace(reference, facet = "MPO", facet_levels = c("Metro", "SalemKeizer"),
@@ -48,6 +47,14 @@ plot_floorspace(reference, facet = "MPO", facet_levels = c("Metro", "SalemKeizer
 ```
 
 [[images/swimr_single_floorspace.png]]
+
+`swimr` also includes functions to create interactive maps of scenario results using the `leaflet` package. To create a map of change over time within a scenario, you can do
+
+```r
+change_leaflet(reference, year1 = 1990, year2 = 2040)
+```
+
+[[images/swimr_change_leaflet.png]]
 
 With a scenario comparison plot, you can compare the relative difference in the 
 plot lines between two scenarios. 
@@ -60,6 +67,15 @@ compare_floorspace(reference, comparison, "MPO", c("Metro", "SalemKeizer"),
 ```
 
 [[images/swimr_compare_floorspace.png]]
+
+The equivalent map is created using `diff_leaflet`.  
+
+```r
+diff_leaflet(reference, comparison, year = 2040, variable = "Population", 
+             scen_names = c('Reference', 'Comparison')
+```
+
+[[images/swimr_diff_leaflet.png]]
 
 There are also some multiple plot functions that compare the values in more than
 two scenarios.
