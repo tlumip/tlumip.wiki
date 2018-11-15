@@ -701,7 +701,7 @@ https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts/
 
 ### Updating Other "Seed" Zonal Inputs that Deal with Information by Zone
 
-In addition to the skims in the t19 (2009) input folder, there are also three other "boot strap" inputs that are related to the specific alpha zones.  These files help kick-off the land use model; they're supposed to represent previous (base) year information.  So even though they are related to specific alpha zones, it wouldn't make sense to try and put this information into the Visum version file with the other zone fields.  It would make the SWIM version file unnecessarily complicated.  These version files just need to be edited enough to get the land use model to run.  Given that the beta zones have not been altered, these files will simply be summed up to the beta zone level.  So even if the alpha zone information is off, as long as the beta zone information still sums correctly, the land use model should correctly run for the kick-off (t19) year, and then roll along in future years with fully updated information.  Here are example steps to update the three files (two in t19 and one in parameters):
+In addition to the skims in the t19 (2009) input folder, there are also three other "boot strap" inputs that are related to the specific alpha zones.  These files help kick-off the land use model; they're supposed to represent previous (base) year information.  So even though they are related to specific alpha zones, it wouldn't make sense to try and put this information into the Visum version file with the other zone fields.  It would make the SWIM version file unnecessarily complicated.  These version files just need to be edited enough to get the land use model to run initially, and then the resulting t20 files can be used as the new t19 files.  Given that the beta zones have not been altered, these files will simply be summed up to the beta zone level.  So even if the alpha zone information is off, as long as the beta zone information still sums correctly, the land use model should correctly run for the kick-off (t19) year, and then roll along in future years with fully updated information.  Here are example steps to update the three files (two in t19 and one in parameters):
 
 ```r
 # Alphas to remove
@@ -748,6 +748,8 @@ names(Extra) <- names(x)
 x <- rbind(x,Extra)
 write.csv(x,"parameters_Update/ActivityConstraintsIWorldMarkets.csv", row.names=F, quote=F)
 ```
+
+After the model has been run once, "Employment.csv" and "Increments.csv" should be copied from the successful t20 outputs folder back as the starting point for t19. "ActivityConstraintsIWorldMarkets.csv" is zero for all internal zones and does not need to be further updated beyond the script above.
 
 **And you've done it**, ["Now that wasn't such a chore now was it"](https://yarn.co/yarn-clip/89a7cc04-7d83-4911-a3ba-d361eb89fe25).  Hopefully you have checked and triple checked all your steps.  If so, you just copy your updated version files, t19 files, and parameters into the appropriate folders in a new SWIM application and press [run](https://github.com/tlumip/tlumip/wiki/running-scenarios).  Here are the locations just for clarity:
 
