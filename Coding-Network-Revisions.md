@@ -131,26 +131,21 @@ The SWIM repository has 58 alpha level skims in the [`t19 folder`] (https://gith
 
 ## Functional Class
 
-| Code| Description       | Status |
-|------------------|-------------------|----------|
+| Code| Description       |
+|------------------|-------------------|
 | 1 | Rural Freeway-Interstate | |
 | 2 | Rural Principle Arterial | |
-| 3 | Rural Major Arterial | |
 | 4 | Rural Minor Arterial | |
 | 5 | Rural Major Collector | |
 | 6 | Rural Minor Collector | |
 | 7 | Rural Local | |
 | 8 | Rural Freeway Ramp | |
-| 9 | Rural Centroid Connector | |
 | 11 | Urban Freeway – Interstate | |
 | 12 | Urban Principle Arterial | |
-| 13 | Urban Major Arterial | |
 | 14 | Urban Minor Arterial | |
 | 15 | Urban Major Collector | |
-| 16 | Urban Minor Collector | |
 | 17 | Urban Local Street | |
 | 18 | Urban Freeway Ramp | |
-| 19 | Urban Centroid Connector | |
 
 ## Zone Fields
 
