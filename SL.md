@@ -70,8 +70,6 @@ The select link data is appended based on the type of select link analysis:
 ### Single Link
 After calculating the OD share (percent) using each select link location ([Generate Select Link Data](#generate-select-link-data)), the results are then appended to the SWIM trip lists for SDT, LDT, CT, and ET.  The auto (a) assignment class results are appended to the SDT and LDT tables, whereas the truck (d) assignment class results are appended to the CT and ET tables.  Select link results are joined to the trip lists by assignment class, origin zone, and destination zone.  Once joined, then the external station, percent/share, and link direction fields are also now attached to the trip lists.  Trip records are duplicated if there is more than one path for the OD pair (i.e. more than one select link result of interest). When coding the trips, each select link location becomes a new origin or destination using the input station number as the zone number.
 
-A summary of appended select link trips is also produced (`sl.output.file.select.link.summary = sl_summary.csv`). The summary contains OD counts from selectLinkResults.csv and trip counts of the appended trips. The counts are summarized by time period (peak, offpeak, pm, ni), mode (auto, truck), station, and direction (IN, OUT).
-
 ### Subarea
 For this analysis, first select link percent data is appended to the trip lists (as described above in [Single Link](https://github.com/tlumip/tlumip/wiki/SL/#single-link)) and then subarea matrices by trip purpose, and time of day are created. Each microsimulated trip is converted to one of the following trips types in relation to the subarea (II, IE, EI, EE, IEI, and EXE).
 
@@ -95,13 +93,16 @@ The sequence of links for a given path between OD pairs are obtained from the pa
 
 As illustrated in [Outputs](https://github.com/tlumip/tlumip/wiki/SL#outputs), the result is a zip file of SWIM trip lists with subarea matrix information appended to each record.
 
-#Running Select Link
+A summary of appended select link trips (`sl.output.file.select.link.summary = sl_summary.csv`) and an output with select link OD pairs to review (`sl.output.file.select.link.review = sl_review.csv`) are also produced. The summary contains OD counts from selectLinkResults.csv and trip counts of the appended trips. The counts are summarized by time period (peak, offpeak, pm, ni), mode (auto, truck), station, and direction (IN, OUT). The review output contains 
+OD pairs by time period and direction that do not add up to 100% for select link percent in the select link results file. These OD pairs should be reviewed to make sure that there are no issues in the select link results.
+
+# Running Select Link
 To run Select Link, the user needs to perform two steps:
 
 1.	Setup Select Link
 1.	Run Select Link
 
-##Setup Select Link
+## Setup Select Link
 The Select Link module is setup through the tSteps.csv (under “/[scenario_name]/model/config”) file by turning on the following two properties in the desired year:
 
 1. SL - Generate Select Link Data
