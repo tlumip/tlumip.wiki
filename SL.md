@@ -153,7 +153,10 @@ Select link outputs are put in the scenario year-specific folder for each year: 
 
 1.	selectLinkResults.csv
 1.	select_link_outputs.zip
+1.	sl_summary.csv
+1.	sl_review.csv
 
+## selectLinkResults.csv
 The CSV file  is an output of the first step of the SL module. The file contains the select link results in tabular form. A sample selectLinkResults.csv file is shown below.
 
 ![Select Link Results File](images/SelectLinkResultsFile.png)
@@ -170,6 +173,7 @@ Fields in selectLinkResults.csv are as in the table below.
 | PERCENT | Percent of demand using each select link |
 | STATION NUMBER | External station number of the subarea (model) |
 
+## select_link_outputs.zip
 The ZIP file  is an output of the second step of the SL module and contains the trips files with appended select link results. The ZIP file contains the following files:
 
 1. Trips_CTTruck_select_link.csv – subarea CT trips
@@ -189,6 +193,33 @@ The output trip files contain the original file fields + five additional select 
 | EXTERNAL_ZONE_DESTINATION | External station if the trip is outbound to the subarea, else destination zone |
 | SELECT_LINK_PERCENT | Percent of assigned traffic volume between the OD pair on the selected link (i.e. an external station) |
 | FROM_TRIP_TYPE | if first trip on tour then (home or work) else previous trip purpose |
+
+## sl_summary.csv
+The CSV file summarizes counts of appended trips by time period (peak, offpeak, pm, ni), mode (auto, truck), station, and direction (IN, OUT). The fields are as below:
+
+| Field	| Description | 
+| ------ | ----------- | 
+| ASSIGNCLASS| Assignment class by time period (a_peak, a_offpeak, a_pm, a_ni, d_peak, d_offpeak, d_pm, d_ni) |
+| STATIONNUMBER| External station number of the subarea (model) |
+| DIRECTION| Link is going into (IN) or out of (OUT) the selected area |
+| AUTO_SL_OD| Count of OD pairs producing auto trips |
+| TRUCK_SL_OD| Count of OD pairs producing trucktrips |
+| SDT_PERSON_TRIP| Count of SDT person trip |
+| LDT_PERSON_TRIP| Count of LDT person trip |
+| SDT_VEHICLE_TRIP| Count of SDT vehicle trip|
+| CT_TRIP| Count of CT trip |
+| ET_TRIP| Count of ET trip |
+
+## sl_review.csv
+The CSV file contains OD pairs by time period and direction that do not add up to 100% for select link percent in the select link results file. These OD pairs should be reviewed to make sure that there are no issues in the select link results. The fields are as below:
+
+| Field	| Description | 
+| ------ | ----------- | 
+| ASSIGNCLASS| Assignment class by time period (a_peak, a_offpeak, a_pm, a_ni, d_peak, d_offpeak, d_pm, d_ni) |
+| DIRECTION| Link is going into (IN) or out of (OUT) the selected area |
+| origin| Origin zone |
+| destination| Destination zone |
+| SELECT_LINK_PERCENT| Percent of demand using each select link |
 
 # Select Link Example
 The figure and example selectLinkResults.csv table below illustrate how the SL module works. The figure shows seven select link locations that select a subarea for the Grants Pass, Medford, and Ashland area. The table includes entries for assignment class a_peak (PT demand) and d_peak (CT and ET (truck) demand). Origin zone 3175 is located NE of the subarea and destination zone 1735 is in Medford. 
