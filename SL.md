@@ -202,13 +202,13 @@ The CSV file summarizes counts of appended trips by time period (peak, offpeak, 
 | ASSIGNCLASS| Assignment class by time period (a_peak, a_offpeak, a_pm, a_ni, d_peak, d_offpeak, d_pm, d_ni) |
 | STATIONNUMBER| External station number of the subarea (model) |
 | DIRECTION| Link is going into (IN) or out of (OUT) the selected area |
-| AUTO_SL_OD| Count of OD pairs producing auto trips |
-| TRUCK_SL_OD| Count of OD pairs producing trucktrips |
-| SDT_PERSON_TRIP| Count of SDT person trip |
-| LDT_PERSON_TRIP| Count of LDT person trip |
-| SDT_VEHICLE_TRIP| Count of SDT vehicle trip|
-| CT_TRIP| Count of CT trip |
-| ET_TRIP| Count of ET trip |
+| AUTO_SL_OD| Count of OD pairs for auto trips |
+| TRUCK_SL_OD| Count of OD pairs for truck trips |
+| SDT_PERSON_TRIP| Count of SDT person trips |
+| LDT_PERSON_TRIP| Count of LDT person trips |
+| SDT_VEHICLE_TRIP| Count of SDT vehicle trips |
+| CT_TRIP| Count of CT trips |
+| ET_TRIP| Count of ET trips |
 
 ## sl_review.csv
 The CSV file contains OD pairs by time period and direction that do not add up to 100% for select link percent in the select link results file. These OD pairs should be reviewed to make sure that there are no issues in the select link results. The fields are as below:
