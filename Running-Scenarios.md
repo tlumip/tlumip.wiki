@@ -89,7 +89,7 @@ The configuration could just provide a new version file in `inputs/t25` with the
 ta.base.version.file = @ROOT.DIR@/@SCENARIO.NAME@/@SCENARIO.INPUTS@/t@CURRENT.INTERVAL@/swimNetworkAttributes_2016.ver
 ```
 
-Makes sense?  Great.  Now go get her Ray!
+Makes sense?  Great.  [Now go get her Ray!](https://www.youtube.com/watch?v=J42kkn0zrqQ)
 
 ### Scenario Setup Examples
 
