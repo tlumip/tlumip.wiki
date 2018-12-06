@@ -408,8 +408,8 @@ Inputs to the PT module can be found in “scenario_name/inputs/glabalTemplate.p
 |sdt.drive.transit.mph|	25.0|	Drive to transit speed (mph)|
 |auto.operating.cost|	0.12|	 Auto operating cost ($/mile)|
 |sdt.first.wait.segment|	60|	minutes at which to segment wait time|
-|pt.low.max.income|	37408|	Maximum income of low income category|
-|pt.med.high.max.income|	74814|	Maximum income of high income category|
+|pt.low.max.income|	37408|	Maximum income of low income category ($2009)|
+|pt.med.high.max.income|	74814|	Maximum income of high income category ($2009)|
 |sdt.non.work.parking.cost.factor|	2.5|	Non-work parking cost factor for tour mode choice logsum calculations|
 |sdt.labor.flow.intrazonal.parameter|	0.0|	labor flow dispersion parameter and distance factors|
 |sdt.labor.flow.dispersion.parameter|	0.54|	labor flow dispersion parameter|
