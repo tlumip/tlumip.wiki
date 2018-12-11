@@ -66,7 +66,7 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
 9. If local transit LOS is expected to change significantly, update the [`inputs\parameters\losInfo.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/losInfo.csv) file.  This is the Local Transit Function (LTF) transit service area level-of-service definition file.
 
 # Zones
-When editing the zone system in SWIM, there are approximately ~200 zone fields that need to be updated at the time that zone boundaries are edited.  The [`zone fields`] (https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#zone-fields) are listed and described below.  When zone numbers are to be edited or added, they must conform to the zone number ranges in the following table:  
+When editing the zone system in SWIM, there are approximately ~200 zone fields that need to be updated at the time that zone boundaries are edited.  The [`zone fields`](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#zone-fields) are listed and described below.  When zone numbers are to be edited or added, they must conform to the zone number ranges in the following table:  
 
 | Range| Description       |
 |------------------|-------------------|
