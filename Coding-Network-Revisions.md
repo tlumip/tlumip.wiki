@@ -62,7 +62,7 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
   5.  Set the headways for peak and offpeak under User-defined attributes: Time profiles.  The headways are in seconds.  
   6.  You can modify a line route by selecting a line route and then clicking the Edit Course button
 7. Transit connectors are automatically coded by `SWIM_VISUM_Main.py`
-8. If making transit fare changes, update the [`inputs\t0\IntraCityTransitFares.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/t0/IntraCityTransitFares.csv) file. This file includes the district to district transit fares in year 2007 dollars and is used in conjunction with the Zone FARE district attribute to build a zone-to-zone fare matrix since fare is not skimmed from the network.  
+8. If making transit fare changes, update the [`inputs\t0\IntraCityTransitFares.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/t0/IntraCityTransitFares.csv) file. This file includes the district to district transit fares in year 2007 dollars and is used in conjunction with the Zone FARE district attribute to build a zone-to-zone fare matrix since fare is not skimmed from the network (see [Fares](https://github.com/tlumip/tlumip/wiki/Transit-Assignment#fares)).  
 9. If local transit LOS is expected to change significantly, update the [`inputs\parameters\losInfo.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/losInfo.csv) file.  This is the Local Transit Function (LTF) transit service area level-of-service definition file.
 
 # Zones
