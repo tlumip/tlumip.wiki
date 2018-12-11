@@ -166,7 +166,7 @@ The SWIM repository has 58 alpha level skims in the [`t19 folder`] (https://gith
 | SERVICEAREA | The Transit Service area.  These areas need to align with the "losInfo.csv" file in inputs/parameters. | Used in Generalized Transit. The python code is hard coded to use this field. |
 | DAYPARK | Representative cost to park in the given zone for a day ($2009?) | Input to PT |
 | HOURPARK | Representative cost to park in the given zone for an hour ($2009?) | Input to PT |
-| FARE | Transit Fare Zones | Input to PT, marked for deletion if possible |
+| FARE | Transit Fare Zones | Input to PT; used to create transit fare matrix |
 | AREASQFT | The amount of total sqft in a zone  | marked for deletion if easily calculated by python process |
 | GRIDACRES | The amount of acres in a zone, Legacy input | marked for deletion if possible |
 | AREATYPE | A value of 1-4 where 4 represents a dense CBD and 1 is a rural area  | marked for deletion if possible |
