@@ -1,4 +1,4 @@
-# Building TLUMIP
+# Building TLUMIP.jar
 
 TLUMIP makes use of Java, R, and Python software.  The required Java, R, and Python distribution used by TLUMIP 
 is included in the `root/model/lib/` directory.  All required third-party packages are included as well 
