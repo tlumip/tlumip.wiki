@@ -32,8 +32,16 @@ Almost all of the required highway network edits can be done on links.
     16. `BRIDGE_MPS` - The MP that the given Bridge ID(s) falls at.  The MP numbering follows the bridge ID, so if there are multiple bridges on a link the MPs are separated by a ":" (the order of the MPs follows the IDs).  
     17. `BRIDGE_NAMES` - The Name for a given Bridge ID(s).  The naming follows the bridge ID, so if there are multiple bridges on a link the names for each bridge is separated by a ":" (the order of the names follows the IDs).  
 4. Prohibit turns if needed
-5. Add connectors if needed.  Connectors have fixed travel times based on default speeds calculated during the assignment procedure.  Make sure zone connectors connect to links with adequate capacity. [Alex update]
-6. After coding revisions, use the Graphics + Shortest Path Search tool to check that the additions are routable.  Also run the Check Network Consistency check under Calculate + Network Check.
+5. Add connectors if needed.  Connectors have fixed travel times based on default speeds calculated during the assignment procedure.  Make sure zone connectors connect to links with adequate capacity. Connector travel times should never be greater than 10 mins (600 seconds).  For large zones with low activity, use 10 seconds of travel time for long connectors.
+6. When adding nodes Use the following node number groupings / categories:
+| Node Range| Description       |
+|------------------|-------------------|
+| 1-99,999                |     All Non-Metro Auto Nodes.  Choose a node number as close as possible to surrounding nodes  |
+| 100,000 - 200,000 | Auto nodes in the Metro Model Area. Choose a node number as close as possible to surrounding nodes |
+| 800,000s | Airport Nodes |
+| 900,000s | Train station Nodes |
+
+7. After coding revisions, use the Graphics + Shortest Path Search tool to check that the additions are routable.  Also run the Check Network Consistency check under Calculate + Network Check.
 
 # Transit
 SWIM does not explicitly model the local bus system.  Only "premium" transit service such as LRT, BRT, Amtrak, and Greyhound are modeled on the network.  The definition of transit lines is split across multiple network objects in VISUM.  The objects are stop points, lines, line routes, time profiles.  These network objects are briefly:
