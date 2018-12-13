@@ -34,7 +34,8 @@ Almost all of the required highway network edits can be done on links.
 4. Prohibit turns if needed
 5. Add connectors if needed.  Connectors have fixed travel times based on default speeds calculated during the assignment procedure.  Make sure zone connectors connect to links with adequate capacity. Connector travel times should never be greater than 10 mins (600 seconds).  For large zones with low activity, use 10 seconds of travel time for long connectors.
 6. When adding nodes Use the following node number groupings / categories:
-| Node Range| Description       |
+
+| Node Range | Description       |
 |------------------|-------------------|
 | 1-99,999                |     All Non-Metro Auto Nodes.  Choose a node number as close as possible to surrounding nodes  |
 | 100,000 - 200,000 | Auto nodes in the Metro Model Area. Choose a node number as close as possible to surrounding nodes |
