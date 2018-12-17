@@ -45,7 +45,7 @@ Almost all of the required highway network edits can be done on links.
 7. After coding revisions, use the Graphics + Shortest Path Search tool to check that the additions are routable.  Also run the Check Network Consistency check under Calculate + Network Check.
 
 # Transit
-SWIM does not explicitly model the local bus system.  Only "premium" transit service such as LRT, BRT, Amtrak, and Greyhound are modeled on the network.  The definition of transit lines is split across multiple network objects in VISUM.  The objects are stop points, lines, line routes, time profiles.  These network objects are briefly:
+SWIM does not explicitly model the local bus system.  Only "premium" transit service such as LRT, BRT, Amtrak, and Greyhound are modeled on the network.  The definition of transit lines is split across multiple network objects in VISUM.  The objects are stop points, lines, line routes, and time profiles.  These network objects are briefly described as follows:
  1. Stop point – the actual physical point where the line stops (Stop Areas and Stops are also used as described below)
  2. Line – a simple name or label for a line such as the “#5”
  3. Line route – the node sequence for a line
