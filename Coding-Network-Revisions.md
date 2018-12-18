@@ -66,7 +66,7 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
   2. Edit course - specify the sequence of stops and links used between stops.  To specify the line route course, click and drag from the first stop to the next stop.  VISUM will shortest path route the line route through the network links open to the TSys.  Continue to click and drag from the last stop point to the next one until the line is complete.  Click ok to accept the line routing.  
   3. Click on the Items and time profiles tab and check the StopTime and RunTime fields.  These are the times the line takes to stop at the stops and traverse the links between stops.  These need to be set using the Set Run and Dwell Times dialog (the little Clock icon).
   4. Set the Run and Dwell Times as follows:
-     1.  Check update travel times and from link attribute, then use a multiplier on link length.  Make sure to set Round to to 1 second.  
+     1.  Check update travel times and from link attribute, then use a multiplier on link length.  Make sure to set Round to 1 second.  
      2.  Check update dwell times and from time profile item attribute, set `120 * prelength` (i.e. 2 min per previous miles since last stop).
   5.  Set the headways for peak and offpeak under User-defined attributes: Time profiles.  The headways are in seconds.  
   6.  You can modify a line route by selecting a line route and then clicking the Edit Course button
