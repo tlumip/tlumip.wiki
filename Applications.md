@@ -9,6 +9,7 @@
 #### Rough Roads Ahead: The Cost of Poor Highway Conditions to Oregon's Economy	(2014)
 
 [Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Rough-Roads-Ahead-1.pdf) 
+
 [Project Memorandum](https://www.oregon.gov/ODOT/Planning/Documents/Estimated-Impacts-of-Deteriorating-Highway-Conditions-to-Oregons-Ecomony.pdf)
 
   - Purpose: prepare high level strategic comparison between current ODOT forecast budget and an alternative budget designed to preserve and maintain current conditions of state highways, roads and bridges. 
