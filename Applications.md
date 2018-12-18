@@ -1,15 +1,15 @@
-#### [Unnamed] (2017)
+#### Rough Roads Ahead 2: Economic Implications of Deteriorating Highway Conditions (2017)
 
->Coming February 2017
+[Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Rough-Roads-Ahead-2.pdf)
 
-  - Purpose: prepare high level strategic comparison between current ODOT forecast budget and three alternative  budgets designed to preserve and maintain conditions of state highways, roads and bridges. 
-  - Analysis Approach: Use SWIM to estimate economic losses associated with deteriorating highways and bridges  associated with different levels of investment.
-  - Outcome: Deteriorating highways and bridges place Oregon at a competitive disadvantage, with potential to lose between XX0,000 jobs and $YYY billion in gross state product; and raise household  and business expenditures for vehicle operating costs from $XXM to $YYM.
+  - Purpose: prepare high level strategic comparison between current ODOT forecast budget and three alternative budgets designed to preserve and maintain conditions of state highways, roads and bridges. 
+  - Analysis Approach: Use SWIM to estimate economic losses associated with deteriorating highways and bridges associated with different levels of investment.
+  - Outcome: Deteriorating highways and bridges place Oregon at a competitive disadvantage, with potential to lose of up to 120,000 jobs and $605 billion in gross state product; and raise household  and business expenditures for vehicle operating costs from $300M to $450M per year.
   
 #### Rough Roads Ahead: The Cost of Poor Highway Conditions to Oregon's Economy	(2014)
 
-[Project Report](http://www.oregon.gov/ODOT/COMM/Documents/RoughRoads2014.pdf) 
-[Project Memorandum](http://www.oregon.gov/ODOT/TD/TP/docs/Statewide/RoughRoadTechMemo.pdf)
+[Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Rough-Roads-Ahead-1.pdf) 
+[Project Memorandum](https://www.oregon.gov/ODOT/Planning/Documents/Estimated-Impacts-of-Deteriorating-Highway-Conditions-to-Oregons-Ecomony.pdf)
 
   - Purpose: prepare high level strategic comparison between current ODOT forecast budget and an alternative budget designed to preserve and maintain current conditions of state highways, roads and bridges. 
   - Analysis Approach: Use SWIM to estimate economic losses associated with deteriorating highways and bridges.
@@ -17,16 +17,16 @@
   
 #### Oregon Highways Seismic Plus Report (2014)
 
-[Seismic Plus Report](http://www.oregon.gov/ODOT/HWY/BRIDGE/docs/2014_Seismic_Plus_Report.pdf)
-[Original Report]( http://www.oregon.gov/ODOT/TD/TP/docs/Statewide/CascadiaSubductionZoneEarthquake_EconomicImpact_2012.pdf)
+[Seismic Plus Report](https://www.oregon.gov/ODOT/Bridge/Docs_Seismic/Seismic-Plus-Report_2014.pdf)
+[Original Report]( https://www.oregon.gov/ODOT/Planning/Documents/Cascadia-Subduction-Zone-Earthquake-Economic-Impact.pdf)
 
   - Purpose: Estimate the economic benefits associated with a bridge seismic reinforcement investment program,   revised from the original March 2013 study .
   - Analysis Approach:  Use SWIM to estimate the avoided economic losses associated with investment made before a major seismic event occurs.
   - Outcome: Analysis resulted in a return of investment calculation indicating the investment represents high rates of return.
   
-#### Oregon State Highway Performance Data and Metrics Related to Freight	(2013)
+#### Oregon State Highway Performance Data and Metrics Related to Freight (2013)
 
-[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/Reports/FreightCorridorMetrics_RC_3.13.13.pdf)
+[Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Freight-Corridor-Metrics.pdf)
 
   - Purpose: Develop a systematic data-driven approach to reporting corridor performance.
   - Analysis Approach: Use two statewide analysis tools, HERS and SWIM, to create an automated reporting method that supports efficient and regular updates.
