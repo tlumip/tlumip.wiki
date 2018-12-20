@@ -61,7 +61,7 @@ Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The m
   1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
 
 # Assignment
-Transit assignment is run for intercity (i,l,m,r,t,w,x) [TSYS](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) followed by intracity (l,r,w,x) [TSYS](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) transit.  
+Transit assignment is run for intercity dseg icr ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) i,l,m,r,t,w,x) followed by intracity desg iclt ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) l,r,w,x) transit.  
 
 Both assignments are using headway-based assignment with the following settings:
   1. Headway calculation - constant from time profile - PK_HEADWAY or OP_HEADWAY (sec)
