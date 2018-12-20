@@ -16,16 +16,18 @@ The inputs to this process are:
 
 # Outputs
 The outputs of this process are:
-  1. Transit skim matrix ZMX files, in alpha zone format, named as |time period|trn|matrix name|.zmx where matrix names are one of {
-    Fwt - first wait time  (minutes)
-    Twt - transfer wait time  (minutes)
-    Ivt - in-vehicle travel time  (minutes)
-    Brd - boardings (persons)
-    Far - fare ($)
-    Awk - access walk -- walk transit only
-    Ewk - egress walk
-    Xwk - transfer walk
-    Ovt - out-of-vehicle time (LTF only) and is a surrogate for Fwt+Twt+Awk+Ewk+Xwk }
+  1. Transit skim matrix ZMX files, in alpha zone format, named as |time period|trn|matrix name|.zmx, where name is 
+
+    - Fwt - first wait time  (minutes)
+    - Twt - transfer wait time  (minutes)
+    - Ivt - in-vehicle travel time  (minutes)
+    - Brd - boardings (persons)
+    - Far - fare ($)
+    - Awk - access walk -- walk transit only
+    - Ewk - egress walk
+    - Xwk - transfer walk
+    - Ovt - out-of-vehicle time (LTF only) and is a surrogate for Fwt+Twt+Awk+Ewk+Xwk 
+
   2. swimNetworkAttributes_TR.ver - Peak and off-peak transit assignment output file.
   3. AllLinks.csv - links for VIZ DB
 
