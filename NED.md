@@ -69,6 +69,11 @@ The software implementation of the NED module is a Python script. Each time it i
 - ned.feedback_elasticity (zero for no feedback)
 - ned.reference_scenario_base_year (e.g., 2016; the most-recent year with historical data)
 
+Files that NED generates for other modules are written to the appropriate directories as specified in the
+ned.\*\_forecast.path parameters. However, the baseline forecast data that NED uses over time resides in a single directory, specified by the ned.input.directory parameter. The files in that directory are in the same format as the output files except that they have an extra column on the left, in which the year is specified. All NED inputs and outputs represent the entire model region (including Oregon and the halo) and all dollar values are in base-year dollars.
+
+## Using NED Feedback
+
 In the base year, the NED module reads values for that year from the Baseline Scenario files and writes them to that year's NED model files. In subsequent model years, it reads that year's and the prior year's baseline forecast from the Baseline Scenario files, the prior year's model-run forecast, and the prior-year values of feedback variables (composite utility and size from the current run and from a run of the reference scenario) from files written by AA.
 
 For each variable in each forecast, the NED module calculates the ratio of this year's value to last year's in the reference scenario. If feedback is enabled, it then adjusts those ratios using the fed-back values from AA combined with an assumed elasticity). The elasticity describes the relationship between proportional difference in the prior year's region-wide composite utility for an activity between the current scenario and the reference scenario and the proportional difference in level of that activity in the current year in the current scenario compared to the reference scenario. If the assumed elasticity is zero, feedback has no effect.
@@ -78,9 +83,6 @@ The proportional change in  utility is measured by comparing composite utilities
 For example, if in the current scenario, prior-year employment in a sector were 100,000 and employment in the reference scenario grew by 3.0% from the prior year, without feedback the current-year employment would be 103,000. If feedback were enabled with an elasticity of 1.05, and the prior-year composite utility for that sector in the current scenario were 2% lower than in the reference scenario, then current-year employment would be adjusted by -2.1% (1.05 times -2%), reducing it to 100,837, or an overall change of +0.837% ((1 + 3%) * (1 - 2.1%) - 1).
 
 The effects of feedback compound over time. If, for example, composite utilities in the current scenario increase from those in the reference scenario and remain higher, activity levels in the current scenario will rise above those in the reference scenario, and the difference between scenarios will become larger each year as the effects compound from year to year.
-
-Files that NED generates for other modules are written to the appropriate directories as specified in the
-ned.\*\_forecast.path parameters. However, the baseline forecast data that NED uses over time resides in a single directory, specified by the ned.input.directory parameter. The files in that directory are in the same format as the output files except that they have an extra column on the left, in which the year is specified. All NED inputs and outputs represent the entire model region (including Oregon and the halo) and all dollar values are in base-year dollars.
 
 ## Reference Scenario Components
 
