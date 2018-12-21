@@ -159,11 +159,11 @@ All required input files need to be moved to the same file directory as make_bas
 
 The Excel workbook "employment-annual.xls" may be downloaded from the Oregon Office of Economic Analysis web page. Verify that the rows and columns are the same as in the included sample. If they aren't, either add or delete blank rows or columns as needed, or edit make_base_scenario.py as necessary. The layout of this file rarely changes.
 
-The Excel workbook "County_forecast_March_2013.xls" may also be downloaded from the Oregon Office of Economic Analysis web page. This file has remained unchanged since 2013 and responsibility for producing it has shifted to Portland State University, which has not published an update as of December 2018. A copy of the file is included.
+The Excel workbook "County_forecast_March_2013.xls" may also be downloaded from the Oregon Office of Economic Analysis web page. This file has remained unchanged since 2013 and responsibility for producing it has shifted to Portland State University.
 
 For halo counties, the 2010 populations may be obtained from American Fact Finder web page at census.gov.
 
-A copy of the file "pop_forecast.xlsx" is also included. This file was prepared from data in "County_forecast_March_2013.xls", along with 2010 census populations for halo counties. It is an input to the reference scenario generator, and needs to be in the same file directory as make_base_scenario.py, but does not need to be altered unless a new long-range population forecast for Oregon becomes available.
+The file "pop_forecast.xlsx" is also required. This file was prepared from data in "County_forecast_March_2013.xls", along with 2010 census populations for halo counties. It is an input to the reference scenario generator, and needs to be in the same file directory as make_base_scenario.py, but does not need to be altered until a new long-range population forecast for Oregon becomes available.
 
 
 #### Input File Produced by IHS Markit
@@ -203,17 +203,17 @@ Note that the two GDP deflators must have the same base year (e.g., 2012) as eac
 ### Reference Scenario Generation
 Base year results for the Baseline Scenario are calculated by aggregating IMPLAN data to the categories used in SWIM2. IMPLAN population for the model region is attributed to five-year age groups based on 2010 census data proportions.
 
-Employment in each subsequent year is then forecasted by applying the appropriate growth rate from the Stateâ€™s forecast to the prior yearâ€™s employment. If the model year is beyond the end of the Stateâ€™s forecast, the appropriate growth rate from the national forecast is used. Employment is then aggregated over IMPLAN sectors to SWIM2 categories.
+Employment in each subsequent year is then forecasted by applying the appropriate growth rate from the State's forecast to the prior year's employment. If the model year is beyond the end of the State's forecast, the appropriate growth rate from the national forecast is used. Employment is then aggregated over IMPLAN sectors to SWIM2 categories.
 
-The State does not forecast output. To forecast output, the ratios of output per employee in each sector in the current year to that in the prior year from the national model is calculated and applied to the prior yearâ€™s output per employee for the region. The adjusted output per employee is then multiplied by forecasted employment to obtain a forecast of output.
+The State does not forecast output. To forecast output, the ratios of output per employee in each sector in the current year to that in the prior year from the national model is calculated and applied to the prior year's output per employee for the region. The adjusted output per employee is then multiplied by forecasted employment to obtain a forecast of output.
 
-Population is forecasted by applying growth rates by five-year age group from the Oregon population forecast to the prior yearâ€™s model-region population. We do not have population forecasts specific to the halo portions of neighboring states, and assume that population growth rates in those counties would be more similar to those in Oregon than to the rest of their states or the nation.
+Population is forecasted by applying growth rates by five-year age group from the Oregon population forecast to the prior year's model-region population. Population forecasts specific to the halo portions of neighboring states have not been obtained or developed, and it is therefore assumed that population growth rates in those counties would be more similar to those in Oregon than to the rest of their states or the nation.
 
 For the trade forecast, industry imports and exports are forecasted separately from institution imports and exports. Industry exports are forecasted by taking the ratio of output for each industry in the model year and the base year and applying it to the exports of each commodity made by that industry in the base year. Industry imports are forecasted by taking the ratio of output for each industry in the model year to that in the base year and applying it to the imports of each commodity used by that industry in the base year. Imports and exports by institutions (e.g., households and governments) are calculated similarly, but using population ratios rather than output ratios.
 
 The construction forecast used by ALD is constructed by aggregating output dollars from IMPLAN construction sectors, leaving out construction of things other than houses and buildings (e.g., construction of roads is not included).
 
-The government forecast uses estimated elasticities relating relative change in government revenues to relative change in employment, which are applied to the change in forecasted employment to get change in government revenue, which is then applied to the prior yearâ€™s government revenue. The estimated elasticities used are stored in named constants near the top of the script.
+The government forecast uses estimated elasticities relating relative change in government revenues to relative change in employment, which are applied to the change in forecasted employment to get change in government revenue, which is then applied to the prior year's government revenue. The estimated elasticities used are stored in named constants near the top of the script.
 
 SWIM2 currently expects dollar values to be in BEGIN_YEAR (2009) dollars. At this point, all dollar values in the reference scenario generator's tables are in BASE_YEAR (2016) dollars. As a part of the writing of output files, dollar values are converted to BEGIN_YEAR dollars using the ratio of BEGIN_YEAR_GDP_DEFLATOR to BASE_YEAR_GDP_DEFLATOR (0.8971).
 
