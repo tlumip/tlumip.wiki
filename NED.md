@@ -16,7 +16,7 @@ NED output that is intended to represent the economic and demographic aspects of
 to be modeled. NED outputs are all at the model-region-wide level and include forecasted output and
 employment by AA activity, imports and exports by AA commodity, and population by five-year
 age categories. Construction activity and government revenue forecasts are reported separately
-as well. All dollar values are expressed in base-year dollars, consistent with the rest of SWIM2.
+as well. All dollar values are expressed in 2009 base-year dollars, consistent with the rest of SWIM2.
 
 The NED module has two main components:
 
