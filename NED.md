@@ -88,7 +88,7 @@ The effects of feedback compound over time. If, for example, composite utilities
 
 ## Reference Scenario Components
 
-The reference scenario is built from external data and forecasts. It starts with IMPLAN data for the model region for base year output, employment, imports, exports, and population. IMPLAN populations are subdivided into five-year age groups using Census data. The IMPLAN model region used includes exactly the same counties as the SWIM2 model region (with halo).
+The reference scenario is built from external data and forecasts. It starts with IMPLAN data for the model region for base year output, employment, imports, exports, and population. IMPLAN populations are subdivided into five-year age groups using Census data. The IMPLAN model region used includes exactly the same counties as the SWIM2 model region (all 36 Oregon Counties plus halo counties).
 
 ### Employment Forecasts
 
