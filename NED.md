@@ -104,17 +104,16 @@ For each sector in the national forecast, the ratio of labor productivity (outpu
 
 ### Trade forecasts
 
-For each IMPLAN sector, the ratio of the current yearâ€™s output to the base yearâ€™s output is calculated.
-Each industryâ€™s make of each export commodity from the base-year IMPLAN structural matrices is then scaled by that sectorâ€™s output ratio to estimate exports by that industry in the current year. Each industryâ€™s use of each import commodity from the base-year IMPLAN structural matrices is scaled by that sectorâ€™s ratio to estimate imports by that industry.
+For each IMPLAN sector, the ratio of the current year's output to the base year's output is calculated.
+Each industry's make of each export commodity from the base-year IMPLAN structural matrices is then scaled by that sector's output ratio to estimate exports by that industry in the current year. Each industry's use of each import commodity from the base-year IMPLAN structural matrices is scaled by that sector's ratio to estimate imports by that industry.
 
 The ratio of current-year population to base-year population is calculated and applied to institutional imports and exports by commodity from the base-year IMPLAN structural matrices to estimate current year imports and exports by institutions.
 
-Industry and institution imports and exports are aggregated by IMPALN commodity (536 commodities) and then aggregated to AA commodities (54 commodities) using a crosswalk that allows IMPLAN commodities to be split among AA commodities if necessary.
+Industry and institution imports and exports are aggregated by IMPLAN commodity (536 commodities) and then aggregated to AA commodities (54 commodities) using a crosswalk that allows IMPLAN commodities to be split among AA commodities if necessary.
 
 ### Construction Forecasts
 
-Construction forecasts are a re-arrangement of the construction output dollars into those associated with residential structures and
-non-residential structures. The output of other non-residential construction activity, such as road building, is excluded.
+Construction forecasts are a re-arrangement of the construction output dollars into those associated with residential structures and non-residential structures. The output of other non-residential construction activity, such as road building, is excluded.
 
 ### Government forecasts
 
