@@ -50,6 +50,8 @@ NED operates exclusively at the model-wide level. NED produces estimates of empl
 
 The software implementation of the NED module is a Python script. Each time it is run, it is given a pointer to a properties file, which it reads to obtain the following parameters:
 
+### NED Properties / Parameters
+
 - ned.input.directory (where reference scenario files are read from)
 - ned.activity forecast.path (where model-year activity forecast is written)
 - ned.trade forecast.path (where model-year trade forecast is written)
