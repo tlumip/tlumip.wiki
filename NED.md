@@ -68,8 +68,8 @@ The software implementation of the NED module is a Python script. Each time it i
 - ned.base.year.model.year (the model year identifier for the base year, e.g., 19)
 - ned.prior_activity_summary.path (where the prior year's composite utilities from the current scenario are read from)
 - ned.reference_prior_activity_summary.path (where the prior year's composite utilities from the reference scenario are read from)
-- ned.feedback_elasticity (zero for no feedback)
-- ned.reference_scenario_base_year (e.g., 2016; the most-recent year with historical data)
+- ned.feedback_elasticity (zero for no feedback, 1 for a 1-to-1 change in regional composite utilities to economic output)
+- ned.reference_scenario_base_year (e.g., 2016; the most-recent year with IMPLAN data)
 
 Files that NED generates for other modules are written to the appropriate directories as specified in the
 ned.\*\_forecast.path parameters. However, the baseline forecast data that NED uses over time resides in a single directory, specified by the ned.input.directory parameter. The files in that directory are in the same format as the output files except that they have an extra column on the left, in which the year is specified. All NED inputs and outputs represent the entire model region (including Oregon and the halo) and all dollar values are in base-year dollars.
@@ -85,6 +85,10 @@ The proportional change in  utility is measured by comparing composite utilities
 For example, if in the current scenario, prior-year employment in a sector were 100,000 and employment in the reference scenario grew by 3.0% from the prior year, without feedback the current-year employment would be 103,000. If feedback were enabled with an elasticity of 1.05, and the prior-year composite utility for that sector in the current scenario were 2% lower than in the reference scenario, then current-year employment would be adjusted by -2.1% (1.05 times -2%), reducing it to 100,837, or an overall change of +0.837% ((1 + 3%) * (1 - 2.1%) - 1).
 
 The effects of feedback compound over time. If, for example, composite utilities in the current scenario increase from those in the reference scenario and remain higher, activity levels in the current scenario will rise above those in the reference scenario, and the difference between scenarios will become larger each year as the effects compound from year to year.
+
+The feedback elasticity is assumed to represent how overall responsive the regional (entire model area) economy is to changing accessibility (regional composite utility).  Therefore only one regional elasticity is set by the user (set as property ned.feedback_elasticity see NEW properties section above).  When first establishing or adjusting this regional elasticity, it is advised to start at 1.  A value of 1 is a come starting point or assumption in a relationship in between two dependent variables.  An example, when considering an employees pay versus the company's earnings.  An assumption might start at an elasticity of one and assume that if the company earns 5% more this year, then the employee's wages would go up 5%.
+
+If 1 is found to be too responsive or not responsive enough, revise the assumption by increments of 0.05.  If the economy is too responsive to changes in utility start reducing from 1.0, to 0.95, then 0.90, then 0.85 and so on, until the desired level of responsiveness is reached. If the economy is not responsive enough to changes in composite utility revise the elasticity up to 1.05, then 1.10 and so on, until the desired level of responsiveness is reached. 
 
 ## Reference Scenario Components
 
@@ -188,7 +192,7 @@ Most of these won't need to be changed often.
 - *BEGIN_YEAR = 2009* The base year for SWIM2
 - *END_YEAR = 2050* The last year to be forecasted
 - *LAST_FORECAST_YEAR = 2048* The last year in the national forecast used
-- *MAX_PRODUCTIVITY_RATIO = 1.05*
+- *MAX_PRODUCTIVITY_RATIO = 1.05* (Global Insight data sometimes implies that output per employee can save an annual growth of greater than 5%.  That was found produce an unreasonable level of output for those sectors. 5% (or 1.05) is a limiting factor on larger (less likely) productivity increases).
 - *BASE_FED_TAX = 93817953918.0* From HBA
 - *BASE_SL_TAX = 71879103322.0* From HBA
 - *BASE_CORP_TAX = 69549704567.0* From HBA
@@ -198,7 +202,7 @@ Most of these won't need to be changed often.
 - *BASE_YEAR_GDP_DEFLATOR = 105.899* From Bureau of Economic Analysis; change if BASE_YEAR changes
 - *BEGIN_YEAR_GDP_DEFLATOR = 94.999* From Bureau of Economic Analysis; change if BEGIN_YEAR changes
 
-Note that the two GDP deflators must have the same base year (e.g., 2012) as each other.
+Note that the two GDP deflators must have the same base year (e.g., 2012 as is the base year for currently used/published by Bureau of Economic Analysis, this base year will change periodically) as each other.
 
 ### Reference Scenario Generation
 Base year results for the Baseline Scenario are calculated by aggregating IMPLAN data to the categories used in SWIM2. IMPLAN population for the model region is attributed to five-year age groups based on 2010 census data proportions.
@@ -217,7 +221,9 @@ The government forecast uses estimated elasticities relating relative change in 
 
 SWIM2 currently expects dollar values to be in BEGIN_YEAR (2009) dollars. At this point, all dollar values in the reference scenario generator's tables are in BASE_YEAR (2016) dollars. As a part of the writing of output files, dollar values are converted to BEGIN_YEAR dollars using the ratio of BEGIN_YEAR_GDP_DEFLATOR to BASE_YEAR_GDP_DEFLATOR (0.8971).
 
-## S1 and S2 Module Parameters
+## Estimate Elasticities 
+
+[Developed by HBA, have John provided some additional instruction and context]
 
 NED as currently implemented is primarily an exogenous forecast. As such, the Reference Scenario has no estimated parameters, and makes just a few assumptions noted below.
 
