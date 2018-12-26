@@ -2,6 +2,8 @@
 
 [Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Rough-Roads-Ahead-2.pdf)
 
+> Provided crucial information in the discussion and passing of the Transportation Package ["Keep Oregon Moving" (HB 2017)](https://www.oregon.gov/odot/pages/hb2017.aspx).
+
   - Purpose: prepare high level strategic comparison between current ODOT forecast budget and three alternative budgets designed to preserve and maintain conditions of state highways, roads and bridges. 
   - Analysis Approach: Use SWIM to estimate economic losses associated with deteriorating highways and bridges associated with different levels of investment.
   - Outcome: Deteriorating highways and bridges place Oregon at a competitive disadvantage, with potential to lose of up to 120,000 jobs and $605 billion in gross state product; and raise household  and business expenditures for vehicle operating costs from $300M to $450M per year.
