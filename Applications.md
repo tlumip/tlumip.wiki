@@ -18,7 +18,6 @@
 #### Oregon Highways Seismic Plus Report (2014)
 
 [Seismic Plus Report](https://www.oregon.gov/ODOT/Bridge/Docs_Seismic/Seismic-Plus-Report_2014.pdf)
-[Original Report]( https://www.oregon.gov/ODOT/Planning/Documents/Cascadia-Subduction-Zone-Earthquake-Economic-Impact.pdf)
 
   - Purpose: Estimate the economic benefits associated with a bridge seismic reinforcement investment program,   revised from the original March 2013 study .
   - Analysis Approach:  Use SWIM to estimate the avoided economic losses associated with investment made before a major seismic event occurs.
@@ -35,15 +34,14 @@
   
 #### Economic Impact Analysis related to a Major Seismic Event for the Cascadia Subduction Zone	(2013)
 
-[Project Report 2012](http://www.oregon.gov/ODOT/TD/TP/docs/Statewide/CascadiaSubductionZoneEarthquake_EconomicImpact_2012.pdf )
-[Revised Report 2013](http://www.oregon.gov/ODOT/TD/TP/docs/Statewide/TRB_Paper_14_3017_revised.pdf)
+[Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Cascadia-Subduction-Zone-Earthquake-Economic-Impact.pdf)
 
   - Purpose: Estimate the economic benefits associated with a bridge seismic reinforcement investment program aimed at implementing the findings of the Seismic Lifelines Study.
   - Analysis Approach:  Use SWIM to estimate the avoided economic losses associated with investment made before a major seismic event occurs.
   - Outcome: Analysis resulted in a return of investment calculation indicating the investment represents a high rate of return.
 
-#### Oregon Freight Plan Modeling Analysis	(2010)
-[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/ofp/ofpmodelingmemo.pdf)
+#### Oregon Freight Plan Modeling Analysis (2010)
+[Project Report](https://www.oregon.gov/ODOT/Planning/Documents/OFP-Modeling-Analysis.pdf)
 
   - Purpose: Gain an understanding of the land-use and transportation implications for freight movement under   different economic conditions 
   - Analysis Approach: SWIM2 was used to forecast three potential economic futures
@@ -52,7 +50,7 @@
 
 #### Oregon Transportation Plan Policy Analysis	(2006)
 
-[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/otp/analysis.pdf) 
+[Project Report](https://www.oregon.gov/ODOT/Planning/Documents/OTP-Policy-Analysis-Report.pdf) 
 
 >Winner of 2008 FHWA/FTA Transportation Planning Excellence Award - Modeling
 
@@ -62,7 +60,7 @@
 
 #### ODOT Economic and Bridge Options Report (2003)
 
-[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/statewide/econbridgerpt.pdf )
+[Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Economic-Bridge-Options-Report.pdf)
 
 > Winner of 2003 ODOT Excellence Award
 
@@ -73,7 +71,7 @@
 
 #### Newberg-Dundee Bypass Induced Growth Analysis (2002)
 
-[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/statewide/newbergdundee.pdf)
+[Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Newberg-Dundee-Bypass-Environmental-Impact-Statement.pdf)
 
 > Major element in agency legal defense proceedings.
 
@@ -84,7 +82,7 @@
 
 #### Willamette Valley Forum: Modeling Analysis of Willamette Valley Transportation and Land Use Alternatives (2001)
 
-[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/statewide/smap.pdf)
+[Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Willamette-Valley-Transportation-Land-Use-Alternatives-Modeling-Analysis.pdf)
 
  - Purpose: Use newly available state-of-the-art SWIM to provide analysis to support a long range comprehensive  study on land-use and transportation
  - Analysis Approach: Use SWIM to evaluate alternative scenarios to evaluate magnitude and direction of different policy options.
