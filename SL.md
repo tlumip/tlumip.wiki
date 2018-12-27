@@ -205,8 +205,9 @@ The CSV file summarizes counts of appended trips by time period (peak, offpeak, 
 | AUTO_SL_OD| Count of OD pairs for auto trips |
 | TRUCK_SL_OD| Count of OD pairs for truck trips |
 | SDT_PERSON_TRIP| Count of SDT person trips |
+| SDT_VEHICLE_TRIP| Count of SDT auto vehicle trips |
 | LDT_PERSON_TRIP| Count of LDT person trips |
-| SDT_VEHICLE_TRIP| Count of SDT vehicle trips |
+| LDT_VEHICLE_TRIP| Count of LDT auto vehicle trips |
 | CT_TRIP| Count of CT trips |
 | ET_TRIP| Count of ET trips |
 
