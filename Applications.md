@@ -1,3 +1,17 @@
+#### Urban Model External Flow Information Provided (2017)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
+  - Outcome: In 2017 SWIM helped provide this information for; the Bend-Redmond Area, the Southern Oregon Model, Roseburg, and Pendleton.
+
+#### Commodity Flow Data provided to Coastal Highway Prioritization Work (2017)
+
+[Project Research Report - SPR 786](https://www.oregon.gov/ODOT/Programs/ResearchDocuments/SPR%20786%20Inventorying,%20Lidar%20Hazard%20Assessment%20and%20Asset%20Management.pdf)
+
+  - Purpose: Following on the commodity flow work conducted previously (see below). Freight flows were asked for several Oregon highways connecting I-5 to the coast.  The purpose was to help provide benefit (savings) information to the cost side of preventative landslide maintenance and related projects.  
+  - Analysis Approach: Truck volumes, along with value and ton totals were tabulated for given locations where landslide maintenance was being considered.  Further this identified truck traffic was re-routed under a potential landslide scenario and impacts to VHT and VMT given the detour were provided.
+  - Outcome: The information provided by SWIM helped push the research being conducted from an interesting exercise to a process / methodology with quantifiable information that has gained traction in the agency and is continuing to be used.
+
 #### Rough Roads Ahead 2: Economic Implications of Deteriorating Highway Conditions (2017)
 
 [Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Rough-Roads-Ahead-2.pdf)
@@ -7,7 +21,33 @@
   - Purpose: prepare high level strategic comparison between current ODOT forecast budget and three alternative budgets designed to preserve and maintain conditions of state highways, roads and bridges. 
   - Analysis Approach: Use SWIM to estimate economic losses associated with deteriorating highways and bridges associated with different levels of investment.
   - Outcome: Deteriorating highways and bridges place Oregon at a competitive disadvantage, with potential to lose of up to 120,000 jobs and $605 billion in gross state product; and raise household  and business expenditures for vehicle operating costs from $300M to $450M per year.
-  
+
+#### Bend Area Commodity Flow Analysis (2017)
+
+  - Purpose: As commodity flow analysis was being successfully prepared and delivered for the bottleneck work, additional requests were made for areas and other projects outside of the formal report.  Sections of US 97 and US 20 in the Bend area were provided for Region 4 projects during the time that the bottlenecks analysis was being conducted.
+  - Analysis Approach: A subset of the Bottleneck work, described below.
+  - Outcome: Commodity flow data was provided for the Bend area, further improving the understanding and analysis of highway plans along US 97 and US 20.
+
+#### Commodity Flow Information for ODOT's Freight Bottleneck Report  (2017)
+
+[Project Report](https://www.oregon.gov/ODOT/Planning/Documents/FHBL_Final-Report.pdf)
+
+  - Purpose: ODOT was conducting work to help identify the most critical freight bottlenecks along Oregon's highways.  Commodity flow data provided by SWIM ended up being a highly valuable input to that work. 
+  - Analysis Approach: Ton and value flows were mapped and provided across Oregon's highways in seven commodity categories (as were used in the [Freight Plan Analysis](https://github.com/tlumip/tlumip/wiki/Applications#oregon-freight-plan-modeling-analysis-2010)).
+  - Outcome: Throughout the Bottleneck project a vareity of SWIM link and matrix level information was provided.  The end bottleneck report is helping ODOT further plan and prioritize future work and highway design.
+
+#### Freight Flows Along Northern US 101 in California (2016)
+
+  - Purpose: Caltrans reached out to ODOT looking for truck flow information for US 101 north of Eureka to understand how a long term US 101 landslide closure might impact the Northern California coastal communities. 
+  - Analysis Approach: Select link analysis with a detailed review of truck flows was conducted.
+  - Outcome: Caltrans was supplied with truck and commodity flow information for US 101 that was not available from any other source. 
+ 
+#### Evaluating Wilsonville Road Traffic for the Newberg Bypass (2015)
+
+  - Purpose: ODOT Region 2 was looking for additional analysis and information on potential impacts to Wilsonville Road given different potential configurations of the Newberg Bypass. 
+  - Analysis Approach: SWIM was used to test a variety of different Bypass configurations.
+  - Outcome: The analysis helped to reinforce the findings from previous work.  Changes in volume to Wilsonvile road will found to closely align with project work that was conducted throughout the course of the Newberg Bypass project / analysis.
+
 #### Rough Roads Ahead: The Cost of Poor Highway Conditions to Oregon's Economy	(2014)
 
 [Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Rough-Roads-Ahead-1.pdf)     
@@ -93,7 +133,7 @@
 
 #### Study of Eastern Oregon Freeway Alternatives (2001)
 
-[Project Report](http://www.oregon.gov/ODOT/TD/TP/docs/statewide/hb3090.pdf)
+[Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Eastern-Oregon-Freeway-Alternatives-Study.pdf)
 
   - Purpose: Evaluate effects on statewide economy and transportation system of a new North-south freeway through central Oregon, as directed by 1999 Legislature (HB 3090).
   - Analysis Approach: Using the SWIM, evaluate and compare results of three different highway alignments connecting existing freeways between Washington and California.
