@@ -94,7 +94,7 @@ When the skims are written, the script converts the NTR (number of transfers) sk
   - Intercity fares are calculated based on the following distance function. The function parameters are constants coded in the SWIM_VISUM_Main.py script.  
 
 ```
-fare ij = tripDist ij * (a * tripDist ij ^ b)
+fare ij = tripDist ij * (1.969 * tripDist ij ^ -0.4994)
 ```
 
 # Other Files Used by TR
