@@ -1,4 +1,4 @@
-1. # Table of Contents
+# Table of Contents
 * [Overview](https://github.com/tlumip/tlumip/wiki/SL#overview)
   * [Generate Select Link Data](https://github.com/tlumip/tlumip/wiki/SL#generate-select-link-data)
   * [Append Select Link Data to Trips](https://github.com/tlumip/tlumip/wiki/SL#append-select-link-data-to-trips)
