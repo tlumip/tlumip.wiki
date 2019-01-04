@@ -1,4 +1,4 @@
-# Table of Contents
+1. # Table of Contents
 * [Overview](https://github.com/tlumip/tlumip/wiki/SL#overview)
   * [Generate Select Link Data](https://github.com/tlumip/tlumip/wiki/SL#generate-select-link-data)
   * [Append Select Link Data to Trips](https://github.com/tlumip/tlumip/wiki/SL#append-select-link-data-to-trips)
@@ -93,8 +93,7 @@ The sequence of links for a given path between OD pairs are obtained from the pa
 
 As illustrated in [Outputs](https://github.com/tlumip/tlumip/wiki/SL#outputs), the result is a zip file of SWIM trip lists with subarea matrix information appended to each record.
 
-A summary of appended select link trips (`sl.output.file.select.link.summary = sl_summary.csv`) and an output with select link OD pairs to review (`sl.output.file.select.link.review = sl_review.csv`) are also produced. The summary contains OD counts from selectLinkResults.csv and trip counts of the appended trips. The counts are summarized by time period (peak, offpeak, pm, ni), mode (auto, truck), station, and direction (IN, OUT). The review output contains 
-OD pairs by time period and direction that do not add up to 100% for select link percent in the select link results file. These OD pairs should be reviewed to make sure that there are no issues in the select link results.
+A summary of appended select link trips (`sl.output.file.select.link.summary = sl_summary.csv`) [sl_summary.csv](SL#sl_summarycsv) and an output with select link OD pairs to review (`sl.output.file.select.link.review = sl_review.csv`) [sl_review.csv](SL#sl_reviewcsv) are also produced. These summary files contain trip counts of the appended trips and OD counts from selectLinkResults.csv respectively. The counts are summarized by time period (peak, offpeak, pm, ni), mode (auto, truck), station, and direction (IN, OUT). The review output contains OD pairs by time period and direction that do not add up to 100% for select link percent in the select link results file. These OD pairs should be reviewed to make sure that there are no issues in the select link results.
 
 # Running Select Link
 To run Select Link, the user needs to perform two steps:
