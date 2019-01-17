@@ -61,6 +61,15 @@ The demand matrices are added to a copy of the main version file (appends "_SL" 
 
 To generate the 16 demand matrices, set 'sl.add.demand.matrices' to 'true' under select link properties in [global properties](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/globalTemplate.properties).
 
+This step can also assign select link and remaining demand to the network. To perform the assignment, the user needs to set 'sl.run.selectl.link.assignment' to 'true'. The assignment is performed for 4 classes of daily demand:
+
+|Matrix Index|Matrix Name |Description|
+|-----|-------|-----------|
+| 37 | sl_a_daily| Daily select link auto demand|
+| 38 | sl_d_daily| Daily select link truck demand|
+| 39 | rem_a_daily| Daily remaining auto demand|
+| 40 | rem_d_daily| Daily remaining truck demand|
+
 ## Append Select Link Data to Trips
 The select link data is appended based on the type of select link analysis:
 
