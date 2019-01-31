@@ -95,6 +95,9 @@ The peak and offpeak boardings by line is output to the VISUM field PTRIPSUNLINK
 ## Skims
 When the skims are written, the script converts the NTR (number of transfers) skim to number of boardings.  It also sets OD pairs with the NA value to 0 for reading into SWIM.
 
+## Other Files Used
+The TR module saves VIZ DB link input table.  The fields to save are specified in inputs\parameters\linkFieldNames.csv.
+
 # Fares
   - Intracity transit fares are calculated using the zone FARE district attribute and the zone district OD pair transit fares specified in IntraCityTransitFares.csv.  
   - Intercity fares are calculated based on the following distance function. The function parameters are constants coded in the SWIM_VISUM_Main.py script.  
@@ -102,9 +105,6 @@ When the skims are written, the script converts the NTR (number of transfers) sk
 ```
 fare ij = tripDist ij * (1.969 * tripDist ij ^ -0.4994)
 ```
-
-# Other Files Used by TR
-The TR module saves VIZ DB link input table.  The fields to save are specified in inputs\parameters\linkFieldNames.csv.
 
 # Documents 
 [California Statewide Travel Demand Model Local Transit Functions](documents/CSTDM09_Local_Transit_Functions.pdf)
