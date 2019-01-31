@@ -2,6 +2,7 @@ The Transit Assignment process reads transit demand data created by the previous
 
 The module does not have a local transit network.  Instead, it calculates local transit in-vehicle time and out-of-vehicle time skims according to the [California Statewide Travel Demand Model Local Transit Functions (LTF)](https://github.com/tlumip/tlumip/wiki/Transit-Assignment#documents).  This step also builds transit connectors to the premium network using the LTF in-vehicle time and out-of-vehicle time matrices from the zone centroid to the zone of the nearest X transit stops.  Finally, it adjusts the intracity skims so only the skimmed skims or the LTF skims are available for an OD pair.
 
+The SWIM_VISUM_Main.py script does all the transit network processing, skimming, and assignment.
 
 # Inputs
 The inputs to this process are:
