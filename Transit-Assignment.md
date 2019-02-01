@@ -59,7 +59,7 @@ The LTFs are only calculated for OD pairs with an auto travel time less than the
 
 Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The method compares the skimmed SDT utility and the LTF utility and takes the best.  The output IVT skim is set to either the skimmed IVT or the LTF IVT.  The remaining skimmed skims (OWT, TWT, WKT, ACT, EGT, and NTR) are set to zero if the OVT skim is used, or vice versa if the skimmed option is the best.  The coefficients for the IVT and OVT time components are specified by the user supplied IVTcoeff and OVTcoeff.  Note that the OVT coefficient in SDT was set equal to the coefficient for first wait time by purpose.  Fare is not skimmed, but calculated [as below](#fares).
 
-## LTF settings
+The settings for the LTF are:
   1. ivtParameters # LTF IVT function parameters - peak, offpeak
   1. ovtParameters # LTF OVT function parameters - peak, offpeak
   1. ivt_coeff = 1 #IVT coefficient for comparing LTF IVT to skimmed total utility
