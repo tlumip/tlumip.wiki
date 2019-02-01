@@ -106,4 +106,4 @@ The VISUM skims are post-processed as follows:
 ```
 fare ij = tripDist ij * (1.969 * tripDist ij ^ -0.4994)
 ```
-  - The service area for the LOS info is unrelated to the fare districts.  
+  - The fare districts are unrelated to the LOS info service areas for the LTFs.  The fare districts are used to set the intracity fare, whereas the service area is used as a measure of transit service quality for when synthesizing transit IVT and OVT skims from highway skims using the LTFs.  
