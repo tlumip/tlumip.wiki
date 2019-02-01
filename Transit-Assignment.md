@@ -12,12 +12,6 @@ The model steps under this module are:
   1. Adjust skimmed SDT IVT and LTF IVT and OVT skims
   1. Write skim matrices to ZMX format for PT
 
-There are two assignments and sets of skims:
-  - intercity for long distance travel – LDT 
-  - intracity for short distance travel – SDT
-
-
-
 The SWIM_VISUM_Main.py script does all the transit network processing, skimming, and assignment.
 
 # Inputs
