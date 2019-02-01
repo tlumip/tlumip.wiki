@@ -2,7 +2,7 @@ The Transit Assignment process reads transit demand data created by the previous
 
 Only premium transit service is modeled with a network.  The module does not have a local transit network.  Instead, it calculates local transit in-vehicle time and out-of-vehicle time skims according to the [California Statewide Travel Demand Model Local Transit Functions (LTF)]((documents/CSTDM09_Local_Transit_Functions.pdf)).  SWIM builds transit connectors to the premium network using the LTF IVT and OVT skims from the zone centroid to the zone of the nearest X transit stops.  Finally, it adjusts the intracity (SDT) skims so only the skimmed skims or the LTF skims are available for an OD pair.
 
-The model steps under this module are:
+The [model steps](#model-steps) under this module are:
   1. Calculate LTF zone attributes
   1. Calculate LTF local skims
   1. Build connectors to premium transit
