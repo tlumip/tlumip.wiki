@@ -71,7 +71,7 @@ The settings for the LTF are:
   1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
 
 ### Transit Connectors
-The connectors are built:
+Connectors to the premium transit network are built:
   - from each zone to the nearest X transit stops 
   - and the connector travel time is set to 
 
