@@ -1,5 +1,15 @@
 The Transit Assignment process reads transit demand data created by the previously run SWIM modules and assigns it to the transit network managed in the version file. In the process, the transit network skims are created (time, wait, cost, etc.), as well as assignment results and reports.
 
+The transit assignments are:
+  1. Calculate LTF zone attributes
+  1. Calculate LTF local skims
+  1. Build connectors to premium transit
+  1. Intercity (LDT) transit assignment and skimming 
+  1. Intracity (SDT) transit assignment and skimming 
+  1. Calculate fare matrices 
+  1. Adjust skimmed SDT IVT and LTF IVT and OVT skims
+  1. Write skim matrices to ZMX format for PT
+
 There are two assignments and sets of skims:
   - intercity for long distance travel – LDT 
   - intracity for short distance travel – SDT
