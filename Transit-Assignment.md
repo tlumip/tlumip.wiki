@@ -71,8 +71,8 @@ The settings for the LTF are:
 
 # Assignment and Skimming
 Transit assignment is run for:
-  - intercity dseg icr ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) i,l,m,r,t,w,x)
-  - intracity desg iclt ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) l,r,w,x)
+  - intercity dseg icr ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) i,l,m,r,t,w,x) for LDT
+  - intracity desg iclt ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) l,r,w,x) for SDT
 
 Both assignments use headway-based assignment with the following settings:
   1. Headway calculation - constant from time profile - PK_HEADWAY or OP_HEADWAY (sec)
@@ -100,8 +100,8 @@ The VISUM skims are post-processed as follows:
   - Fare is not skimmed, but calculated as [below](#fares)
 
 # Fares
-  - Intracity transit fares are calculated using the zone FARE district attribute and the zone district-to-district transit fares specified in IntraCityTransitFares.csv.  If the OD pair is not available or if the fare district pair is not in the lookup file, then the fare is set to the NA value.  
-  - Intercity fares are calculated based on the following distance function. The function parameters are constants coded in the SWIM_VISUM_Main.py script.  If the OD pair is not available, then the fare is set to the NA value.  
+  - Intracity (SDT) transit fares are calculated using the zone FARE district attribute and the zone district-to-district transit fares specified in IntraCityTransitFares.csv.  If the OD pair is not available or if the fare district pair is not in the lookup file, then the fare is set to the NA value.  
+  - Intercity (LDT) fares are calculated based on the following distance function. The function parameters are constants coded in the SWIM_VISUM_Main.py script.  If the OD pair is not available, then the fare is set to the NA value.  
 
 ```
 fare ij = tripDist ij * (1.969 * tripDist ij ^ -0.4994)
