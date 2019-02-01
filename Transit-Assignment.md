@@ -38,7 +38,7 @@ The outputs of this process are:
     - Ovt - out-of-vehicle time (LTF only) and is a surrogate for Fwt+Twt+Awk+Ewk+Xwk 
 
   2. swimNetworkAttributes_TR.ver - Peak and off-peak transit assignment output file.
-  3. AllLinks.csv - links for VIZ DB
+  3. AllLinks.csv - The TR module saves VIZ DB link input table. The fields to save are specified in inputs\parameters\linkFieldNames.csv.
 
 # Transit Connectors
 Transit access connectors for assignment are built that represent the local bus network.  The connectors are built from each zone to the nearest X transit stops and the connector travel time is set to the min of walk time or LTF time (IVTcoeff * IVTLTF + OVTcoeff * OVTLTF).  The procedure skips stops that serve air mode.
@@ -94,9 +94,6 @@ The peak and offpeak boardings by line is output to the VISUM field PTRIPSUNLINK
 
 ## Skims
 When the skims are written, the script converts the NTR (number of transfers) skim to number of boardings.  It also sets OD pairs with the NA value to 0 for reading into SWIM.
-
-## Other Files Used
-The TR module saves VIZ DB link input table.  The fields to save are specified in inputs\parameters\linkFieldNames.csv.
 
 # Fares
   - Intracity transit fares are calculated using the zone FARE district attribute and the zone district OD pair transit fares specified in IntraCityTransitFares.csv.  
