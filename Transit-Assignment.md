@@ -52,22 +52,6 @@ The outputs of this process are:
 
 # Model Steps
 
-### Transit Connectors
-The connectors are built:
-  - from each zone to the nearest X transit stops 
-  - and the connector travel time is set to 
-
-```
-min [walk time, LTF time]
-where LTF time = IVTcoeff * IVTLTF + OVTcoeff * OVTLTF
-```
-
-  - The procedure skips stops that serve air mode
-
-The connector build settings are:
-  1. numTransitConnectors = 2 #number of transit connectors per zone
-  1. walkSpeed = 3 #connector walk speed in mph
-
 ### Local Transit Functions
 Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The method compares the skimmed SDT utility and the LTF utility and takes the best.  The output IVT skim is set to either the skimmed IVT or the LTF IVT.  The remaining skimmed skims (OWT, TWT, WKT, ACT, EGT, and NTR) are set to zero if the OVT skim is used, or vice versa if the skimmed option is the best.  Fare is not skimmed, but calculated [as below](#fares).  The LTFs are only calculated for OD pairs with an auto travel time less than the specified max (currently 100 minutes) in order to avoid generating synthetic transit service for distant OD pairs.
 
@@ -84,6 +68,22 @@ The settings for the LTF are:
   1. maxAutoTimeForLTF = 100 #cap on OD pairs to create a local transit option based on max auto time
   1. NA = 999999 #OD not available value in skim
   1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
+
+### Transit Connectors
+The connectors are built:
+  - from each zone to the nearest X transit stops 
+  - and the connector travel time is set to 
+
+```
+min [walk time, LTF time]
+where LTF time = IVTcoeff * IVTLTF + OVTcoeff * OVTLTF
+```
+
+  - The procedure skips stops that serve air mode
+
+The connector build settings are:
+  1. numTransitConnectors = 2 #number of transit connectors per zone
+  1. walkSpeed = 3 #connector walk speed in mph
 
 ### Assignment and Skimming
 Transit assignment and skimming is run for:
