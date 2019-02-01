@@ -87,7 +87,7 @@ Both assignments use headway-based assignment with the following settings:
      6.  2 * Transfer Wait Time
      7.  10 minutes per transfer
 
-## Procedure file settings
+The VISUM assignment procedure file settings are:
   1. General procedure settings + PuT Settings + Assignment: maximum walk time (access/egress time) is 30 minutes
   2. General procedure settings + PuT Settings + Assignment: walk links from/to connectors is force boardings/alighting at connected node (to prevent walk-all-the-way transit paths)
   3. General procedure settings + PuT Settings + Assignment + Skims : Intrazonal skims are set to 0.5 * row minimum 
