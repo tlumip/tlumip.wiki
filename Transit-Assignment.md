@@ -47,7 +47,12 @@ The outputs of this process are:
 # Transit Connectors
 The connectors are built:
   - from each zone to the nearest X transit stops 
-  - and the connector travel time is set to the min of walk time or LTF time (which is IVTcoeff * IVTLTF + OVTcoeff * OVTLTF) 
+  - and the connector travel time is set to 
+
+```
+min [walk time, LTF time (which is IVTcoeff * IVTLTF + OVTcoeff * OVTLTF) ]
+```
+
   - The procedure skips stops that serve air mode
 
 The connector build settings are:
