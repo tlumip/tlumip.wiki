@@ -43,7 +43,7 @@ The outputs of this process are:
 # Transit Connectors
 Transit access connectors for assignment are built to represent the local bus network.  The connectors are built:
   - from each zone to the nearest X transit stops 
-  - and the connector travel time is set to the min of walk time or LTF time (IVTcoeff * IVTLTF + OVTcoeff * OVTLTF) 
+  - and the connector travel time is set to the min of walk time or LTF time (which is IVTcoeff * IVTLTF + OVTcoeff * OVTLTF) 
   - The procedure skips stops that serve air mode
 
 The connector build settings are:
