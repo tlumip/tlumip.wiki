@@ -19,7 +19,7 @@ The inputs to this process are:
 ## LOS Info
 The LOS Info data comes from the annual [APTA Public Transportation Fact Book](https://www.apta.com/resources/statistics/Pages/transitstats.aspx).
   - Each APTA agency is a Service area in the model
-  - Each model zone is assigned a service area
+  - Each model zone is assigned a service area, see the [zone attributes table](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#zone-fields)
   - The UZA Population and Annual Vehicle Revenue Miles data is used by the model
 
 # Outputs
