@@ -50,7 +50,8 @@ The connectors are built:
   - and the connector travel time is set to 
 
 ```
-min [walk time, LTF time (which is IVTcoeff * IVTLTF + OVTcoeff * OVTLTF) ]
+min [walk time, LTF time]
+where LTF time = IVTcoeff * IVTLTF + OVTcoeff * OVTLTF
 ```
 
   - The procedure skips stops that serve air mode
