@@ -21,6 +21,7 @@ The LOS Info data comes from the annual [APTA Public Transportation Fact Book](h
   - Each APTA agency is a Service area in the model
   - Each model zone is assigned a service area, see the [zone attributes table](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#zone-fields)
   - The UZA Population and Annual Vehicle Revenue Miles data is used by the model
+  - Zones without an APTA agency get an area, population, employment, and P2E density of 0 for the LTF calculation below
 
 # Outputs
 The outputs of this process are:
