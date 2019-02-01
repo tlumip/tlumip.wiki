@@ -1,4 +1,4 @@
-The Transit Assignment process reads transit demand data created by the previously run SWIM modules and assigns it to the transit network managed in the version file. In the process, the transit network skims are created (time, wait, cost, etc.), as well as assignment results and reports.
+The Transit Assignment process reads transit demand data created by the previously run SWIM modules and assigns it to the transit network managed in the version file. In the process, the transit network skims are created (time, wait, cost, etc.) for PT, as well as assignment results and reports.
 
 The transit assignment steps are:
   1. Calculate LTF zone attributes
