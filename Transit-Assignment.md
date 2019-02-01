@@ -46,7 +46,7 @@ Transit access connectors for assignment are built to represent the local bus ne
   - and the connector travel time is set to the min of walk time or LTF time (IVTcoeff * IVTLTF + OVTcoeff * OVTLTF) 
   - The procedure skips stops that serve air mode
 
-## Settings
+The connector build settings are:
   1. numTransitConnectors = 2 #number of transit connectors per zone
   1. walkSpeed = 3 #connector walk speed in mph
 
