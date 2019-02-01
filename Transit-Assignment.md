@@ -52,19 +52,20 @@ The outputs of this process are:
 
 # Model Steps
 
-### Local Transit Functions
-Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The method compares the skimmed SDT utility and the LTF utility and takes the best.  The output IVT skim is set to either the skimmed IVT or the LTF IVT.  The remaining skimmed skims (OWT, TWT, WKT, ACT, EGT, and NTR) are set to zero if the OVT skim is used, or vice versa if the skimmed option is the best.  Fare is not skimmed, but calculated [as below](#fares).  The LTFs are only calculated for OD pairs with an auto travel time less than the specified max (currently 100 minutes) in order to avoid generating synthetic transit service for distant OD pairs.
-
-The LTFs require two zone variables:
+### LTF Zone Variables
+The LTF requires two zone variables:
   - P2E for calculating the out-of-vehicle time.  The LTF procedure aggregates population and employment by service area to create the variable P2E density (Population + 2*Employment). It reads the SPG2 TAZ level summary data file for the current year.
   - Service area [LOS info](#los-info), which is computed as the Population Served / Annual Vehicle Service Miles (in thousands).  A higher value of LOS reflects poorer transit service. The max LOS value for an OD pair is specified by the maxLOS parameter, which is currently set to the highest value for an urban area with transit service.
+
+### LTF Bus Skims
+The local bus skims are calculated using the California STDM LTFs.  The LTFs are only calculated for OD pairs with an auto travel time less than the specified max in order to avoid generating synthetic transit service for distant OD pairs.  Fare is not skimmed, but calculated [as below](#fares).  
 
 The settings for the LTF are:
   1. ivtParameters #LTF IVT function parameters array, peak and offpeak
   1. ovtParameters #LTF OVT function parameters array, peak and offpeak
   1. ivt_coeff = 1 #IVT coefficient for comparing LTF IVT to skimmed total utility
   1. ovt_coeff = 2 #OVT coefficient for comparing LTF OVT to skimmed total utility
-  1. maxLOS = 300 #max transit service LOS
+  1. maxLOS = 300 #max transit service LOS info value if not available
   1. maxAutoTimeForLTF = 100 #cap on OD pairs to create a local transit option based on max auto time
   1. NA = 999999 #OD not available value in skim
   1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
@@ -123,3 +124,6 @@ The VISUM skims are post-processed as follows:
 fare ij = tripDist ij * (1.969 * tripDist ij ^ -0.4994)
 ```
   - The fare districts are unrelated to the LOS info service areas used for the LTF.  The fare districts are used to set the intracity assignment fare, whereas the service area is used as a measure of transit service quality when synthesizing IVT and OVT skims from highway skims as part of the LTF.  
+
+### Adjust SDT and LTF skims
+Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The method compares the skimmed SDT utility and the LTF utility and takes the best.  The output IVT skim is set to either the skimmed IVT or the LTF IVT.  The remaining skimmed skims (OWT, TWT, WKT, ACT, EGT, and NTR) are set to zero if the OVT skim is used, or vice versa if the skimmed option is the best.  Fare is not skimmed, but calculated [as below](#fares).  The LTFs are only calculated for OD pairs with an auto travel time less than the specified max (currently 100 minutes) in order to avoid generating synthetic transit service for distant OD pairs.
