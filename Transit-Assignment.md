@@ -26,7 +26,7 @@ The inputs to this process are:
   1. IntraCityTransitFares.csv – intracity district to district transit fares.
   1. SynPop_Taz_Summary.csv – TAZ level population and employment for calculating transit service areas
 
-## LOS Info
+### LOS Info
 The LOS Info data comes from the annual [APTA Public Transportation Fact Book](https://www.apta.com/resources/statistics/Pages/transitstats.aspx).  The APTA population and annual vehicle revenue miles available for each service area are used to compute the transit level of service measure for the LTFs.
   - Each APTA agency is a Service area in the model
   - Each model zone is assigned a service area, see the [zone attributes table](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#zone-fields)
@@ -50,7 +50,9 @@ The outputs of this process are:
   2. swimNetworkAttributes_TR.ver - Peak and off-peak transit assignment output file.
   3. AllLinks.csv - The TR module saves VIZ DB link input table. The fields to save are specified in inputs\parameters\linkFieldNames.csv.
 
-# Transit Connectors
+# Model Steps
+
+### Transit Connectors
 The connectors are built:
   - from each zone to the nearest X transit stops 
   - and the connector travel time is set to 
@@ -66,7 +68,7 @@ The connector build settings are:
   1. numTransitConnectors = 2 #number of transit connectors per zone
   1. walkSpeed = 3 #connector walk speed in mph
 
-# Local Transit Functions
+### Local Transit Functions
 Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The method compares the skimmed SDT utility and the LTF utility and takes the best.  The output IVT skim is set to either the skimmed IVT or the LTF IVT.  The remaining skimmed skims (OWT, TWT, WKT, ACT, EGT, and NTR) are set to zero if the OVT skim is used, or vice versa if the skimmed option is the best.  Fare is not skimmed, but calculated [as below](#fares).  The LTFs are only calculated for OD pairs with an auto travel time less than the specified max (currently 100 minutes) in order to avoid generating synthetic transit service for distant OD pairs.
 
 The LTFs require two zone variables:
@@ -83,7 +85,7 @@ The settings for the LTF are:
   1. NA = 999999 #OD not available value in skim
   1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
 
-# Assignment and Skimming
+### Assignment and Skimming
 Transit assignment and skimming is run for:
   - intercity dseg icr ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) i,l,m,r,t,w,x) for LDT
   - intracity desg iclt ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) l,r,w,x) for SDT
@@ -113,7 +115,7 @@ The VISUM skims are post-processed as follows:
   - OD pairs with the NA value are set to 0 for reading into the Java programs
   - Fare is not skimmed, but calculated as [below](#fares)
 
-# Fares
+### Fares
   - Intracity (SDT) transit fares are calculated using the zone FARE district attribute and the zone district-to-district transit fares specified in IntraCityTransitFares.csv.  If the OD pair is not available or if the fare district pair is not in the lookup file, then the fare is set to the NA value.  
   - Intercity (LDT) fares are calculated based on the following distance function. The function parameters are constants coded in the SWIM_VISUM_Main.py script.  If the OD pair is not available, then the fare is set to the NA value.  
 
