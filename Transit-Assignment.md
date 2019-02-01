@@ -97,13 +97,12 @@ The peak and offpeak boardings by line are output to the VISUM field PTRIPSUNLIN
 The VISUM skims are post-processed as follows:
   - The skimmed NTR (number of transfers) skim is converted to number of boardings
   - OD pairs with the NA value are set to 0 for reading into the Java programs
-  - Fare is not skimmed, but calculated as below 
+  - Fare is not skimmed, but calculated as [below](#fares)
 
 # Fares
-  - Intracity transit fares are calculated using the zone FARE district attribute and the zone district OD pair transit fares specified in IntraCityTransitFares.csv.  
-  - Intercity fares are calculated based on the following distance function. The function parameters are constants coded in the SWIM_VISUM_Main.py script.  
+  - Intracity transit fares are calculated using the zone FARE district attribute and the zone district-to-district transit fares specified in IntraCityTransitFares.csv.  If the OD pair is not available or if the fare district pair is not in the lookup file, then the fare is set to the NA value.  
+  - Intercity fares are calculated based on the following distance function. The function parameters are constants coded in the SWIM_VISUM_Main.py script.  If the OD pair is not available, then the fare is set to the NA value.  
 
 ```
 fare ij = tripDist ij * (1.969 * tripDist ij ^ -0.4994)
 ```
-
