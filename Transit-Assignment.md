@@ -106,3 +106,4 @@ The VISUM skims are post-processed as follows:
 ```
 fare ij = tripDist ij * (1.969 * tripDist ij ^ -0.4994)
 ```
+  - The service area for the LOS info is unrelated to the fare districts.  
