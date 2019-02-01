@@ -4,7 +4,7 @@ There are two assignments and sets of skims:
   - intercity for long distance travel – LDT 
   - intracity for short distance travel – SDT
 
-The module does not have a local transit network.  Instead, it calculates local transit in-vehicle time and out-of-vehicle time skims according to the [California Statewide Travel Demand Model Local Transit Functions (LTF)]((documents/CSTDM09_Local_Transit_Functions.pdf)).  This step also builds transit connectors to the premium network using the LTF in-vehicle time and out-of-vehicle time matrices from the zone centroid to the zone of the nearest X transit stops.  Finally, it adjusts the intracity (SDT) skims so only the skimmed skims or the LTF skims are available for an OD pair.
+Only premium transit service is modeled with a network.  The module does not have a local transit network.  Instead, it calculates local transit in-vehicle time and out-of-vehicle time skims according to the [California Statewide Travel Demand Model Local Transit Functions (LTF)]((documents/CSTDM09_Local_Transit_Functions.pdf)).  SWIM builds transit connectors to the premium network using the LTF in-vehicle time and out-of-vehicle time matrices from the zone centroid to the zone of the nearest X transit stops.  Finally, it adjusts the intracity (SDT) skims so only the skimmed skims or the LTF skims are available for an OD pair.
 
 The SWIM_VISUM_Main.py script does all the transit network processing, skimming, and assignment.
 
@@ -45,7 +45,7 @@ The outputs of this process are:
   3. AllLinks.csv - The TR module saves VIZ DB link input table. The fields to save are specified in inputs\parameters\linkFieldNames.csv.
 
 # Transit Connectors
-Transit access connectors for assignment are built to represent the local bus network.  The connectors are built:
+The connectors are built:
   - from each zone to the nearest X transit stops 
   - and the connector travel time is set to the min of walk time or LTF time (which is IVTcoeff * IVTLTF + OVTcoeff * OVTLTF) 
   - The procedure skips stops that serve air mode
