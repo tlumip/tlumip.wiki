@@ -78,7 +78,7 @@ The settings for the LTF are:
   1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
 
 # Assignment and Skimming
-Transit assignment is run for:
+Transit assignment and skimming is run for:
   - intercity dseg icr ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) i,l,m,r,t,w,x) for LDT
   - intracity desg iclt ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) l,r,w,x) for SDT
 
