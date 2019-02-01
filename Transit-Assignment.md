@@ -115,7 +115,7 @@ The VISUM skims are post-processed as follows:
   - The skimmed NTR (number of transfers) skim is converted to number of boardings
   - OD pairs with the NA value are set to 0 for reading into the Java programs
   - Fare is not skimmed, but calculated as [below](#fares)
-  - The SDT skims are compared to the LTF skims and revised so only one set of skims is available to PT
+  - The SDT skims are compared to the LTF skims and [revised](#adjust-sdt-and-ltf-skims) so only one set of skims is available to PT
 
 ### Fares
   - Intracity (SDT) transit fares are calculated using the zone FARE district attribute and the zone district-to-district transit fares specified in IntraCityTransitFares.csv.  If the OD pair is not available or if the fare district pair is not in the lookup file, then the fare is set to the NA value.  
