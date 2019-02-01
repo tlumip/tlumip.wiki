@@ -69,7 +69,7 @@ The settings for the LTF are:
   1. NA = 999999 #OD not available value in skim
   1. transferEqMin = 10 #number of minutes per transfer for calculating transit utility when comparing to LTF utility
 
-# Assignment
+# Assignment and Skimming
 Transit assignment is run for:
   - intercity dseg icr ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) i,l,m,r,t,w,x)
   - intracity desg iclt ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) l,r,w,x)
@@ -94,8 +94,7 @@ The VISUM assignment procedure file settings are:
 
 The peak and offpeak boardings by line are output to the VISUM field PTRIPSUNLINKED(AP).  These do not sum to daily since they represent just one peak (am or pm?) and offpeak (midday).  
 
-## Skims
-When the skims are written, the script converts the NTR (number of transfers) skim to number of boardings.  It also sets OD pairs with the NA value to 0 for reading into SWIM.
+When the skims are written, the script converts the NTR (number of transfers) skim to number of boardings.  It also sets OD pairs with the NA value to 0 for reading into SWIM.  Fare is not skimmed, but calculated as below.  
 
 # Fares
   - Intracity transit fares are calculated using the zone FARE district attribute and the zone district OD pair transit fares specified in IntraCityTransitFares.csv.  
