@@ -94,7 +94,10 @@ The VISUM assignment procedure file settings are:
 
 The peak and offpeak boardings by line are output to the VISUM field PTRIPSUNLINKED(AP).  These do not sum to daily since they represent just one peak (am or pm?) and offpeak (midday).  
 
-When the skims are written, the script converts the NTR (number of transfers) skim to number of boardings.  It also sets OD pairs with the NA value to 0 for reading into SWIM.  Fare is not skimmed, but calculated as below.  
+The VISUM skims are post-processed as follows:
+  - The skimmed NTR (number of transfers) skim is converted to number of boardings
+  - OD pairs with the NA value are set to 0 for reading into the Java programs
+  - Fare is not skimmed, but calculated as below 
 
 # Fares
   - Intracity transit fares are calculated using the zone FARE district attribute and the zone district OD pair transit fares specified in IntraCityTransitFares.csv.  
