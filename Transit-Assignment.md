@@ -74,7 +74,7 @@ Transit assignment is run for:
   - intercity dseg icr ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) i,l,m,r,t,w,x)
   - intracity desg iclt ([tsys](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#transport-systems) l,r,w,x)
 
-Both assignments are using headway-based assignment with the following settings:
+Both assignments use headway-based assignment with the following settings:
   1. Headway calculation - constant from time profile - PK_HEADWAY or OP_HEADWAY (sec)
   2. Assignment time interval is set to 0 to 24 and should not be changed.
   3. Using 'optimal strategies' for passenger information choice model
