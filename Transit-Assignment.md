@@ -51,9 +51,9 @@ The connector build settings are:
   1. walkSpeed = 3 #connector walk speed in mph
 
 # Local Transit Functions
-The LTFs require a P2E variable for calculating the out-of-vehicle time.  The method aggregates population and employment by service area to create the variable P2E density (Population + 2*Employment). It reads the SPG2 TAZ level summary data file for the current year.
-
-The LTFs require transit service area [LOS info](#los-info), which is computed as the Population Served / Annual Vehicle Service Miles (in thousands).  A higher value of LOS reflects poorer transit service. The max LOS value for an OD pair is specified by the maxLOS parameter, which is currently set to the highest value for an urban area with transit service.
+The LTFs require two zone variables:
+  - P2E for calculating the out-of-vehicle time.  The method aggregates population and employment by service area to create the variable P2E density (Population + 2*Employment). It reads the SPG2 TAZ level summary data file for the current year.
+  - Service area [LOS info](#los-info), which is computed as the Population Served / Annual Vehicle Service Miles (in thousands).  A higher value of LOS reflects poorer transit service. The max LOS value for an OD pair is specified by the maxLOS parameter, which is currently set to the highest value for an urban area with transit service.
 
 The LTFs are only calculated for OD pairs with an auto travel time less than the specified max (currently 100 minutes).
 
