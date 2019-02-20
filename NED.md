@@ -1,4 +1,9 @@
 # NED
+
+NED (the New Economic Demographics module) is the major step of SWIM, after SI which simply preps input files to be used in SWIM.  NED is the second generation of SWIM's economic module.  NED follows ED, which was just the Economic Demographics module.  The NED module as used in SWIM is fairly simplistic. [Five](NED#required-inputs-for-ned), mostly static, csv files are provided to NED.  Those files have model-wide (not by zone, but by the entire model region) economic and demographic totals for each year of SWIM.  Those totals into the future are held constant unless [NED feedback](NED#using-ned-feedback) is turned on, in which case, changes in AA utilities between the current scenario and a reference scenario will cause the model-wide economic totals to change through time based on the differences between scenarios in their utilities.  If feedback is not on, NED is as simple as providing the values from the csv files that have been input to SWIM to the given SWIM year to start off the land use and other modules in SWIM.  So from a SWIM operational standpoint NED is very straight forward.  However, that simplicity is misleading.  The real complexity of NED is in developing those model-wide economic and demographic totals through time by hundreds of sectors.  The following text explains that process for preparing the files for NED and how those files are used in SWIM.
+
+## NED operation in SWIM
+
 The NED module is a Python program located in [`scenario_name/model/code/NED.py`](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/code/NED.py). The ModelEntry NED instance calls the `com.pb.tlumip.ed.NEDModel` class, which initiates the Python program as a process, redirects its console output to the appropriate loggers, and indicates if the module finished normally or not. The specifics of how the process commands are formed come from the following property file keys:
 
   - `python.executable` - the path to the Python interpreter
@@ -40,7 +45,6 @@ The feedback module applies a user-defined, assumed elasticity between proportio
 location utility and proportional change in economic activity levels. If this elasticity is set to zero,
 feedback does not happen and NED produces output identical to the reference scenario. Feedback also does not
 happen in historical model years (those before the base year data used to construct the reference scenario).
-
 
 ## Quantity Definitions and Categories
 
