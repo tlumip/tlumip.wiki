@@ -48,7 +48,9 @@ happen in historical model years (those before the base year data used to constr
 
 ## Quantity Definitions and Categories
 
-NED operates exclusively at the model-wide level. NED produces estimates of employment and output by AA activity, of imports and exports by AA commodity, of residential and non-residential construction activity, of government revenue in three categories (federal, state and local, and corporate), and of population by five-year age groups.
+NED operates exclusively at the model-wide level. NED produces estimates of employment and output by AA activity, of imports and exports by AA commodity*, of residential and non-residential construction activity, of government revenue in three categories (federal, state and local, and corporate), and of population by five-year age groups.
+
+* - "Output" is a standard term in economics meaning the dollar value of what is produced. For example, the output of the food manufacturing industry in a region is the dollar value of food manufactured in that region.  AA uses the term, "activity" to mean "economic sector" or "industry". Units for output in each "activity" are measured in dollars. Units of employment in each "activity" are measured in FTEs.
 
 ## NED Model Implementation
 
