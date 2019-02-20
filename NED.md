@@ -41,8 +41,8 @@ deviations from the reference case in the scenario being evaluated.
 The economic feedback mechanism allows differences between prior-year AA model-wide composite utilities
 from the current scenario and the reference scenario to influence NED forecasts,
 prior to their use by other modules.
-The feedback module applies a user-defined, assumed elasticity between proportional change in region-wide
-location utility and proportional change in economic activity levels. If this elasticity is set to zero,
+The feedback module applies a user-defined, assumed elasticity between percent change in region-wide
+location utility and percent change in economic activity levels. If this elasticity is set to zero,
 feedback does not happen and NED produces output identical to the reference scenario. Feedback also does not
 happen in historical model years (those before the base year data used to construct the reference scenario).
 
@@ -58,24 +58,26 @@ The software implementation of the NED module is a Python script. Each time it i
 
 ### NED Properties / Parameters
 
-- ned.input.directory (where reference scenario files are read from)
-- ned.activity forecast.path (where model-year activity forecast is written)
-- ned.trade forecast.path (where model-year trade forecast is written)
-- ned.construction forecast.path (where model-year construction forecast is written)
-- ned.population forecast.path (where model-year population forecast is written)
-- ned.government forecast.path (where model-year government forecast is written)
-- ned.prior activity forecast.path (where prior-year activity forecast is read from)
-- ned.prior trade forecast.path (where prior-year trade forecast is read from)
-- ned.prior construction forecast.path (where prior-year construction forecast is read from)
-- ned.prior population forecast.path (where prior-year population forecast is read from)
-- ned.prior government forecast.path (where prior-year government forecast is read from)
-- ned.base.year (e.g., 2009)
-- ned.model.year (an integer value; not a calendar year)
-- ned.base.year.model.year (the model year identifier for the base year, e.g., 19)
-- ned.prior_activity_summary.path (where the prior year's composite utilities from the current scenario are read from)
-- ned.reference_prior_activity_summary.path (where the prior year's composite utilities from the reference scenario are read from)
-- ned.feedback_elasticity (zero for no feedback, 1 for a 1-to-1 change in regional composite utilities to economic output)
-- ned.reference_scenario_base_year (e.g., 2016; the most-recent year with IMPLAN data)
+|   Property | Description | 
+|---|---|
+| ned.input.directory | where reference scenario files are read from |
+| ned.activity forecast.path | where model-year activity forecast is written | 
+| ned.trade forecast.path | where model-year trade forecast is written | 
+| ned.construction forecast.path | where model-year construction forecast is written | 
+| ned.population forecast.path | where model-year population forecast is written | 
+| ned.government forecast.path | where model-year government forecast is written | 
+| ned.prior activity forecast.path | where prior-year activity forecast is read from | 
+| ned.prior trade forecast.path | where prior-year trade forecast is read from | 
+| ned.prior construction forecast.path | where prior-year construction forecast is read from | 
+| ned.prior population forecast.path | where prior-year population forecast is read from | 
+| ned.prior government forecast.path | where prior-year government forecast is read from | 
+| ned.base.year | e.g., 2009 | 
+| ned.model.year | an integer value; not a calendar year | 
+| ned.base.year.model.year | the model year identifier for the base year, e.g., 19 | 
+| ned.prior_activity_summary.path | where the prior year's composite utilities from the current scenario are read from | 
+| ned.reference_prior_activity_summary.path | where the prior year's composite utilities from the reference scenario are read from | 
+| ned.feedback_elasticity | zero for no feedback, 1 for a 1-to-1 change in regional composite utilities to economic output | 
+| ned.reference_scenario_base_year | e.g., 2016; the most-recent year with IMPLAN data | 
 
 Files that NED generates for other modules are written to the appropriate directories as specified in the
 ned.\*\_forecast.path parameters. However, the baseline forecast data that NED uses over time resides in a single directory, specified by the ned.input.directory parameter. The files in that directory are in the same format as the output files except that they have an extra column on the left, in which the year is specified. All NED inputs and outputs represent the entire model region (including Oregon and the halo) and all dollar values are in base-year dollars.
@@ -84,9 +86,9 @@ ned.\*\_forecast.path parameters. However, the baseline forecast data that NED u
 
 In the base year, the NED module reads values for that year from the Baseline Scenario files and writes them to that year's NED model files. In subsequent model years, it reads that year's and the prior year's baseline forecast from the Baseline Scenario files, the prior year's model-run forecast, and the prior-year values of feedback variables (composite utility and size from the current run and from a run of the reference scenario) from files written by AA.
 
-For each variable in each forecast, the NED module calculates the ratio of this year's value to last year's in the reference scenario. If feedback is enabled, it then adjusts those ratios using the fed-back values from AA combined with an assumed elasticity). The elasticity describes the relationship between proportional difference in the prior year's region-wide composite utility for an activity between the current scenario and the reference scenario and the proportional difference in level of that activity in the current year in the current scenario compared to the reference scenario. If the assumed elasticity is zero, feedback has no effect.
+For each variable in each forecast, the NED module calculates the ratio of this year's value to last year's in the reference scenario. If feedback is enabled, it then adjusts those ratios using the fed-back values from AA combined with an assumed elasticity). The elasticity describes the relationship between percent difference in the prior year's region-wide composite utility for an activity between the current scenario and the reference scenario and the proportional difference in level of that activity in the current year in the current scenario compared to the reference scenario. If the assumed elasticity is zero, feedback has no effect.
 
-The proportional change in  utility is measured by comparing composite utilities for the prior model year from the current scenario to those from the reference scenario for each activity. The relative change in utility ((current scenario's composite utility minus reference scenario's composite utility) divided by the reference scenario's composite utility) is multiplied by the elasticity and then added to one to produce a factor by which the ratio of this year's activity level to the prior year's is scaled before applying the resulting adjusted ratio to last year's activity in the current scenario to get this year's activity in the current scenario. The model-year forecasts are then written to the appropriate directories.
+The percent change in  utility is measured by comparing composite utilities for the prior model year from the current scenario to those from the reference scenario for each activity. The relative change in utility ((current scenario's composite utility minus reference scenario's composite utility) divided by the reference scenario's composite utility) is multiplied by the elasticity and then added to one to produce a factor by which the ratio of this year's activity level to the prior year's is scaled before applying the resulting adjusted ratio to last year's activity in the current scenario to get this year's activity in the current scenario. The model-year forecasts are then written to the appropriate directories.
 
 For example, if in the current scenario, prior-year employment in a sector were 100,000 and employment in the reference scenario grew by 3.0% from the prior year, without feedback the current-year employment would be 103,000. If feedback were enabled with an elasticity of 1.05, and the prior-year composite utility for that sector in the current scenario were 2% lower than in the reference scenario, then current-year employment would be adjusted by -2.1% (1.05 times -2%), reducing it to 100,837, or an overall change of +0.837% ((1 + 3%) * (1 - 2.1%) - 1).
 
