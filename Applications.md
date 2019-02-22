@@ -4,6 +4,10 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.
 
+#### Continuation of Coastal Highway Prioritization Work (2018)
+
+[See Discussion below](Applications#commodity-flow-data-provided-to-coastal-highway-prioritization-work-2017)
+
 #### Future Growth Rate Projections for Highway Segments not Covered by an Urban Travel Demand Model (2018)
 
   - Purpose: ODOT's RICS Unit (Roadway Inventory and Classification Services) is responsible for reporting current and future projected counts and VMT estimates. RICS utilizes travel demand models to better estimate (project) future volumes / VMTs.  For roadway segments not covered by a travel demand model, the methodology had room for improvement.  TPAU was asked to provide county and city VMT growth estimates that could be used to project future traffic volumes for areas not covered by local travel demand models.
