@@ -4,7 +4,7 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.
 
-### Providing Commodity Flow Data for Grant Proposal (2018)
+#### Providing Commodity Flow Data for Grant Proposal (2018)
 
   - Purpose: Oregon Region 4 needed commodity flow info in support of a grant proposal. Region 4 staff learned at a meeting in DC that the grant proposal requirements changed at the last minute - requiring agencies to report the flow of agricultural products across the highway using grant monies. This request had a 24 hour turn-around-time.
    - Analysis Approach: In order to expedite the request, the data was pulled from a previous request for [commodity flow data for the Bend MPO](Applications#bend-area-commodity-flow-analysis-2017) and factored up to represent current flows. 
