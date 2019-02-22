@@ -4,6 +4,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.
 
+#### Growth Rate Projections the OR 22 / OR 51 Intersection (2018)
+
+  - Purpose: ODOT Region 2 was conducting operational analysis along OR 22 in West Salem, and had collected traffic counts along the corridor.  [MWVCOG](http://www.mwvcog.org/programs/transportation-planning/skats/) had been contacted for OR 22 growth information in West Salem, however the OR 51 intersection is on the outer boundaries of their Salem-Keizer Travel Demand Model. It was decided to pull growth data from SWIM to help add additional information to the analysis on how the traffic around the OR 51 intersection might grow and change into the future.
+  - Analysis Approach: SWIM growth trends for several SWIM scenarios were pulled and plotted.
+  - Outcome: The SWIM growth trends were utilized (along with engineering judgment and project context) to better understand the future growth patterns at the OR 51 intersection.
+
 #### Urban Model External Flow Information Provided (2017)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
