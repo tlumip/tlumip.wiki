@@ -1,8 +1,14 @@
+#### Urban Model External Flow Information Provided (2018)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
+  - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.
+
 #### Urban Model External Flow Information Provided (2017)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
-  - Outcome: In 2017 SWIM helped provide this information for; the Bend-Redmond Area, the Southern Oregon Model, Roseburg, and Pendleton.
+  - Outcome: In 2017 SWIM helped provide this information for; the Bend-Redmond Area, Pendleton, Roseburg, and the Southern Oregon Model model areas.
 
 #### Demonstrative Tests (2017)
 
