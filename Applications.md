@@ -4,6 +4,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.
 
+#### Providing Through Trip Information on Specific Corridors (2018)
+
+  - Purpose:  ODOT's Transit Section was trying to understand the percentage of through trips versus “local” on given high use corridors around the state.  Seven major corridors across the state (between major urban areas) were analyzed, to better understand the potential for new or improved transit service. 
+   - Analysis Approach: A new method developed in analyzing SWIM was used, where specific trips are tagged with the specific sections of highway that they traverse over.  This allows through trips (trips that pass by two end gates) to be easily tagged from the full trip table and then compared to the overall trips using a given corridor, allowing for a through trip percentage to be easily provided.  
+  - Outcome: Trip information along the seven corridors, include through trip statistics, were provided to the Transit Section as further information in their analysis. 
+
 #### Providing Commodity Flow Data for Grant Proposal (2018)
 
   - Purpose: Oregon Region 4 needed commodity flow info in support of a grant proposal. Region 4 staff learned at a meeting in DC that the grant proposal requirements changed at the last minute - requiring agencies to report the flow of agricultural products across the highway using grant monies. This request had a 24 hour turn-around-time.
