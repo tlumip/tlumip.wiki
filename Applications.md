@@ -1,5 +1,11 @@
 ## 2019
 
+#### Providing Statewide Accessibility Information (2019)
+
+  - Purpose: ODOT's Research Section requested statewide accessibility data from SWIM.  The goal was to use accessibility information in a research project related to reviewing / evaluating the Streetlight data product.  
+  - Analysis Approach: Total Population and Employment was reported by travel time from a given SWIM zone.  Meaning that for zone "i" how many people and jobs are within 10, 20, 30, or a 60 minute travel time.
+  - Outcome: SWIM's zonal accessibility information was provided, assisting the research project's continued work. 
+
 ## 2018
 
 #### Urban Model External Flow Information Provided (2018)
@@ -13,6 +19,12 @@
   - Purpose:  ODOT's Transit Section was trying to understand the percentage of through trips versus “local” on given high use corridors around the state.  Seven major corridors across the state (between major urban areas) were analyzed, to better understand the potential for new or improved transit service. 
    - Analysis Approach: A new method developed in analyzing SWIM was used, where specific trips are tagged with the specific sections of highway that they traverse over.  This allows through trips (trips that pass by two end gates) to be easily tagged from the full trip table and then compared to the overall trips using a given corridor, allowing for a through trip percentage to be easily provided.  
   - Outcome: Trip information along the seven corridors, include through trip statistics, were provided to the Transit Section as further information in their analysis. 
+
+#### Supporting Analysis for ODOT's Value Pricing Work (2018)
+
+  - Purpose:  Throughout 2018 ODOT put significant time and resources into better understanding and submitting a proposal to FHWA on a potential [congestion pricing](https://www.oregon.gov/ODOT/Pages/VP-join-conversation.aspx) solution along I-5 and I-205 in Portland, Oregon (as required in HB 2017).  SWIM played a major role in this work providing a number of important pieces of information throughout the work.
+   - Analysis Approach: SWIM was used to provide a variety of different pieces of fundamental information; potential of regional re-routing issues, potential impact to Portland's and Oregon's overall economy, impact to trip length for vehicles using I-205 and I-5, impact to overall VMT and travel trends for the Portland region, and toll amount sensitivity testing.  Each of these data summaries was a significant effort and each individually represent the level of work (or greater) requested in a normal application.  The point being that the analysis for this project was significant, but also developed many new tools and ways to dig into SWIM than had been available previously. 
+  - Outcome: Although the information from SWIM was not heavily used in the final results and reporting (Portland-Metro's modeling tools were the main source of the final information reported), the significant amount of initial modeling from SWIM helped lay a significant foundation of understanding on how potential congestion tolls would impact the Portland Metro region, as well as Oregon as a whole.  This information helped shape and guide the Value Pricing work throughout the project.
 
 #### Providing Commodity Flow Data for Grant Proposal (2018)
 
