@@ -10,6 +10,12 @@
   - Analysis Approach: Several interesting examples of how SWIM could be used were run and presented to various groups.  These included tests like; identifying who the likely users of new infrastructure would be, understanding how drivers might change travel patterns under hypothetical toll scenarios, understanding how freight shipment patterns might change under future congestion scenarios with and without given projects and large scale highway speed changes, and looking at different ways to estimate GHG production from transportation within given regions in Oregon. 
   - Outcome: Throughout 2017 these results were shared with a variety of stakeholders and customers, which better explained how SWIM could help provide information to a variety of questions, and ultimately increased the utilization of SWIM.
 
+#### Economic Impact of Eagle Creek Fire Analysis  (2017)
+
+  - Purpose: Following the [Eagle Creek Fire](https://en.wikipedia.org/wiki/Eagle_Creek_Fire) of the summer of 2017, ODOT was interested in the economic impact to re-routed traffic due to the road closures along I-84 from the fire.  SWIM was used to analyze the out-of-direction travel impacts for the traffic along I-84 in the section impacted by the fire closures.
+  - Analysis Approach: Truck and auto volumes, along with value and ton totals were tabulated for given locations where Eagle Creek Fire closed I-84.  SWIM was used to identify the travelers using this section of I-84 and then map their reroute and tabulate the impact from the perspective of miles and hours traveled out of direction.
+  - Outcome: A report summarizing the economic impacts of the I-84 closure was developed and provided to the State Economist Mark McMullen.
+
 #### Rouge River Area Trends (2017)
 
   - Purpose: The area around [Pine St.](https://www.google.com/maps/place/101-199+W+Main+St,+Rogue+River,+OR+97537/@42.4341024,-123.1723948,17z/data=!3m1!4b1!4m13!1m7!3m6!1s0x54c5f2fdef9fad6d:0xc093c18091a29177!2sRogue+River!3b1!8m2!3d42.74754!4d-123.3397664!3m4!1s0x54c57f542e82daa9:0xd00197119cbd1854!8m2!3d42.4340786!4d-123.1702352?hl=en) in Rouge River, Oregon was being considered for improvement. There was no travel model for the area, so a [zonal cumulative analysis](https://www.oregon.gov/ODOT/Planning/Pages/APM.aspx#individualChapters) was employed. To help in that process, SWIM data was requested to refine the approach / information.
