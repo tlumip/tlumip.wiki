@@ -1,3 +1,9 @@
+#### Growth Rate Projections for the I-5 Aurora-Donald Interchange (2017)
+
+  - Purpose: The I-5 Aurora-Donald Interchange (Exit 278) has been consider for improvement.  Historic traffic count data was obtained for the interchange, but beyond historic trends, no other information was available for how the auto and truck traffic might go in the future for that interchange.  It was decided to pull growth data from SWIM to help add additional information to the analysis on how the traffic around that interchange might grow and change into the future.
+  - Analysis Approach: SWIM growth trends for several SWIM scenarios were pulled and plotted.
+  - Outcome: The SWIM growth trends were utilized (along with engineering judgment and project context) to better estimate auto and truck traffic patterns at the I-5 Aurora-Donald Interchange for future analysis years.
+
 #### Urban Model External Flow Information Provided (2017)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
