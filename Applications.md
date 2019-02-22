@@ -4,6 +4,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.
 
+#### Ehlen Road Analysis (2018)
+
+  - Purpose: Related to the [I-5 Aurora-Donald Interchange (Exit 278)](Applications#growth-rate-projections-for-the-i-5-aurora-donald-interchange-2017) work below, trends along Ehlen road were additionally desired to help inform that analysis.
+  - Analysis Approach: SWIM growth trends for several SWIM scenarios were pulled and plotted.
+  - Outcome: The SWIM growth trends were utilized (along with engineering judgment and project context) to better estimate auto and truck traffic patterns along Ehlen Road for the I-5 Aurora-Donald Interchange for future analysis years.
+
 #### Continuation of Coastal Highway Prioritization Work (2018)
 
 [See Discussion below](Applications#commodity-flow-data-provided-to-coastal-highway-prioritization-work-2017)
