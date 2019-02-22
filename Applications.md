@@ -1,3 +1,7 @@
+## 2019
+
+## 2018
+
 #### Urban Model External Flow Information Provided (2018)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
@@ -37,6 +41,8 @@
   - Purpose: ODOT Region 2 was conducting operational analysis along OR 22 in West Salem, and had collected traffic counts along the corridor.  [MWVCOG](http://www.mwvcog.org/programs/transportation-planning/skats/) had been contacted for OR 22 growth information in West Salem, however the OR 51 intersection is on the outer boundaries of their Salem-Keizer Travel Demand Model. It was decided to pull growth data from SWIM to help add additional information to the analysis on how the traffic around the OR 51 intersection might grow and change into the future.
   - Analysis Approach: SWIM growth trends for several SWIM scenarios were pulled and plotted.
   - Outcome: The SWIM growth trends were utilized (along with engineering judgment and project context) to better understand the future growth patterns at the OR 51 intersection.
+
+## 2017
 
 #### Urban Model External Flow Information Provided (2017)
 
@@ -106,17 +112,23 @@
   - Analysis Approach: Ton and value flows were mapped and provided across Oregon's highways in seven commodity categories (as were used in the [Freight Plan Analysis](https://github.com/tlumip/tlumip/wiki/Applications#oregon-freight-plan-modeling-analysis-2010)).
   - Outcome: Throughout the Bottleneck project a vareity of SWIM link and matrix level information was provided.  The end bottleneck report is helping ODOT further plan and prioritize future work and highway design.
 
+## 2016
+
 #### Freight Flows Along Northern US 101 in California (2016)
 
   - Purpose: Caltrans reached out to ODOT looking for truck flow information for US 101 north of Eureka to understand how a long term US 101 landslide closure might impact the Northern California coastal communities. 
   - Analysis Approach: Select link analysis with a detailed review of truck flows was conducted.
   - Outcome: Caltrans was supplied with truck and commodity flow information for US 101 that was not available from any other source. 
  
+## 2015
+
 #### Evaluating Wilsonville Road Traffic for the Newberg Bypass (2015)
 
   - Purpose: ODOT Region 2 was looking for additional analysis and information on potential impacts to Wilsonville Road given different potential configurations of the Newberg Bypass. 
   - Analysis Approach: SWIM was used to test a variety of different Bypass configurations.
   - Outcome: The analysis helped to reinforce the findings from previous work.  Changes in volume to Wilsonvile road will found to closely align with project work that was conducted throughout the course of the Newberg Bypass project / analysis.
+
+## 2014
 
 #### Rough Roads Ahead: The Cost of Poor Highway Conditions to Oregon's Economy	(2014)
 
@@ -134,6 +146,8 @@
   - Purpose: Estimate the economic benefits associated with a bridge seismic reinforcement investment program,   revised from the original March 2013 study .
   - Analysis Approach:  Use SWIM to estimate the avoided economic losses associated with investment made before a major seismic event occurs.
   - Outcome: Analysis resulted in a return of investment calculation indicating the investment represents high rates of return.
+
+## 2013
   
 #### Oregon State Highway Performance Data and Metrics Related to Freight (2013)
 
@@ -151,6 +165,8 @@
   - Purpose: Estimate the economic benefits associated with a bridge seismic reinforcement investment program aimed at implementing the findings of the Seismic Lifelines Study.
   - Analysis Approach:  Use SWIM to estimate the avoided economic losses associated with investment made before a major seismic event occurs.
   - Outcome: Analysis resulted in a return of investment calculation indicating the investment represents a high rate of return.
+
+## 2010 and Prior
 
 #### Oregon Freight Plan Modeling Analysis (2010)
 [Project Report](https://www.oregon.gov/ODOT/Planning/Documents/OFP-Modeling-Analysis.pdf)
