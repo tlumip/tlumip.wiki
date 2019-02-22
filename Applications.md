@@ -4,7 +4,13 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2017 SWIM helped provide this information for; the Bend-Redmond Area, the Southern Oregon Model, Roseburg, and Pendleton.
 
-#### I-5 MP ~278 Work Zone Analsis (2017)
+#### Demonstrative Tests (2017)
+
+  - Purpose: This latest version of SWIM (SWIM 2.5) was showcased throughout 2017 to show it's new functionality and improved results. 
+  - Analysis Approach: Several interesting examples of how SWIM could be used were run and presented to various groups.  These included tests like; identifying who the likely users of new infrastructure would be, understanding how drivers might change travel patterns under hypothetical toll scenarios, understanding how freight shipment patterns might change under future congestion scenarios with and without given projects and large scale highway speed changes, and looking at different ways to estimate GHG production from transportation within given regions in Oregon. 
+  - Outcome: Throughout 2017 these results were shared with a variety of stakeholders and customers, which better explained how SWIM could help provide information to a variety of questions, and ultimately increased the utilization of SWIM.
+
+#### I-5 MP~278 Work Zone Analysis (2017)
 
   - Purpose: After a fatal work zone crash along I-5 North of Woodburn, ODOT wanted to understand the impact to the traveling public if they closed two of the three I-5 lanes to better protect the work zone.  SWIM was the only model available that covered the project area (work zone influence area)
   - Analysis Approach: Lane were closed in SWIM to determine how many vehicles might need to be re-routed / detoured around the 2 lane closure.
