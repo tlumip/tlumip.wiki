@@ -10,6 +10,12 @@
   - Analysis Approach: Several interesting examples of how SWIM could be used were run and presented to various groups.  These included tests like; identifying who the likely users of new infrastructure would be, understanding how drivers might change travel patterns under hypothetical toll scenarios, understanding how freight shipment patterns might change under future congestion scenarios with and without given projects and large scale highway speed changes, and looking at different ways to estimate GHG production from transportation within given regions in Oregon. 
   - Outcome: Throughout 2017 these results were shared with a variety of stakeholders and customers, which better explained how SWIM could help provide information to a variety of questions, and ultimately increased the utilization of SWIM.
 
+#### Rouge River Area Trends (2017)
+
+  - Purpose: The area around [Pine St.](https://www.google.com/maps/place/101-199+W+Main+St,+Rogue+River,+OR+97537/@42.4341024,-123.1723948,17z/data=!3m1!4b1!4m13!1m7!3m6!1s0x54c5f2fdef9fad6d:0xc093c18091a29177!2sRogue+River!3b1!8m2!3d42.74754!4d-123.3397664!3m4!1s0x54c57f542e82daa9:0xd00197119cbd1854!8m2!3d42.4340786!4d-123.1702352?hl=en) in Rouge River, Oregon was being considered for improvement. There was no travel model for the area, so a [zonal cumulative analysis](https://www.oregon.gov/ODOT/Planning/Pages/APM.aspx#individualChapters) was employed. To help in that process, SWIM data was requested to refine the approach / information.
+  - Analysis Approach: SWIM growth trends and trip production information for the Rouge River area were provided.
+  - Outcome: The SWIM information provided helped improved the zonal cumulative analysis work and the overall Rouge River analysis.
+
 #### I-5 MP~278 Work Zone Analysis (2017)
 
   - Purpose: After a fatal work zone crash along I-5 North of Woodburn, ODOT wanted to understand the impact to the traveling public if they closed two of the three I-5 lanes to better protect the work zone.  SWIM was the only model available that covered the project area (work zone influence area)
