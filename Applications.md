@@ -8,17 +8,17 @@
 
 ## 2018
 
-#### Truck Growth Rates along I-5 (2018)
-
-  - Purpose: OSU asked for truck volume growth rates for years 2017-2020 to use for a study looking at crash rates along the I-5 corridor from Salem to the Columbia River and I-205. 
-  - Analysis Approach: Growth rates along I-5 had already been developed for a previous [SWIM sensitivity] testing(https://github.com/tlumip/tlumip/wiki/Applications#demonstrative-tests-2017).
-  - Outcome: Growth rates were provided.
-
 #### Urban Model External Flow Information Provided (2018)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.
+
+#### Truck Growth Rates along I-5 (2018)
+
+  - Purpose: OSU asked for truck volume growth rates for years 2017-2020 to use for a study looking at crash rates along the I-5 corridor from Salem to the Columbia River and I-205. 
+  - Analysis Approach: Growth rates along I-5 had already been developed for a previous [SWIM sensitivity testing](https://github.com/tlumip/tlumip/wiki/Applications#demonstrative-tests-2017).
+  - Outcome: Growth rates were provided.
 
 #### Providing Through Trip Information on Specific Corridors (2018)
 
