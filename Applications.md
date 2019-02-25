@@ -14,10 +14,16 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.
 
+#### Providing Trip Length Information (2018)
+
+  - Purpose: ODOT's Office of Innovation was looking for additional information to help in their understanding of existing travel behavior.  They had request trip length characteristics over the course of a day for 7 corridors in the Portland-Metro area.
+  - Analysis Approach: This request was greatly streamlined as the process to provide the requested information had already been created under the value [pricing analysis](Applications#supporting-analysis-for-odots-value-pricing-work-2018).  The technique tags specific traveler records with the routes and link segments that they travel.  The miles on those link segments (like sections of I-5 through Portland as an example) can then be totaled up to find out how long the trips are on average (or build a travel distance profile) for a give section of roadway.
+  - Outcome: The method previously developed was successfully and quickly transferred to this application, getting the customer the information they were looking for, but also working to build a new standardized analysis technique of SWIM's output.
+
 #### Providing Truck Growth Rates along I-5 (2018)
 
   - Purpose: OSU asked for truck volume growth rates for years 2017-2020 to use for a study looking at crash rates along the I-5 corridor from Salem to the Columbia River and I-205. 
-  - Analysis Approach: Growth rates along I-5 had already been developed for a previous [SWIM sensitivity testing](https://github.com/tlumip/tlumip/wiki/Applications#demonstrative-tests-2017).
+  - Analysis Approach: Growth rates along I-5 had already been developed for a previous [SWIM sensitivity testing](Applications#demonstrative-tests-2017).
   - Outcome: Growth rates were provided.
 
 #### Providing Through Trip Information on Specific Corridors (2018)
