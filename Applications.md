@@ -14,6 +14,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.  Extra analysis of note - SWIM was also used to answer growth questions for the McMinnville area, and to help provide high level regional employment growth (2045) totals for the Southern Oregon Model region.
 
+#### Commodity Flow Data for the 2018 Region 1 Transportation Performance Report (2018)
+
+  - Purpose: ODOT Region 1 had requested truck travel time reliability information (to be provided from HERE data) and commodity flow data (to be provided from SWIM) for the Region 1 Transportation Performance Report.
+  - Analysis Approach: The work built off (followed) of previous [commodity flow analysis](Applications#commodity-flow-data-provided-to-coastal-highway-prioritization-work-2017) from SWIM.
+  - Outcome: The information provided by SWIM and HERE helped create a more complete Region 1 Transportation Performance Report.
+
 #### Providing Trip Length Information for Select Corridors (2018)
 
   - Purpose: ODOT's Office of Innovation was looking for additional information to help in their understanding of existing travel behavior.  They had request trip length characteristics over the course of a day for 7 corridors in the Portland-Metro area.
