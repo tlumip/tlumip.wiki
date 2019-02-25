@@ -12,7 +12,7 @@
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
-  - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.
+  - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.  Extra analysis of note - SWIM was also used to answer growth questions for the McMinnville area, and to help provide high level regional employment growth (2045) totals for the Southern Oregon Model region.
 
 #### Providing Trip Length Information for Select Corridors (2018)
 
