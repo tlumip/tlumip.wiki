@@ -14,6 +14,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.  Extra analysis of note - SWIM was also used to answer growth questions for the McMinnville area, and to help provide high level regional employment growth (2045) totals for the Southern Oregon Model region.
 
+#### Supporting ODOT's Transit Network Study (2018)
+
+  - Purpose: ODOT's Transit Section had determined to move forward on a more formal study of transit opportunities, helped in part by [SWIM analysis provided earlier](Applications#providing-through-trip-information-on-specific-corridors-2018).  At this stage they had hired a consulting firm to help them complete their study.  The project team was hoping to get further information from SWIM to further improve their study.  
+  - Analysis Approach: The requested approach was similar to [previous work](Applications#supporting-park-and-ride-location-analysis-for-the-oregon-cascades-west-council-of-governments-ocwcog-2018) where Origin-Destination (OD) information is used to identify key areas (corridors) of opportunity or interest.
+  - Outcome: The requested OD information was provided, assisting in the further development of the Transit Network Study. 
+
 #### Commodity Flow Data for ODOT Region 2 Area 1, the Northwest Cost (2018)
 
   - Purpose: ODOT Region 2 Area 1 staff had requested information related to congestion and travel for the Counties of Clatsop and Tillamook.  The request involved information from multiple sources including; ATRs, HERE, HERS, and SWIM.  Commodity flow data was to be provided from SWIM.
