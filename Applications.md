@@ -14,6 +14,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.  Extra analysis of note - SWIM was also used to answer growth questions for the McMinnville area, and to help provide high level regional employment growth (2045) totals for the Southern Oregon Model region.
 
+#### Traffic Impact Assessment (TIA) Request for Pruner Road (2018)
+
+  - Purpose: Development was being considered along Pruner Road which has interchange access to I-5 at [Exit 103](https://www.google.com/maps/place/42%C2%B058'25.6%22N+123%C2%B020'26.5%22W/@42.9737869,-123.342893,17z/data=!3m1!4b1!4m14!1m7!3m6!1s0x54c44a8d71bc464b:0x102f45ef62ddd5b!2sPruner+Rd,+Oregon!3b1!8m2!3d42.9615681!4d-123.3564293!3m5!1s0x0:0x0!7e2!8m2!3d42.9737827!4d-123.340699?hl=en&authuser=0).  Historic traffic count data was obtained for the interchange, but the consultant completing the TIA had no existing source of information to grow the background traffic data to the future analysis year.  Similar to [previous work](Applications#growth-rate-projections-for-the-i-5-aurora-donald-interchange-2017) SWIM was used as the only available model to help provide information on future growth information for Pruner Road and the adjacent interchange on I-5.
+  - Analysis Approach: SWIM growth trends for several SWIM scenarios were pulled and plotted.
+  - Outcome: The SWIM growth trends were utilized (along with engineering judgment and project context) to better estimate future background volume information to complete the TIA along Pruner Road.
+
 #### Supporting ODOT's Transit Network Study (2018)
 
   - Purpose: ODOT's Transit Section had determined to move forward on a more formal study of transit opportunities, helped in part by [SWIM analysis provided earlier](Applications#providing-through-trip-information-on-specific-corridors-2018).  At this stage they had hired a consulting firm to help them complete their study.  The project team was hoping to get further information from SWIM to further improve their study.  
