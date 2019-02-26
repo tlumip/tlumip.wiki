@@ -14,6 +14,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.  Extra analysis of note - SWIM was also used to answer growth questions for the McMinnville area, and to help provide high level regional employment growth (2045) totals for the Southern Oregon Model region.
 
+#### OR 126, Springfield, Commodity Flow Analysis (2017)
+
+  - Purpose: ODOT Region 2 was working with a consultant to develop a plan for OR 126.  To help support that work, the consultant requested commodity flow information  for the [intersection of OR 126 and Main](https://www.google.com/maps/place/44%C2%B002'44.6%22N+122%C2%B055'52.1%22W/@44.0457298,-122.933335,17z/data=!3m1!4b1!4m14!1m7!3m6!1s0x54c0de472e7002bf:0x536dbe99c4a3fd6!2sSpringfield,+OR!3b1!8m2!3d44.0462362!4d-123.0220289!3m5!1s0x0:0x0!7e2!8m2!3d44.0457263!4d-122.9311412?hl=en&authuser=0).
+  - Analysis Approach: As of this time many similar commodity flow products had been provided.  A relatively streamlined analysis conducted and somewhat standardized excel summary file was developed and delivered.  The requester was familiar with the [Bend Area analysis](Applications#bend-area-commodity-flow-analysis-2017) and so that's what this analysis most closely followed (built off of).
+  - Outcome: Commodity flow data was provided for OR 126 in Springfield, further improving the understanding and conversation around how OR 126 is used.
+
 #### Traffic Impact Assessment (TIA) Request for Pruner Road (2018)
 
   - Purpose: Development was being considered along Pruner Road which has interchange access to I-5 at [Exit 103](https://www.google.com/maps/place/42%C2%B058'25.6%22N+123%C2%B020'26.5%22W/@42.9737869,-123.342893,17z/data=!3m1!4b1!4m14!1m7!3m6!1s0x54c44a8d71bc464b:0x102f45ef62ddd5b!2sPruner+Rd,+Oregon!3b1!8m2!3d42.9615681!4d-123.3564293!3m5!1s0x0:0x0!7e2!8m2!3d42.9737827!4d-123.340699?hl=en&authuser=0).  Historic traffic count data was obtained for the interchange, but the consultant completing the TIA had no existing source of information to grow the background traffic data to the future analysis year.  Similar to [previous work](Applications#growth-rate-projections-for-the-i-5-aurora-donald-interchange-2017) SWIM was used as the only available model to help provide information on future growth information for Pruner Road and the adjacent interchange on I-5.
