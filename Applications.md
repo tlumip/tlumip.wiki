@@ -14,6 +14,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2018 SWIM helped provide this information for; the McMinnville, Newberg, Newport, the Southern Oregon Model, and Woodburn model areas.  Extra analysis of note - SWIM was also used to answer growth questions for the McMinnville area, and to help provide high level regional employment growth (2045) totals for the Southern Oregon Model region.
 
+#### Supporting Park-and-Ride Location Analysis for the Oregon Cascades West Council of Governments (OCWCOG) (2018)
+
+  - Purpose: OCWCOG was developing a plan to locate and prioritize park-and-ride locations throughout the Linn, Benton, and Lincoln Counties area.  SWIM was called upon to help provide Origin-Destination (OD) information throughout the region and to help provide insight into the types of trips (purpose and vehicle occupancy) for select locations of interest throughout the region.
+  - Analysis Approach: OCWCOG staff worked to group the three county region into approximately 20 districts for OD analysis.  The OD patterns were then provided for those districts.  Additionally some analysis and testing was done of providing detailed simulated (from SWIM) trip records of vehicles / travelers passing by select park and ride locations.  This was done via SWIM's select link feature.  Where links near potential park-and-ride locations were tagged, and then the users (travelers) crossing that link were filtered out and their statistics summarized for analysis.
+  - Outcome: The information provided helped to better inform OCWCOG park-and-ride anlaysis..
+
 #### Supporting Analysis for the US 97 Freight Plan (2018)
 
 [US Corridor Freight Plan Website](https://www.oregon.gov/odot/projects/pages/project-details.aspx?project=US97Freight)     
