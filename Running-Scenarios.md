@@ -34,10 +34,10 @@ cmd /C ""E:\tlumip\root\transit_fix\model\code\report.bat" Starting TA in year 2
 "E:\tlumip\root\model\lib\java7\jre\bin\java.exe" -cp "E:\tlumip\root\transit_fix\model\code\tlumip.jar;E:\tlumip\root\transit_fix\model\code\xmlrpc-2.0.jar;E:\tlumip\root\transit_fix\model\code\commons-codec-1.3.jar;E:\tlumip\root\transit_fix\model\code;E:\tlumip\root\transit_fix\model\config" -Xmx3000m "-Dlog4j.configuration=info_log4j.xml" -server com.pb.tlumip.ao.ModelEntry NED "property_file=E:/tlumip/root/transit_fix/outputs/t22/ned.properties"
 IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
 ```
-If the run fails using the edited model_runner_batch.bat then you should restart the run using the default method. Here are the steps: 
+If the run fails using the edited `model_runner_batch.bat` then you should restart the run using the default method. Here are the steps: 
 1. Edit [`tsteps.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/config/tsteps.csv) by removing '1' from the steps that were already run until the failed stage
 1. Build a run using [`build_run.bat`](https://github.com/tlumip/tlumip/blob/master/root/scenario/build_run.bat)
-1. Restart the run using 'run_model.bat'
+1. Restart the run using `run_model.bat`
 
 ## Adjusting Scenario Attributes
 
