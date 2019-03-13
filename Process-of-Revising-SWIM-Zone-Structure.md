@@ -740,16 +740,19 @@ write.csv(x,"t19_Update2/Increments.csv", row.names=F, quote=F)
 rm(FullNames.Inc)
 
 x <- read.csv("parameters_Update/ActivityConstraintsIWorldMarkets.csv", as.is=T)
-FullActs <- as.character(unique(x$activity))
 x <- x[x$azone>5999,]
-Extra <- expand.grid(as.numeric(names(FullNames)),FullActs[!FullActs %in% unique(x$activity)], KEEP.OUT.ATTRS=F, stringsAsFactors=F)
-Extra$quantity <- 0
-names(Extra) <- names(x)
-x <- rbind(x,Extra)
-write.csv(x,"parameters_Update/ActivityConstraintsIWorldMarkets.csv", row.names=F, quote=F)
+write.csv(tapply(x$quantity, list(x$azone,x$activity),sum), "ActivityConstraintsIWorldMarkets_2UpdateVisumPOIs.csv")
 ```
 
-After the model has been run once, "Employment.csv" and "Increments.csv" should be copied from the successful t20 outputs folder back as the starting point for t19. "ActivityConstraintsIWorldMarkets.csv" is zero for all internal zones and does not need to be further updated beyond the script above.
+After the model has been run once, "Employment.csv" and "Increments.csv" should be copied from the successful t20 outputs folder back as the starting point for t19. "ActivityConstraintsIWorldMarkets.csv" is zero for all internal zones and is actually an old legacy file that will at some point be deleted.  The World Market Activity Constraint data is now stored in Visum under the World Market POI table (#7).  The code above help produce the file - "ActivityConstraintsIWorldMarkets_2UpdateVisumPOIs.csv" which can then be altered and copied into the Visum POI table.  To paste into Visum first insert a blank header row and a blank column and update the cells A1 and A2 accordingly:
+```
+Cell A1 = $VISION
+Cell A2 = $POIOFCAT_7:CATNO
+```
+
+Change the remaining first column (A) values to all 7 (should be 6 7s, one for each of the 6001-6006 world markets), and then change Cell B2 to "NO" and change value 6001 to 1, 6002, to 2, and so on (basically subtract 6000 from the world market value).
+
+Then this altered World Market data gets pasted into the POI World Market (7) listing.
 
 **And you've done it**, ["Now that wasn't such a chore now was it"](https://yarn.co/yarn-clip/89a7cc04-7d83-4911-a3ba-d361eb89fe25).  Hopefully you have checked and triple checked all your steps.  If so, you just copy your updated version files, t19 files, and parameters into the appropriate folders in a new SWIM application and press [run](https://github.com/tlumip/tlumip/wiki/running-scenarios).  Here are the locations just for clarity:
 
