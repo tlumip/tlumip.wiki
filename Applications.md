@@ -1,5 +1,11 @@
 ## 2019
 
+#### Providing County Level Employment Growth Information (2019)
+
+  - Purpose: For TPAU's VisionEval-State (VE-State) development information about how employment is distributed across counties is needed.  SWIM was accessed to get the proportional split of employment by MPO, town, and rural across Oregon's 36 counties.   
+  - Analysis Approach: SWIM was one viable data source [LEHD](https://lehd.ces.census.gov/) was another.  Part of this work (besides providing the SWIM employment data) was assessing how much SWIM estimated a change in MPO/town/rural split by county over time.  The idea being that if there was a lot of change over time SWIM should be used, but if SWIM was showing that it was a fairly static relationship LEHD could be used.
+  - Outcome: The analysis showed that there were only minor changes in MPO/town/rural percentage changes by county as SWIM grew land use into the future, so it was determined to use LEHD data as the source of information for the VE-State input on percentage of land development by area category by county.
+
 #### Providing Statewide Accessibility Information (2019)
 
   - Purpose: ODOT's Research Section requested statewide accessibility data from SWIM.  The goal was to use accessibility information in a research project related to reviewing / evaluating the Streetlight data product.  
