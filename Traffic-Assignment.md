@@ -36,12 +36,19 @@ The link impedances are also specified in the VISUM assignment procedure (par) f
 
 AUTO_COST and TRUCK_COST are calculated by the procedures as follows:
 
- 1. AUTO_COST = Floor( 144 * TOLL_PrTSys(A) + 17.28 * Length ) 
- 2. TRUCK_COST = Floor( 144 * TOLL_PrTSys(E) + 17.28 * Length )
+1. TRUCK_COST = Floor(92.21*[TOLL_PRTSYS(D)]+11.07*[LENGTH])
+1. AUTO_COST (Peak) = Floor(186.63*[TOLL_PRTSYS(A)]+22.40*[LENGTH])
+1. AUTO_COST (Off Peak) = Floor(280.59*[TOLL_PRTSYS(A)]+33.67*[LENGTH])
 
 where:
- 1. 144 = 3600 (sec/hr) / 25 ($/hr)
- 1. 17.28 = 0.12 ($/mi) / 25 ($/hr) * 3600 (sec/hr) 
+ 1. 92.21 = 3600 (sec/hr) / 39.04 ($/hr)
+ 1. 11.07 = 0.12 ($/mi) / 39.04 ($/hr) * 3600 (sec/hr)
+ 1. 186.63 = 3600 (sec/hr) / 19.29 ($/hr)
+ 1. 22.40 = 0.12 ($/mi) / 19.29 ($/hr) * 3600 (sec/hr)
+ 1. 280.59 = 3600 (sec/hr) / 12.83 ($/hr)
+ 1. 33.67 = 0.12 ($/mi) / 12.83 ($/hr) * 3600 (sec/hr) 
+
+The above calculations use Metro VOT assumptions (2010 dollars): $39.04 for trucks, $19.29 for auto peak, and $12.83 for auto off-peak.
 
 ## Time Period Capacity
 The link CapPrT field is used by VISUM for assignment period total link capacity.  The field is calculated in the procedure files as follows: |TimePeriod|_VOL_FACTOR * CAP_PER_HR * NUMLANES
