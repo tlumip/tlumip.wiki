@@ -4,6 +4,7 @@ SWIM is a very complex model and part of that complexity is all of the cost info
 
 | Cost (Year 2009)     | File      | Current Settings     |
 |------------------|---------------|------------------------|
+| NED - Modelwide Economic Input by Sector | A series of [NED](NED#required-inputs-for-ned) [t0 input files](https://github.com/tlumip/tlumip/tree/master/root/scenario/inputs/t0) | A complex series of inputs developed from IHS Global Insight, see the [NED](NED) page for more information |
 |    Value-of-time for assignment     | Assignment and skimming procedure file + General Procedure Settings + PrT Settings +   Impedance + Impedance function by demand segment    | $39.04/hr for trucks dollars per hour; $19.29/hr for auto peak; $12.83/hr for auto off-peak.  See [Traffic Assignment](https://github.com/tlumip/tlumip/wiki/Traffic-Assignment#link-impedance) for more information   |
 | Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    100,   200 cents (GP, RV)    |
 | Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST, DPARKCOST, MPARKCOST    | 0 dollars   |
