@@ -48,7 +48,7 @@ where:
  1. 280.59 = 3600 (sec/hr) / 12.83 ($/hr)
  1. 33.67 = 0.12 ($/mi) / 12.83 ($/hr) * 3600 (sec/hr) 
 
-The above calculations use Metro VOT assumptions (2010 dollars): $39.04 for trucks, $19.29 for auto peak, and $12.83 for auto off-peak.
+The above calculations use Metro VOT assumptions (2010 dollars): $39.04/hr for trucks, $19.29/hr for auto peak, and $12.83/hr for auto off-peak.
 
 ## Time Period Capacity
 The link CapPrT field is used by VISUM for assignment period total link capacity.  The field is calculated in the procedure files as follows: |TimePeriod|_VOL_FACTOR * CAP_PER_HR * NUMLANES
