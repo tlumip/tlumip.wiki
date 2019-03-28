@@ -4,9 +4,9 @@ SWIM is a very complex model and part of that complexity is all of the cost info
 
 | Cost (Year 2009)     | File      | Current Settings     |
 |------------------|---------------|------------------------|
-| NED - Modelwide Economic Input by Sector | A series of [NED](NED#required-inputs-for-ned) [t0 input files](https://github.com/tlumip/tlumip/tree/master/root/scenario/inputs/t0) | A complex series of inputs developed from IHS Global Insight, see the [NED](NED) page for more information |
+| NED - Modelwide Economic Input by Sector | A series of [NED](NED#required-inputs-for-ned) [t0 input files](https://github.com/tlumip/tlumip/tree/master/root/scenario/inputs/t0) | A complex series of inputs developed from IMPLAN input-output data and the IHS Global Insight economic forecast, see the [NED](NED) page for more information |
 |    Value-of-time for assignment     | Assignment and skimming procedure file + General Procedure Settings + PrT Settings +   Impedance + Impedance function by demand segment    | $39.04/hr for trucks dollars per hour;<br>$19.29/hr for auto peak;<br>$12.83/hr for auto off-peak.  See [Traffic Assignment](https://github.com/tlumip/tlumip/wiki/Traffic-Assignment#link-impedance) for more information   |
+| Link toll    | VISUM master version file by year link attributes Toll_PrTSys(Dseg)    | For current years, most links have zero values for tolls, however there are three bridges in Oregon (SWIM) with Tolls coded:<br>   |
 | Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    100,   200 cents (GP, RV)    |
 | Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST, DPARKCOST, MPARKCOST    | 0 dollars   |
-| Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | 0 dollars    |
 | Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | aoc.fuel =13.5   aoc.maintenance =6.3    |
