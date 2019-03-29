@@ -109,7 +109,7 @@ The VISUM assignment procedure file settings are:
   2. General procedure settings + PuT Settings + Assignment: walk links from/to connectors is force boardings/alighting at connected node (to prevent walk-all-the-way transit paths)
   3. General procedure settings + PuT Settings + Assignment + Skims : Intrazonal skims are set to 0.5 * row minimum 
 
-The peak and offpeak boardings by line are output to the VISUM field PTRIPSUNLINKED(AP).  These do not sum to daily since they represent just one peak (am or pm?) and offpeak (midday).  
+The peak and offpeak boardings by line are output to the VISUM field PTRIPSUNLINKED(AP).  These do not sum to daily since they represent just one peak (am) and offpeak (midday).  
 
 The VISUM skims are post-processed as follows:
   - The skimmed NTR (number of transfers) skim is converted to number of boardings
