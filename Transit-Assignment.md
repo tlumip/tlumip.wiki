@@ -27,10 +27,10 @@ The inputs to this process are:
   1. SynPop_Taz_Summary.csv – TAZ level population and employment for calculating transit service areas
 
 ### LOS Info
-The LOS Info data comes from the annual [APTA Public Transportation Fact Book](https://www.apta.com/resources/statistics/Pages/transitstats.aspx).  The APTA population and annual vehicle revenue miles available for each service area are used to compute the transit level of service measure for the LTFs.
-  - Each APTA agency is a Service area in the model
-  - Each model zone is assigned a service area, see the [zone attributes table](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#zone-fields)
-  - The UZA Population and Annual Vehicle Revenue Miles (in thousands of miles) data is used by the model (use excel version of appendix B of the fact book to develop input values.  Use totals by agency tab)
+The LOS Info data comes from the annual [APTA Public Transportation Fact Book](https://www.apta.com/resources/statistics/Pages/transitstats.aspx).  The APTA population and annual vehicle revenue miles available for each service area are used to compute the transit level of service measure for the LTFs. 
+  - Each model zone was assigned an APTA service area based, see the [zone attributes table]
+ (https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#zone-fields).  Many zones in the model are not covered by an APTA service area.
+  - The UZA Population and Annual Vehicle Revenue Miles (in thousands of miles) data is used by the model.  Use the Excel version of Appendix B of the fact book to get the input values, and use totals by agency tab.
   - Zones without an APTA agency get an area, population, employment, and P2E density of 0 for the LTF calculation below
 
 # Outputs
