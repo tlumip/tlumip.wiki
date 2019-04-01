@@ -34,7 +34,7 @@ The LOS Info data comes from the annual [APTA Public Transportation Fact Book](h
 
 # Outputs
 The outputs of this process are:
-  1. Transit skim matrix ZMX files, in alpha zone format, named as |time period|trn|matrix name|.zmx, where name is 
+  1. Alpha zone transit skims in ZMX format, named as |time period|(sdt,ldt)|matrix name|.zmx, where matrix name is: 
 
     - Fwt - first wait time  (minutes)
     - Twt - transfer wait time  (minutes)
