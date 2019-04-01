@@ -23,7 +23,7 @@ The inputs to this process are:
   1. intracityrailAssignmentSettings.xml – VISUM procedures and settings to initialize the assignment, run a transit assignment for intracity (SDT) mode for both peak and off-peak periods and calculate required skim matrices for both time period assignments.
   1. Demand matrix ZMX files – Eight demand matrix files in *.zmx format for running highway and transit assignment - demand_matrix_<user class>_<time period>.zmx
   1. tr.properties – the property file specific to the TR module.
-  1. IntraCityTransitFares.csv – intracity district to district transit fares.
+  1. IntraCityTransitFares.csv – intracity district to district transit fares. See [inputs fares](#input-fares) below.
   1. SynPop_Taz_Summary.csv – TAZ level population and employment for calculating transit service areas
 
 ### LOS Info
