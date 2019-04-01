@@ -32,7 +32,7 @@ The LOS Info data comes from the annual [APTA Public Transportation Fact Book](h
   - The UZA Population and Annual Vehicle Revenue Miles (in thousands of miles) data is used by the model.  Use the Excel version of Appendix B of the fact book to get the input values, and use totals by agency tab.
 
 ### Input Fares
-  - Intracity (SDT) transit fares are calculated using the zone FARE district attribute and the zone district-to-district transit fares specified in IntraCityTransitFares.csv.  If the OD pair is not available or if the fare district pair is not in the lookup file, then the fare is set to the NA value.  Note that intercity (LDT) fares are calculated based on the distance function specified below. 
+  - Intracity (SDT) transit fares are calculated using the zone FARE district attribute and the zone district-to-district transit fares specified in IntraCityTransitFares.csv.  If the OD pair is not available or if the fare district pair is not in the lookup file, then the fare is set to the NA value.  Note that intercity (LDT) fares are calculated based on the distance function specified [below](#calculating-the-final-fare-files). 
 
 # Outputs
 The outputs of this process are:
@@ -119,7 +119,7 @@ The VISUM skims are post-processed as follows:
   - The SDT skims are compared to the LTF skims and [revised](#adjust-sdt-and-ltf-skims) so only one set of skims is available to PT
 
 ### Calculating the Final Fare Files
-  - As noted above, Intracity (SDT) transit fares are calculated using the zone FARE district attribute and the zone district-to-district transit fares specified in IntraCityTransitFares.csv.  
+  - As noted [above](#input-fares), Intracity (SDT) transit fares are calculated using the zone FARE district attribute and the zone district-to-district transit fares specified in IntraCityTransitFares.csv.  
   - Intercity (LDT) fares are calculated based on the following distance function. The function parameters are constants coded in the SWIM_VISUM_Main.py script.  If the OD pair is not available, then the fare is set to the NA value.  
 
 ```
