@@ -132,7 +132,7 @@ The VISUM skims are post-processed as follows:
 ```
 fare ij = tripDist ij * (1.969 * tripDist ij ^ -0.4994)
 ```
-  - The fare districts are unrelated to the LOS info service areas used for the LTF.  The fare districts are used to set the intracity (LDT) skim fare, whereas the service area is used as a measure of transit service quality when synthesizing IVT and OVT skims from highway skims as part of the LTF for SDT.  
+  - The fare districts are unrelated to the LOS info service areas used for the LTF.  The fare districts are used to set the intracity (SDT) skim fare, whereas the service area is used as a measure of transit service quality when synthesizing IVT and OVT skims from highway skims as part of the LTF for SDT.  
 
 ### Adjust SDT and LTF skims
 Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The method compares the skimmed SDT utility and the LTF utility and takes the best.  The output IVT skim is set to either the skimmed IVT or the LTF IVT.  The remaining skimmed skims (OWT, TWT, WKT, ACT, EGT, and NTR) are set to zero if the OVT skim is used, or vice versa if the skimmed option is the best.
