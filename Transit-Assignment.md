@@ -35,7 +35,7 @@ The LOS Info data comes from the annual [APTA Public Transportation Fact Book](h
 To update the LOS info, first see if the model zone(s) is in an APTA service area.  If it is, then set the service area for the model zone to the APTA service area name and then add the APTA service area data to the losInfo.csv file.  If there is no service area defined in the losInfo.csv input file, new areas can be added to the file and then zonal coverages can be defined.  If these steps are not done, then the LTF functions will return no transit for the zone.  
 
 ### Input Fares
-Intracity (SDT) transit fares are looked-up using the model zone fare district attribute and the input zone district-to-district transit fare specified in IntraCityTransitFares.csv.  If the fare district pair is not in the lookup file, then the fare is set to NA (99999).  Note that intercity (LDT) fares are calculated separately and are based on the distance function specified [below](#calculating-the-final-fare-files). 
+Intracity (SDT) transit fares are looked-up using the model zone fare district attribute and the input zone district-to-district transit fare specified in IntraCityTransitFares.csv.  If the fare district pair is not in the lookup file, then the fare is set to NA (99999).  This effectively means that there is no transit coverage in zones not represented by a fare district pair, meaning that even though a zone may be identified as being within a transit service area the zone would not receive any transit trips because of the fare value of 99999.  Therefore, even though the code treats service areas and fare coverage as separate inputs, in most applications the fare coverage and service area coverage should be identical.  Note that intercity (LDT) fares are calculated separately and are based on the distance function specified [below](#calculating-the-final-fare-files). 
 
 To update the fares, make sure the model zone(s) are coded with zone fare districts that are also in the district-to-district transit fare input file.  If the transit fare district pairs are not in the file, then the fares for the district pairs will be NA.  
 
@@ -125,12 +125,12 @@ The VISUM skims are post-processed as follows:
 
 ### Calculating the Final Fare Files
   - As noted [above](#input-fares), Intracity (SDT) transit fares are looked-up using the model zone fare district attribute and the input zone district-to-district transit fares file.  
-  - Intercity (LDT) fares are calculated based on the following distance function. The function parameters are constants coded in the SWIM_VISUM_Main.py script.  If the OD pair is not available, then the fare is set to the NA value.  
+  - Intercity (LDT) fares are calculated based on the following distance function. The function parameters are constants coded in the SWIM_VISUM_Main.py script.  After finding LDT transit paths, the skimmed fare is 0 since there are no fares in the skimming procedures.  The code then replaces all 0s with the distance calculated fare.  If an OD pair was found to be not available, then the fare is set to NA ((99999).  
 
 ```
 fare ij = tripDist ij * (1.969 * tripDist ij ^ -0.4994)
 ```
-  - The fare districts are unrelated to the LOS info service areas used for the LTF.  The fare districts are used to set the intracity skim fare, whereas the service area is used as a measure of transit service quality when synthesizing IVT and OVT skims from highway skims as part of the LTF.  
+  - The fare districts are unrelated to the LOS info service areas used for the LTF.  The fare districts are used to set the intracity (LDT) skim fare, whereas the service area is used as a measure of transit service quality when synthesizing IVT and OVT skims from highway skims as part of the LTF for SDT.  
 
 ### Adjust SDT and LTF skims
 Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The method compares the skimmed SDT utility and the LTF utility and takes the best.  The output IVT skim is set to either the skimmed IVT or the LTF IVT.  The remaining skimmed skims (OWT, TWT, WKT, ACT, EGT, and NTR) are set to zero if the OVT skim is used, or vice versa if the skimmed option is the best.
