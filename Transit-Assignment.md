@@ -132,7 +132,7 @@ The VISUM skims are post-processed as follows:
 ```
 fare ij = tripDist ij * (1.969 * tripDist ij ^ -0.4994)
 ```
-  - The fares for intracity and intercity are independent of one another
+  - The fares for intracity and intercity are independent of one another.  The district level fares defined by the zone FARE attribute only apply to SDT (intercity) skimming and LTF process.  The distance based calculation only applies to the LDT (intercity) skimming process.  The FARE district information has no impact on LDT (intercity) transit fares, and the fare by distance formula has no impact on the fares for SDT (intercity and LTF) transit.
 
 ### Adjust SDT and LTF skims
 Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The method compares the skimmed SDT utility and the LTF utility and takes the best.  The output IVT skim is set to either the skimmed IVT or the LTF IVT.  The remaining skimmed skims (OWT, TWT, WKT, ACT, EGT, and NTR) are set to zero if the OVT skim is used, or vice versa if the skimmed option is the best.
