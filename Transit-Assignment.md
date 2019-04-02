@@ -122,7 +122,7 @@ The peak and offpeak boardings by line are output to the VISUM field PTRIPSUNLIN
 The VISUM skims are post-processed as follows:
   - The skimmed NTR (number of transfers) skim is converted to number of boardings
   - OD pairs with the NA value are set to 0 for reading into the Java programs
-  - Fare is not skimmed, but calculated as [below](#fares)
+  - Fare is not really skimmed, but calculated as [below](#fares)
   - The SDT skims are compared to the LTF skims and [revised](#adjust-sdt-and-ltf-skims) so only one set of skims is available to PT
 
 ### Calculating the Final Fare Files
@@ -132,6 +132,7 @@ The VISUM skims are post-processed as follows:
 ```
 fare ij = tripDist ij * (1.969 * tripDist ij ^ -0.4994)
 ```
+  - The fares for intracity and intercity are independent of one another
 
 ### Adjust SDT and LTF skims
 Only the skimmed SDT skims or the LTF skims are available for an OD pair.  The method compares the skimmed SDT utility and the LTF utility and takes the best.  The output IVT skim is set to either the skimmed IVT or the LTF IVT.  The remaining skimmed skims (OWT, TWT, WKT, ACT, EGT, and NTR) are set to zero if the OVT skim is used, or vice versa if the skimmed option is the best.
