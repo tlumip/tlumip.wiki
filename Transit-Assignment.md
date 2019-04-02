@@ -31,9 +31,12 @@ The LOS Info data comes from the annual [APTA Public Transportation Fact Book](h
   - Each model zone was assigned an APTA service area based on the service area name, see the [zone attributes table](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#zone-fields).  Many zones in the model are not covered by an APTA service area.
   - The UZA Population and Annual Vehicle Revenue Miles (in thousands of miles) data is used by the model.  Use the Excel version of Appendix B of the fact book to get the input values, and use totals by agency tab.
   - Zones without an APTA agency are assigned an area, population, employment, and P2E density of 0 for the LTF calculation below
+To update the LOS info, first see if the model zone(s) is in an APTA service area.  If it is, then set the model zone service area in the version file and then add the APTA service area data to the losInfo.csv file.  If not, then the LTF functions will return no transit for the zone.  
 
 ### Input Fares
-  - Intracity (SDT) transit fares are calculated using the zone FARE district attribute and the zone district-to-district transit fares specified in IntraCityTransitFares.csv.  If the OD pair is not available or if the fare district pair is not in the lookup file, then the fare is set to the NA value.  Note that intercity (LDT) fares are calculated based on the distance function specified [below](#calculating-the-final-fare-files). 
+Intracity (SDT) transit fares are looked-up using the model zone fare district attribute and the input zone district-to-district transit fare specified in IntraCityTransitFares.csv.  If the fare district pair is not in the lookup file, then the fare is set to NA (99999).  Note that intercity (LDT) fares are calculated separately and are based on the distance function specified [below](#calculating-the-final-fare-files). 
+
+To update the fares, make sure the model zone(s) of interest are coded with zone fare districts that are also in the district-to-district transit fare input file.  If the transit fare district pairs are not in the file, then the fare for the district pair will be NA.  
 
 # Outputs
 The outputs of this process are:
@@ -120,7 +123,7 @@ The VISUM skims are post-processed as follows:
   - The SDT skims are compared to the LTF skims and [revised](#adjust-sdt-and-ltf-skims) so only one set of skims is available to PT
 
 ### Calculating the Final Fare Files
-  - As noted [above](#input-fares), Intracity (SDT) transit fares are calculated using the zone FARE district attribute and the zone district-to-district transit fares specified in IntraCityTransitFares.csv.  
+  - As noted [above](#input-fares), Intracity (SDT) transit fares are looked-up using the model zone fare district attribute and the input zone district-to-district transit fares file.  
   - Intercity (LDT) fares are calculated based on the following distance function. The function parameters are constants coded in the SWIM_VISUM_Main.py script.  If the OD pair is not available, then the fare is set to the NA value.  
 
 ```
