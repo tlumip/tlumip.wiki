@@ -41,6 +41,8 @@ Note that intercity (LDT) fares are calculated separately and are based on the d
 
 To update the fares, make sure the model zone(s) are coded with zone fare districts that are also in the district-to-district transit fare input file.  If the transit fare district pairs are not in the file, then the fares for the district pairs will be NA.  
 
+There are some examples where the fare district is not the same as the SERVICEAREA, which is why the code uses two separate (but coordinated) inputs.  One example that was in use during the start year (2010) of SWIM is TriMet’s fareless district.  Within the larger TriMet coverage area (all represented by one SERVICEAREA), were four fare districts; fareless, zone 1, zone 2, and zone 3.  This is an example where a different set of zone coverages are needed for the fare system and the transit service coverage area.  However, in this case the overall boundary of the TriMet fare system and the overall boundary of the TriMet area coverage should be identical.  And in all cases, zones with transit coverage defined in the SERVICEAREA field should have a FARE area defined as well, so that the zone receives coverage (noting that all the zonal SERVICEAREAs need to be defined in losInfo.csv, and all zonal FARE areas need to be defined in IntraCityTransitFares.csv in order for transit to be represented for those zones).
+
 # Outputs
 The outputs of this process are:
   1. Alpha zone transit skims in ZMX format, named as |time period|(sdt,ldt)|matrix name|.zmx, where matrix name is: 
