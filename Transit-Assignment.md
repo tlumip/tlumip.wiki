@@ -31,12 +31,13 @@ The LOS Info data comes from the annual [APTA Public Transportation Fact Book](h
   - Each model zone was assigned an APTA service area based on the service area name, see the [zone attributes table](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#zone-fields).  Many zones in the model are not covered by an APTA service area.
   - The UZA Population and Annual Vehicle Revenue Miles (in thousands of miles) data is used by the model.  Use the Excel version of Appendix B of the fact book to get the input values, and use totals by agency tab.
   - Zones without an APTA agency are assigned an area, population, employment, and P2E density of 0 for the LTF calculation below
-To update the LOS info, first see if the model zone(s) is in an APTA service area.  If it is, then set the model zone service area in the version file and then add the APTA service area data to the losInfo.csv file.  If not, then the LTF functions will return no transit for the zone.  
+
+To update the LOS info, first see if the model zone(s) is in an APTA service area.  If it is, then set the service area for the model zone to the APTA service area name and then add the APTA service area data to the losInfo.csv file.  If not, then the LTF functions will return no transit for the zone.  
 
 ### Input Fares
 Intracity (SDT) transit fares are looked-up using the model zone fare district attribute and the input zone district-to-district transit fare specified in IntraCityTransitFares.csv.  If the fare district pair is not in the lookup file, then the fare is set to NA (99999).  Note that intercity (LDT) fares are calculated separately and are based on the distance function specified [below](#calculating-the-final-fare-files). 
 
-To update the fares, make sure the model zone(s) of interest are coded with zone fare districts that are also in the district-to-district transit fare input file.  If the transit fare district pairs are not in the file, then the fare for the district pair will be NA.  
+To update the fares, make sure the model zone(s) are coded with zone fare districts that are also in the district-to-district transit fare input file.  If the transit fare district pairs are not in the file, then the fares for the district pairs will be NA.  
 
 # Outputs
 The outputs of this process are:
