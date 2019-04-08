@@ -470,6 +470,7 @@ In the outputs/tXX directory, where tXX is the current year
 |betapmtrk1time.zmx|PM peak medium truck congested time skims
 |betapmtrk1toll.zmx|PM peak medium truck toll skims
 |c4mcls_beta.zmx|Logsums for school trips, $15K-$30K income, autos < persons in household
+|ExchangeResultsI.csv|OPTIONAL file containing starting prices for each commodity. AA will use these prices as an initial guess, so copying it from a successful run's ExchangeResults.csv can make AA converge faster. If not present, AA will try to use the previous year's ExchangeResults.csv instead; otherwise, the commodity prices start at the ExpectedPrice in CommoditiesI.csv.
 |FloorspaceI.csv|Quantity of floorspace by floorspace zone (alpha zone) as produced by ALD|
 |government_forecast.csv|Forecast of the total amounts of government activity (FGOV_acct_gov, SLGOV_acct_gov, CAP_acct_gov)|
 |householdsByHHCategory.csv|Number of households in each category as produced by SPG|
