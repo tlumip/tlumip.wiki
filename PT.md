@@ -384,7 +384,7 @@ In-vehicle time coefficient (utiles per minute)/[value-of-time ($/hour) * 60 (mi
 ## Updated Value-of-Time by Purpose and Income Group
 
 |Purpose Number| Purpose   | $0-$30k | $30-$60k | $60k+ |
-|++++++++++++++|+++++++++++|+++++++++|++++++++++|+++++++|
+|--------------|-----------|---------|----------|-------|
 |1|Work         | $3.99 | $10.47 | $26.87 | 
 |2|Work Based	| $3.99 | $10.47 | $26.87 |
 |3|Grade School	| $3.99 | $10.47 | $26.87 |
@@ -392,7 +392,7 @@ In-vehicle time coefficient (utiles per minute)/[value-of-time ($/hour) * 60 (mi
 |5|Shop	        | $2.66 |  $6.98 | $17.91 |
 |6|Recreate	| $2.66 |  $6.98 | $17.91 |
 |7|Other	| $2.66 |  $6.98 | $17.91 |
-|++++++++++++++|++++++++|+++++++++|++++++++++|+++++++|
+|--------------|-----------|---------|----------|-------|
 
 
 
