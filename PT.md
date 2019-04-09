@@ -379,7 +379,7 @@ External long-distance trips are applied with a simplified model choice model wh
 
 Cost coefficients in SDT were updated to be more consistent with prevailing literature on value-of-time for travel (for further information, see https://www.transportation.gov/sites/dot.gov/files/docs/Value%20of%20Travel%20Time%20Memorandum.pdf). The cost coefficients for work travel were calculated by assuming a value-of-time equal to one-half of the implied hourly wage for a one-worker household for each income group. The cost coefficients for non-work travel were calculated by assuming a value-of-time equal to one-third of the implied hourly wage for a one-worker household in each income group. The average income within each income group was calculated using the Public Use Microdata Sample for Oregon. The cost coefficients used in SDT were updated based on the values-of-times by the following formula:
 
-In-vehicle time coefficient (utiles per minute)/[value-of-time ($/hour) * 60 (minutes per hour)]
+Cost coefficient (utiles per dollar) = in-vehicle time coefficient (utiles per minute)/[value-of-time (dollars per hour) * 60 (minutes per hour)]
 
 ## Updated Value-of-Time by Purpose and Income Group
 
@@ -392,7 +392,6 @@ In-vehicle time coefficient (utiles per minute)/[value-of-time ($/hour) * 60 (mi
 |5|Shop	        | $2.66 |  $6.98 | $17.91 |
 |6|Recreate	| $2.66 |  $6.98 | $17.91 |
 |7|Other	| $2.66 |  $6.98 | $17.91 |
-|--------------|-----------|---------|----------|-------|
 
 
 
