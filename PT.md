@@ -21,6 +21,7 @@ The Person Transport (PT) module generates travel for all residents in Oregon an
        * [Internal-External Choice Model](https://github.com/tlumip/tlumip/wiki/PT#internal-external-choice-model)
        * [Destination Choice Model](https://github.com/tlumip/tlumip/wiki/PT#destination-choice-model)
        * [Mode Choice Model](https://github.com/tlumip/tlumip/wiki/PT#mode-choice-model)
+* [SDT Value-of-time Update](https://github.com/tlumip/tlumip/wiki/PT#sdt-value-of-time-update)
 * [Running PT](https://github.com/tlumip/tlumip/wiki/PT#running-pt)
    * [Setup PT](https://github.com/tlumip/tlumip/wiki/PT#setup-pt)
    * [Run PT](https://github.com/tlumip/tlumip/wiki/PT#run-pt)
