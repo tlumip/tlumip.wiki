@@ -375,6 +375,28 @@ The mode for an internal long-distance trip is determined using a nested logit m
 
 External long-distance trips are applied with a simplified model choice model which applies fixed mode splits (Derived from ATS data) with increase in Air mode share as a function of distance and household income. 
 
+# SDT Value of Time Update
+
+Cost coefficients in SDT were updated to be more consistent with prevailing literature on value-of-time for travel (for further information, see https://www.transportation.gov/sites/dot.gov/files/docs/Value%20of%20Travel%20Time%20Memorandum.pdf). The cost coefficients for work travel were calculated by assuming a value-of-time equal to one-half of the implied hourly wage for a one-worker household for each income group. The cost coefficients for non-work travel were calculated by assuming a value-of-time equal to one-third of the implied hourly wage for a one-worker household in each income group. The average income within each income group was calculated using the Public Use Microdata Sample for Oregon. The cost coefficients used in SDT were updated based on the values-of-times by the following formula:
+
+In-vehicle time coefficient (utiles per minute)/[value-of-time ($/hour) * 60 (minutes per hour)]
+
+## Updated Value-of-Time by Purpose and Income Group
+
+|Purpose Number| Purpose   | $0-$30k | $30-$60k | $60k+ |
+|++++++++++++++|+++++++++++|+++++++++|++++++++++|+++++++|
+|1|Work         | $3.99 | $10.47 | $26.87 | 
+|2|Work Based	| $3.99 | $10.47 | $26.87 |
+|3|Grade School	| $3.99 | $10.47 | $26.87 |
+|4|College	| $3.99 | $10.47 | $26.87 |
+|5|Shop	        | $2.66 |  $6.98 | $17.91 |
+|6|Recreate	| $2.66 |  $6.98 | $17.91 |
+|7|Other	| $2.66 |  $6.98 | $17.91 |
+|++++++++++++++|++++++++|+++++++++|++++++++++|+++++++|
+
+
+
+
 # Running PT
 To run the PT module, the user needs to perform two steps:
 
@@ -410,7 +432,7 @@ Inputs to the PT module can be found in “scenario_name/inputs/glabalTemplate.p
 |sdt.first.wait.segment|	60|	minutes at which to segment wait time|
 |pt.low.max.income|	37408|	Maximum income of low income category ($2009)|
 |pt.med.high.max.income|	74814|	Maximum income of high income category ($2009)|
-|sdt.non.work.parking.cost.factor|	2.5|	Non-work parking cost factor for tour mode choice logsum calculations|
+|sdt.non.work.parking.cost.factor|	2.5|	Average hourly duration for non-work activities, used to scale hourly parking costs for tour mode choice logsum calculations|
 |sdt.labor.flow.intrazonal.parameter|	0.0|	labor flow dispersion parameter and distance factors|
 |sdt.labor.flow.dispersion.parameter|	0.54|	labor flow dispersion parameter|
 |sdt.labor.flow.distance_0_5.parameter|	0.0|	labor flow distance (0 mile to 5 mile) factor|
@@ -468,9 +490,9 @@ Inputs to the PT module can be found in “scenario_name/inputs/glabalTemplate.p
 |-----|------------|------|
 |pt.sample.rate|	2|	Household sample rate (1 in x)|
 |ldt.threshold.distance.in.miles|	50.0|	distance at which travel becomes long-distance|
-|ldt.rental.car.cost.cents.per.day|	71.6042234|	cost to rent a car, in dollars (cents in title is legacy)|
-|ldt.taxi.rate.per.minute.in.cents|	2.1481267|	cost of a taxi, in dollars per minute (cents in title is legacy)|
-|ldt.airport.parking.cost.in.cents|	16.3666796|	cost to park at the airport, in dollars per day (cents in title is legacy)|
+|ldt.rental.car.cost.cents.per.day|	71.6042234|	cost to rent a car, in dollars (cents in title is legacy). Multiplied by average days (ldt.average.duration.multi-day.trip.by.purpose) and used in auto mode utility|
+|ldt.taxi.rate.per.minute.in.cents|	2.1481267|	cost of a taxi, in dollars per minute (cents in title is legacy). Used in air travel mode utility calculations, which assumes that 0-auto households would take a taxi between home and the airport|
+|ldt.airport.parking.cost.in.cents|	16.3666796|	cost to park at the airport, in dollars per day (cents in title is legacy) Multiplied by average number of days (ldt.average.duration.multi-day.trip.by.purpose) and used in air travel mode utility calculations, which assumes that 1+ auto households would drive to the airport and park|
 |ldt.average.duration.multi-day.trip.by.purpose|	2.4,4.6,2.6|	average duration of a multi-day trip, in days, by purpose|
 |ldt.average.auto.occupancy.by.purpose|	2.81, 1.22, 1.91|	average auto occupancy, by purpose|
 |ldt.airport.zones|	904, 1549, 1734, 2874, 3055, 2130, 2905|	Taz IDs with major airports|
