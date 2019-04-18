@@ -208,6 +208,12 @@
   - Analysis Approach: SWIM was used to test a variety of different Bypass configurations.
   - Outcome: The analysis helped to reinforce the findings from previous work.  Changes in volume to Wilsonvile road will found to closely align with project work that was conducted throughout the course of the Newberg Bypass project / analysis.
 
+#### Sheep Creek Closure (2015)
+
+  - Purpose: ODOT-Region 2 was attempting to determine how best to handle a bridge repair along US 20 at Sheep Creek.
+  - Analysis Approach: SWIM was used to calculate local, regional, and statewide impacts under the scenario where this bridge along US 20 would be closed.  Both SWIM and HERS were utilized in this analysis
+  - Outcome: The analysis determined that there would be an economic impact to the state of approximately $2M dollars during the duration of the closure.  The largest share of the impact was in the area of Sweet Home.  ODOT used this information in their benefit cost analysis of how to best scope and plan for the bridge repair. 
+
 ## 2014
 
 #### Rough Roads Ahead: The Cost of Poor Highway Conditions to Oregon's Economy	(2014)
@@ -227,7 +233,21 @@
   - Analysis Approach:  Use SWIM to estimate the avoided economic losses associated with investment made before a major seismic event occurs.
   - Outcome: Analysis resulted in a return of investment calculation indicating the investment represents high rates of return.
 
+#### Potential US 101 Failure (2014)
+
+  - Purpose: ODOT investigated what the economic impact would be if a section of US 101 (north of [Manzantia, Oregon](https://www.google.com/maps/place/Manzanita,+OR/@45.7142456,-123.9517932,14z/data=!3m1!4b1!4m5!3m4!1s0x5494b61a5fb38495:0x9b94c876e8acf657!8m2!3d45.7184398!4d-123.9351354)) failed and could not be rebuilt for several years. 
+  - Analysis Approach: This question was related to the seismic work that was originally completed, and therefore a similar method was used to close the section of US 101, and determine the local and overall economic impacts.
+  - Outcome: This section of US 101 is not as heavily traveled as other sections.  Additionally, a relatively close highway (53) provides an alternative route.  So the analysis found that the overall impacts we minor, however, there is a sub-region focus area in the vicinity of the closure that would be affected.
+
 ## 2013
+
+#### Oregon Passenger Rail - Travel Patterns
+
+[Oregon Passenger Rail - Including the Report](http://www.oregonpassengerrail.org/)
+
+  - Purpose: ODOT has been considering passenger rail options focusing on Eugene to Portland, including alternative analysis which SWIM provided some information for.
+  - Analysis Approach: The overall project analysis was much larger than the SWIM aspect, but SWIM was utilized to provide estimates of potential demand and potential growth into the future along the rail corridor.
+  - Outcome: Demand data from SWIM was provided to help inform this important Oregon study / report.
   
 #### Oregon State Highway Performance Data and Metrics Related to Freight (2013)
 
@@ -237,7 +257,18 @@
   - Analysis Approach: Use two statewide analysis tools, HERS and SWIM, to create an automated reporting method that supports efficient and regular updates.
   - Outcome: Methodology using the data was produced and tested for 19 corridors across the state. This is a sound approach and work will continue to implement this reporting method.
   
-  
+#### Port of Portland Analysis (2013)
+
+  - Purpose: The Port of Portland was conducting a study and was interested in county to county flows by route across the state.
+  - Analysis Approach: Work related to the freight performance metrics (above) was underway, and the county to county commodity flows that were being requested were easy to summarize under that on-going work.
+  - Outcome: County-to-County flows by route (where all the routes summed to 100% for each county to county flow) were provided to Cambridge Systematics for use in their Port of Portland Study. 
+
+#### Cottage Grove Work Zone Detour (2013)
+
+  - Purpose: ODOT-Region 3 needed to close several miles of one of the lanes of I-5 within a 2 lane section of I-5 near Cottage Grove, OR.  A request was made to determine what routes might be used as re-routes (specifically for long distance frieght) and how many travelers might be able to avoid I-5 given advanced warning (specifically to US 97 in California.
+  - Analysis Approach: SWIM was used to get an approximation for how many travelers (trucks mainly) might be able to shift to US 97 if given advanced warning.
+  - Outcome: The analysis provided that somewhere between 5-10% of I-5 traffic would likely be able to shift to US 97 avoiding I-5, if given the proper notice.
+
 #### Economic Impact Analysis related to a Major Seismic Event for the Cascadia Subduction Zone	(2013)
 
 [Project Report](https://www.oregon.gov/ODOT/Planning/Documents/Cascadia-Subduction-Zone-Earthquake-Economic-Impact.pdf)
