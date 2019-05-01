@@ -1,7 +1,7 @@
 The commercial travel (CT) module generates freight flows within the modeled area, pivoting off of the production-consumption and input-output coefficients created by the activity allocation (AA) module run from the same period. Because AA focuses primarily upon Oregon and the halo the FHWA [Freight Analysis Framework (FAF)](http://ops.fhwa.dot.gov/FREIGHT/freight_analysis/faf/index.htm) data are used to depict inter-regional freight flows in both the base and forecast years. A detailed description of the model and its derivation can be found in the _SWIM v2.5 Model Development Guide_. The user must specify several input files and run-time properties, which are discussed in this section. Unless other noted the inputs are coded in comma-separated value (CSV) text format.
 
 ### Comparison of low, midrange, and high FAF forecasts
-The FHWA started releasing high and low alternate forecasts for the Freight Analysis Framework (FAF) starting in version 4.4. These are described as high and low, as well as optimistic and pessimistic, in the data. The total tons and value attributed to each forecast variant is summarized [here](documents/compare_hi_lo1.html). The forecast series runs from 2020 to 2045 in five-year increments.  
+The FHWA started releasing high and low alternate forecasts for the Freight Analysis Framework (FAF) starting in version 4.4. These are described as high and low, as well as optimistic and pessimistic, in the data. The total tons and value attributed to each forecast variant is summarized [here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/tlumip/tlumip/documents/compare_hi_lo1.html). The forecast series runs from 2020 to 2045 in five-year increments.  
 
 ### Input files
 
