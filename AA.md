@@ -6,24 +6,24 @@ Last updated April 26, 2019
 * [PECAS theoretical foundations](#pecas-theoretical-foundations)
 * [System of modules](#system-of-modules)
 * [AA module and its elements of choices](#aa-module-and-its-elements-of-choices)
-    * [Exchange location (buying and selling allocation)](#exchange-location-(buying-and-selling-allocation))
+    * [Exchange location (buying and selling allocation)](#exchange-location-buying-and-selling-allocation)
     * [Technology Chioce](#technology-choice)
     * [Location choice](#location-choice)
     * [Imports and exports](#imports-and-exports)
     * [Short-term floorspace supply based on landlord behaviour](#short-term-floorspace-supply-based-on-landlord-behaviour)
-* [PECAS's vision of the spatial economic system](#pecas's-vision-of-the-spatial-economic-system)
+* [PECAS's vision of the spatial economic system](#pecass-vision-of-the-spatial-economic-system)
     * [Households and business](#households-and-business)
     * [Goods and services](#goods-and-services)
     * [Labour](#labour)
     * [Floorspace](#floorspace)
-    * [Transportation system, personal trips and goods movement](#transportation-system,-personal-trips-and-goods-movement)
+    * [Transportation system, personal trips and goods movement](#transportation-system-personal-trips-and-goods-movement)
     * [Equilibrium prices](#equilibrium-prices)
 * [Data requirement for AA](#data-requirement-for-AA)
 * [PECAS calibration](#pecas-calibration)
-* [Policy testing with PECAS, outputs and interpretation](#policy-testing-with-pecas,-outputs-and-interpretation)
+* [Policy testing with PECAS, outputs and interpretation](#policy-testing-with-pecas-outputs-and-interpretation)
     * [Understanding changes in utility components: price, transport and size](#understanding-changes-in-utility-components-price-transport-and-size)
     * [The Size component in the PECAS software](#the-size-component-in-the-pecas-software)
-    * [Understanding changes in rents for the space](#understanding-changes-in-the-rents-for-the-space)
+    * [Understanding changes in rents for the space](#understanding-changes-in-rents-for-the-space)
 * [Running AA](#running-aa)
     * [Set up AA](#set-up-aa)
     * [Run AA](#run-aa)
@@ -126,7 +126,7 @@ The random components in the above formula are replaced by dispersion parameters
 <img src="images/sizeutility.png" style="width: 800px;"/>
 
 
-Since the \\({\lambda}\\) is in the denominator the size term becomes a more important part of the utility of the group of alternatives when \\({\lambda}\\) is lower. This is because the standard deviation \\({\sigma}\\) of the random component's Gumbel distribution is equal to \\(\sigma = \frac{\Pi}{\sqrt{6(\lambda)}}\\) , and random terms have more variety when \\({\lambda}\\) become smaller, making it more likely that an individual option in a large zone has the highest utility for a decision maker.
+Since the &lambda; is in the denominator the size term becomes a more important part of the utility of the group of alternatives when &lambda; is lower. This is because the standard deviation &sigma; of the random component's Gumbel distribution is equal to &sigma; = &pi;/&Sqrt;(6&lambda;), and random terms have more variety when &lambda; become smaller, making it more likely that an individual option in a large zone has the highest utility for a decision maker.
 In addition to these three elements of choices shown in Figure 2 there are two other actions taking place in the AA module, imports and exports and the short term floorspace supply function. These five elements choices are summarized below: 
 
 ### Exchange location (buying and selling allocation):
