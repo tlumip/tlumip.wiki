@@ -1,40 +1,48 @@
 # Activity Allocation Module
-Author: John Abraham, Geraldine Fuenmayor, Graham Hill and Shena Kaul, November 24, 2016 
+By John Abraham, Geraldine Fuenmayor, Graham Hill and Shena Kaul 
+Last updated April 26, 2019
 
 # Table of Contents
 * [PECAS theoretical foundations](#pecas-theoretical-foundations)
 * [System of modules](#system-of-modules)
-* [AA module and its elements of choices](aa-module-and-its-elements-of-choices)
-	* [Exchange location (buying and selling allocation):](#exchange-location-(buying-and-selling-allocation))
-	* [Technology Chioce:](#technology-choice)
-	* [Location choice:](#location-choice)
-	* [Imports and exports:](#imports-and-exports)
-	* [Short-term floorspace supply based on landlord behaviour:](#short-term-floorspace-supply-based-on-landlord-behaviour)
+* [AA module and its elements of choices](#aa-module-and-its-elements-of-choices)
+    * [Exchange location (buying and selling allocation)](#exchange-location-(buying-and-selling-allocation))
+    * [Technology Chioce](#technology-choice)
+    * [Location choice](#location-choice)
+    * [Imports and exports](#imports-and-exports)
+    * [Short-term floorspace supply based on landlord behaviour](#short-term-floorspace-supply-based-on-landlord-behaviour)
 * [PECAS's vision of the spatial economic system](#pecas's-vision-of-the-spatial-economic-system)
-	* [Households and business:](#households-and-business)
-	* [Goods and services:](#goods-and-services)
-	* [Labour:](#labour)
-	* [Floorspace:](#floorspace)
-	* [Transportation system, personal trips and goods movement:](#transporttaion-system,-personal-trips-and-goods-movement)
-	* [Equilibrium prices:](#equilibrium-prices)
+    * [Households and business](#households-and-business)
+    * [Goods and services](#goods-and-services)
+    * [Labour](#labour)
+    * [Floorspace](#floorspace)
+    * [Transportation system, personal trips and goods movement](#transportation-system,-personal-trips-and-goods-movement)
+    * [Equilibrium prices](#equilibrium-prices)
 * [Data requirement for AA](#data-requirement-for-AA)
 * [PECAS calibration](#pecas-calibration)
 * [Policy testing with PECAS, outputs and interpretation](#policy-testing-with-pecas,-outputs-and-interpretation)
-	* [Understanding changes in utility components: price, transport and size](#understanding-changes-in-utility-components-price-transport-and-size)
-	* [The Size component in the PECAS software](#the-size-component-in-the-pecas-software)
-	* [Understanding changes in rents for the space](#understanding-changes-in-the-rents-for-the-space)
+    * [Understanding changes in utility components: price, transport and size](#understanding-changes-in-utility-components-price-transport-and-size)
+    * [The Size component in the PECAS software](#the-size-component-in-the-pecas-software)
+    * [Understanding changes in rents for the space](#understanding-changes-in-the-rents-for-the-space)
 * [Running AA](#running-aa)
-	* [Set up AA](#set-up-aa)
-	* [Run AA](#run-aa)
-* [Inputs](#imputs)
-	* [Model Settings](#model-settings)
-		* [Input Files](#input-files)
-		* [Working Files](#working-files)
-		* [Output Files](#output-files)
+    * [Set up AA](#set-up-aa)
+    * [Run AA](#run-aa)
+* [Troubleshooting AA](#troubleshooting-aa)
+    * [Why AA fails](#why-aa-fails)
+    * [The AA run log](#the-aa-run-log)
+    * [Investigating a failing run](#investigating-a-failing-run)
+    * [Investigating a troublesome commodity](#investigating-a-troublesome-commodity)
+        * [Checking overall balance](#checking-overall-balance)
+        * [Checking specific zones](#checking-specific-zones)
+* [Inputs](#inputs)
+    * [Model settings](#model-settings)
+    * [Input files](#input-files)
+    * [Initial prices (ExchangeResultsI)](#initial-prices-exchangeresultsi)
+    * [Working files](#working-files)
+    * [Output files](#output-files)
 * [References](#references)
-	
-		
-		
+
+
 
 ## PECAS theoretical foundations
 
@@ -205,7 +213,7 @@ PECAS also allows working with more complex functions of interchange disutilitie
 
 ### Equilibrium prices
 
-The sum of the space demand in a zone is compared with the space supply and the rent is adjusted to match demand and given the supply per year, and the activities and their rates of space use in their production functions are adjusted in response to these updated price signals until all the markets clear (supply matches demand for each space type) and the AA module is said to have ‘converged'. The rents are determined in the same equilibrium with the prices and flows of goods, services and labour (wages), and result in a bid-rent allocation of space to the highest bidder [^HBA Specto Incorporated 2013a].
+The sum of the space demand in a zone is compared with the space supply and the rent is adjusted to match demand and given the supply per year, and the activities and their rates of space use in their production functions are adjusted in response to these updated price signals until all the markets clear (supply matches demand for each space type) and the AA module is said to have 'converged'. The rents are determined in the same equilibrium with the prices and flows of goods, services and labour (wages), and result in a bid-rent allocation of space to the highest bidder [^HBA Specto Incorporated 2013a].
 
 
 
@@ -221,21 +229,21 @@ PECAS, as any other land use model, needs data of different nature, but more pre
  <img src="images/datarequirementAA.png" alt="Figure 5 Data componenets to run the AA module of PECAS" style="width: 400px;"/>
  
 
--	The Design Diagram is a drawing representation of the model design. It is a sketch of the model categories and the interactions defined for a particular application
+-   The Design Diagram is a drawing representation of the model design. It is a sketch of the model categories and the interactions defined for a particular application
 
--	Input-output model (region, or national level), social-accounting matrix, and any other data that shows household expenditure patterns. These pieces are critical to develop an aggregate economic flow table (AEFT), wherein total production, consumption, rates of production and consumption, imports and export, are calculated and reported
+-   Input-output model (region, or national level), social-accounting matrix, and any other data that shows household expenditure patterns. These pieces are critical to develop an aggregate economic flow table (AEFT), wherein total production, consumption, rates of production and consumption, imports and export, are calculated and reported
 
--	Floorspace by parcel (or building) also called the Built Form, by space by type and by zone
+-   Floorspace by parcel (or building) also called the Built Form, by space by type and by zone
 
--	Rents by space type and vacancy rates are needed to develop landlord's behaviour functions
+-   Rents by space type and vacancy rates are needed to develop landlord's behaviour functions
 
--	Data of population and Employment by place of residence (POR) are required to develop a household (HH) categorization, usually based on size and income, but a socioeconomic categorization is sometimes more appropriate. The employment is typically categorized by industry and occupation to include elasticities in labour
+-   Data of population and Employment by place of residence (POR) are required to develop a household (HH) categorization, usually based on size and income, but a socioeconomic categorization is sometimes more appropriate. The employment is typically categorized by industry and occupation to include elasticities in labour
 
--	Employment by place of work (POW) and space use rates could be useful to allocate activity amounts per industry by zone
+-   Employment by place of work (POW) and space use rates could be useful to allocate activity amounts per industry by zone
 
--	Travel survey to know about the trip length (distance or time) by commodity and about the trips by purpose. These are required during the trip length calibration but also during the development and calculation of the Transport Cost Coefficients
+-   Travel survey to know about the trip length (distance or time) by commodity and about the trips by purpose. These are required during the trip length calibration but also during the development and calculation of the Transport Cost Coefficients
 
--	Transport model to interact with the PECAS model, since Transport Skims are required. If it is plan to run the model through time integration will be required
+-   Transport model to interact with the PECAS model, since Transport Skims are required. If it is plan to run the model through time integration will be required
 
 
 
@@ -327,6 +335,78 @@ To enable the property, edit the tsteps.csv file to contain a ‘1' in the AA co
 To run the AA module, first run the "/[scenario name]/build_run.bat" script. The script creates all of the necessary output folders and configuration files, as well as the batch files "/[scenario name]/run_model.bat" and "/[scenario name]/run_model_python.bat".
 
 Next, run the "run_model.bat" to start a model run. Running either of the two batch files will start the model run. Both batch files have identical functionality, only one is purely in batch form and the other runs through a Python layer. The reason both exist is that the former is simpler, but the latter may be needed if certain use cases arise in the future.
+
+# Troubleshooting AA
+
+## Why AA fails
+
+AA does an iterative search for a set of commodity prices that will make the supply and demand of each commodity balance at each exchange location (referred to as *clearing the market*). At each iteration, it increases the price where the demand exceeds the supply (a shortage), and decreases the price where the supply exceeds the demand (a surplus). It then reruns the choice model to produce new supply and demand amounts. This continues until the difference between the supply and demand of each commodity in each zone is small enough.
+
+AA fails when it reaches its maximum number of iterations with the difference between supply and demand still too big. This can happen for several three main reasons:
+
+1. Maybe it is impossible to clear the market while satisfying the constraints imposed on the model. AA notices that it cannot move the supply and demand for a commodity towards each other and gives up on that commodity, preventing it from ever reaching its target. This is an *inconsistency* problem.
+
+1. Maybe clearing the market is theoretically possible, but the prices needed are so high (or so negative) that the exponential functions in the choice model overflow numerically. AA refuses to move the prices that high, so it never makes further progress on that commodity. This is an *overflow* problem.
+
+1. Maybe clearing the market is possible with reasonable prices, but AA has trouble getting there because its logical next moves lead to worse surpluses or overflow. This is a *bad guess* problem - the initial guess at the prices for each commodity is too far from the solution for AA to make progress.
+
+Inconsistency and overflow are related in that they both point to problems in the balance between producers and consumers. A bad guess may be a symptom of the same type of problem - the guess is bad because the solution is unreasonable - but it can also be a problem with the guess itself.
+
+## The AA run log
+
+Diagnosing convergence problems starts with examining the run log (main_event.log). AA logs messages while reading and processing inputs and writing outputs, but the core of AA, in which the search for equilibrium happen, is logged between the messages "Beginning PECAS AA" and either "Equilibrium has been reached" or "MaxIterations have been reached", depending on whether the run converged. Within those bounds, each iteration logs the following pieces of information:
+
+- The iteration number ("Starting iteration XXX" and "End of iteration XXX")
+
+- The time taken to perform the iteration ("Time in seconds: XXX" after the "End of iteration" message), which can be used to estimate how long a run will take based on a few iterations.
+
+- The *tClear* and *largestSClear* values, which track how close AA is to clearing the market. The tClear value indicates the overall mismatch between supply and demand, while the largestSClear value indicates the worst mismatch in any zone. For both values, the smaller the better. AA reports convergence when both values are small enough (smaller than the aa.maxTotalClearance for tClear, aa.maxSpecificClearance for largestSClear).
+
+- The *merit measure* - a measure of the total remaining imbalance in the market across all commodities and zones, which decreases as AA makes progress.
+
+These messages indicate whether AA is making progress or getting stuck; if the tClear and largestSClear values are decreasing consistently, AA is in good shape, while if they are bouncing around constantly, AA is having trouble finding a way to clear the market.
+
+At regular intervals (usually every 25 iterations, configured by the aa.logFrequency setting), AA also logs a commodity-by-commodity breakdown of its status before summarizing the iteration in the usual way. These messages include:
+
+- The exchange with the largest surplus or shortage ("maxSurp"), and the price at that exchange. A positive maxSurp represents a surplus, while a negative maxSurp represents a shortage.
+
+- The exchange with the highest price ("PMax") and lowest price ("PMin").
+
+- The total surplus or shortage of the commodity ("Total surplus") and the average price of the commodity ("Average price") across the whole region.
+
+- The root mean square error ("Commodity RMS Error") and merit measure ("Weighted Commodity Merit Measure") for the commodity. The merit measure is the contribution this commodity makes to the overall merit measure.
+
+- The overall mismatch ("TClear") and worst mismatch in any zone ("maxSClear") between supply and demand for the commodity. The TClear values contribute to the overall tClear, while the overall largestSClear is the largest maxSClear out of all commodities.
+
+The commodity-by-commodity breakdown is useful for determining which commodity is preventing AA from making progress.
+
+## Investigating a failing run
+
+If an AA run reaches the maximum iterations without converging, the first step is to look at how the tClear and largestSClear values change over time. Search for "largestSClear" in the run log and go through the matches. If tClear and largestSClear are both consistently decreasing, it may be that AA has a *bad guess* problem, and simply needs more time to find equilibrium. Delete ExchangeResultsI.csv, copy ExchangeResults.csv and rename the copy to ExchangeResultsI.csv, and run again. This causes AA to start with the best prices from the previous run, so it has a better chance of reaching equilibrium within the maximum iterations.
+
+If, on the other hand, the value of tClear or largestSClear is decreasing very slowly or bouncing around without decreasing overall, or if there are frequent "Overflow" warnings, then there is probably an imbalance between producers and consumers - an inconsistency or overflow problem. The next step in this case is to find the commodity that is causing the imbalance. Find the last iteration where AA logs a commodity-by-commodity breakdown, or the last one before AA started oscillating or overflowing. Highlight the numerical value of largestSClear and search backwards; this will lead to the block of logging statements associated with the problem commodity. It can be helpful to check the PMin and PMax for this commodity - if the prices are extreme (negative or much higher than the default price in CommoditiesI.csv), then the commodity is more likely to be the problem.
+
+## Investigating a troublesome commodity
+
+Once the problem commodity is isolated, the inputs controlling that commodity can be investigated using the files in the "outputs/tXX" directory, where tXX is the model year where AA is failing.
+
+### Checking overall balance
+
+First, check the overall balance between the commodity's producers and consumers. In TechnologyOptionsW.csv, look at the two columns that give technical coefficients for the problem commodity; the one whose name is the same as the commodity has the production amounts, while the one whose name is the commodity plus ":1" has the consumption amounts as negative numbers. To get the expected amount of production and consumption, multiply each activity's total amount in ActivityTotalsW.csv by the production or consumption coefficient in the row for that activity's EV (Expected Value) option (the one with "EV" in the OptionName column), and add up the production and consumption values. Maximum and minimum possible production and consumption amounts can be calculated in the same way, but using the largest or smallest coefficient amongst the activity's rows. This gives a range of possible production amounts that the technical coefficients and technology options allow.
+
+If the range of possible production amounts barely overlaps with the range of possible consumption amounts, then the problem is most likely in ActivityTotalsW.csv or in the technical coefficients in TechnologyOptionsW.csv. Look back at the aggregate economic flow table or other sources for these values to check for errors or inconsistencies. It may be necessary to make one of the activities more elastic by increasing the difference in the technical coefficient between the options for that activity.
+
+If the ranges of possible production and consumption amounts are close enough, check the total amounts of actual production and consumption reported in MakeUse.csv. If these are out of balance, the option weights in TechnologyOptionsW.csv may need to be recalibrated using the Option Weight Calibration procedure.
+
+### Checking specific zones
+
+If the overall balance is good, check the zones reported in the log file as having the highest and lowest prices and the largest surplus or shortage. It may be that something is wrong with the inputs for this zone. First, confirm the ExchangeType of the problem commodity in CommoditiesI (p = exchange at producer, c = exchange at consumer, etc.). Then:
+
+- Check ActivityConstraintsI.csv (if the run is constrained) to confirm that the amounts of each activity in the zone are reasonable. It may be that the amount of producers (for "p" commodities) or consumers (for "c" commodities) is too high or too low to balance nearby customers.
+
+- Check the skims to confirm that the zone is accessible to the vehicles bringing the commodity from the producer (for "c" and "a" commodities) and taking the commodity to the consumer (for "p" and "a" commodities). It may be that the zone is disconnected from the network, or too far from possible customers.
+
+- Check FloorspaceW.csv to confirm that there is enough floor space in the zone to support the needed producers (for "p" commodities) or consumers (for "c" commodities). It may be that space is too expensive for the needed activity to locate in that zone.
 
 # Inputs
 
@@ -470,7 +550,7 @@ In the outputs/tXX directory, where tXX is the current year
 |betapmtrk1time.zmx|PM peak medium truck congested time skims
 |betapmtrk1toll.zmx|PM peak medium truck toll skims
 |c4mcls_beta.zmx|Logsums for school trips, $15K-$30K income, autos < persons in household
-|ExchangeResultsI.csv|OPTIONAL file containing starting prices for each commodity. AA will use these prices as an initial guess, so copying it from a successful run's ExchangeResults.csv can make AA converge faster. If not present, AA will try to use the previous year's ExchangeResults.csv instead; otherwise, the commodity prices start at the ExpectedPrice in CommoditiesI.csv.
+|ExchangeResultsI.csv|Optional file containing starting prices for each commodity; see [the section on initial prices](#initial-prices-exchangeresultsi)
 |FloorspaceI.csv|Quantity of floorspace by floorspace zone (alpha zone) as produced by ALD|
 |government_forecast.csv|Forecast of the total amounts of government activity (FGOV_acct_gov, SLGOV_acct_gov, CAP_acct_gov)|
 |householdsByHHCategory.csv|Number of households in each category as produced by SPG|
@@ -482,6 +562,26 @@ In the outputs/tXX directory, where tXX is the current year
 |w7mcls_beta.zmx|Logsums for work trips, ≥ $30K income, autos < persons in household
 |w8mcls_beta.zmx|Logsums for work trips, ≥ $30K income, autos ≥ persons in household
 |zzIndustryOccupationSplitIndustryCorrespondence.csv| Which occupations are "white collar" and use office space, by industry
+
+## Initial prices (ExchangeResultsI)
+
+An optional input file called ExchangeResultsI.csv can be provided in any or all outputs/tXX directories. This file gives AA a set of initial commodity prices to use for that year, which may help AA converge faster.
+
+AA does an iterative search for a set of commodity prices that will make the supply and demand of each commodity balance at each exchange location (referred to as *clearing the market*). At each iteration, it increases the price where the demand exceeds the supply (a shortage), and decreases the price where the supply exceeds the demand (a surplus). It then reruns the choice model to produce new supply and demand amounts. This continues until the difference between the supply and demand of each commodity in each zone is small enough.
+
+The number of iterations needed to clear the market depends on how close the initial guess is to the solution. By default, AA starts each commodity at the price in the ExpectedPrice field in CommoditiesI.csv, which is a very rough estimate. Better guesses can be provided using an ExchangeResultsI.csv file; AA will use the prices in the Price column as its starting guess, and if these are close to equilibrium, AA will converge faster. After the base year, AA will automatically use the equilibrium prices from the previous year as starting prices, so providing an ExchangeResultsI.csv file is most useful in the base year.
+
+The general approach to creating an ExchangeResultsI.csv file is to copy the ExchangeResults.csv (without the I) from a suitable successful AA run and rename it to EchangeResultsI.csv. The choice of where to get the ExchangeResults file from depends on the kind of run being done:
+
+- If the reference scenario is being rerun, possibly with small changes to the inputs, try copying ExchangeResults from the previous reference scenario's base year to let the new run take advantage of the searching that AA has already done.
+
+- If a policy scenario is being run, try copying ExchangeResults from the reference scenario's base year.
+
+- If the base year is not converging, try copying ExchangeResults from the most recent version of the scenario with similar inputs that did converge.
+
+- If the base year is not converging, but later years are converging, it is possible that AA simply needed more than the maximum iterations to search for the best prices; try copying ExchangeResults from the first year that converged back into the base year.
+
+Conversely, when large changes to the inputs are made, the equilibrium prices might be so different from the previous version of the model that the prices in the ExchangeResultsI file are no better than the default starting prices. When AA stops converging after a change in inputs, the first step is usually to *delete* ExchangeResultsI and try again with the default prices. Only if AA still fails to converge should the cause be investigated further.
 
 ## Working Files
 
