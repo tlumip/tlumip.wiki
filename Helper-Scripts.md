@@ -3,6 +3,7 @@ This page briefly lists and describes the "helper functions" (or scripts) that h
 * [AA_Converge_Check.R](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#aa_converge_checkr)
 * [RunRestart.R](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#runrestartr)
 * [check_SWIM_Skims.R](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#check_swim_skimsr)
+* [t19FileCopy.R](Helper-Scripts#t19FileCopyr)
 * [zmx](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#zmx)
 * [Average_Viz_DB.R](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#average_viz_dbr)
 
@@ -14,6 +15,9 @@ This script automates the manual restart process listed out here - [`Restarting 
 
 ## check_SWIM_Skims.R
 This script provide R functions and examples for how to read in swim skims and pull out skim specific data for analyzing and understanding the trends and detail inside the many SWIM skims that are produced by a given run.  This script is not a "drag and run" like the examples "helpers" above.  This script serves as an example.  The user is meant to open the script, modify based on the needs of the specific question or analysis and operate likely in a line-by-line, or command prompt type of fashion.
+
+## t19FileCopy.R
+This script was written to copy over only required t19 starting matrices.  There are a variety of different occasions when t19 skims will need to be updated.  With no better information, usually t20 is the best source of information (assuming that skims in t19 - 2009 - will be close enough to equal to t20).  Examples of when t19 skims may need to be updated are when the zone system has changed or assumptions around the costs of travel have been revised.  In both cases (and in other situations) this likely change the time / cost / accessibility matrices enough, such that they should be updated.  Again, the best source of new information is t20 assuming that the skims in t19 should be almost identical to t20.  A brute force method to complete the copy, is to select the 400+ zmx (matrix) files from t20 and copy them to t19.  This method works of course, however; a) it takes longer, and b) it creates a mess.  That's because t19 [(as seen in the repo)](https://github.com/tlumip/tlumip/tree/master/root/scenario/outputs/t19) only has 86 files that need to be updated from t20.  Therefore this script was created which is easy to run and only copies over the specific files of interest.  Making it a great tool for selecting just the files that would be needed to update the repo (if the work involves updating the t19 skims in the repo).  
 
 ## zmx
 This folder, [`zmx`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts/zmx), contains four scripts all related to reading and writing SWIM matrix files, which are in ZMX.  
