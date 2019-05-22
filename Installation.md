@@ -16,9 +16,10 @@ On initial checkout, the user will need to:
 
   1. Expand [`root/model/lib/dependencies64.zip`](root/model/lib): included versions of Python, Java, and R.
   2. Download ACS PUMS data into [`root/model/census`](root/model/census), using the [`download.bash`](root/model/census/download.bash) script.
-  3. ODOT has added a third step to the installation meant to ensure external users contact ODOT staff when running SWIM for analysis. This step is part of our modeling QA/QC policy. The network and zone information specific to Oregon has been removed from this repository and resides on ODOT's secure servers.  In order to run this repository a user will need to obtain the PTV "version" files from ODOT staff.  For those wanting to use this repository as a starting point for setting up a scenario in SWIM for their own region, ODOT staff can provide examples and instruction on what the files need to contain and required formatting to make the model operational for development purposes.
+  3. To ensure external users contact ODOT staff when running SWIM for analysis, an input network and zone Visum version file must be obtained from ODOT.  This step is part of our modeling QA/QC policy.  For those wanting to use this repository as a starting point for setting up a scenario for their own region, ODOT staff can provide examples and instruction on the file requirements to make the model operational for development purposes.
+  4.  Copy into the [`root/scenario/inputs/t0`](root/scenario/inputs/t0) folder the Visum network and zone version file.  The filename is referenced in the `globalTemplate.properties` as the `ta.base.version.file` token.
 
-SWIM uses [Visum 16](http://vision-traffic.ptvgroup.com/en-us/products/ptv-visum/) to manage network data and run highway assignments. The user will need to install a licensed version of this software prior to running SWIM.
+SWIM uses [Visum](http://vision-traffic.ptvgroup.com/en-us/products/ptv-visum/) to manage network data and run highway assignments. The user will need to install a licensed version of this software prior to running SWIM.  
 
 The current version of the model requires a computer with a 64-bit Windows operating system. The computer should have 48 gigabytes or more of RAM, and at least a few hundred gigabytes of free space on the model hard drive (a given model run may take up to 100 GB or more of hard drive space when finished).
 
