@@ -1,5 +1,17 @@
 ## 2019
 
+#### Urban Model External Flow Information Provided (2019)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
+  - Outcome: In 2019 SWIM helped provide this information for;  the Southern Oregon Model to-date.  
+
+#### OR 18 at Fort Hill Road Analysis (2019)
+
+  - Purpose: Project development was being conducted along OR 18 near the Spirit Mountain Casino.  The project had near by continuous counter information, but was looking to SWIM for additional data / information on future growth trends for the OR 18 corridor.
+  - Analysis Approach: SWIM growth trends for several SWIM scenarios were pulled and plotted.
+  - Outcome: The SWIM growth trends were utilized (along with engineering judgment and project context) to better estimate auto and truck traffic patterns along OR 18 for future year analysis.
+
 #### Providing County Level Employment Growth Information (2019)
 
   - Purpose: For TPAU's VisionEval-State (VE-State) development information about how employment is distributed across counties is needed.  SWIM was accessed to get the proportional split of employment by MPO, town, and rural across Oregon's 36 counties.   
