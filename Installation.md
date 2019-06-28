@@ -16,20 +16,6 @@ SWIM uses [Visum](http://vision-traffic.ptvgroup.com/en-us/products/ptv-visum) t
 
 The current version of the model requires a computer with a 64-bit Windows operating system. The computer should have 48 gigabytes or more of RAM, and at least a few hundred gigabytes of free space on the model hard drive (a given model run may take up to 100 GB or more of hard drive space when finished).
 
-## Re-Building the Python and R Setups
-To re-build the SWIM specific Python:
-  - install Anaconda Python
-  - install VISUM
-  - run build_swimpy.bat (if needed, first update the locations of the VISUM and Anaconda installs)
-  - zip the swimpy setup
-  - commit the revised setup to this repository
-
-To re-build the SWIM specific R:
-  - install R
-  - install all the packages in R-requirements.csv
-  - zip the R setup
-  - commit the revised setup to this repository
-
 ## File Structure
 The installed model has a general file structure as shown below (all paths relative to the installation location):
 
@@ -66,3 +52,17 @@ Every scenario is contained within its own folder, with a unique name. The folde
 The [`model/`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model) directory holds the model files used to control the actually running and runtime configuration of the model. The `config/` directory contains the logging and DAF configuration files, and the runtime specification file. The details of these files are in [Running Scenarios](Running-Scenarios.md).
 
 The [`model/code/`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code) directory holds all of the code, scripts, and compiled Java executables to run the model. The details of these submodules are given in the individual sections.
+
+## Re-Building the Python and R Setups
+To re-build the SWIM specific Python:
+  - install Anaconda Python
+  - install VISUM
+  - run build_swimpy.bat (if needed, first update the locations of the VISUM and Anaconda installs)
+  - zip the swimpy setup
+  - commit the revised setup to this repository
+
+To re-build the SWIM specific R:
+  - install R
+  - install all the packages in R-requirements.csv
+  - zip the R setup
+  - commit the revised setup to this repository
