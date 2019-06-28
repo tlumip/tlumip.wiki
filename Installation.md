@@ -23,6 +23,7 @@ To re-build the SWIM specific Python:
   - run build_swimpy.bat (if needed, first update the locations of the VISUM and Anaconda installs)
   - zip the swimpy setup
   - commit the revised setup to this repository
+
 To re-build the SWIM specific R:
   - install R
   - install all the packages in R-requirements.csv
