@@ -16,6 +16,19 @@ SWIM uses [Visum](http://vision-traffic.ptvgroup.com/en-us/products/ptv-visum) t
 
 The current version of the model requires a computer with a 64-bit Windows operating system. The computer should have 48 gigabytes or more of RAM, and at least a few hundred gigabytes of free space on the model hard drive (a given model run may take up to 100 GB or more of hard drive space when finished).
 
+## Re-Building the Python and R Setups
+To re-build the SWIM specific Python:
+  - install Anaconda Python
+  - install VISUM
+  - run build_swimpy.bat (if needed, first update the locations of the VISUM and Anaconda installs)
+  - zip the swimpy setup
+  - commit the revised setup to this repository
+To re-build the SWIM specific R:
+  - install R
+  - install all the packages in R-requirements.csv
+  - zip the R setup
+  - commit the revised setup to this repository
+
 ## File Structure
 The installed model has a general file structure as shown below (all paths relative to the installation location):
 
