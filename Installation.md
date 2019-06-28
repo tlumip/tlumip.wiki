@@ -1,32 +1,20 @@
 ## Installation
-Check out the repository. This repository uses [`git-lfs`](https://git-lfs.github.com), which the user will need to install separately.
+Check out the repository. This repository uses [`git-lfs`](https://git-lfs.github.com), which is included with git.
 
 ```sh
 # with git-lfs installed
 git clone https://username@github.com/tlumip/tlumip
 ```
-
-If you clone the repository before installing `git-lfs`, you can download the large file resources with
-
-```sh
-git lfs fetch
-```
-
 On initial checkout, the user will need to:
 
-  1. Expand `root/model/lib/dependencies64.zip`: included versions of Python, Java, and R.
+  1. Expand the SWIM specific zipped setups of Java, R, and Python at `root/model/lib/`.
   2. Download ACS PUMS data into `root/model/census`, using the `download.bash` script.
   3. To ensure external users contact ODOT staff when running SWIM for analysis, an input network and zone Visum version file must be obtained from ODOT.  This step is part of our modeling QA/QC policy.  For those wanting to use this repository as a starting point for setting up a scenario for their own region, ODOT staff can provide examples and instruction on the file requirements to make the model operational for development purposes.
   4.  Copy into the `root/scenario/inputs/t0` folder the Visum network and zone version file.  The filename is referenced in the `globalTemplate.properties` as the `ta.base.version.file` token.
 
-SWIM uses [Visum](http://vision-traffic.ptvgroup.com/en-us/products/ptv-visum/) to manage network data and run highway assignments. The user will need to install a licensed version of this software prior to running SWIM.  
+SWIM uses [Visum](http://vision-traffic.ptvgroup.com/en-us/products/ptv-visum) to manage network data and run highway assignments. The user will need to install a licensed version of this software prior to running SWIM.  
 
 The current version of the model requires a computer with a 64-bit Windows operating system. The computer should have 48 gigabytes or more of RAM, and at least a few hundred gigabytes of free space on the model hard drive (a given model run may take up to 100 GB or more of hard drive space when finished).
-
-## Required Python Libraries
-  - Included with Python - os, sys, zipfile, warnings, csv, gc, time, threading, datetime, shutil, struct, math, heapq
-  - Included with VISUM - pythoncom, win32com, VisumPy, numpy
-  - Third-party - [pandas](http://pandas.pydata.org/)
 
 ## File Structure
 The installed model has a general file structure as shown below (all paths relative to the installation location):
@@ -37,9 +25,9 @@ src/
 root/model/
   census/
   lib/
-    java7/
-    Python27/
-    R-3.1.2/
+    Java/
+    Python/
+    R/
 root/scenario_name/
   model/
     config/
