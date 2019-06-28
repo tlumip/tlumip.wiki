@@ -53,7 +53,12 @@ The [`model/`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model)
 
 The [`model/code/`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code) directory holds all of the code, scripts, and compiled Java executables to run the model. The details of these submodules are given in the individual sections.
 
-## Re-Building the Python and R Setups
+## Re-Building the Zipped Setups
+To re-build the Java setup:
+  - install Java
+  - zip the Java install folder
+  - commit the revised setup to this repository
+
 To re-build the SWIM specific Python:
   - install Anaconda Python
   - install VISUM
