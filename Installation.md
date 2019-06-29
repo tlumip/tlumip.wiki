@@ -1,5 +1,5 @@
 ## Installation
-  1. Clone this template setup repository to your computer.  
+  1. Clone this repository to your computer.  This repository contains a template setup of swim.
   2. Download the [SWIM specific setups of Java, R, Python and other tools](https://github.com/tlumip/tlumip_dependencies/archive/master.zip) and unzip into the `root/model/lib/` folder.
   3. Download ACS PUMS data into `root/model/census`, using the `download.bash` script.
   4. To ensure external users contact ODOT staff when running SWIM for analysis, an input network and zone Visum version file must be obtained from ODOT.  This step is part of our modeling QA/QC policy.  For those wanting to use this repository as a starting point for setting up a scenario for their own region, ODOT staff can provide examples and instruction on the file requirements to make the model operational for development purposes.
