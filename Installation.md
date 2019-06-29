@@ -1,16 +1,9 @@
 ## Installation
-Check out the repository. This repository uses [`git-lfs`](https://git-lfs.github.com), which is included with git.
-
-```sh
-# with git-lfs installed
-git clone https://username@github.com/tlumip/tlumip
-```
-On initial checkout, the user will need to:
-
-  1. Expand the SWIM specific zipped setups of Java, R, and Python at `root/model/lib/`.
-  2. Download ACS PUMS data into `root/model/census`, using the `download.bash` script.
-  3. To ensure external users contact ODOT staff when running SWIM for analysis, an input network and zone Visum version file must be obtained from ODOT.  This step is part of our modeling QA/QC policy.  For those wanting to use this repository as a starting point for setting up a scenario for their own region, ODOT staff can provide examples and instruction on the file requirements to make the model operational for development purposes.
-  4.  Copy into the `root/scenario/inputs/t0` folder the Visum network and zone version file.  The filename is referenced in the `globalTemplate.properties` as the `ta.base.version.file` token.
+  1. Clone this template setup repository to your computer.  
+  2. Download the [SWIM specific setups of Java, R, Python and other tools](https://github.com/tlumip/tlumip_dependencies/archive/master.zip) and unzip into the `root/model/lib/` folder.
+  3. Download ACS PUMS data into `root/model/census`, using the `download.bash` script.
+  4. To ensure external users contact ODOT staff when running SWIM for analysis, an input network and zone Visum version file must be obtained from ODOT.  This step is part of our modeling QA/QC policy.  For those wanting to use this repository as a starting point for setting up a scenario for their own region, ODOT staff can provide examples and instruction on the file requirements to make the model operational for development purposes.
+  5.  Copy into the `root/scenario/inputs/t0` folder the Visum network and zone version file.  The filename is referenced in the `globalTemplate.properties` as the `ta.base.version.file` token.
 
 SWIM uses [Visum](http://vision-traffic.ptvgroup.com/en-us/products/ptv-visum) to manage network data and run highway assignments. The user will need to install a licensed version of this software prior to running SWIM.  
 
@@ -53,21 +46,18 @@ The [`model/`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model)
 
 The [`model/code/`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code) directory holds all of the code, scripts, and compiled Java executables to run the model. The details of these submodules are given in the individual sections.
 
-## Re-Building the Zipped Setups
+## Re-Building the SWIM Specific Setups of Java, R, and Python
 To re-build the Java setup:
   - install Java
-  - zip the Java install folder
-  - commit the revised setup to this repository
+  - commit the revised setup to the [tlumip_dependencies](https://github.com/tlumip/tlumip_dependencies) repository
 
 To re-build the SWIM specific Python:
   - install Anaconda Python
   - install VISUM
   - run build_swimpy.bat (if needed, first update the locations of the VISUM and Anaconda installs)
-  - zip the swimpy setup
-  - commit the revised setup to this repository
+  - commit the revised setup to [tlumip_dependencies](https://github.com/tlumip/tlumip_dependencies) repository
 
 To re-build the SWIM specific R:
   - install R
   - install all the packages in R-requirements.csv
-  - zip the R setup
-  - commit the revised setup to this repository
+  - commit the revised setup to [tlumip_dependencies](https://github.com/tlumip/tlumip_dependencies) repository
