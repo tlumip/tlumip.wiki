@@ -1,1 +1,1 @@
-Update SWIM to use [PopulationSim](https://github.com/RSGInc/populationsim) instead of [SPG](https://github.com/tlumip/tlumip/wiki/SPG).  Still under development.
+Update SWIM to use [PopulationSim](https://github.com/RSGInc/populationsim) instead of [SPG](https://github.com/tlumip/tlumip/wiki/SPG).  **Under development.**
