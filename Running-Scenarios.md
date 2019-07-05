@@ -112,6 +112,11 @@ Also in the scenario’s /inputs/ directory are properties files which are used 
   - @SCENARIO.INPUTS@ - the scenario’s inputs directory (relative to the scenario directory)
   - @SCENARIO.OUTPUTS@ - the scenario’s outputs directory (relative to the scenario directory)
   - @[MODULE].LAST.RUN@ - the “t” year that a module last ran (or was initialized for bootstrapping purposes). 
+  - @AA.PRIOR.RUN@ - the second-to-last “t” year that the AA module last ran (or was initialized for bootstrapping purposes).
+  - @SL.MODE@ - this will detemplify to the name of the SL mode that will be run.
+  - @PT.LOGSUMS@ - if PT logsums will be calculated, then this will detemplify to “true”; otherwise it will detemplify to “false”
+  - @PT.LDT@ - if PT LDT will be calculated, then this will detemplify to “true”; otherwise it will detemplify to “false”
+  - @PT.SDT@ - if PT SDT will be calculated, then this will detemplify to “true”; otherwise it will detemplify to “false”
 
 The available module names are:
    - SI – Swim Inputs
@@ -126,10 +131,5 @@ The available module names are:
    - CT - Commercial Transport
    - TA – Traffic (highway) Assignment
    - TR – Transit Assignment
-  - @AA.PRIOR.RUN@ - the second-to-last “t” year that the AA module last ran (or was initialized for bootstrapping purposes).
-  - @SL.MODE@ - this will detemplify to the name of the SL mode that will be run.
-  - @PT.LOGSUMS@ - if PT logsums will be calculated, then this will detemplify to “true”; otherwise it will detemplify to “false”
-  - @PT.LDT@ - if PT LDT will be calculated, then this will detemplify to “true”; otherwise it will detemplify to “false”
-  - @PT.SDT@ - if PT SDT will be calculated, then this will detemplify to “true”; otherwise it will detemplify to “false”
 
 Additionally, it is sometimes necessary to update a property file at certain points in a model run’s multi-year sequence.  To allow for this, property file “updates” may be specified in /inputs/t[year]/globalTemplateUpdate.properties files. In any model run year starting at t[year], the properties in this update file supersede all of those that came before it.
