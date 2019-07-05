@@ -111,13 +111,17 @@ Also in the scenario’s /inputs/ directory are properties files which are used 
   - @SCENARIO.NAME@ - the scenario name
   - @SCENARIO.INPUTS@ - the scenario’s inputs directory (relative to the scenario directory)
   - @SCENARIO.OUTPUTS@ - the scenario’s outputs directory (relative to the scenario directory)
-  - @[MODULE].LAST.RUN@ - the “t” year that a module last ran (or was initialized for bootstrapping purposes). The available module names are:
+  - @[MODULE].LAST.RUN@ - the “t” year that a module last ran (or was initialized for bootstrapping purposes). 
+
+The available module names are:
    - SI – Swim Inputs
    - NED - New regional Economics and Demographics
    - ALD - Aggregate Land Development
    - SPG1 - First phase of the Synthetic Population Generator
+   - POPSIMSPG1 - First phase of the PopulationSim Synthetic Population Generator
    - AA – Activity Allocation (aka PECAS)
    - SPG2 - Second phase of the Synthetic Population Generator
+   - POPSIMSPG2 - Second phase of the PopulationSim Synthetic Population Generator
    - PT - Personal Transport
    - CT - Commercial Transport
    - TA – Traffic (highway) Assignment
