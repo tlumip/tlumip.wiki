@@ -62,7 +62,7 @@
   - Analysis Approach: The requested approach was similar to [previous work](Applications#supporting-park-and-ride-location-analysis-for-the-oregon-cascades-west-council-of-governments-ocwcog-2018) where Origin-Destination (OD) information is used to identify key areas (corridors) of opportunity or interest.
   - Outcome: The requested OD information was provided, assisting in the further development of the Transit Network Study. 
 
-#### Commodity Flow Data for ODOT Region 2 Area 1, the Northwest Cost (2018)
+#### Commodity Flow Data for ODOT Region 2 Area 1, the Northwest Coast (2018)
 
   - Purpose: ODOT Region 2 Area 1 staff had requested information related to congestion and travel for the Counties of Clatsop and Tillamook.  The request involved information from multiple sources including; ATRs, HERE, HERS, and SWIM.  Commodity flow data was to be provided from SWIM.
   - Analysis Approach: The work built off of (followed) previous [commodity flow analysis](Applications#commodity-flow-data-provided-to-coastal-highway-prioritization-work-2017) from SWIM.
