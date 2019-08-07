@@ -4,7 +4,7 @@
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
-  - Outcome: In 2019 SWIM helped provide this information for;  the Southern Oregon Model to-date.  
+  - Outcome: In 2019 SWIM helped provide this information for;  the Southern Oregon Model, Metro to-date.  
 
 #### Cascade Locks (2019)
   - Purpose: Port of Cascade Locks is evaluating options to reconfigure traffic flow at key locations near the port. They requested volumes and annual traffic growth rates for 3 locations - Bridge of the GOds, Wa-Na-Pa Street, Frontage Road/Exit 44 ramp. 
