@@ -1,14 +1,34 @@
-This page briefly lists and describes the "helper functions" (or scripts) that have been developed for reviewing SWIM runs and output.  Below is a list of the functions to-date with a brief description:
+This page briefly lists and describes the ["helper functions"](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts) (or scripts) that have been developed for reviewing SWIM runs and output.  Below is a list of the functions to-date with a brief description:
 
 * [VolumePull.R](#volume_pullr)
-* [AA_Converge_Check.R](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#aa_converge_checkr)
-* [RunRestart.R](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#runrestartr)
-* [t19FileCopy.R](Helper-Scripts#t19FileCopyr)
-* [check_SWIM_Skims.R](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#check_swim_skimsr)
-* [zmx](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#zmx)
-* [Average_Viz_DB.R](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#average_viz_dbr)
+* [AA_Converge_Check.R](#aa_converge_checkr)
+* [RunRestart.R](#runrestartr)
+* [t19FileCopy.R](#t19FileCopyr)
+* [check_SWIM_Skims.R](#check_swim_skimsr)
+* [zmx](#zmx)
+* [Average_Viz_DB.R](#average_viz_dbr)
 
 ## Volume_Pull.R
+This script is designed to quickly pull and summarize volume information from "selectLinks.csv" files. Select Link files are used to pull trip tables and external model information from SWIM, and this function lets a user quickly evaluate the traffic conditions on those pre-identified links though time.  The script pulls, summarizes and plots:
+* Total (daily) Volumes
+* Auto Volumes
+* Truck Volumes
+* Along with pre-calculating growth rate information for each link (which can be used for quick information for informing external station growth rates, when the selectLinks.csv file is being used for an urban area's external model).
+
+The user updates the head of the script to point to the pre-run SWIM scenario databases of interest;
+* Names the scenarios, with a short easily read names,
+* Picks colors for each scenario,
+* And points the script to naming fields in the selectLinks.csv file.
+
+The user needs to point the script to the following fields in selectLinks.csv:
+* Route - a field of the route that the link is on (should be the same name for both directions of the link).
+* Direction - a field specifying the direction of the link (NB / SB or In / Out).
+* Description - (optional) an optional field that is appended to Route (blank if NA is coded).  The purpose is that if the route is common (like I-5 crosses through an area twice, the description can help add further detail (like MP, or bridge location, or cross road).  As with Route, this description should be the same for both directions.  A unique label of both Route and Direction is used to group common links for plotting the results for a cross section of the road (both directions).
+
+After the user provides descriptions of the scenarios / databases, and the fields to use in selectLinks.csv, then the script is ready to run.  The script should run in under a minute, when complete three files will be output into the working directory:
+* CompleteVolumeData.csv - a table copy of all the volume data pulled from all scenarios used in the plots,
+* VolumeTrends_byDirection.pdf - a plot of the total, auto and truck volume and growth rates over time for each scenario and each link,
+* VolumeTrends.pdf - a plot of the total, auto and truck volume and growth rates over time for each scenario where both directions for a given set of links have been added together (as opposed to plotted separately).
 
 ## AA_Converge_Check.R 
 This is a short set of lines that helps a user determine if any AA years in a given run did not converge.  For several years, SWIM was having an issue with final SWIM years not converging.  This script was developed to quickly point to an "main_event.log" file and pull out any "FATAL" errors that identified a flag from AA where it did not converge.  To operate simply drag into an open R window and point to the "main_event.log" file in the root directory of the scenario of interest.  The script will report the time stamp of any AA runs that failed to converge.  More than one time-stamp means that AA failed more than one time.  To figure out specifically which years failed, compare the time-stamp reported by R to the time-stamps in the scenarios "model_report.txt" record.  This quick manual step will allow the user to determine which AA years failed to converge.
