@@ -70,6 +70,8 @@ This step can also assign select link and remaining demand to the network. To pe
 | 39 | rem_a_daily| Daily remaining auto demand|
 | 40 | rem_d_daily| Daily remaining truck demand|
 
+**It should be noted that when reviewing the properties file the user might also see a true/false titled 'sl.visum.mode'.  This is an old legacy property that will not work in the "false" setting.  So always leave set as true until the point at which the property can be removed which will allow this note to be removed.**
+
 ## Append Select Link Data to Trips
 The select link data is appended based on the type of select link analysis:
 
