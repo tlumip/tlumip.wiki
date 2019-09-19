@@ -1,6 +1,7 @@
 This page briefly lists and describes the ["helper functions"](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts) (or scripts) that have been developed for reviewing SWIM runs and output.  Below is a list of the functions to-date with a brief description:
 
-* [VolumePull.R](#volume_pullr)
+* [VolumePull.R](#volumePullr)
+* [PopEmpPull.R(#PopEmpPullr)
 * [AA_Converge_Check.R](#aa_converge_checkr)
 * [RunRestart.R](#runrestartr)
 * [t19FileCopy.R](#t19FileCopyr)
@@ -8,7 +9,7 @@ This page briefly lists and describes the ["helper functions"](https://github.co
 * [zmx](#zmx)
 * [Average_Viz_DB.R](#average_viz_dbr)
 
-## Volume_Pull.R
+## VolumePull.R
 This script is designed to quickly pull and summarize volume information from "selectLinks.csv" files. Select Link files are used to pull trip tables and external model information from SWIM, and this function lets a user quickly evaluate the traffic conditions on those pre-identified links though time.  The script pulls, summarizes and plots:
 * Total (daily) Volumes
 * Auto Volumes
@@ -29,6 +30,37 @@ After the user provides descriptions of the scenarios / databases, and the field
 * CompleteVolumeData.csv - a table copy of all the volume data pulled from all scenarios used in the plots,
 * VolumeTrends_byDirection.pdf - a plot of the total, auto and truck volume and growth rates over time for each scenario and each link,
 * VolumeTrends.pdf - a plot of the total, auto and truck volume and growth rates over time for each scenario where both directions for a given set of links have been added together (as opposed to plotted separately).
+
+## PopEmpPull.R
+This script is designed to quickly pull and summarize zonal population and employment information from a user defined file ["selectedRegions.csv"](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/helper_scripts/selectedRegions.csv). The script pulls, summarizes, and plots Population and employment by scenario across time.  Additionally annual growth rates for both Population and employment are provided.
+
+The user updates the head of the script to point to the pre-run SWIM scenario databases of interest;
+* Names the scenarios, with a short easily read names, and
+* Picks colors for each scenario.
+
+In addition to editing the the header of the script, the user will also need to populate the 'selectedRegions.csv' file.  The link above provides an example of what this might look like for the Salem-Keizer area.  In that example is a case where a user might want to review SWIM population and employment growth for the model region, for the surrounding counties, and maybe a select set (list) of zones, like the zones that make up the West Salem section of the Salem-Keizer model.
+
+There are three fields in this file:
+* Region_Name - a pretty name for plotting and referencing the region of interest
+* AggField - the name of what zone categorization field should be used to aggregate the data
+* Identifier - the indexing field of which zones should be summarized based on the AggField
+
+Region Name is just as simple as a user defined name; it can be any shorthand name that is meaningful to the user.  AggField is limited to the zone categories available in the SWIM database, those are:
+- BZONE
+- STATE
+- COUNTY
+- MPO
+- ACT
+- MPOmodeledzones
+
+The user must be familiar enough with SWIM to konw what options (categories) have been coded for any of these fields.  As an example, if a user chooses "MPOmodeledzones" as the AggField, they have to go into the SWIM version file, review that zone attribute and see that "SKATS" is a viable "Identifier" for that field.  So the AggField and the Identifier field are used together and the Identifier has to be a valid selection within the chosen AggField.  As an example "Marion" would not show up in the "MPO" field, but is available in the "COUNTY" field.
+
+The example also as the "AggField" of "None".  If "None" is called the code will not use an aggregation field.  Instead the region named in that row will be aggregated based on a list of Alpha zones (separated by spaces) provided in the "Identifier" field.  When the three fields for all Regions of interest have been populated, the "selectedRegions.csv" is complete.
+
+After the user provides descriptions of the scenarios / databases in the header of the script, and has populated the selectedRegions.csv file, then the script is ready to run.  The script should run in a few seconds; when complete two files will be output into the working directory:
+* CompletePopEmpData.csv - a table copy of all the population and employment data pulled from all scenarios for all the regions used in the plots, and
+* PopEmp_Growth.pdf - a plot of the population and employment growth over time for each scenario for each region identified in selectedRegions.csv
+
 
 ## AA_Converge_Check.R 
 This is a short set of lines that helps a user determine if any AA years in a given run did not converge.  For several years, SWIM was having an issue with final SWIM years not converging.  This script was developed to quickly point to an "main_event.log" file and pull out any "FATAL" errors that identified a flag from AA where it did not converge.  To operate simply drag into an open R window and point to the "main_event.log" file in the root directory of the scenario of interest.  The script will report the time stamp of any AA runs that failed to converge.  More than one time-stamp means that AA failed more than one time.  To figure out specifically which years failed, compare the time-stamp reported by R to the time-stamps in the scenarios "model_report.txt" record.  This quick manual step will allow the user to determine which AA years failed to converge.
