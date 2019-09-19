@@ -53,7 +53,7 @@ Region Name is just as simple as a user defined name; it can be any shorthand na
 - ACT
 - MPOmodeledzones
 
-The user must be familiar enough with SWIM to konw what options (categories) have been coded for any of these fields.  As an example, if a user chooses "MPOmodeledzones" as the AggField, they have to go into the SWIM version file, review that zone attribute and see that "SKATS" is a viable "Identifier" for that field.  So the AggField and the Identifier field are used together and the Identifier has to be a valid selection within the chosen AggField.  As an example "Marion" would not show up in the "MPO" field, but is available in the "COUNTY" field.
+The user must be familiar enough with SWIM to know what options (categories) have been coded for any of these fields.  As an example, if a user chooses "MPOmodeledzones" as the AggField, they have to go into the SWIM version file, review that zone attribute and see that "SKATS" is a viable "Identifier" for that field.  So the AggField and the Identifier field are used together and the Identifier has to be a valid selection within the chosen AggField.  As an example "Marion" would not show up in the "MPO" field, but is available in the "COUNTY" field.
 
 The example also as the "AggField" of "None".  If "None" is called the code will not use an aggregation field.  Instead the region named in that row will be aggregated based on a list of Alpha zones (separated by spaces) provided in the "Identifier" field.  When the three fields for all Regions of interest have been populated, the "selectedRegions.csv" is complete.
 
