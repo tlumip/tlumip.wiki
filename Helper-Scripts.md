@@ -1,7 +1,7 @@
 This page briefly lists and describes the ["helper functions"](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts) (or scripts) that have been developed for reviewing SWIM runs and output.  Below is a list of the functions to-date with a brief description:
 
 * [VolumePull.R](#volumePullr)
-* [PopEmpPull.R(#PopEmpPullr)
+* [PopEmpPull.R](#PopEmpPullr)
 * [AA_Converge_Check.R](#aa_converge_checkr)
 * [RunRestart.R](#runrestartr)
 * [t19FileCopy.R](#t19FileCopyr)
