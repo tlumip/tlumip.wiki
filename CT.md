@@ -1,4 +1,16 @@
-The commercial travel (CT) module generates freight flows within the modeled area, pivoting off of the production-consumption and input-output coefficients created by the activity allocation (AA) module run from the same period. Because AA focuses primarily upon Oregon and the halo the FHWA [Freight Analysis Framework (FAF)](http://ops.fhwa.dot.gov/FREIGHT/freight_analysis/faf/index.htm) data are used to depict inter-regional freight flows in both the base and forecast years. A detailed description of the model and its derivation can be found in the _SWIM v2.5 Model Development Guide_. The user must specify several input files and run-time properties, which are discussed in this section. Unless other noted the inputs are coded in comma-separated value (CSV) text format.
+The commercial travel (CT) module generates freight flows within the modeled area, pivoting off of the production-consumption and input-output coefficients created by the activity allocation (AA) module run from the same period. Because AA focuses primarily upon Oregon and the halo the FHWA [Freight Analysis Framework (FAF)](http://ops.fhwa.dot.gov/FREIGHT/freight_analysis/faf/index.htm) data are used to depict inter-regional freight flows in both the base and forecast years. A detailed description of the model and its derivation can be found in the _SWIM v2.5 Model Development Guide_. The user must specify several input files and run-time properties, which are discussed in this section. Unless other noted the inputs are coded in comma-separated value (CSV) text format. The following freight transport modes and vehicle types are represented in CT. 
+
+| Variable | Description           | Weight                        |
+|----------|-----------------------|:-----------------------------:|
+| TRK1     | Truck type 1     | <34,000 lbs. (single unit)         |
+| TRK2     | Truck type 2     | 34,000 - 64,000 lbs.               |
+| TRK3     | Truck type 3     | 64,000 - 80,000lbs. (articulated)  |
+| TRK4     | Truck type 4     | 80,000 - 105,500 lbs.(articulated) |
+| TRK5     | Truck type 5     | >105,500 lbs.(articulated)         |
+| SAA      | Air Freight      | (not assigned)                     |
+| SRR      | Rail Freight     | (not assigned)                     |
+| SWA      | Marine Freight   | (not assigned)                     |
+
 
 ### Comparison of low, midrange, and high FAF forecasts
 The FHWA started releasing high and low alternate forecasts for the Freight Analysis Framework (FAF) starting in version 4.4. These are described as high and low, as well as optimistic and pessimistic, in the data. The total tons and value attributed to each forecast variant is summarized [here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/tlumip/tlumip/documents/compare_hi_lo1.html) (**this page is slow to load**). The forecast series runs from 2020 to 2045 in five-year increments.  The SCTG names used in the analysis are [here](documents/sctg_codes.pdf).
