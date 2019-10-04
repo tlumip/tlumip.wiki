@@ -2,11 +2,11 @@ The commercial travel (CT) module generates freight flows within the modeled are
 
 | Variable | Description           | Weight                        |
 |----------|-----------------------|:-----------------------------:|
-| TRK1     | Truck type 1     | <34,000 lbs. (single unit)         |
-| TRK2     | Truck type 2     | 34,000 - 64,000 lbs.               |
-| TRK3     | Truck type 3     | 64,000 - 80,000lbs. (articulated)  |
-| TRK4     | Truck type 4     | 80,000 - 105,500 lbs.(articulated) |
-| TRK5     | Truck type 5     | >105,500 lbs.(articulated)         |
+| SU       | Single Unit      | <34,000 lbs.                       |
+| TT       | SU with trailer  | 34,000 - 64,000 lbs.               |
+| CS       | Combination Semi-Tractor-Trailer | 64,000 - 80,000lbs.|
+| DBL      | CS with 2 trailers | 80,000 - 105,500 lbs.            |
+| TPT      | CS with 3 trailers | >105,500 lbs.                    |
 | SAA      | Air Freight      | (not assigned)                     |
 | SRR      | Rail Freight     | (not assigned)                     |
 | SWA      | Marine Freight   | (not assigned)                     |
