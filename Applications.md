@@ -6,6 +6,11 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2019 SWIM helped provide this information for;  the Southern Oregon Model, Metro, and Salem-Keizer to-date.  
 
+#### Truck Parking Study (2019)
+  - Purpose: ODOT was investigating freight parking need, capacity, and logistics along the major highways in Oregon.  ODOT-TPAU was asked to provide truck specific growth rates for 18 identified highways segments across the state. 
+  - Analysis Approach: All the links along the 18 highway segments (several hundred links) were tagged and then the truck volumes where totaled through time (along with link mileage) to create segment total VMT's for multiple years into the future.  
+  - Outcome: The information was used to calculate linear growth rates for each segment, which in turn were used to estimate future growth along each highway section to assess future trucking and freight demand for parking facilities. 
+
 #### Cascade Locks (2019)
   - Purpose: Port of Cascade Locks is evaluating options to reconfigure traffic flow at key locations near the port. They requested volumes and annual traffic growth rates for 3 locations - Bridge of the GOds, Wa-Na-Pa Street, Frontage Road/Exit 44 ramp. 
   - Analysis Approach: select link process was used to pull information from SWIM network, validated against nearby ATR, future volume was used to estimate an average annual growth rate.
