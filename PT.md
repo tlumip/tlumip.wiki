@@ -428,7 +428,7 @@ Inputs to the PT module can be found in “scenario_name/inputs/glabalTemplate.p
 |sdt.walk.mph|	3.0|	Walk speed (mph)|
 |sdt.bike.mph|	12.0|	Bike speed (mph)|
 |sdt.drive.transit.mph|	25.0|	Drive to transit speed (mph)|
-|auto.operating.cost|	0.12|	 Auto operating cost ($/mile)|
+|auto.operating.cost|	0.18|	 Auto operating cost ($/mile)|
 |sdt.first.wait.segment|	60|	minutes at which to segment wait time|
 |pt.low.max.income|	37408|	Maximum income of low income category ($2009)|
 |pt.med.high.max.income|	74814|	Maximum income of high income category ($2009)|
