@@ -37,16 +37,16 @@ The link impedances are also specified in the VISUM assignment procedure (par) f
 AUTO_COST and TRUCK_COST are calculated by the procedures as follows:
 
 1. TRUCK_COST = Floor(94.06*[TOLL_PRTSYS(D)]+11.29*[LENGTH])
-1. UTO_COST (Peak) = Floor(190.36*[TOLL_PRTSYS(A)]+22.84*[LENGTH])
+1. AUTO_COST (Peak) = Floor(190.36*[TOLL_PRTSYS(A)]+22.84*[LENGTH])
 1. AUTO_COST (Off Peak) = Floor(286.20*[TOLL_PRTSYS(A)]+34.34*[LENGTH])
 
 where:
- 1. 94.06 = 3600 (sec/hr) / 38.27 ($/hr)
- 1. 11.29 = 0.12 ($/mi) / 38.27 ($/hr) * 3600 (sec/hr)
- 1. 190.36 = 3600 (sec/hr) / 18.91 ($/hr)
- 1. 22.84 = 0.12 ($/mi) / 18.91 ($/hr) * 3600 (sec/hr)
- 1. 286.20 = 3600 (sec/hr) / 12.58 ($/hr)
- 1. 34.34 = 0.12 ($/mi) / 12.58 ($/hr) * 3600 (sec/hr) 
+ - 94.06 = 3600 (sec/hr) / 38.27 ($/hr)
+ - 11.29 = 0.12 ($/mi) / 38.27 ($/hr) * 3600 (sec/hr)
+ - 190.36 = 3600 (sec/hr) / 18.91 ($/hr)
+ - 22.84 = 0.12 ($/mi) / 18.91 ($/hr) * 3600 (sec/hr)
+ - 286.20 = 3600 (sec/hr) / 12.58 ($/hr)
+ - 34.34 = 0.12 ($/mi) / 12.58 ($/hr) * 3600 (sec/hr) 
 
 The above calculations use Metro VOT assumptions (2009 dollars): $38.27/hr for trucks, $18.91/hr for auto peak, and $12.58/hr for auto off-peak.
 
