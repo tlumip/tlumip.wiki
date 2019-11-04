@@ -71,17 +71,17 @@ The SDT first pre-calculates tour model choice and tour destination choice logsu
 
 #### Household Market Segment
 
-|Segment|	Income (2000 dollars)|	Auto Sufficiency|
+|Segment|	Income (2009 dollars)|	Auto Sufficiency|
 |-------|----------------------------|------------------|
-|0|	Low (<$30k)| autos=0|
-|1|	Low (<$30k)| autos<workers|
-|2|	Low (<$30k)| autos>=workers|
-|3|	Medium ($30k-$60k)| autos=0|
-|4|	Medium ($30k-$60k)| autos<workers|
-|5|	Medium ($30k-$60k)| autos>=workers|
-|6|	High ($60k+)| autos=0|
-|7|	High ($60k+)| autos<workers|
-|8|	High ($60k+)| autos>=workers|
+|0|	Low (<$37.4k)| autos=0|
+|1|	Low (<$37.4k)| autos<workers|
+|2|	Low (<$37.4k)| autos>=workers|
+|3|	Medium ($37.4k-$74.8k)| autos=0|
+|4|	Medium ($37.4k-$74.8k)| autos<workers|
+|5|	Medium ($37.4k-$74.8k)| autos>=workers|
+|6|	High ($74.8k+)| autos=0|
+|7|	High ($74.8k+)| autos<workers|
+|8|	High ($74.8k+)| autos>=workers|
 
 In the LDT component, the destination choice accessibilities are used in the [Binary Choice Model](https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model) to predict the probability of engaging in long-distance travel. The people who have access to many destinations within a short distance are less likely to make long-distance trips.  In the SDT component, the accessibilities influence the [Auto Ownership Model](https://github.com/tlumip/tlumip/wiki/PT#auto-ownership-model), the [Day Pattern Model](https://github.com/tlumip/tlumip/wiki/PT#day-pattern-models), the [Tour Destination Choice Model](https://github.com/tlumip/tlumip/wiki/PT#primary-tour-destination-choice-model), and the [Tour Scheduling Model](https://github.com/tlumip/tlumip/wiki/PT#tour-scheduling-model).
 
@@ -384,7 +384,7 @@ Cost coefficient (utiles per dollar) = in-vehicle time coefficient (utiles per m
 
 ## Updated Value-of-Time by Purpose and Income Group
 
-|Purpose Number| Purpose   | $0-$30k | $30-$60k | $60k+ |
+|Purpose Number| Purpose   | $0-$37.4k | $37.4-$74.8k | $74.8k+ |
 |--------------|-----------|---------|----------|-------|
 |1|Work         | $3.99 | $10.47 | $26.87 | 
 |2|Work Based	| $3.99 | $10.47 | $26.87 |
@@ -431,7 +431,7 @@ Inputs to the PT module can be found in “scenario_name/inputs/glabalTemplate.p
 |auto.operating.cost|	0.18|	 Auto operating cost ($/mile)|
 |sdt.first.wait.segment|	60|	minutes at which to segment wait time|
 |pt.low.max.income|	37408|	Maximum income of low income category ($2009)|
-|pt.med.high.max.income|	74814|	Maximum income of high income category ($2009)|
+|pt.med.high.max.income|	74814|	Maximum income of medium income category ($2009)|
 |sdt.non.work.parking.cost.factor|	2.5|	Average hourly duration for non-work activities, used to scale hourly parking costs for tour mode choice logsum calculations|
 |sdt.labor.flow.intrazonal.parameter|	0.0|	labor flow dispersion parameter and distance factors|
 |sdt.labor.flow.dispersion.parameter|	0.54|	labor flow dispersion parameter|
