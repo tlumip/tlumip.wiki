@@ -489,10 +489,10 @@ b.  Alpha zone total workers by occupation is calculated by dividing the
     alpha zone level total labor dollars by occupation and household
     category by the dollars per worker calculated in step a.
 
-c.  Household category is collapsed and workers by occupation and alpha
+c.  The household category is collapsed and workers by occupation and alpha
     zone is retained as a control.
 
-**Table 4 pSIM2 CONTROLS (in addition to psim1 controls)**
+##Table 4 PopulationSim2 Controls (in addition to PopulationSim1 controls)
 
 |Type| Target | Geography | Seed\_table | Importance | Control\_field |
 |-------------------------------|------------------------------------|------|------------|--------|---------------------------------|
@@ -527,257 +527,13 @@ c.  Household category is collapsed and workers by occupation and alpha
 |                               |  D2\_MaintConstRepair\_Specialists |AZONE | persons    |  10000 | D2-MaintConstRepair Specialists |
 |                               |  D3\_ProtectTrans\_Specialists     |AZONE | persons    |  10000 | D3-ProtectTrans Specialists     |
 |                               |  D4\_Blue\_Collar\_Unskilled       |AZONE | persons    |  10000 | D4-Blue Collar Unskilled        |
+
 # Inputs:
 
-+-----------------+-----------------+-----------------+-----------------+
-| **Input File**  | **Description** | **Address**     | **Modules**     |
-+=================+=================+=================+=================+
-| Properties File | Module-specific | /outputs/t*year | createDirectori |
-|                 | properties from | /*popsimspg1.pr | es              |
-|                 | current model   | operties        |                 |
-|                 | run. All        |                 | createSeed      |
-|                 | functions in    | /outputs/t*year |                 |
-|                 | the             | /*popsimspg2.pr | spg1Controls    |
-|                 | PopulationSim   | operties        |                 |
-|                 | script use      |                 | run\_spg1       |
-|                 | these files to  |                 |                 |
-|                 | retrieve file   |                 | spg1PostProcess |
-|                 | input/output    |                 |                 |
-|                 | file locations  |                 | spg2Controls    |
-|                 | and other model |                 |                 |
-|                 | properties.     |                 | spg2PostProcess |
-+-----------------+-----------------+-----------------+-----------------+
-| PUMS Household  | Input household | root/census/psa | createSeed      |
-| (h) and Person  | and person data | m\_h06.csv      |                 |
-| (p) data for    | by PUMA         |                 |                 |
-| Oregon (41),    | downloaded from | root/census/psa |                 |
-| California (06) | the American    | m\_h41.csv      |                 |
-| and Washington  | Community       |                 |                 |
-| (53).           | Survey website. | root/census/psa |                 |
-|                 |                 | m\_h53.csv      |                 |
-|                 |                 |                 |                 |
-|                 |                 | root/census/psa |                 |
-|                 |                 | m\_p06.csv      |                 |
-|                 |                 |                 |                 |
-|                 |                 | root/census/psa |                 |
-|                 |                 | m\_p41.csv      |                 |
-|                 |                 |                 |                 |
-|                 |                 | root/census/psa |                 |
-|                 |                 | m\_p53.csv      |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| PUMA to         | Xwalk file      | outputs/t20/pum | createSeed      |
-| Alpha-Beta      | created by      | a\_beta\_alpha\ |                 |
-| xwalk           | [SWIM\_VISUM\_M | _xwalk.csv      | spg2Controls    |
-|                 | ain.py](https:/ |                 |                 |
-|                 | /github.com/tlu |                 | spg2PostProcess |
-|                 | mip/tlumip/blob |                 |                 |
-|                 | /master/root/sc |                 |                 |
-|                 | enario/model/co |                 |                 |
-|                 | de/visum/SWIM_V |                 |                 |
-|                 | ISUM_Main.py)   |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| pums\_to\_split | Correspondence  | inputs/paramete | createSeed      |
-| \_industry      | between pums    | rs/pums\_to\_sp |                 |
-| xwalk           | occupation and  | lit\_industry.c |                 |
-|                 | industry codes  | sv              |                 |
-|                 | to split        |                 |                 |
-|                 | industries      |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| ACS occupation  | Updated ACS     | inputs/paramete | createSeed      |
-| categories      | occupation      | rs/             |                 |
-|                 | categories      | acs\_occupation |                 |
-|                 | including       | \_2005\_2009\_f |                 |
-|                 | missing codes   | orPopSim.csv    |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| Jobs to Workers | Jobs to workers | inputs/paramete | spg1Controls    |
-| Factor          | factor file     | rs/             |                 |
-|                 |                 | JobsToWorkersFa |                 |
-|                 |                 | ctor.csv        |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| Workers per HH  | Workers per     | inputs/paramete | spg1Controls    |
-|                 | household       | rs/             |                 |
-|                 | distribution    | workersPerHouse |                 |
-|                 | file            | holdMarginalxYE |                 |
-|                 |                 | AR.csv          |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| HH by HH Size   | Household Size  | inputs/paramete | spg1Controls    |
-| Distribution    | distribution    | rs/             |                 |
-|                 | from the input  | hh\_dist.csv    |                 |
-|                 | PUMS data.      |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| NED Employment  | Forecast of the | /outputs/t*year | spg1Controls    |
-|                 | total amounts   | /*activity\_for |                 |
-|                 | of production   | ecast.csv       |                 |
-|                 | by activity,    |                 |                 |
-|                 | used to update  |                 |                 |
-|                 | TechnologyOptio |                 |                 |
-|                 | nsW             |                 |                 |
-|                 | and             |                 |                 |
-|                 | ActivityTotalW  |                 |                 |
-|                 | (see \[Working  |                 |                 |
-|                 | Files\]\[Workin |                 |                 |
-|                 | g               |                 |                 |
-|                 | Files\])        |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| NED Population  | Population      | /outputs/t*year | spg1Controls    |
-|                 | forecast from   | /*population\_f |                 |
-|                 | the NED module  | orecast.csv     |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| Household Seed  | Seed household  | inputs/paramete | spg1Controls    |
-|                 | file            | rs/PopulationSi |                 |
-|                 |                 | mBase/data/\    | run\_spg1       |
-|                 |                 | seed\_household |                 |
-|                 |                 | s.csv           | run\_spg2       |
-+-----------------+-----------------+-----------------+-----------------+
-| Controls        | Control file    | outputs/        | run\_spg1       |
-| Configuration   | for running     | t*year/*Populat |                 |
-|                 | populationsim,  | ionSim/SPG1/con | run\_spg2       |
-|                 | contains        | figs/\          |                 |
-|                 | information     | controls.csv    |                 |
-|                 | about household |                 |                 |
-|                 | and person      | outputs/        |                 |
-|                 | level control   | t*year/*Populat |                 |
-|                 | variables for   | ionSim/SPG2/con |                 |
-|                 | generating      | figs/\          |                 |
-|                 | synthetic       | controls.csv    |                 |
-|                 | population      |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| PopulationSim   | Software        | outputs/        | run\_spg1       |
-| Settings        | settings for    | t*year/*Populat |                 |
-|                 | PopulationSim   | ionSim/SPG1/con | run\_spg2       |
-|                 |                 | figs/\          |                 |
-|                 |                 | settings.yaml   |                 |
-|                 |                 |                 |                 |
-|                 |                 | outputs/        |                 |
-|                 |                 | t*year/*Populat |                 |
-|                 |                 | ionSim/SPG2/con |                 |
-|                 |                 | figs/\          |                 |
-|                 |                 | settings.yaml   |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| PopulationSim   | PopulationSim   | outputs/        | run\_spg1       |
-| Log             | log file        | t*year/*Populat |                 |
-|                 |                 | ionSim/SPG1/con | run\_spg2       |
-|                 |                 | figs/\          |                 |
-|                 |                 | logging.yaml    |                 |
-|                 |                 |                 |                 |
-|                 |                 | outputs/        |                 |
-|                 |                 | t*year/*Populat |                 |
-|                 |                 | ionSim/SPG1/con |                 |
-|                 |                 | figs/\          |                 |
-|                 |                 | logging.yaml    |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| SPG1 Synthetic  | Synthetic       | outputs/        | spg1PostProcess |
-| Households      | Households file | t*year/*Populat |                 |
-|                 |                 | ionSim/SPG1/out | spg2Controls    |
-|                 |                 | put/\           |                 |
-|                 |                 | synthetic\_hous |                 |
-|                 |                 | eholds.csv      |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| SPG1 Synthetic  | Synthetic       | outputs/        | spg2Controls    |
-| Households      | Households file | t*year/*Populat |                 |
-|                 |                 | ionSim/SPG1/out |                 |
-|                 |                 | put/\           |                 |
-|                 |                 | synthetic\_hous |                 |
-|                 |                 | eholds.csv      |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| SPG1 Synthetic  | Synthetic       | outputs/        | spg2Controls    |
-| Persons         | Persons file    | t*year*/Populat |                 |
-|                 |                 | ionSim/SPG1/out |                 |
-|                 |                 | put/\           |                 |
-|                 |                 | synthetic\_pers |                 |
-|                 |                 | ons.csv         |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| HH by HH        | SPG1 modelwide  | /outputs/t*year | spg2Controls    |
-| Category        | summary of      | /*HouseholdsByH |                 |
-|                 | households by   | HCategory.csv   |                 |
-|                 | category        |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| Activity        | Activity        | /outputs/t*year | spg2Controls    |
-| Locations2      | quantities by   | /*ActivityLocat |                 |
-|                 | TAZ (alpha      | ions2.csv       |                 |
-|                 | zone)           |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| Labor Dollar    | Total amount of | /outputs/t*year | spg2Controls    |
-| Production      | each type of    | /*laborDollarPr |                 |
-|                 | labor produced  | oduction.csv    |                 |
-|                 | by each         |                 |                 |
-|                 | household       |                 |                 |
-|                 | category in     |                 |                 |
-|                 | each zone       |                 |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| SPG1 Region     | Region Level    | outputs/        | spg2Controls    |
-| Control         | control for     | t*year/*Populat |                 |
-|                 | SPG1            | ionSim/SPG1/dat |                 |
-|                 |                 | a/\             |                 |
-|                 |                 | control\_region |                 |
-|                 |                 | .csv            |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| SGP2 Synthetic  | Synthetic       | outputs/        | spg2PostProcess |
-| Households      | Households file | t*year/*Populat |                 |
-|                 |                 | ionSim/SPG2/out |                 |
-|                 |                 | put/\           |                 |
-|                 |                 | synthetic\_hous |                 |
-|                 |                 | eholds.csv      |                 |
-+-----------------+-----------------+-----------------+-----------------+
-| SPG2 Synthetic  | Synthetic       | outputs/        | spg2PostProcess |
-| Persons         | Persons file    | t*year*/Populat |                 |
-|                 |                 | ionSim/SPG2/out |                 |
-|                 |                 | put/\           |                 |
-|                 |                 | synthetic\_pers |                 |
-|                 |                 | ons.csv         |                 |
-+-----------------+-----------------+-----------------+-----------------+
+
 
 # Outputs:
 
-  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Output File**              **Description**                                                                                                                                                                                    **Address**                                    **Module**
-  ---------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------------- -----------------
-  Seed Households              Seed household file                                                                                                                                                                                outputs/ t*year*/PopulationSim/SPG/data/\      createSeed
-                                                                                                                                                                                                                                  seed\_households.csv                           
-
-  Seed Persons                 Seed persons file                                                                                                                                                                                  outputs/ t*year*/PopulationSim/SPG/data/\      createSeed
-                                                                                                                                                                                                                                  seed\_persons.csv                              
-
-  HH by HH Size Distribution   SPG1 modelwide summary of households by category                                                                                                                                                   inputs/parameters/ hh\_dist.csv                createSeed
-
-  SPG1 Subseed Control         Controls at the subseed (sub-PUMA) geography. PopulationSim requires at least one geography smaller than the seed geography to run. This geography is fake and has a value of 1 for all entries.   outputs/ t*year*/PopulationSim/SPG1/data/\     spg1Controls
-                                                                                                                                                                                                                                  control\_subseed.csv                           
-
-  SPG1 Region Control          Region Level control for SPG1                                                                                                                                                                      outputs/ t*year*/PopulationSim/SPG1/data/\     spg1Controls
-                                                                                                                                                                                                                                  control\_region.csv                            
-
-  SPG1 Geo xwalk               xwalk between various geographies in seed and control data                                                                                                                                         outputs/ t*year*/PopulationSim/SPG1/data/\     spg1Controls
-                                                                                                                                                                                                                                  geo\_cross\_walk.csv                           
-
-  SGP1 Synthetic Households    Synthetic Households file                                                                                                                                                                          outputs/ t*year/*PopulationSim/SPG1/output/\   run\_spg1
-                                                                                                                                                                                                                                  synthetic\_households.csv                      
-
-  SPG1 Synthetic Persons       Synthetic Persons file                                                                                                                                                                             outputs/ t*year*/PopulationSim/SPG1/output/\   run\_spg1
-                                                                                                                                                                                                                                  synthetic\_persons.csv                         
-
-  HH by HH Category            SPG1 modelwide summary of households by category                                                                                                                                                   /outputs/t*year/*HouseholdsByHHCategory.csv    spg1PostProcess
-
-  SPG2 Alpha Zone Control      Alpha zone level controls for SPG2                                                                                                                                                                 outputs/ t*year*/PopulationSim/SPG2/data/\     spg2Controls
-                                                                                                                                                                                                                                  control\_alpha.csv                             
-
-  SPG2 Region Control          Region level controls for SPG2                                                                                                                                                                     outputs/ t*year*/PopulationSim/SPG2/data/\     spg2Controls
-                                                                                                                                                                                                                                  control\_region.csv                            
-
-  SPG2 Geo xwalk               xwalk between various geographies in seed and control data                                                                                                                                         outputs/ t*year*/PopulationSim/SPG2/data/\     spg2Controls
-                                                                                                                                                                                                                                  geo\_cross\_walk.csv                           
-
-  SGP2 Synthetic Households    Synthetic Households file                                                                                                                                                                          outputs/ t*year*/PopulationSim/SPG2/output/\   run\_spg2
-                                                                                                                                                                                                                                  synthetic\_households.csv                      
-
-  SPG2 Synthetic Persons       Synthetic Persons file                                                                                                                                                                             outputs/ t*year*/PopulationSim/SPG2/output/\   run\_spg2
-                                                                                                                                                                                                                                  synthetic\_persons.csv                         
-
-  SGP2 SynPopH                 SWIM format synthetic households                                                                                                                                                                   /outputs/t*year/*SynPopH.csv                   spg2PostProcess
-
-  SPG2 SynPopP                 SWIM format synthetic persons                                                                                                                                                                      /outputs/t*year/*SynPopP.csv                   spg2PostProcess
-
-  SynPop TAZ Summary           SWIM format TAZ summary of synthetic population                                                                                                                                                    /outputs/t*year* /SynPop\_Taz\_Summary.csv     spg2PostProcess
-  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## Output Files:
 
@@ -786,214 +542,119 @@ them.
 
 **filename: spg2\_synthetic\_households.csv**
 
-  -----------------------------------------------------------------------------------------------------
-  Field       Description                            Values
-  ----------- -------------------------------------- --------------------------------------------------
-  NP          Number of persons in household         0 to max number of persons
+ |Field  | Description | Values                               |
+|-------|-------------|--------------------------------------|
+| NP    |  Number of persons in household       | 0 to max number of persons                       |
+| BLD   |  Number of units in structure         | 01 .Mobile home or trailer                       |
+|       |                                       | 02 .One-family house detached                    |
+|       |                                       | 03 .One-family house attached                    |
+|       |                                       | 04 .2 Apartments                                 |
+|       |                                       | 05 .3-4 Apartments                               |
+|       |                                       | 06 .5-9 Apartments                               |
+|       |                                       | 07 .10-19 Apartments                             |
+|       |                                       | 08 .20-49 Apartments                             |
+|       |                                       | 09 .50 or more apartments                        |
+|       |                                       | 10 .Boat, RV, van, etc.                          |
+| NWESR |  Number of workers                    | 0 .N/A (less than 16 years old)                  |
+|       |                                       | 1 .Civilian employed, at work                    |
+|       |                                       | 2 .Civilian employed, with a job but not at work |
+|       |                                       | 3 .Unemployed                                    |
+|       |                                       | 4 .Armed forces, at work                         |
+|       |                                       | 5 .Armed forces, with a job but not at work      |
+|       |                                       | 6 .Not in labor force                            |
+| VEH   |  Number of vehicles                   | 0 .No vehicles                                   |
+|       |                                       | 1 .1 vehicle                                     |
+|       |                                       | 2 .2 vehicles                                    |
+|       |                                       | 3 .3 vehicles                                    |
+|       |                                       | 4 .4 vehicles                                    |
+|       |                                       | 5 .5 vehicles                                    |
+|       |                                       | 6 .6 or more vehicles                            |
+| hh\_id| Household ID                          |1 to max ID                                       |
+| HHINC2009| Household income in dollars (\$2009)  |-999 to max income                                |
+| AZONE   | lpha zone                            |1 to max zone number                              |
 
-  BLD         Number of units in structure           01 .Mobile home or trailer
-                                                     
-                                                     02 .One-family house detached
-                                                     
-                                                     03 .One-family house attached
-                                                     
-                                                     04 .2 Apartments
-                                                     
-                                                     05 .3-4 Apartments
-                                                     
-                                                     06 .5-9 Apartments
-                                                     
-                                                     07 .10-19 Apartments
-                                                     
-                                                     08 .20-49 Apartments
-                                                     
-                                                     09 .50 or more apartments
-                                                     
-                                                     10 .Boat, RV, van, etc.
-
-  NWESR       Number of workers                      0 .N/A (less than 16 years old)
-                                                     
-                                                     1 .Civilian employed, at work
-                                                     
-                                                     2 .Civilian employed, with a job but not at work
-                                                     
-                                                     3 .Unemployed
-                                                     
-                                                     4 .Armed forces, at work
-                                                     
-                                                     5 .Armed forces, with a job but not at work
-                                                     
-                                                     6 .Not in labor force
-
-  VEH         Number of vehicles                     0 .No vehicles
-                                                     
-                                                     1 .1 vehicle
-                                                     
-                                                     2 .2 vehicles
-                                                     
-                                                     3 .3 vehicles
-                                                     
-                                                     4 .4 vehicles
-                                                     
-                                                     5 .5 vehicles
-                                                     
-                                                     6 .6 or more vehicles
-
-  hh\_id      Household ID                           1 to max ID
-
-  HHINC2009   Household income in dollars (\$2009)   -999 to max income
-
-  AZONE       Alpha zone                             1 to max zone number
-  -----------------------------------------------------------------------------------------------------
 
 **filename: spg2\_synthetic\_persons.csv**
 
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Field                 Description                  Values
-  --------------------- ---------------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  per\_num              Person ID                    
+|Field | Description |Values |                                                                                                                                                                                         
+ |------|----------------------|---------------------------|                                                                                                                                                            |
+ | per\_num             | Person ID                                                                                                                                                                                     |
+ | AGEP                 | Age                          | 00 .Under 1 year                                                                                                                                               |
+ |                      |                              | 01..99 .1 to 99 years (Top-coded\*\*\*)                                                                                                                        |
+ | SEX                  | Gender                       | 1 .Male                                                                                                                                                        |
+ |                      |                              | 2 .Female                                                                                                                                                      |
+ | Hh\_id               | Household ID                 |                                                                                                                                                                |
+ | ESR                  | Work status                  | 0 .N/A (less than 16 years old)                                                                                                                                |
+ |                      |                              | 1 .Civilian employed, at work                                                                                                                                  |
+ |                      |                              | 2 .Civilian employed, with a job but not at work                                                                                                               |
+ |                      |                              | 3 .Unemployed                                                                                                                                                  |
+ |                      |                              | 4 .Armed forces, at work                                                                                                                                       |
+ |                      |                              | 5 .Armed forces, with a job but not at work                                                                                                                    |
+ |                      |                              | 6 .Not in labor force                                                                                                                                          |
+ | SCH                  | School enrollment            | b .N/A (less than 3 years old)                                                                                                                                 |
+ |                      |                              | 1 .No, has not attended in the last 3 months                                                                                                                   |
+ |                      |                              | 2 .Yes, public school or public college                                                                                                                        |
+ |                      |                              | 3 .Yes, private school or college or home school                                                                                                               |
+ | INDP                 | Census Industry code         | Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>     |
+ | OCCP                 | Census Occupation code       | Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>   |
+ | Occupation           | PECAS Occupation ID          | Occupation categories consistent with INSERT LINK                                                                                                              |
+ | occupationLabel      | PECAS Occupation label       | Labels for occupation categories                                                                                                                               |
+ | split\_industry\_id  | PECAS Split industry ID      | Split industry codes consistent with INSERT LINK                                                                                                               |
+ | split\_industry      | PECAS Split industry label   | Labels for split industry codes                                                                                                                                |
 
-  AGEP                  Age                          00 .Under 1 year
-                                                     
-                                                     01..99 .1 to 99 years (Top-coded\*\*\*)
-
-  SEX                   Gender                       1 .Male
-                                                     
-                                                     2 .Female
-
-  Hh\_id                Household ID                 
-
-  ESR                   Work status                  0 .N/A (less than 16 years old)
-                                                     
-                                                     1 .Civilian employed, at work
-                                                     
-                                                     2 .Civilian employed, with a job but not at work
-                                                     
-                                                     3 .Unemployed
-                                                     
-                                                     4 .Armed forces, at work
-                                                     
-                                                     5 .Armed forces, with a job but not at work
-                                                     
-                                                     6 .Not in labor force
-
-  SCH                   School enrollment            b .N/A (less than 3 years old)
-                                                     
-                                                     1 .No, has not attended in the last 3 months
-                                                     
-                                                     2 .Yes, public school or public college
-                                                     
-                                                     3 .Yes, private school or college or home school
-
-  INDP                  Census Industry code         Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>
-
-  OCCP                  Census Occupation code       Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>
-
-  Occupation            PECAS Occupation ID          Occupation categories consistent with INSERT LINK
-
-  occupationLabel       PECAS Occupation label       Labels for occupation categories
-
-  split\_industry\_id   PECAS Split industry ID      Split industry codes consistent with INSERT LINK
-
-  split\_industry       PECAS Split industry label   Labels for split industry codes
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 **filename: SynPopH.csv**
 
-  --------------------------------------------------------------------------------
-  Field     Description                            Values
-  --------- -------------------------------------- -------------------------------
-  HHID      Household ID                           
-
-  Persons   Number of persons in household         0 to max persons
-
-  UNITS1    Number of units in structure           01 .Mobile home or trailer
-                                                   
-                                                   02 .One-family house detached
-                                                   
-                                                   03 .One-family house attached
-                                                   
-                                                   04 .2 Apartments
-                                                   
-                                                   05 .3-4 Apartments
-                                                   
-                                                   06 .5-9 Apartments
-                                                   
-                                                   07 .10-19 Apartments
-                                                   
-                                                   08 .20-49 Apartments
-                                                   
-                                                   09 .50 or more apartments
-                                                   
-                                                   10 .Boat, RV, van, etc.
-
-  AUTOS     Number of autos owned                  0 .No vehicles
-                                                   
-                                                   1 .1 vehicle
-                                                   
-                                                   2 .2 vehicles
-                                                   
-                                                   3 .3 vehicles
-                                                   
-                                                   4 .4 vehicles
-                                                   
-                                                   5 .5 vehicles
-                                                   
-                                                   6 .6 or more vehicles
-
-  RHHINC    Household income in dollars (\$2009)   -999 to max income
-
-  AZONE     Alpha zone                             1 to max zone number
-  --------------------------------------------------------------------------------
+ |Field | Description |Values |                                                                                                                                                                                         
+ |------|----------------------|---------------------------|                                                                                                                                                            |
+ | HHID    | Household ID                         |                                |
+ | Persons | Number of persons in household       |  0 to max persons              |
+ | UNITS1  | Number of units in structure         |  01 .Mobile home or trailer    |
+ |         |                                      |  02 .One-family house detached |
+ |         |                                      |  03 .One-family house attached |
+ |         |                                      |  04 .2 Apartments              |
+ |         |                                      |  05 .3-4 Apartments            |
+ |         |                                      |  06 .5-9 Apartments            |
+ |         |                                      |  07 .10-19 Apartments          |
+ |         |                                      |  08 .20-49 Apartments          |
+ |         |                                      |  09 .50 or more apartments     |
+ |         |                                      |  10 .Boat, RV, van, etc.       |
+ | AUTOS   | Number of autos owned                |  0 .No vehicles                |
+ |         |                                      |  1 .1 vehicle                  |
+ |         |                                      |  2 .2 vehicles                 |
+ |         |                                      |  3 .3 vehicles                 |
+ |         |                                      |  4 .4 vehicles                 |
+ |         |                                      |  5 .5 vehicles                 |
+ |         |                                      |  6 .6 or more vehicles         |
+ | RHHINC  | Household income in dollars (\$2009) |  -999 to max income            |
+ | AZONE   | Alpha zone                           |  1 to max zone number          |
+                                                  |                                |
 
 **filename: SynPopP.csv**
 
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Field              Description           Values
-  ------------------ --------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  HH\_ID             Household ID          Household ID
-
-  PERS\_ID           Person ID             Person ID
-
-  AGE                Age                   00 .Under 1 year
-                                           
-                                           01..99 .1 to 99 years (Top-coded\*\*\*)
-
-  SEX                Gender                1 .Male
-                                           
-                                           2 .Female
-
-  RLABOR             Worker status         0 .N/A (less than 16 years old)
-                                           
-                                           1 .Civilian employed, at work
-                                           
-                                           2 .Civilian employed, with a job but not at work
-                                           
-                                           3 .Unemployed
-                                           
-                                           4 .Armed forces, at work
-                                           
-                                           5 .Armed forces, with a job but not at work
-                                           
-                                           6 .Not in labor force
-
-  SCHOOL             Student status        b .N/A (less than 3 years old)
-                                           
-                                           1 .No, has not attended in the last 3 months
-                                           
-                                           2 .Yes, public school or public college
-                                           
-                                           3 .Yes, private school or college or home school
-
-  INDUSTRY           Industry code         Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>
-
-  OCCUP              Occupation            Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>
-
-  SW\_UNSPLIT\_IND   Unsplit Industry ID   
-
-  SW\_OCCUP          Split Occupation ID   
-
-  SW\_SPLIT\_IND     Split Industry ID     
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|Field  | Description | Values                               |
+|-------|-------------|--------------------------------------|                                                                                                                                            
+|  HH\_ID           | Household ID        |  Household ID                                                                                                                                                 |
+|  PERS\_ID         | Person ID           |  Person ID                                                                                                                                                    |
+|  AGE              | Age                 |  00 .Under 1 year                                                                                                                                             |
+|                   |                     |  01..99 .1 to 99 years (Top-coded\*\*\*)                                                                                                                      |
+|  SEX              | Gender              |  1 .Male                                                                                                                                                      |
+|                   |                     |  2 .Female                                                                                                                                                    |
+|  RLABOR           | Worker status       |  0 .N/A (less than 16 years old)                                                                                                                              |
+|                   |                     |  1 .Civilian employed, at work                                                                                                                                |
+|                   |                     |  2 .Civilian employed, with a job but not at work                                                                                                             |
+|                   |                     |  3 .Unemployed                                                                                                                                                |
+|                   |                     |  4 .Armed forces, at work                                                                                                                                     |
+|                   |                     |  5 .Armed forces, with a job but not at work                                                                                                                  |
+|                   |                     |  6 .Not in labor force                                                                                                                                        |
+|  SCHOOL           | Student status      |  0 .N/A (less than 3 years old)                                                                                                                               |
+|                   |                     |  1 .No, has not attended in the last 3 months                                                                                                                 |
+|                   |                     |  2 .Yes, public school or public college                                                                                                                      |
+|                   |                     |  3 .Yes, private school or college or home school                                                                                                             |
+|  INDUSTRY         | Industry code       |  Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>   |
+|  OCCUP            | Occupation          |  Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
+|  SW\_UNSPLIT\_IND | Unsplit Industry ID |                                                                                                                                                               |
+|  SW\_OCCUP        | Split Occupation ID |                                                                                                                                                               |
+|  SW\_SPLIT\_IND   | Split Industry ID   |  |
 
 
