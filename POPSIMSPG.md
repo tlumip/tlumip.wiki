@@ -597,9 +597,11 @@ them.
  | | | 3 .Yes, private school or college or home school |
  | INDP | Census Industry code | Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
  | OCCP | Census Occupation code | Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
- | Occupation | PECAS Occupation ID | Occupation categories consistent with INSERT LINK |
+ | Occupation | PECAS Occupation ID | Occupation categories consistent with [Activity Allocation
+(AA)](https://github.com/tlumip/tlumip/wiki/AA)  |
  | occupationLabel | PECAS Occupation label | Labels for occupation categories |
- | split\_industry\_id | PECAS Split industry ID | Split industry codes consistent with INSERT LINK |
+ | split\_industry\_id | PECAS Split industry ID | Split industry codes consistent with [Activity Allocation
+(AA)](https://github.com/tlumip/tlumip/wiki/AA)  |
  | split\_industry | PECAS Split industry label | Labels for split industry codes |
 
 
