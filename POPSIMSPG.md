@@ -249,7 +249,6 @@ another factor to convert 2017 dollars to 2009 dollars.
  | HH76to106k3plus  | 3 or more          |  76000 to 106000|
  | HH106kUp1to2     | 1 to 2             |  More than 106000|
  | HH106kUp3plus    | 3 or more          |  More than 106000 |
- |------------------|--------------------|---------------------------|
 
 **‘split industry ID’ variable**
 
@@ -360,90 +359,95 @@ summing the number of workers.
 
 **Table 3 SPG1 CONTROLS**
 
-  **type**                          **target**              **geography**   **seed\_table**   **importance**   **control\_field**
-  --------------------------------- ----------------------- --------------- ----------------- ---------------- -----------------------
-  Total Households                  num\_hh                 SUBSEED         households        1000000000       HHS
-  Households by Household Size      hh\_size\_1             SUBSEED         households        5000             HH\_SIZE1
-                                    hh\_size\_2             SUBSEED         households        5000             HH\_SIZE2
-                                    hh\_size\_3             SUBSEED         households        5000             HH\_SIZE3
-                                    hh\_size\_4             SUBSEED         households        5000             HH\_SIZE4M
-  Households by Number of Workers   hh\_wrks\_0             SUBSEED         households        5000             HH\_WRKR0
-                                    hh\_wrks\_1             SUBSEED         households        5000             HH\_WRKR1
-                                    hh\_wrks\_2             SUBSEED         households        5000             HH\_WRKR2
-                                    hh\_wrks\_3             SUBSEED         households        5000             HH\_WRKR3
-                                    hh\_wrks\_4             SUBSEED         households        5000             HH\_WRKR4
-                                    hh\_wrks\_5m            SUBSEED         households        5000             HH\_WRKR5M
-  Population by Age Group           person\_age0to4         SUBSEED         persons           10000            P\_AGE0
-                                    person\_age5to9         SUBSEED         persons           10000            P\_AGE5
-                                    person\_age10to14       SUBSEED         persons           10000            P\_AGE10
-                                    person\_age15to19       SUBSEED         persons           10000            P\_AGE15
-                                    person\_age20to24       SUBSEED         persons           10000            P\_AGE20
-                                    person\_age25to29       SUBSEED         persons           10000            P\_AGE25
-                                    person\_age30to34       SUBSEED         persons           10000            P\_AGE30
-                                    person\_age35to39       SUBSEED         persons           10000            P\_AGE35
-                                    person\_age40to44       SUBSEED         persons           10000            P\_AGE40
-                                    person\_age45to49       SUBSEED         persons           10000            P\_AGE45
-                                    person\_age50to54       SUBSEED         persons           10000            P\_AGE50
-                                    person\_age55to59       SUBSEED         persons           10000            P\_AGE55
-                                    person\_age60to64       SUBSEED         persons           10000            P\_AGE60
-                                    person\_age65to69       SUBSEED         persons           10000            P\_AGE65
-                                    person\_age70to74       SUBSEED         persons           10000            P\_AGE70
-                                    person\_age75to79       SUBSEED         persons           10000            P\_AGE75
-                                    person\_age80to84       SUBSEED         persons           10000            P\_AGE80
-                                    person\_age85m          SUBSEED         persons           10000            P\_AGE85
-  Workers by Split Industry         FIRE\_fnin\_off         SUBSEED         persons           100000           FIRE\_fnin\_off
-                                    INFO\_info\_off\_li     SUBSEED         persons           100000           INFO\_info\_off\_li
-                                    ENGY\_elec\_hi          SUBSEED         persons           100000           ENGY\_elec\_hi
-                                    GOV\_admn\_gov          SUBSEED         persons           100000           GOV\_admn\_gov
-                                    HOSP\_acc\_acc          SUBSEED         persons           100000           HOSP\_acc\_acc
-                                    HLTH\_hosp\_hosp        SUBSEED         persons           100000           HLTH\_hosp\_hosp
-                                    RES\_agmin\_ag          SUBSEED         persons           100000           RES\_agmin\_ag
-                                    ENGY\_ptrl\_hi          SUBSEED         persons           100000           ENGY\_ptrl\_hi
-                                    RET\_stor\_off          SUBSEED         persons           100000           RET\_stor\_off
-                                    SERV\_stor\_ret         SUBSEED         persons           100000           SERV\_stor\_ret
-                                    RES\_forst\_log         SUBSEED         persons           100000           RES\_forst\_log
-                                    RET\_nstor\_off         SUBSEED         persons           100000           RET\_nstor\_off
-                                    ENGY\_offc\_off         SUBSEED         persons           100000           ENGY\_offc\_off
-                                    RET\_stor\_ret          SUBSEED         persons           100000           RET\_stor\_ret
-                                    MFG\_hvtw\_li           SUBSEED         persons           100000           MFG\_hvtw\_li
-                                    GOV\_offc\_off          SUBSEED         persons           100000           GOV\_offc\_off
-                                    RET\_auto\_ret          SUBSEED         persons           100000           RET\_auto\_ret
-                                    MFG\_htec\_hi           SUBSEED         persons           100000           MFG\_htec\_hi
-                                    SERV\_home\_xxx         SUBSEED         persons           100000           SERV\_home\_xxx
-                                    MFG\_hvtw\_hi           SUBSEED         persons           100000           MFG\_hvtw\_hi
-                                    HLTH\_othr\_off\_li     SUBSEED         persons           100000           HLTH\_othr\_off\_li
-                                    ENGY\_ngas\_hi          SUBSEED         persons           100000           ENGY\_ngas\_hi
-                                    ENT\_ent\_ret           SUBSEED         persons           100000           ENT\_ent\_ret
-                                    MFG\_lvtw\_hi           SUBSEED         persons           100000           MFG\_lvtw\_hi
-                                    MFG\_htec\_li           SUBSEED         persons           100000           MFG\_htec\_li
-                                    UTL\_othr\_off          SUBSEED         persons           100000           UTL\_othr\_off
-                                    HIED\_hied\_off\_inst   SUBSEED         persons           100000           HIED\_hied\_off\_inst
-                                    CNST\_offc\_off         SUBSEED         persons           100000           CNST\_offc\_off
-                                    FIRE\_real\_off         SUBSEED         persons           100000           FIRE\_real\_off
-                                    HLTH\_care\_inst        SUBSEED         persons           100000           HLTH\_care\_inst
-                                    CNST\_othr\_xxx         SUBSEED         persons           100000           CNST\_othr\_xxx
-                                    SERV\_nonp\_off\_inst   SUBSEED         persons           100000           SERV\_nonp\_off\_inst
-                                    UTL\_othr\_off\_li      SUBSEED         persons           100000           UTL\_othr\_off\_li
-                                    TRNS\_trns\_ware        SUBSEED         persons           100000           TRNS\_trns\_ware
-                                    SERV\_bus\_off          SUBSEED         persons           100000           SERV\_bus\_off
-                                    MFG\_offc\_off          SUBSEED         persons           100000           MFG\_offc\_off
-                                    SERV\_tech\_off         SUBSEED         persons           100000           SERV\_tech\_off
-                                    CNST\_res\_xxx          SUBSEED         persons           100000           CNST\_res\_xxx
-                                    K12\_k12\_k12           SUBSEED         persons           100000           K12\_k12\_k12
-                                    WHSL\_offc\_off         SUBSEED         persons           100000           WHSL\_offc\_off
-                                    CNST\_main\_xxx         SUBSEED         persons           100000           CNST\_main\_xxx
-                                    K12\_k12\_off           SUBSEED         persons           100000           K12\_k12\_off
-                                    RES\_offc\_off          SUBSEED         persons           100000           RES\_offc\_off
-                                    TRNS\_trns\_off         SUBSEED         persons           100000           TRNS\_trns\_off
-                                    HOSP\_eat\_ret\_acc     SUBSEED         persons           100000           HOSP\_eat\_ret\_acc
-                                    MFG\_food\_li           SUBSEED         persons           100000           MFG\_food\_li
-                                    INFO\_info\_off         SUBSEED         persons           100000           INFO\_info\_off
-                                    MFG\_wdppr\_hi          SUBSEED         persons           100000           MFG\_wdppr\_hi
-                                    SERV\_site\_li          SUBSEED         persons           100000           SERV\_site\_li
-                                    WHSL\_whsl\_ware        SUBSEED         persons           100000           WHSL\_whsl\_ware
-                                    MFG\_food\_hi           SUBSEED         persons           100000           MFG\_food\_hi
-                                    CNST\_nres\_xxx         SUBSEED         persons           100000           CNST\_nres\_xxx
-  Total Population                  TOTAL\_POP              REGION          persons           100000           POPULATION
+|Type|Target|Geography|Seed\_table|Importance|Control\_field|
+ |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
+ | Total Households |num\_hh | SUBSEED| households| 1000000000| HHS |
+ |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
+ | Households by Household Size |hh\_size\_1| SUBSEED| households| 5000| HH\_SIZE1 |
+ | |hh\_size\_2| SUBSEED| households| 5000| HH\_SIZE2 |
+ | |hh\_size\_3| SUBSEED| households| 5000| HH\_SIZE3 |
+ | |hh\_size\_4| SUBSEED| households| 5000| HH\_SIZE4M |
+ |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
+ | Households by Number of Workers |hh\_wrks\_0| SUBSEED| households| 5000| HH\_WRKR0 |
+ | |hh\_wrks\_1| SUBSEED| households| 5000| HH\_WRKR1 |
+ | |hh\_wrks\_2| SUBSEED| households| 5000| HH\_WRKR2 |
+ | |hh\_wrks\_3| SUBSEED| households| 5000| HH\_WRKR3 |
+ | |hh\_wrks\_4| SUBSEED| households| 5000| HH\_WRKR4 |
+ | |hh\_wrks\_5m| SUBSEED| households| 5000| HH\_WRKR5M |
+ |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
+ | Population by Age Group |person\_age0to4| SUBSEED| persons| 10000| P\_AGE0 |
+ | |person\_age5to9| SUBSEED| persons| 10000| P\_AGE5 |
+ | |person\_age10to14| SUBSEED| persons| 10000| P\_AGE10 |
+ | |person\_age15to19| SUBSEED| persons| 10000| P\_AGE15 |
+ | |person\_age20to24| SUBSEED| persons| 10000| P\_AGE20 |
+ | |person\_age25to29| SUBSEED| persons| 10000| P\_AGE25 |
+ | |person\_age30to34| SUBSEED| persons| 10000| P\_AGE30 |
+ | |person\_age35to39| SUBSEED| persons| 10000| P\_AGE35 |
+ | |person\_age40to44| SUBSEED| persons| 10000| P\_AGE40 |
+ | |person\_age45to49| SUBSEED| persons| 10000| P\_AGE45 |
+ | |person\_age50to54| SUBSEED| persons| 10000| P\_AGE50 |
+ | |person\_age55to59| SUBSEED| persons| 10000| P\_AGE55 |
+ | |person\_age60to64| SUBSEED| persons| 10000| P\_AGE60 |
+ | |person\_age65to69| SUBSEED| persons| 10000| P\_AGE65 |
+ | |person\_age70to74| SUBSEED| persons| 10000| P\_AGE70 |
+ | |person\_age75to79| SUBSEED| persons| 10000| P\_AGE75 |
+ | |person\_age80to84| SUBSEED| persons| 10000| P\_AGE80 |
+ | |person\_age85m | SUBSEED| persons| 10000| P\_AGE85 |
+ |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
+ | Workers by Split Industry |FIRE\_fnin\_off | SUBSEED| persons| 100000| FIRE\_fnin\_off |
+ | |INFO\_info\_off\_li| SUBSEED| persons| 100000| INFO\_info\_off\_li |
+ | |ENGY\_elec\_hi| SUBSEED| persons| 100000| ENGY\_elec\_hi |
+ | |GOV\_admn\_gov| SUBSEED| persons| 100000| GOV\_admn\_gov |
+ | |HOSP\_acc\_acc| SUBSEED| persons| 100000| HOSP\_acc\_acc |
+ | |HLTH\_hosp\_hosp| SUBSEED| persons| 100000| HLTH\_hosp\_hosp |
+ | |RES\_agmin\_ag| SUBSEED| persons| 100000| RES\_agmin\_ag |
+ | |ENGY\_ptrl\_hi| SUBSEED| persons| 100000| ENGY\_ptrl\_hi |
+ | |RET\_stor\_off| SUBSEED| persons| 100000| RET\_stor\_off |
+ | |SERV\_stor\_ret| SUBSEED| persons| 100000| SERV\_stor\_ret |
+ | |RES\_forst\_log| SUBSEED| persons| 100000| RES\_forst\_log |
+ | |RET\_nstor\_off| SUBSEED| persons| 100000| RET\_nstor\_off |
+ | |ENGY\_offc\_off| SUBSEED| persons| 100000| ENGY\_offc\_off |
+ | |RET\_stor\_ret| SUBSEED| persons| 100000| RET\_stor\_ret |
+ | |MFG\_hvtw\_li| SUBSEED| persons| 100000| MFG\_hvtw\_li |
+ | |GOV\_offc\_off| SUBSEED| persons| 100000| GOV\_offc\_off |
+ | |RET\_auto\_ret| SUBSEED| persons| 100000| RET\_auto\_ret |
+ | |MFG\_htec\_hi| SUBSEED| persons| 100000| MFG\_htec\_hi |
+ | |SERV\_home\_xxx| SUBSEED| persons| 100000| SERV\_home\_xxx |
+ | |MFG\_hvtw\_hi| SUBSEED| persons| 100000| MFG\_hvtw\_hi |
+ | |HLTH\_othr\_off\_li| SUBSEED| persons| 100000 HLTH\_othr\_off\_li |
+ | |ENGY\_ngas\_hi| SUBSEED| persons| 100000| ENGY\_ngas\_hi |
+ | |ENT\_ent\_ret| SUBSEED| persons| 100000| ENT\_ent\_ret |
+ | |MFG\_lvtw\_hi| SUBSEED| persons| 100000| MFG\_lvtw\_hi |
+ | |MFG\_htec\_li| SUBSEED| persons| 100000| MFG\_htec\_li |
+ | |UTL\_othr\_off| SUBSEED| persons| 100000| UTL\_othr\_off |
+ | |HIED\_hied\_off\_inst| SUBSEED| persons| 100000 HIED\_hied\_off\_inst |
+ | |CNST\_offc\_off| SUBSEED| persons| 100000| CNST\_offc\_off |
+ | |FIRE\_real\_off| SUBSEED| persons| 100000| FIRE\_real\_off |
+ | |HLTH\_care\_inst| SUBSEED| persons| 100000| HLTH\_care\_inst |
+ | |CNST\_othr\_xxx| SUBSEED| persons| 100000| CNST\_othr\_xxx |
+ | |SERV\_nonp\_off\_inst| SUBSEED| persons| 100000| SERV\_nonp\_off\_inst |
+ | |UTL\_othr\_off\_li| SUBSEED| persons| 100000| UTL\_othr\_off\_li |
+ | |TRNS\_trns\_ware| SUBSEED| persons| 100000| TRNS\_trns\_ware |
+ | |SERV\_bus\_off| SUBSEED| persons| 100000| SERV\_bus\_off |
+ | |MFG\_offc\_off| SUBSEED| persons| 100000| MFG\_offc\_off |
+ | |SERV\_tech\_off| SUBSEED| persons| 100000| SERV\_tech\_off |
+ | |CNST\_res\_xxx| SUBSEED| persons| 100000| CNST\_res\_xxx |
+ | |K12\_k12\_k12| SUBSEED| persons| 100000| K12\_k12\_k12 |
+ | |WHSL\_offc\_off| SUBSEED| persons| 100000| WHSL\_offc\_off |
+ | |CNST\_main\_xxx| SUBSEED| persons| 100000| CNST\_main\_xxx |
+ | |K12\_k12\_off| SUBSEED| persons| 100000| K12\_k12\_off |
+ | |RES\_offc\_off| SUBSEED| persons| 100000| RES\_offc\_off |
+ | |TRNS\_trns\_off| SUBSEED| persons| 100000| TRNS\_trns\_off |
+ | |HOSP\_eat\_ret\_acc| SUBSEED| persons| 100000| HOSP\_eat\_ret\_acc |
+ | |MFG\_food\_li| SUBSEED| persons| 100000| MFG\_food\_li |
+ | |INFO\_info\_off| SUBSEED| persons| 100000| INFO\_info\_off |
+ | |MFG\_wdppr\_hi| SUBSEED| persons| 100000| MFG\_wdppr\_hi |
+ | |SERV\_site\_li| SUBSEED| persons| 100000| SERV\_site\_li |
+ | |WHSL\_whsl\_ware| SUBSEED| persons| 100000| WHSL\_whsl\_ware |
+ | |MFG\_food\_hi| SUBSEED| persons| 100000| MFG\_food\_hi |
+ | |CNST\_nres\_xxx| SUBSEED| persons| 100000| CNST\_nres\_xxx |
+ |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
+| Total Population |TOTAL\_POP| REGION| persons| 100000| POPULATION |
 
 **SPG2 Controls:**
 
