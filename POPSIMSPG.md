@@ -5,8 +5,8 @@ Statewide Transportation/Land Use Integrated Model (SWIM-TLUMIP) and
 instructions for running the module within the SWIM-TLUMIP modeling
 system.
 
-The current implementation of the Synthetic Population Generator (SPG)
-modules, SPG1 and SPG2, have been replaced with PopulationSim, and are
+The previous implementation of the Synthetic Population Generator (SPG)
+modules, SPG1 and SPG2, have been replaced with PopulationSim (as of 2020), and are
 named POPSIMSPG1 and POPSIMSPG2 respectively. POPSIMSPG1 generates a
 synthetic population with controls specified only at the regional level.
 This produces a frequency distribution of households by household size,
