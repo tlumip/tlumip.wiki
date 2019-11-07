@@ -577,7 +577,8 @@ them.
 **filename: spg2\_synthetic\_persons.csv**
 
 |Field | Description |Values | 
- |------|----------------------|---------------------------| | per\_num | Person ID |
+ |------|----------------------|---------------------------| 
+ | per\_num | Person ID |
  | AGEP | Age | 00 .Under 1 year |
  | | | 01..99 .1 to 99 years (Top-coded\*\*\*) |
  | SEX | Gender | 1 .Male |
