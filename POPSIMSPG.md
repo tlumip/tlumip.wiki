@@ -530,10 +530,11 @@ c.  The household category is collapsed and workers by occupation and alpha
 
 # Inputs:
 
-
+(images/PopulationSim_Inputs.png)
 
 # Outputs:
 
+(images/PopulationSim_Outputs.png)
 
 ## Output Files:
 
