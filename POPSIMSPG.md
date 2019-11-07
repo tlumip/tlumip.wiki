@@ -229,26 +229,27 @@ another factor to convert 2017 dollars to 2009 dollars.
 
 **Table 1 HOUSEHOLD CATEGORY VARIABLE DEFINITIONS**
 
-  **VARIABLE**      **HOUSEHOLD SIZE**   **HOUSEHOLD INCOME (\$)**
-  ----------------- -------------------- ---------------------------
-  HH0to8k1to2       1 to 2               0 to 8000
-  HH0to8k3plus      3 or more            0 to 8000
-  HH8to15k1to2      1 to 2               8000 to 15000
-  HH8to15k3plus     3 or more            8000 to 15000
-  HH15to23k1to2     1 to 2               15000 to 23000
-  HH15to23k3plus    3 or more            15000 to 23000
-  HH23to32k1to2     1 to 2               23000 to 32000
-  HH23to8k32plus    3 or more            23000 to 32000
-  HH32to46k1to2     1 to 2               32000 to 46000
-  HH32to46k3plus    3 or more            32000 to 46000
-  HH46to61k1to2     1 to 2               46000 to 61000
-  HH46to61k3plus    3 or more            46000 to 61000
-  HH61to76k1to2     1 to 2               61000 to 76000
-  HH61to76k3plus    3 or more            61000 to 76000
-  HH76to106k1to2    1 to 2               76000 to 106000
-  HH76to106k3plus   3 or more            76000 to 106000
-  HH106kUp1to2      1 to 2               More than 106000
-  HH106kUp3plus     3 or more            More than 106000
+  |VARIABLE|HOUSEHOLD SIZE|HOUSEHOLD INCOME (\$)
+ |------------------|--------------------|---------------------------|
+ | HH0to8k1to2      | 1 to 2             |  0 to 8000|
+ | HH0to8k3plus     | 3 or more          |  0 to 8000|
+ | HH8to15k1to2     | 1 to 2             |  8000 to 15000|
+ | HH8to15k3plus    | 3 or more          |  8000 to 15000|
+ | HH15to23k1to2    | 1 to 2             |  15000 to 23000|
+ | HH15to23k3plus   | 3 or more          |  15000 to 23000|
+ | HH23to32k1to2    | 1 to 2             |  23000 to 32000|
+ | HH23to8k32plus   | 3 or more          |  23000 to 32000|
+ | HH32to46k1to2    | 1 to 2             |  32000 to 46000|
+ | HH32to46k3plus   | 3 or more          |  32000 to 46000|
+ | HH46to61k1to2    | 1 to 2             |  46000 to 61000|
+ | HH46to61k3plus   | 3 or more          |  46000 to 61000|
+ | HH61to76k1to2    | 1 to 2             |  61000 to 76000|
+ | HH61to76k3plus   | 3 or more          |  61000 to 76000|
+ | HH76to106k1to2   | 1 to 2             |  76000 to 106000|
+ | HH76to106k3plus  | 3 or more          |  76000 to 106000|
+ | HH106kUp1to2     | 1 to 2             |  More than 106000|
+ | HH106kUp3plus    | 3 or more          |  More than 106000 |
+ |------------------|--------------------|---------------------------|
 
 **‘split industry ID’ variable**
 
