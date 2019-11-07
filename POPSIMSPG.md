@@ -286,12 +286,12 @@ and is identified in the ‘select’ field in the table.
 
 **Table 2 SPLIT INDUSTRY ASSIGNMENT TO WORKERS**
 
-  INDP   OCCP   split\_ind\_id   split\_industry   proportion   draw     cumprop   prev\_cumprop   select
-  ------ ------ ---------------- ----------------- ------------ -------- --------- --------------- --------
-  770    6600   8                CNST\_main\_xxx   0.1176       0.0773   0.1176    0.0000          1
-  770    6600   9                CNST\_nres\_xxx   0.2941       0.0773   0.4118    0.1176          0
-  770    6600   10               CNST\_othr\_xxx   0.4705       0.0773   0.8824    0.4118          0
-  770    6600   11               CNST\_res\_xxx    0.1176       0.0773   1.0000    0.8824          0
+ |INDP|OCCP|split\_ind\_id|split\_industry|proportion|draw|cumprop|prev\_cumprop|select|
+ |-----|------|----------------|-----------------|--------|--------|---------|-------------|--------|
+ |770|   6600|  8|      CNST\_main\_xxx|   0.1176|       0.0773|   0.1176|    0.0000|          1|
+ |770|   6600|  9|      CNST\_nres\_xxx|   0.2941|       0.0773|   0.4118|    0.1176|          0|
+ |770|   6600|  10|     CNST\_othr\_xxx|   0.4705|       0.0773|   0.8824|    0.4118|          0|
+ |770|   6600|  11|     CNST\_res\_xxx |   0.1176|       0.0773|   1.0000|    0.8824|          0|
 
 The modified seed data contains these new fields, ‘Category’ in the
 household seed and ‘split\_industry\_id’ in the person seed.
@@ -359,22 +359,19 @@ summing the number of workers.
 
 **Table 3 SPG1 CONTROLS**
 
-|Type|Target|Geography|Seed\_table|Importance|Control\_field|
+|Type|Target|Geography|Household or Person Control|Importance|Control\_field|
  |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
  | Total Households |num\_hh | SUBSEED| households| 1000000000| HHS |
- |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
  | Households by Household Size |hh\_size\_1| SUBSEED| households| 5000| HH\_SIZE1 |
  | |hh\_size\_2| SUBSEED| households| 5000| HH\_SIZE2 |
  | |hh\_size\_3| SUBSEED| households| 5000| HH\_SIZE3 |
  | |hh\_size\_4| SUBSEED| households| 5000| HH\_SIZE4M |
- |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
  | Households by Number of Workers |hh\_wrks\_0| SUBSEED| households| 5000| HH\_WRKR0 |
  | |hh\_wrks\_1| SUBSEED| households| 5000| HH\_WRKR1 |
  | |hh\_wrks\_2| SUBSEED| households| 5000| HH\_WRKR2 |
  | |hh\_wrks\_3| SUBSEED| households| 5000| HH\_WRKR3 |
  | |hh\_wrks\_4| SUBSEED| households| 5000| HH\_WRKR4 |
  | |hh\_wrks\_5m| SUBSEED| households| 5000| HH\_WRKR5M |
- |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
  | Population by Age Group |person\_age0to4| SUBSEED| persons| 10000| P\_AGE0 |
  | |person\_age5to9| SUBSEED| persons| 10000| P\_AGE5 |
  | |person\_age10to14| SUBSEED| persons| 10000| P\_AGE10 |
@@ -393,7 +390,6 @@ summing the number of workers.
  | |person\_age75to79| SUBSEED| persons| 10000| P\_AGE75 |
  | |person\_age80to84| SUBSEED| persons| 10000| P\_AGE80 |
  | |person\_age85m | SUBSEED| persons| 10000| P\_AGE85 |
- |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
  | Workers by Split Industry |FIRE\_fnin\_off | SUBSEED| persons| 100000| FIRE\_fnin\_off |
  | |INFO\_info\_off\_li| SUBSEED| persons| 100000| INFO\_info\_off\_li |
  | |ENGY\_elec\_hi| SUBSEED| persons| 100000| ENGY\_elec\_hi |
@@ -446,8 +442,7 @@ summing the number of workers.
  | |WHSL\_whsl\_ware| SUBSEED| persons| 100000| WHSL\_whsl\_ware |
  | |MFG\_food\_hi| SUBSEED| persons| 100000| MFG\_food\_hi |
  | |CNST\_nres\_xxx| SUBSEED| persons| 100000| CNST\_nres\_xxx |
- |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
-| Total Population |TOTAL\_POP| REGION| persons| 100000| POPULATION |
+ | Total Population |TOTAL\_POP| REGION| persons| 100000| POPULATION |
 
 **SPG2 Controls:**
 
