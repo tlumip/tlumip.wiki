@@ -18,8 +18,6 @@ the [Person Transport (PT)](https://github.com/tlumip/tlumip/wiki/PT)
 and [Transit Assignment
 (TR)](https://github.com/tlumip/tlumip/wiki/Transit-Assignment).
 
-**Method: **
-
 PopulationSim follows the steps below to create synthetic households and
 persons.
 
@@ -34,7 +32,7 @@ persons.
 -   Expand Households
 
 Details on PopulationSim can be found here
-<https://rsginc.github.io/populationsim/index.html>
+<https://rsginc.github.io/populationsim/index.html>. The default setup for SWIM only runs PopulationSim in transport years (years in which PT and TS are run).
 
 # How to Run:
 
@@ -284,7 +282,7 @@ of proportions and is denoted by the ‘prev\_cumprop’ field. The worker
 is assigned to the split industry whose range contains the random draw
 and is identified in the ‘select’ field in the table.
 
-**Table 2 SPLIT INDUSTRY ASSIGNMENT TO WORKERS**
+## Table 2 Split Industry Assignment To Workers
 
  |INDP|OCCP|split\_ind\_id|split\_industry|proportion|draw|cumprop|prev\_cumprop|select|
  |-----|------|----------------|-----------------|--------|--------|---------|-------------|--------|
@@ -357,7 +355,7 @@ and scaled to match the total number of workers. The latter is
 calculated by multiplying employment by the jobs to workers factor and
 summing the number of workers.
 
-**Table 3 SPG1 CONTROLS**
+## Table 3 SPG1 Controls
 
 |Type|Target|Geography|Household or Person Control|Importance|Control\_field|
  |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
