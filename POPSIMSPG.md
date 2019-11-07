@@ -576,31 +576,30 @@ them.
 
 **filename: spg2\_synthetic\_persons.csv**
 
-|Field | Description |Values |                                                                                                                                                                                         
- |------|----------------------|---------------------------|                                                                                                                                                            |
- | per\_num             | Person ID                                                                                                                                                                                     |
- | AGEP                 | Age                          | 00 .Under 1 year                                                                                                                                               |
- |                      |                              | 01..99 .1 to 99 years (Top-coded\*\*\*)                                                                                                                        |
- | SEX                  | Gender                       | 1 .Male                                                                                                                                                        |
- |                      |                              | 2 .Female                                                                                                                                                      |
- | Hh\_id               | Household ID                 |                                                                                                                                                                |
- | ESR                  | Work status                  | 0 .N/A (less than 16 years old)                                                                                                                                |
- |                      |                              | 1 .Civilian employed, at work                                                                                                                                  |
- |                      |                              | 2 .Civilian employed, with a job but not at work                                                                                                               |
- |                      |                              | 3 .Unemployed                                                                                                                                                  |
- |                      |                              | 4 .Armed forces, at work                                                                                                                                       |
- |                      |                              | 5 .Armed forces, with a job but not at work                                                                                                                    |
- |                      |                              | 6 .Not in labor force                                                                                                                                          |
- | SCH                  | School enrollment            | b .N/A (less than 3 years old)                                                                                                                                 |
- |                      |                              | 1 .No, has not attended in the last 3 months                                                                                                                   |
- |                      |                              | 2 .Yes, public school or public college                                                                                                                        |
- |                      |                              | 3 .Yes, private school or college or home school                                                                                                               |
- | INDP                 | Census Industry code         | Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>     |
- | OCCP                 | Census Occupation code       | Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>   |
- | Occupation           | PECAS Occupation ID          | Occupation categories consistent with INSERT LINK                                                                                                              |
- | occupationLabel      | PECAS Occupation label       | Labels for occupation categories                                                                                                                               |
- | split\_industry\_id  | PECAS Split industry ID      | Split industry codes consistent with INSERT LINK                                                                                                               |
- | split\_industry      | PECAS Split industry label   | Labels for split industry codes                                                                                                                                |
+|Field | Description |Values | 
+ |------|----------------------|---------------------------| | per\_num | Person ID |
+ | AGEP | Age | 00 .Under 1 year |
+ | | | 01..99 .1 to 99 years (Top-coded\*\*\*) |
+ | SEX | Gender | 1 .Male |
+ | | | 2 .Female |
+ | Hh\_id | Household ID | |
+ | ESR | Work status | 0 .N/A (less than 16 years old) |
+ | | | 1 .Civilian employed, at work |
+ | | | 2 .Civilian employed, with a job but not at work |
+ | | | 3 .Unemployed |
+ | | | 4 .Armed forces, at work |
+ | | | 5 .Armed forces, with a job but not at work |
+ | | | 6 .Not in labor force |
+ | SCH | School enrollment | b .N/A (less than 3 years old) |
+ | | | 1 .No, has not attended in the last 3 months |
+ | | | 2 .Yes, public school or public college |
+ | | | 3 .Yes, private school or college or home school |
+ | INDP | Census Industry code | Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
+ | OCCP | Census Occupation code | Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
+ | Occupation | PECAS Occupation ID | Occupation categories consistent with INSERT LINK |
+ | occupationLabel | PECAS Occupation label | Labels for occupation categories |
+ | split\_industry\_id | PECAS Split industry ID | Split industry codes consistent with INSERT LINK |
+ | split\_industry | PECAS Split industry label | Labels for split industry codes |
 
 
 **filename: SynPopH.csv**
