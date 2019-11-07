@@ -492,7 +492,7 @@ b.  Alpha zone total workers by occupation is calculated by dividing the
 c.  The household category is collapsed and workers by occupation and alpha
     zone is retained as a control.
 
-##Table 4 PopulationSim2 Controls (in addition to PopulationSim1 controls)
+## Table 4 PopulationSim2 Controls (in addition to PopulationSim1 controls)
 
 |Type| Target | Geography | Seed\_table | Importance | Control\_field |
 |-------------------------------|------------------------------------|------|------------|--------|---------------------------------|
@@ -530,11 +530,11 @@ c.  The household category is collapsed and workers by occupation and alpha
 
 # Inputs:
 
-(images/PopulationSim_Inputs.png)
+![Inputs](images/PopulationSim_Inputs.png)
 
 # Outputs:
 
-(images/PopulationSim_Outputs.png)
+![Outputs](images/PopulationSim_Outputs.png)
 
 ## Output Files:
 
