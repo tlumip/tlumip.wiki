@@ -606,7 +606,7 @@ them.
 **filename: SynPopH.csv**
 
  |Field | Description |Values |                                                                                                                                                                                         
- |------|----------------------|---------------------------|                                                                                                                                                            |
+ |------|----------------------|---------------------------| 
  | HHID    | Household ID                         |                                |
  | Persons | Number of persons in household       |  0 to max persons              |
  | UNITS1  | Number of units in structure         |  01 .Mobile home or trailer    |
@@ -628,7 +628,7 @@ them.
  |         |                                      |  6 .6 or more vehicles         |
  | RHHINC  | Household income in dollars (\$2009) |  -999 to max income            |
  | AZONE   | Alpha zone                           |  1 to max zone number          |
-                                                  |                                |
+
 
 **filename: SynPopP.csv**
 
