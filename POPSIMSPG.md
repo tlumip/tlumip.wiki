@@ -1,4 +1,4 @@
-########### Introduction
+# Introduction
 
 This wiki describes the implementation of PopulationSim in the Oregon
 Statewide Transportation/Land Use Integrated Model (SWIM-TLUMIP) and
@@ -36,7 +36,7 @@ persons.
 Details on PopulationSim can be found here
 <https://rsginc.github.io/populationsim/index.html>
 
-**How to Run:**
+*How to Run:
 
 The primary file for running PopulationSim for SWIM is
 PopulationSimSPG.py. This python script contains multiple methods that
@@ -167,7 +167,7 @@ time. Hence the static files are stored in the *PopulationSimBase*
 directory which are then copied to the scenario year directory for every
 scenario year.
 
-########### Data Preparation
+# Data Preparation
 
 This section describes the data preparation performed for implementing
 PopulationSim for SWIM-TLUMIP. This includes creating the seed data and
@@ -199,7 +199,7 @@ household records from 1990 to 2000. Households are grouped by number of
 worker categories such as 0, 1, 2, 3, 4 and 5.4 (average number of
 workers in 5+ worker households).
 
-##################### CREATE SEED DATA
+## Create Seed Data
 
 PopulationSim uses seed data consisting of households and persons to
 generate the synthetic population for a given region. RSG used ACS PUMS
@@ -296,7 +296,7 @@ and is identified in the ‘select’ field in the table.
 The modified seed data contains these new fields, ‘Category’ in the
 household seed and ‘split\_industry\_id’ in the person seed.
 
-##################### Create Controls:
+## Create Controls:
 
 **SPG1 Controls:**
 
@@ -528,7 +528,7 @@ c.  Household category is collapsed and workers by occupation and alpha
                                   D3\_ProtectTrans\_Specialists        AZONE           persons           10000            D3-ProtectTrans Specialists
                                   D4\_Blue\_Collar\_Unskilled          AZONE           persons           10000            D4-Blue Collar Unskilled
 
-########### Inputs:
+# Inputs:
 
 +-----------------+-----------------+-----------------+-----------------+
 | **Input File**  | **Description** | **Address**     | **Modules**     |
@@ -728,7 +728,7 @@ c.  Household category is collapsed and workers by occupation and alpha
 |                 |                 | ons.csv         |                 |
 +-----------------+-----------------+-----------------+-----------------+
 
-########### Outputs:
+# Outputs:
 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   **Output File**              **Description**                                                                                                                                                                                    **Address**                                    **Module**
@@ -780,7 +780,7 @@ c.  Household category is collapsed and workers by occupation and alpha
   SynPop TAZ Summary           SWIM format TAZ summary of synthetic population                                                                                                                                                    /outputs/t*year* /SynPop\_Taz\_Summary.csv     spg2PostProcess
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-########### Output Files:
+## Output Files:
 
 This section contains the output files and defines the fields within
 them.
