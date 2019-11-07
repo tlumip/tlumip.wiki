@@ -16,7 +16,7 @@ POPSIMSPG2 runs with controls at both the alpha zone level and the
 regional level to generate a detailed synthetic population for use by
 the [Person Transport (PT)](https://github.com/tlumip/tlumip/wiki/PT)
 and [Transit Assignment
-(TR)](https://github.com/tlumip/tlumip/wiki/Transit-Assignment).
+(TR)](https://github.com/tlumip/tlumip/wiki/Transit-Assignment). The default setup for SWIM only runs POPSIMSPG2 in transport years (years in which PT and TS are run).
 
 PopulationSim follows the steps below to create synthetic households and
 persons.
@@ -32,7 +32,7 @@ persons.
 -   Expand Households
 
 Details on PopulationSim can be found here
-<https://rsginc.github.io/populationsim/index.html>. The default setup for SWIM only runs PopulationSim in transport years (years in which PT and TS are run).
+<https://rsginc.github.io/populationsim/index.html>. Further details on the previous Population Synthesizer used in SWIM (SPG) can be reviewed on the retired [SPG](#SPG) wiki page.  Although it should be noted that the SPG wiki page was never fully populated or described in a meaningful way.
 
 # How to Run:
 
