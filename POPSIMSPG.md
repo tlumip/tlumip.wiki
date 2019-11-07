@@ -494,40 +494,39 @@ c.  Household category is collapsed and workers by occupation and alpha
 
 **Table 4 pSIM2 CONTROLS (in addition to psim1 controls)**
 
-  **Type**                        **target**                           **geography**   **seed\_table**   **importance**   **control\_field**
-  ------------------------------- ------------------------------------ --------------- ----------------- ---------------- ---------------------------------
-  Households by Size and Income   HH0to8k1to2                          AZONE           households        5000             HH0to8k1to2
-                                  HH0to8k3plus                         AZONE           households        5000             HH0to8k3plus
-                                  HH106kUp1to2                         AZONE           households        5000             HH106kUp1to2
-                                  HH106kUp3plus                        AZONE           households        5000             HH106kUp3plus
-                                  HH15to23k1to2                        AZONE           households        5000             HH15to23k1to2
-                                  HH15to23k3plus                       AZONE           households        5000             HH15to23k3plus
-                                  HH23to32k1to2                        AZONE           households        5000             HH23to32k1to2
-                                  HH23to32k3plus                       AZONE           households        5000             HH23to32k3plus
-                                  HH32to46k1to2                        AZONE           households        5000             HH32to46k1to2
-                                  HH32to46k3plus                       AZONE           households        5000             HH32to46k3plus
-                                  HH46to61k1to2                        AZONE           households        5000             HH46to61k1to2
-                                  HH46to61k3plus                       AZONE           households        5000             HH46to61k3plus
-                                  HH61to76k1to2                        AZONE           households        5000             HH61to76k1to2
-                                  HH61to76k3plus                       AZONE           households        5000             HH61to76k3plus
-                                  HH76to106k1to2                       AZONE           households        5000             HH76to106k1to2
-                                  HH76to106k3plus                      AZONE           households        5000             HH76to106k3plus
-                                  HH8to15k1to2                         AZONE           households        5000             HH8to15k1to2
-                                  HH8to15k3plus                        AZONE           households        5000             HH8to15k3plus
-  Workers by Occupation           A1\_Mgmt\_Bus                        AZONE           persons           10000            A1-Mgmt Bus
-                                  B1\_Prof\_Specialty                  AZONE           persons           10000            B1-Prof Specialty
-                                  B2\_Education                        AZONE           persons           10000            B2-Education
-                                  B3\_Health                           AZONE           persons           10000            B3-Health
-                                  B4\_Technical\_Unskilled             AZONE           persons           10000            B4-Technical Unskilled
-                                  C1\_Sales\_Clerical\_Professionals   AZONE           persons           10000            C1-Sales Clerical Professionals
-                                  C2\_Sales\_Service                   AZONE           persons           10000            C2-Sales Service
-                                  C3\_Clerical                         AZONE           persons           10000            C3-Clerical
-                                  C4\_Sales\_Clerical\_Unskilled       AZONE           persons           10000            C4-Sales Clerical Unskilled
-                                  D1\_Production\_Specialists          AZONE           persons           10000            D1-Production Specialists
-                                  D2\_MaintConstRepair\_Specialists    AZONE           persons           10000            D2-MaintConstRepair Specialists
-                                  D3\_ProtectTrans\_Specialists        AZONE           persons           10000            D3-ProtectTrans Specialists
-                                  D4\_Blue\_Collar\_Unskilled          AZONE           persons           10000            D4-Blue Collar Unskilled
-
+|Type| Target | Geography | Seed\_table | Importance | Control\_field |
+|-------------------------------|------------------------------------|------|------------|--------|---------------------------------|
+| Households by Size and Income |  HH0to8k1to2                       |AZONE | households |  5000  | HH0to8k1to2                     |
+|                               |  HH0to8k3plus                      |AZONE | households |  5000  | HH0to8k3plus                    |
+|                               |  HH106kUp1to2                      |AZONE | households |  5000  | HH106kUp1to2                    |
+|                               |  HH106kUp3plus                     |AZONE | households |  5000  | HH106kUp3plus                   |
+|                               |  HH15to23k1to2                     |AZONE | households |  5000  | HH15to23k1to2                   |
+|                               |  HH15to23k3plus                    |AZONE | households |  5000  | HH15to23k3plus                  |
+|                               |  HH23to32k1to2                     |AZONE | households |  5000  | HH23to32k1to2                   |
+|                               |  HH23to32k3plus                    |AZONE | households |  5000  | HH23to32k3plus                  |
+|                               |  HH32to46k1to2                     |AZONE | households |  5000  | HH32to46k1to2                   |
+|                               |  HH32to46k3plus                    |AZONE | households |  5000  | HH32to46k3plus                  |
+|                               |  HH46to61k1to2                     |AZONE | households |  5000  | HH46to61k1to2                   |
+|                               |  HH46to61k3plus                    |AZONE | households |  5000  | HH46to61k3plus                  |
+|                               |  HH61to76k1to2                     |AZONE | households |  5000  | HH61to76k1to2                   |
+|                               |  HH61to76k3plus                    |AZONE | households |  5000  | HH61to76k3plus                  |
+|                               |  HH76to106k1to2                    |AZONE | households |  5000  | HH76to106k1to2                  |
+|                               |  HH76to106k3plus                   |AZONE | households |  5000  | HH76to106k3plus                 |
+|                               |  HH8to15k1to2                      |AZONE | households |  5000  | HH8to15k1to2                    |
+|                               |  HH8to15k3plus                     |AZONE | households |  5000  | HH8to15k3plus                   |
+| Workers by Occupation         |  A1\_Mgmt\_Bus                     |AZONE | persons    |  10000 | A1-Mgmt Bus                     |
+|                               |  B1\_Prof\_Specialty               |AZONE | persons    |  10000 | B1-Prof Specialty               |
+|                               |  B2\_Education                     |AZONE | persons    |  10000 | B2-Education                    |
+|                               |  B3\_Health                        |AZONE | persons    |  10000 | B3-Health                       |
+|                               |  B4\_Technical\_Unskilled          |AZONE | persons    |  10000 | B4-Technical Unskilled          |
+|                               |  C1\_Sales\_Clerical\_Professionals|AZONE | persons    |  10000 | C1-Sales Clerical Professionals |
+|                               |  C2\_Sales\_Service                |AZONE | persons    |  10000 | C2-Sales Service                |
+|                               |  C3\_Clerical                      |AZONE | persons    |  10000 | C3-Clerical                     |
+|                               |  C4\_Sales\_Clerical\_Unskilled    |AZONE | persons    |  10000 | C4-Sales Clerical Unskilled     |
+|                               |  D1\_Production\_Specialists       |AZONE | persons    |  10000 | D1-Production Specialists       |
+|                               |  D2\_MaintConstRepair\_Specialists |AZONE | persons    |  10000 | D2-MaintConstRepair Specialists |
+|                               |  D3\_ProtectTrans\_Specialists     |AZONE | persons    |  10000 | D3-ProtectTrans Specialists     |
+|                               |  D4\_Blue\_Collar\_Unskilled       |AZONE | persons    |  10000 | D4-Blue Collar Unskilled        |
 # Inputs:
 
 +-----------------+-----------------+-----------------+-----------------+
