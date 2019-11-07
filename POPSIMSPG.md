@@ -36,7 +36,7 @@ persons.
 Details on PopulationSim can be found here
 <https://rsginc.github.io/populationsim/index.html>
 
-*How to Run:
+# How to Run:
 
 The primary file for running PopulationSim for SWIM is
 PopulationSimSPG.py. This python script contains multiple methods that
