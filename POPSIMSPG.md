@@ -410,13 +410,13 @@ summing the number of workers.
  | |MFG\_htec\_hi| SUBSEED| persons| 100000| MFG\_htec\_hi |
  | |SERV\_home\_xxx| SUBSEED| persons| 100000| SERV\_home\_xxx |
  | |MFG\_hvtw\_hi| SUBSEED| persons| 100000| MFG\_hvtw\_hi |
- | |HLTH\_othr\_off\_li| SUBSEED| persons| 100000 HLTH\_othr\_off\_li |
+ | |HLTH\_othr\_off\_li| SUBSEED| persons| 100000| HLTH\_othr\_off\_li |
  | |ENGY\_ngas\_hi| SUBSEED| persons| 100000| ENGY\_ngas\_hi |
  | |ENT\_ent\_ret| SUBSEED| persons| 100000| ENT\_ent\_ret |
  | |MFG\_lvtw\_hi| SUBSEED| persons| 100000| MFG\_lvtw\_hi |
  | |MFG\_htec\_li| SUBSEED| persons| 100000| MFG\_htec\_li |
  | |UTL\_othr\_off| SUBSEED| persons| 100000| UTL\_othr\_off |
- | |HIED\_hied\_off\_inst| SUBSEED| persons| 100000 HIED\_hied\_off\_inst |
+ | |HIED\_hied\_off\_inst| SUBSEED| persons| 100000| HIED\_hied\_off\_inst |
  | |CNST\_offc\_off| SUBSEED| persons| 100000| CNST\_offc\_off |
  | |FIRE\_real\_off| SUBSEED| persons| 100000| FIRE\_real\_off |
  | |HLTH\_care\_inst| SUBSEED| persons| 100000| HLTH\_care\_inst |
