@@ -37,7 +37,7 @@ Details on PopulationSim can be found here
 # How to Run:
 
 The primary file for running PopulationSim for SWIM is
-(PopulationSimSPG.py)[https://github.com/tlumip/tlumip/blob/master/root/scenario/model/code/PopulationSimSPG.py]. This python script contains multiple methods that
+[PopulationSimSPG.py](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/code/PopulationSimSPG.py). This python script contains multiple methods that
 run sequentially to implement PopulationSim. The arguments required to
 run this script are the properties files for the two POPSIMSPG modules
 (popsimspg1.properties or popsimspg2.properties) and the run mode for
