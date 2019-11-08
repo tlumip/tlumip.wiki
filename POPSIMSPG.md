@@ -70,6 +70,13 @@ follows –
 
 -   **createDirectories** : This module creates the necessary
     directories to store PopulationSim inputs and outputs for each
+    scenario year. *PopulationSimBase* directory is required for the module
+    to run and is included in the latest repository. This directory contains
+    the settings files for SPG1 and SPG2 which are copied over to each
+    scenario year’s directory by the module itself. This is needed as
+    controls for each year change but the settings remain the same over
+    time. Hence the static files are stored in the *PopulationSimBase*
+    directory which are then copied to the scenario year directory for every
     scenario year. A *PopulationSim* directory gets created inside the
     outputs directory of each scenario year. The *PopulationSim*
     directory also contains sub-directories including *config*, *data*
@@ -144,19 +151,8 @@ follows –
     *SynPopTAZSummary.csv* file which summarizes the synthetic
     population by TAZ.
 
-The following tables contains information about the inputs and outputs
-of various steps in the implementation of PopulationSim. PopulationSim
-requires input files, input PUMS data and files that are created the
-during the process itself.
-
-*PopulationSimBase* directory is also an input required for the module
-to run and is included in the latest repository. This directory contains
-the settings files for SPG1 and SPG2 which are copied over to each
-scenario year’s directory by the module itself. This is needed as
-controls for each year change but the settings remain the same over
-time. Hence the static files are stored in the *PopulationSimBase*
-directory which are then copied to the scenario year directory for every
-scenario year.
+The following wiki page contains information about the controls, inputs and outputs
+of various steps in the implementation of PopulationSim. 
 
 # Data Preparation
 
