@@ -610,7 +610,7 @@ them.
  | split\_industry | PECAS Split industry label | Labels for split industry codes |
 
 
-**filename: SynPopH.csv**
+#### filename: SynPopH.csv
 
  |Field | Description |Values |                                                                                                                                                                                         
  |------|----------------------|---------------------------| 
@@ -637,7 +637,7 @@ them.
  | AZONE   | Alpha zone                           |  1 to max zone number          |
 
 
-**filename: SynPopP.csv**==
+#### filename: SynPopP.csv
 
 |Field  | Description | Values                               |
 |-------|-------------|--------------------------------------|                                                                                                                                            
