@@ -386,7 +386,7 @@ and scaled up/down to match the total population calculated above.
 |person_age80to84| SUBSEED| persons| 10000| P_AGE80 |
 |person_age85m | SUBSEED| persons| 10000| P_AGE85 |
 
-**Workers by split industry**
+#### Workers by split industry
 
 Workers by split industry is retrieved from the activity forecast file
 and scaled to match the total number of workers. The latter is
