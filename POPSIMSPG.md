@@ -31,36 +31,12 @@ persons.
 
 -   Expand Households
 
-Details on PopulationSim can be found here
-<https://rsginc.github.io/populationsim/index.html>. Further details on the previous Population Synthesizer used in SWIM (SPG) can be reviewed on the retired [SPG](SPG) wiki page.  Although it should be noted that the SPG wiki page was never fully populated or described in a meaningful way.
+Details on PopulationSim software can be found here
+<https://rsginc.github.io/populationsim/index.html>. Further details on the previous Population Synthesizer used in SWIM (SPG) can be reviewed on the retired [SPG](SPG) wiki page.  Although it should be noted that the SPG wiki page was never fully populated or described in a meaningful way. 
 
-# How to Run:
+# Implementation
 
-The primary file for running PopulationSim for SWIM is
-[PopulationSimSPG.py](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/code/PopulationSimSPG.py). This python script contains multiple methods that
-run sequentially to implement PopulationSim. The arguments required to
-run this script are the properties files for the two POPSIMSPG modules
-(popsimspg1.properties or popsimspg2.properties) and the run mode for
-the respective modules (runSPG1 or runSPG2). A sample command to run the
-module independent of the SWIM model is as follows –
-
-(path)/python PopulationSimSPG.py (path)/popsimspg1.properties runSPG1
-
-or
-
-(path)/python PopulationSimSPG.py (path)/popsimspg2.properties runSPG2
-
-To manually run PopulationSim for SWIM do the following:
-
-  -   Edit the tsteps csv file to run POPSIMSPG1 or POPSIMSPG2 to create a SWIM properties file
-  -   Run build\_run.bat to build the SWIM POPSIMSPG1 or POPSIMSPG2 properties file
-  -   Run the command above, for example:
-
-```bat
-E:/tlumip/_test/root/model/lib/swimpy/python.exe
-E:/tlumip/_test/root/scenario/model/code/populationsimspg.py
-E:/tlumip/_test/root/scenario/outputs/t20/popsimspg2.properties runSPG2
-```
+PopulationSim is run automatically from the Model Orchestrator. It calls a batch file that runs PopulationSim for SPG1 or SPG2 depending on the argument sent to the Python code. For more information on how to run PopulationSim manually, see below. 
 
 Each of the POPSIMSPG modules call multiple python functions to
 implement PopulationSim. The python functions for the two modules are as
@@ -661,3 +637,30 @@ c.  The household category is collapsed and workers by occupation and alpha
 |  D3\_ProtectTrans\_Specialists     |AZONE | persons    |  10000 | D3-ProtectTrans Specialists     |
 |  D4\_Blue\_Collar\_Unskilled       |AZONE | persons    |  10000 | D4-Blue Collar Unskilled        |
 
+# How to Run Manually:
+
+The primary file for running PopulationSim for SWIM is
+[PopulationSimSPG.py](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/code/PopulationSimSPG.py). This python script contains multiple methods that
+run sequentially to implement PopulationSim. The arguments required to
+run this script are the properties files for the two POPSIMSPG modules
+(popsimspg1.properties or popsimspg2.properties) and the run mode for
+the respective modules (runSPG1 or runSPG2). A sample command to run the
+module independent of the SWIM model is as follows –
+
+(path)/python PopulationSimSPG.py (path)/popsimspg1.properties runSPG1
+
+or
+
+(path)/python PopulationSimSPG.py (path)/popsimspg2.properties runSPG2
+
+To manually run PopulationSim for SWIM do the following:
+
+  -   Edit the tsteps csv file to run POPSIMSPG1 or POPSIMSPG2 to create a SWIM properties file
+  -   Run build\_run.bat to build the SWIM POPSIMSPG1 or POPSIMSPG2 properties file
+  -   Run the command above, for example:
+
+```bat
+E:/tlumip/_test/root/model/lib/swimpy/python.exe
+E:/tlumip/_test/root/scenario/model/code/populationsimspg.py
+E:/tlumip/_test/root/scenario/outputs/t20/popsimspg2.properties runSPG2
+```
