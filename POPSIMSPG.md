@@ -144,9 +144,8 @@ maps them to a PECAS occupation label. The file is used to lookup the occupation
 
 The NED model produces both jobs (employment) and workers (persons),
 reflecting the mismatch between US Bureau of Economic Analysis job data
-and Census worker data. NED forecasted jobs are adjusted by fixed
-factors into workers based on the factors in this file, accounting for mismatches between industry
-categories as well as workers working multiple jobs.
+and Census worker data. This file contains factors to convert jobs to workers by SPG sector. NED forecasted jobs are multiplied by these factors to calculate workers by sector, to account for mismatches between industry
+categories between the two datasets, as well as workers working multiple jobs (see workers by split industry, below).
 
 **WorkersPerHouseholdMarginalsxYEAR File:**
 
@@ -162,7 +161,7 @@ workers in 5+ worker households).
 ## Output Files:
 
 This section contains the output files and defines the fields within
-them.
+them. Note that the PopulationSim software creates households.csv and persons.csv. These files are then re-formatted for input to PT and named SynPopH.csv and SynPopP.csv.
 
 ### filename: spg2\_synthetic\_households.csv
 
@@ -283,16 +282,15 @@ them.
 
 Note: SW\_UNSPLIT\_IND and SW\_SPLIT\_IND were exactly the same field in the older SPG implementation so they were kept exactly the same in the PopulationSim implementation.
 
-# Data Preparation
+# Data Preparation And PopulationSim Controls
 
 This section describes the data preparation performed for implementing
-PopulationSim for SWIM-TLUMIP. This includes creating the seed data and
-control data for synthesizing population and they are described in
-section 1.1 and 1.2 respectively. 
-## Create Seed Data
+PopulationSim in SWIM and the controls used for SPG1 and SPG2. 
+
+## Seed Data
 
 PopulationSim uses seed data consisting of households and persons to
-generate the synthetic population for a given region. RSG used ACS PUMS
+generate the synthetic population for a given region. We use ACS PUMS
 2013-2017 data as the seed household and seed persons data. Data was
 downloaded for states of Oregon, Washington and California, concatenated
 together and filtered for the PUMAs that are within the SWIM region. The
@@ -363,7 +361,7 @@ which requires the person seed data to contain the split\_industry\_id
 field. Since the same industry and occupation id can be split into
 multiple split\_industries, this step draws a random number for a
 worker, and assigns the split industry id according to an input
-distribution of split industries. Table 1 provides an example of how the
+distribution of split industries. The table below provides an example of how the
 assignment is done. The pums\_to\_split\_industry.csv file provides
 proportions of different jobs within an industry and is denoted by the
 ‘proportion’ field in the table. The random number drawn for each worker
@@ -386,7 +384,9 @@ and is identified in the ‘select’ field in the table.
 The modified seed data contains these new fields, ‘Category’ in the
 household seed and ‘split\_industry\_id’ in the person seed.
 
-## Create Controls
+Once the seed data is created, it is fixed for all model runs. The code currently checks to see if the SEED household data files exists. If it does not, it automatically creates the seed data from the input PUMS data. If it does exist, the code uses the input PUMS data to create the SEED data for the current run. This processing takes about 5-6 minutes to execute.
+
+## Controls
 
 ### SPG1 Controls
 
@@ -394,16 +394,16 @@ SPG1 is run at the regional level, meaning synthetic population is
 generated for only 1 geography, i.e. the region. This raises issues in
 running PopulationSim which requires at least one sub-seed geography,
 i.e. a geography smaller than the seed geography (PUMA). This issue was
-averted by creating fake sub-seed and seed geography ids to allow
+averted by creating a set of fake sub-seed and seed geography ids to allow
 PopulationSim to run. Instead of using the PUMA field in the seed file
 to identify seed geography, a new field named ‘SEED’ was created and the
-value was set to 1 for all records in the seed data. This helped
+value was set to 1 for all records in the seed data. This helps
 PopulationSim understand that there is only one geography in the entire
 region. In the geo\_cross\_walk.csv file, a fake cross walk was created
 between the subseed, seed and region level geographies and all of them
 were set to 1.
 
-Controls for SPG1 was created at the sub-seed level, although in
+Controls for SPG1 were created at the sub-seed level, although in
 practice, these are region level controls. This was done because
 PopulationSim requires at least one sub-seed level control to run. Also,
 a region level control is required for which, total population of the
@@ -487,10 +487,7 @@ and scaled up/down to match the total population calculated above.
 
 #### Workers by split industry
 
-Workers by split industry is retrieved from the activity forecast file
-and scaled to match the total number of workers. The latter is
-calculated by multiplying employment by the jobs to workers factor and
-summing the number of workers.
+'Workers by split industry' is derived from 'employment by split industry' in the activity_forecast.csv file. 'Employment by split industry' in the activity_forecast.csv file is multiplied by the respective jobs_to_workers_factor (see jobs to workers file, above) to obtain the number of workers by split industry. 
 
 |Target|Geography|Household or Person Control|Importance|Control Field|
 |---------------|---------------|-----------------|----------------|------------------|
