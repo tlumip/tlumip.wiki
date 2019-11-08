@@ -547,7 +547,7 @@ c.  The household category is collapsed and workers by occupation and alpha
 This section contains the output files and defines the fields within
 them.
 
-**filename: spg2\_synthetic\_households.csv**
+### filename: spg2\_synthetic\_households.csv
 
  |Field  | Description | Values                               |
 |-------|-------------|--------------------------------------|
@@ -581,7 +581,7 @@ them.
 | AZONE   | lpha zone                            |1 to max zone number                              |
 
 
-**filename: spg2\_synthetic\_persons.csv**
+### filename: spg2\_synthetic\_persons.csv
 
 |Field | Description |Values | 
  |------|----------------------|---------------------------| 
@@ -637,7 +637,7 @@ them.
  | AZONE   | Alpha zone                           |  1 to max zone number          |
 
 
-**filename: SynPopP.csv**
+**filename: SynPopP.csv**==
 
 |Field  | Description | Values                               |
 |-------|-------------|--------------------------------------|                                                                                                                                            
