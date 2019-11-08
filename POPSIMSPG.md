@@ -255,11 +255,11 @@ them.
 |                   |                     |  3 .Yes, private school or college or home school                                                                                                             |
 |  INDUSTRY         | Industry code       |  Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>   |
 |  OCCUP            | Occupation          |  Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
-|  SW\_UNSPLIT\_IND | Unsplit Industry ID |                                                                                                                                                               |
-|  SW\_OCCUP        | Split Occupation ID |                                                                                                                                                               |
-|  SW\_SPLIT\_IND   | Split Industry ID   |  |
+|  SW\_UNSPLIT\_IND | Unsplit Industry ID | Split industry codes consistent with AA                                                                                                                                                              |
+|  SW\_OCCUP        | Split Occupation ID | Occupation index from ACS                                                                                                                                                             |
+|  SW\_SPLIT\_IND   | Split Industry ID   | Split industry codes consistent with AA |
 
-
+Note: SW\_UNSPLIT\_IND and SW\_SPLIT\_IND were exactly the same field in the older SPG implementation so they were kept exactly the same in the PopulationSim implementation.
 
 # Data Preparation
 
