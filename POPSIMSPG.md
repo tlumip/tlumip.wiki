@@ -287,9 +287,9 @@ and is identified in the ‘select’ field in the table.
 The modified seed data contains these new fields, ‘Category’ in the
 household seed and ‘split\_industry\_id’ in the person seed.
 
-## Create Controls:
+## Create Controls
 
-**SPG1 Controls:**
+### SPG1 Controls
 
 SPG1 is run at the regional level, meaning synthetic population is
 generated for only 1 geography, i.e. the region. This raises issues in
@@ -312,34 +312,79 @@ region was used. In summary, the controls for SPG1 are as follows, along
 with a description of how these are calculated and a table listing all
 the controls for SPG1.
 
-**Total Households**
+#### Total Households
 
 The total number of households is obtained by dividing the total NED
 employment by average number of workers per household. The latter is
 calculated using the workers by household marginals distribution.
 
-**Total Population**
+|Target|Geography|Household or Person Control|Importance|Control Field|
+|---------------|---------------|-----------------|----------------|------------------|
+|num_hh | SUBSEED| households| 1000000000| HHS |
+
+#### Total Population
 
 Total population is calculated by multiplying the total households
 calculated above by the average household size, which is obtained from
 the households by household size distribution created from census data.
 
-**Households by household size**
+|Target|Geography|Household or Person Control|Importance|Control Field|
+|---------------|---------------|-----------------|----------------|------------------|
+|TOTAL_POP| REGION| persons| 100000| POPULATION |
+
+#### Households by household size
 
 Households by household size obtained from census data is scaled up/down
 to match the total households calculated using NED employment to create
 household size controls.
 
-**Households by number of workers**
+|Target|Geography|Household or Person Control|Importance|Control Field|
+|---------------|---------------|-----------------|----------------|------------------|
+  |hh_size_1| SUBSEED| households| 5000| HH_SIZE1 |
+|hh_size_2| SUBSEED| households| 5000| HH_SIZE2 |
+  |hh_size_3| SUBSEED| households| 5000| HH_SIZE3 |
+  |hh_size_4| SUBSEED| households| 5000| HH_SIZE4M |
+
+#### Households by number of workers
 
 Households by number of workers is obtained from the workers per
 household marginals file and scaled up/down to match the total
 households.
 
-**Population by age group**
+|Target|Geography|Household or Person Control|Importance|Control Field|
+|---------------|---------------|-----------------|----------------|------------------|
+ |hh_wrks_0| SUBSEED| households| 5000| HH_WRKR0 |
+ |hh_wrks_1| SUBSEED| households| 5000| HH_WRKR1 |
+ |hh_wrks_2| SUBSEED| households| 5000| HH_WRKR2 |
+ |hh_wrks_3| SUBSEED| households| 5000| HH_WRKR3 |
+ |hh_wrks_4| SUBSEED| households| 5000| HH_WRKR4 |
+ |hh_wrks_5m| SUBSEED| households| 5000| HH_WRKR5M |
+
+#### Population by age group
 
 Population by age group is obtained from the population forecast file
 and scaled up/down to match the total population calculated above.
+
+|Target|Geography|Household or Person Control|Importance|Control Field|
+|---------------|---------------|-----------------|----------------|------------------|
+|person_age0to4| SUBSEED| persons| 10000| P_AGE0 |
+|person_age5to9| SUBSEED| persons| 10000| P_AGE5 |
+|person_age10to14| SUBSEED| persons| 10000| P_AGE10 |
+|person_age15to19| SUBSEED| persons| 10000| P_AGE15 |
+|person_age20to24| SUBSEED| persons| 10000| P_AGE20 |
+|person_age25to29| SUBSEED| persons| 10000| P_AGE25 |
+|person_age30to34| SUBSEED| persons| 10000| P_AGE30 |
+|person_age35to39| SUBSEED| persons| 10000| P_AGE35 |
+|person_age40to44| SUBSEED| persons| 10000| P_AGE40 |
+|person_age45to49| SUBSEED| persons| 10000| P_AGE45 |
+|person_age50to54| SUBSEED| persons| 10000| P_AGE50 |
+|person_age55to59| SUBSEED| persons| 10000| P_AGE55 |
+|person_age60to64| SUBSEED| persons| 10000| P_AGE60 |
+|person_age65to69| SUBSEED| persons| 10000| P_AGE65 |
+|person_age70to74| SUBSEED| persons| 10000| P_AGE70 |
+|person_age75to79| SUBSEED| persons| 10000| P_AGE75 |
+|person_age80to84| SUBSEED| persons| 10000| P_AGE80 |
+|person_age85m | SUBSEED| persons| 10000| P_AGE85 |
 
 **Workers by split industry**
 
@@ -348,94 +393,63 @@ and scaled to match the total number of workers. The latter is
 calculated by multiplying employment by the jobs to workers factor and
 summing the number of workers.
 
-## Table 3 SPG1 Controls
+|Target|Geography|Household or Person Control|Importance|Control Field|
+|---------------|---------------|-----------------|----------------|------------------|
+|FIRE_fnin\_off | SUBSEED| persons| 100000| FIRE\_fnin\_off |
+|INFO_info\_off\_li| SUBSEED| persons| 100000| INFO\_info\_off\_li |
+|ENGY_elec\_hi| SUBSEED| persons| 100000| ENGY\_elec\_hi |
+|GOV_admn\_gov| SUBSEED| persons| 100000| GOV\_admn\_gov |
+|HOSP_acc\_acc| SUBSEED| persons| 100000| HOSP\_acc\_acc |
+|HLTH_hosp\_hosp| SUBSEED| persons| 100000| HLTH\_hosp\_hosp |
+|RES_agmin\_ag| SUBSEED| persons| 100000| RES\_agmin\_ag |
+|ENGY_ptrl\_hi| SUBSEED| persons| 100000| ENGY\_ptrl\_hi |
+|RET_stor\_off| SUBSEED| persons| 100000| RET\_stor\_off |
+|SERV\_stor\_ret| SUBSEED| persons| 100000| SERV\_stor\_ret |
+|RES\_forst\_log| SUBSEED| persons| 100000| RES\_forst\_log |
+|RET\_nstor\_off| SUBSEED| persons| 100000| RET\_nstor\_off |
+|ENGY\_offc\_off| SUBSEED| persons| 100000| ENGY\_offc\_off |
+|RET\_stor\_ret| SUBSEED| persons| 100000| RET\_stor\_ret |
+|MFG\_hvtw\_li| SUBSEED| persons| 100000| MFG\_hvtw\_li |
+|GOV\_offc\_off| SUBSEED| persons| 100000| GOV\_offc\_off |
+|RET\_auto\_ret| SUBSEED| persons| 100000| RET\_auto\_ret |
+|MFG\_htec\_hi| SUBSEED| persons| 100000| MFG\_htec\_hi |
+|SERV\_home\_xxx| SUBSEED| persons| 100000| SERV\_home\_xxx |
+|MFG\_hvtw\_hi| SUBSEED| persons| 100000| MFG\_hvtw\_hi |
+|HLTH\_othr\_off\_li| SUBSEED| persons| 100000| HLTH\_othr\_off\_li |
+|ENGY\_ngas\_hi| SUBSEED| persons| 100000| ENGY\_ngas\_hi |
+|ENT\_ent\_ret| SUBSEED| persons| 100000| ENT\_ent\_ret |
+|MFG\_lvtw\_hi| SUBSEED| persons| 100000| MFG\_lvtw\_hi |
+|MFG\_htec\_li| SUBSEED| persons| 100000| MFG\_htec\_li |
+|UTL\_othr\_off| SUBSEED| persons| 100000| UTL\_othr\_off |
+|HIED\_hied\_off\_inst| SUBSEED| persons| 100000| HIED\_hied\_off\_inst |
+|CNST\_offc\_off| SUBSEED| persons| 100000| CNST\_offc\_off |
+|FIRE\_real\_off| SUBSEED| persons| 100000| FIRE\_real\_off |
+|HLTH\_care\_inst| SUBSEED| persons| 100000| HLTH\_care\_inst |
+|CNST\_othr\_xxx| SUBSEED| persons| 100000| CNST\_othr\_xxx |
+|SERV\_nonp\_off\_inst| SUBSEED| persons| 100000| SERV\_nonp\_off\_inst |
+|UTL\_othr\_off\_li| SUBSEED| persons| 100000| UTL\_othr\_off\_li |
+|TRNS\_trns\_ware| SUBSEED| persons| 100000| TRNS\_trns\_ware |
+|SERV\_bus\_off| SUBSEED| persons| 100000| SERV\_bus\_off |
+|MFG\_offc\_off| SUBSEED| persons| 100000| MFG\_offc\_off |
+|SERV\_tech\_off| SUBSEED| persons| 100000| SERV\_tech\_off |
+|CNST\_res\_xxx| SUBSEED| persons| 100000| CNST\_res\_xxx |
+|K12\_k12\_k12| SUBSEED| persons| 100000| K12\_k12\_k12 |
+|WHSL\_offc\_off| SUBSEED| persons| 100000| WHSL\_offc\_off |
+|CNST\_main\_xxx| SUBSEED| persons| 100000| CNST\_main\_xxx |
+|K12\_k12\_off| SUBSEED| persons| 100000| K12\_k12\_off |
+|RES\_offc\_off| SUBSEED| persons| 100000| RES\_offc\_off |
+|TRNS\_trns\_off| SUBSEED| persons| 100000| TRNS\_trns\_off |
+|HOSP\_eat\_ret\_acc| SUBSEED| persons| 100000| HOSP\_eat\_ret\_acc |
+|MFG\_food\_li| SUBSEED| persons| 100000| MFG\_food\_li |
+|INFO\_info\_off| SUBSEED| persons| 100000| INFO\_info\_off |
+|MFG\_wdppr\_hi| SUBSEED| persons| 100000| MFG\_wdppr\_hi |
+|SERV\_site\_li| SUBSEED| persons| 100000| SERV\_site\_li |
+|WHSL\_whsl\_ware| SUBSEED| persons| 100000| WHSL\_whsl\_ware |
+|MFG\_food\_hi| SUBSEED| persons| 100000| MFG\_food\_hi |
+|CNST\_nres\_xxx| SUBSEED| persons| 100000| CNST\_nres\_xxx |
+ 
 
-|Type|Target|Geography|Household or Person Control|Importance|Control\_field|
- |---------------------------------|---------------|---------------|-----------------|----------------|------------------|
- | Total Households |num\_hh | SUBSEED| households| 1000000000| HHS |
- | Households by Household Size |hh\_size\_1| SUBSEED| households| 5000| HH\_SIZE1 |
- | |hh\_size\_2| SUBSEED| households| 5000| HH\_SIZE2 |
- | |hh\_size\_3| SUBSEED| households| 5000| HH\_SIZE3 |
- | |hh\_size\_4| SUBSEED| households| 5000| HH\_SIZE4M |
- | Households by Number of Workers |hh\_wrks\_0| SUBSEED| households| 5000| HH\_WRKR0 |
- | |hh\_wrks\_1| SUBSEED| households| 5000| HH\_WRKR1 |
- | |hh\_wrks\_2| SUBSEED| households| 5000| HH\_WRKR2 |
- | |hh\_wrks\_3| SUBSEED| households| 5000| HH\_WRKR3 |
- | |hh\_wrks\_4| SUBSEED| households| 5000| HH\_WRKR4 |
- | |hh\_wrks\_5m| SUBSEED| households| 5000| HH\_WRKR5M |
- | Population by Age Group |person\_age0to4| SUBSEED| persons| 10000| P\_AGE0 |
- | |person\_age5to9| SUBSEED| persons| 10000| P\_AGE5 |
- | |person\_age10to14| SUBSEED| persons| 10000| P\_AGE10 |
- | |person\_age15to19| SUBSEED| persons| 10000| P\_AGE15 |
- | |person\_age20to24| SUBSEED| persons| 10000| P\_AGE20 |
- | |person\_age25to29| SUBSEED| persons| 10000| P\_AGE25 |
- | |person\_age30to34| SUBSEED| persons| 10000| P\_AGE30 |
- | |person\_age35to39| SUBSEED| persons| 10000| P\_AGE35 |
- | |person\_age40to44| SUBSEED| persons| 10000| P\_AGE40 |
- | |person\_age45to49| SUBSEED| persons| 10000| P\_AGE45 |
- | |person\_age50to54| SUBSEED| persons| 10000| P\_AGE50 |
- | |person\_age55to59| SUBSEED| persons| 10000| P\_AGE55 |
- | |person\_age60to64| SUBSEED| persons| 10000| P\_AGE60 |
- | |person\_age65to69| SUBSEED| persons| 10000| P\_AGE65 |
- | |person\_age70to74| SUBSEED| persons| 10000| P\_AGE70 |
- | |person\_age75to79| SUBSEED| persons| 10000| P\_AGE75 |
- | |person\_age80to84| SUBSEED| persons| 10000| P\_AGE80 |
- | |person\_age85m | SUBSEED| persons| 10000| P\_AGE85 |
- | Workers by Split Industry |FIRE\_fnin\_off | SUBSEED| persons| 100000| FIRE\_fnin\_off |
- | |INFO\_info\_off\_li| SUBSEED| persons| 100000| INFO\_info\_off\_li |
- | |ENGY\_elec\_hi| SUBSEED| persons| 100000| ENGY\_elec\_hi |
- | |GOV\_admn\_gov| SUBSEED| persons| 100000| GOV\_admn\_gov |
- | |HOSP\_acc\_acc| SUBSEED| persons| 100000| HOSP\_acc\_acc |
- | |HLTH\_hosp\_hosp| SUBSEED| persons| 100000| HLTH\_hosp\_hosp |
- | |RES\_agmin\_ag| SUBSEED| persons| 100000| RES\_agmin\_ag |
- | |ENGY\_ptrl\_hi| SUBSEED| persons| 100000| ENGY\_ptrl\_hi |
- | |RET\_stor\_off| SUBSEED| persons| 100000| RET\_stor\_off |
- | |SERV\_stor\_ret| SUBSEED| persons| 100000| SERV\_stor\_ret |
- | |RES\_forst\_log| SUBSEED| persons| 100000| RES\_forst\_log |
- | |RET\_nstor\_off| SUBSEED| persons| 100000| RET\_nstor\_off |
- | |ENGY\_offc\_off| SUBSEED| persons| 100000| ENGY\_offc\_off |
- | |RET\_stor\_ret| SUBSEED| persons| 100000| RET\_stor\_ret |
- | |MFG\_hvtw\_li| SUBSEED| persons| 100000| MFG\_hvtw\_li |
- | |GOV\_offc\_off| SUBSEED| persons| 100000| GOV\_offc\_off |
- | |RET\_auto\_ret| SUBSEED| persons| 100000| RET\_auto\_ret |
- | |MFG\_htec\_hi| SUBSEED| persons| 100000| MFG\_htec\_hi |
- | |SERV\_home\_xxx| SUBSEED| persons| 100000| SERV\_home\_xxx |
- | |MFG\_hvtw\_hi| SUBSEED| persons| 100000| MFG\_hvtw\_hi |
- | |HLTH\_othr\_off\_li| SUBSEED| persons| 100000| HLTH\_othr\_off\_li |
- | |ENGY\_ngas\_hi| SUBSEED| persons| 100000| ENGY\_ngas\_hi |
- | |ENT\_ent\_ret| SUBSEED| persons| 100000| ENT\_ent\_ret |
- | |MFG\_lvtw\_hi| SUBSEED| persons| 100000| MFG\_lvtw\_hi |
- | |MFG\_htec\_li| SUBSEED| persons| 100000| MFG\_htec\_li |
- | |UTL\_othr\_off| SUBSEED| persons| 100000| UTL\_othr\_off |
- | |HIED\_hied\_off\_inst| SUBSEED| persons| 100000| HIED\_hied\_off\_inst |
- | |CNST\_offc\_off| SUBSEED| persons| 100000| CNST\_offc\_off |
- | |FIRE\_real\_off| SUBSEED| persons| 100000| FIRE\_real\_off |
- | |HLTH\_care\_inst| SUBSEED| persons| 100000| HLTH\_care\_inst |
- | |CNST\_othr\_xxx| SUBSEED| persons| 100000| CNST\_othr\_xxx |
- | |SERV\_nonp\_off\_inst| SUBSEED| persons| 100000| SERV\_nonp\_off\_inst |
- | |UTL\_othr\_off\_li| SUBSEED| persons| 100000| UTL\_othr\_off\_li |
- | |TRNS\_trns\_ware| SUBSEED| persons| 100000| TRNS\_trns\_ware |
- | |SERV\_bus\_off| SUBSEED| persons| 100000| SERV\_bus\_off |
- | |MFG\_offc\_off| SUBSEED| persons| 100000| MFG\_offc\_off |
- | |SERV\_tech\_off| SUBSEED| persons| 100000| SERV\_tech\_off |
- | |CNST\_res\_xxx| SUBSEED| persons| 100000| CNST\_res\_xxx |
- | |K12\_k12\_k12| SUBSEED| persons| 100000| K12\_k12\_k12 |
- | |WHSL\_offc\_off| SUBSEED| persons| 100000| WHSL\_offc\_off |
- | |CNST\_main\_xxx| SUBSEED| persons| 100000| CNST\_main\_xxx |
- | |K12\_k12\_off| SUBSEED| persons| 100000| K12\_k12\_off |
- | |RES\_offc\_off| SUBSEED| persons| 100000| RES\_offc\_off |
- | |TRNS\_trns\_off| SUBSEED| persons| 100000| TRNS\_trns\_off |
- | |HOSP\_eat\_ret\_acc| SUBSEED| persons| 100000| HOSP\_eat\_ret\_acc |
- | |MFG\_food\_li| SUBSEED| persons| 100000| MFG\_food\_li |
- | |INFO\_info\_off| SUBSEED| persons| 100000| INFO\_info\_off |
- | |MFG\_wdppr\_hi| SUBSEED| persons| 100000| MFG\_wdppr\_hi |
- | |SERV\_site\_li| SUBSEED| persons| 100000| SERV\_site\_li |
- | |WHSL\_whsl\_ware| SUBSEED| persons| 100000| WHSL\_whsl\_ware |
- | |MFG\_food\_hi| SUBSEED| persons| 100000| MFG\_food\_hi |
- | |CNST\_nres\_xxx| SUBSEED| persons| 100000| CNST\_nres\_xxx |
- | Total Population |TOTAL\_POP| REGION| persons| 100000| POPULATION |
-
-**SPG2 Controls:**
+### SPG2 Controls
 
 SPG2 is run with controls at both alpha zone level and the region level.
 The region level controls are the same as SPG1 and two new controls are
@@ -458,14 +472,35 @@ by occupation. In summary, SPG2 controls are as follows, along with a
 description of how these are calculated and a table listing all the
 controls for SPG2.
 
-**Households by Size and Income (Alpha)**
+#### Households by Size and Income (Alpha)
 
 Households by size and income categories are retrieved from the activity
 locations2 file which is an output of the Activity Allocation (AA)
 module. Since AA uses SPG1 outputs, the outputs of AA are ensures that
 controls are consistent across SPG1 and SPG2.
 
-**Workers by Occupation (Alpha)**
+| Target | Geography | Seed Table | Importance | Control Field |
+|------------------------------------|------|------------|--------|---------------------------------|
+ |  HH0to8k1to2                       |AZONE | households |  5000  | HH0to8k1to2                     |
+ |  HH0to8k3plus                      |AZONE | households |  5000  | HH0to8k3plus                    |
+ |  HH106kUp1to2                      |AZONE | households |  5000  | HH106kUp1to2                    |
+ |  HH106kUp3plus                     |AZONE | households |  5000  | HH106kUp3plus                   |
+ |  HH15to23k1to2                     |AZONE | households |  5000  | HH15to23k1to2                   |
+ |  HH15to23k3plus                    |AZONE | households |  5000  | HH15to23k3plus                  |
+ |  HH23to32k1to2                     |AZONE | households |  5000  | HH23to32k1to2                   |
+ |  HH23to32k3plus                    |AZONE | households |  5000  | HH23to32k3plus                  |
+ |  HH32to46k1to2                     |AZONE | households |  5000  | HH32to46k1to2                   |
+ |  HH32to46k3plus                    |AZONE | households |  5000  | HH32to46k3plus                  |
+ |  HH46to61k1to2                     |AZONE | households |  5000  | HH46to61k1to2                   |
+ |  HH46to61k3plus                    |AZONE | households |  5000  | HH46to61k3plus                  |
+ |  HH61to76k1to2                     |AZONE | households |  5000  | HH61to76k1to2                   |
+ |  HH61to76k3plus                    |AZONE | households |  5000  | HH61to76k3plus                  |
+ |  HH76to106k1to2                    |AZONE | households |  5000  | HH76to106k1to2                  |
+ |  HH76to106k3plus                   |AZONE | households |  5000  | HH76to106k3plus                 |
+ |  HH8to15k1to2                      |AZONE | households |  5000  | HH8to15k1to2                    |
+ |  HH8to15k3plus                     |AZONE | households |  5000  | HH8to15k3plus                   |
+
+#### Workers by Occupation (Alpha)
 
 The total labor dollars by zone output from AA are read in
 (spg.labor.dollars.by.zone =
@@ -483,41 +518,21 @@ b.  Alpha zone total workers by occupation is calculated by dividing the
 c.  The household category is collapsed and workers by occupation and alpha
     zone is retained as a control.
 
-## Table 4 PopulationSim2 Controls (in addition to PopulationSim1 controls)
-
-|Type| Target | Geography | Seed\_table | Importance | Control\_field |
-|-------------------------------|------------------------------------|------|------------|--------|---------------------------------|
-| Households by Size and Income |  HH0to8k1to2                       |AZONE | households |  5000  | HH0to8k1to2                     |
-|                               |  HH0to8k3plus                      |AZONE | households |  5000  | HH0to8k3plus                    |
-|                               |  HH106kUp1to2                      |AZONE | households |  5000  | HH106kUp1to2                    |
-|                               |  HH106kUp3plus                     |AZONE | households |  5000  | HH106kUp3plus                   |
-|                               |  HH15to23k1to2                     |AZONE | households |  5000  | HH15to23k1to2                   |
-|                               |  HH15to23k3plus                    |AZONE | households |  5000  | HH15to23k3plus                  |
-|                               |  HH23to32k1to2                     |AZONE | households |  5000  | HH23to32k1to2                   |
-|                               |  HH23to32k3plus                    |AZONE | households |  5000  | HH23to32k3plus                  |
-|                               |  HH32to46k1to2                     |AZONE | households |  5000  | HH32to46k1to2                   |
-|                               |  HH32to46k3plus                    |AZONE | households |  5000  | HH32to46k3plus                  |
-|                               |  HH46to61k1to2                     |AZONE | households |  5000  | HH46to61k1to2                   |
-|                               |  HH46to61k3plus                    |AZONE | households |  5000  | HH46to61k3plus                  |
-|                               |  HH61to76k1to2                     |AZONE | households |  5000  | HH61to76k1to2                   |
-|                               |  HH61to76k3plus                    |AZONE | households |  5000  | HH61to76k3plus                  |
-|                               |  HH76to106k1to2                    |AZONE | households |  5000  | HH76to106k1to2                  |
-|                               |  HH76to106k3plus                   |AZONE | households |  5000  | HH76to106k3plus                 |
-|                               |  HH8to15k1to2                      |AZONE | households |  5000  | HH8to15k1to2                    |
-|                               |  HH8to15k3plus                     |AZONE | households |  5000  | HH8to15k3plus                   |
-| Workers by Occupation         |  A1\_Mgmt\_Bus                     |AZONE | persons    |  10000 | A1-Mgmt Bus                     |
-|                               |  B1\_Prof\_Specialty               |AZONE | persons    |  10000 | B1-Prof Specialty               |
-|                               |  B2\_Education                     |AZONE | persons    |  10000 | B2-Education                    |
-|                               |  B3\_Health                        |AZONE | persons    |  10000 | B3-Health                       |
-|                               |  B4\_Technical\_Unskilled          |AZONE | persons    |  10000 | B4-Technical Unskilled          |
-|                               |  C1\_Sales\_Clerical\_Professionals|AZONE | persons    |  10000 | C1-Sales Clerical Professionals |
-|                               |  C2\_Sales\_Service                |AZONE | persons    |  10000 | C2-Sales Service                |
-|                               |  C3\_Clerical                      |AZONE | persons    |  10000 | C3-Clerical                     |
-|                               |  C4\_Sales\_Clerical\_Unskilled    |AZONE | persons    |  10000 | C4-Sales Clerical Unskilled     |
-|                               |  D1\_Production\_Specialists       |AZONE | persons    |  10000 | D1-Production Specialists       |
-|                               |  D2\_MaintConstRepair\_Specialists |AZONE | persons    |  10000 | D2-MaintConstRepair Specialists |
-|                               |  D3\_ProtectTrans\_Specialists     |AZONE | persons    |  10000 | D3-ProtectTrans Specialists     |
-|                               |  D4\_Blue\_Collar\_Unskilled       |AZONE | persons    |  10000 | D4-Blue Collar Unskilled        |
+| Target | Geography | Seed Table | Importance | Control Field |
+|------------------------------------|------|------------|--------|---------------------------------|
+|  A1\_Mgmt\_Bus                     |AZONE | persons    |  10000 | A1-Mgmt Bus                     |
+|  B1\_Prof\_Specialty               |AZONE | persons    |  10000 | B1-Prof Specialty               |
+|  B2\_Education                     |AZONE | persons    |  10000 | B2-Education                    |
+|  B3\_Health                        |AZONE | persons    |  10000 | B3-Health                       |
+|  B4\_Technical\_Unskilled          |AZONE | persons    |  10000 | B4-Technical Unskilled          |
+|  C1\_Sales\_Clerical\_Professionals|AZONE | persons    |  10000 | C1-Sales Clerical Professionals |
+|  C2\_Sales\_Service                |AZONE | persons    |  10000 | C2-Sales Service                |
+|  C3\_Clerical                      |AZONE | persons    |  10000 | C3-Clerical                     |
+|  C4\_Sales\_Clerical\_Unskilled    |AZONE | persons    |  10000 | C4-Sales Clerical Unskilled     |
+|  D1\_Production\_Specialists       |AZONE | persons    |  10000 | D1-Production Specialists       |
+|  D2\_MaintConstRepair\_Specialists |AZONE | persons    |  10000 | D2-MaintConstRepair Specialists |
+|  D3\_ProtectTrans\_Specialists     |AZONE | persons    |  10000 | D3-ProtectTrans Specialists     |
+|  D4\_Blue\_Collar\_Unskilled       |AZONE | persons    |  10000 | D4-Blue Collar Unskilled        |
 
 # Inputs:
 
