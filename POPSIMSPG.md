@@ -127,11 +127,33 @@ follows –
     *SynPopTAZSummary.csv* file which summarizes the synthetic
     population by TAZ.
 
-The following wiki page contains information about PopulationSim inputs and outputs. For more information on the data used to set up PopulationSim and how the software works, see below.
+The following tables describe PopulationSim inputs and outputs. Each table lists the input or output file, describes the file, indicate the location of the file, and lists the SWIM modules that are responsible for its creation (inputs) or consumption (outputs). A few key files are described in more detail. For more information on the data used to set up PopulationSim and how the software works, see the following sections.
 
 # Inputs:
 
 ![Inputs](images/PopulationSim_Inputs.png)
+
+A brief description of some important input files follows.
+
+**ACS Occupation Categories File:**
+
+acs\_occupation\_2005\_2009\_forPopSim.csv lists all occupations from Census and
+maps them to a PECAS occupation label. The file is used to lookup the occupation field from PUMS seed data, and assign it to a PECAS occupation. The origin of the file is from the initial SPG implementation. However, the original file (acs\_occupation\_2005\_2009.csv) was missing many occupation categories that exist in the current ACS PUMS data, so it was modified to include occupation categories that were missing by finding the closest occupation code in the original file, and the PECAS occupation label for that code was assigned to the missing occupation.
+
+**JobsToWorkersFactor File:**
+
+The NED model produces both jobs (employment) and workers (persons),
+reflecting the mismatch between US Bureau of Economic Analysis job data
+and Census worker data. NED forecasted jobs are adjusted by fixed
+factors into workers based on the factors in this file, accounting for mismatches between industry
+categories as well as workers working multiple jobs.
+
+**WorkersPerHouseholdMarginalsxYEAR File:**
+
+This file is created using census data. The current file has workers per
+household records from 1990 to 2000. Households are grouped by number of
+worker categories such as 0, 1, 2, 3, 4 and 5.4 (average number of
+workers in 5+ worker households).
 
 # Outputs:
 
@@ -266,33 +288,7 @@ Note: SW\_UNSPLIT\_IND and SW\_SPLIT\_IND were exactly the same field in the old
 This section describes the data preparation performed for implementing
 PopulationSim for SWIM-TLUMIP. This includes creating the seed data and
 control data for synthesizing population and they are described in
-section 1.1 and 1.2 respectively. A brief description of some important
-input files are as follows.
-
-**ACS Occupation Categories File:**
-
-acs\_occupation\_2005\_2009.csv lists all occupations from Census and
-maps them to a PECAS occupation label. This file was modified to include
-occupation categories that were missing, in comparison to the PUMS seed
-data. The missing categories were identified and included in the
-acs\_occupation\_2005\_2009\_forPopSim.csv file and the closest
-occupationLabel was assigned.
-
-**JobsToWorkersFactor File:**
-
-The NED model produces both jobs (employment) and workers (persons),
-reflecting the mismatch between US Bureau of Economic Analysis job data
-and Census worker data. NED forecasted jobs are adjusted by fixed
-factors into workers, accounting for mismatches between industry
-categories as well as workers working multiple jobs.
-
-**WorkersPerHouseholdMarginalsxYEAR File:**
-
-This file is created using census data. The current file has workers per
-household records from 1990 to 2000. Households are grouped by number of
-worker categories such as 0, 1, 2, 3, 4 and 5.4 (average number of
-workers in 5+ worker households).
-
+section 1.1 and 1.2 respectively. 
 ## Create Seed Data
 
 PopulationSim uses seed data consisting of households and persons to
