@@ -151,8 +151,139 @@ follows –
     *SynPopTAZSummary.csv* file which summarizes the synthetic
     population by TAZ.
 
-The following wiki page contains information about the controls, inputs and outputs
-of various steps in the implementation of PopulationSim. 
+The following wiki page contains information about PopulationSim inputs and outputs. For more information on the data used to set up PopulationSim and how the software works, see below.
+
+# Inputs:
+
+![Inputs](images/PopulationSim_Inputs.png)
+
+# Outputs:
+
+![Outputs](images/PopulationSim_Outputs.png)
+
+## Output Files:
+
+This section contains the output files and defines the fields within
+them.
+
+### filename: spg2\_synthetic\_households.csv
+
+ |Field  | Description | Values                               |
+|-------|-------------|--------------------------------------|
+| NP    |  Number of persons in household       | 0 to max number of persons                       |
+| BLD   |  Number of units in structure         | 01 .Mobile home or trailer                       |
+|       |                                       | 02 .One-family house detached                    |
+|       |                                       | 03 .One-family house attached                    |
+|       |                                       | 04 .2 Apartments                                 |
+|       |                                       | 05 .3-4 Apartments                               |
+|       |                                       | 06 .5-9 Apartments                               |
+|       |                                       | 07 .10-19 Apartments                             |
+|       |                                       | 08 .20-49 Apartments                             |
+|       |                                       | 09 .50 or more apartments                        |
+|       |                                       | 10 .Boat, RV, van, etc.                          |
+| NWESR |  Number of workers                    | 0 .N/A (less than 16 years old)                  |
+|       |                                       | 1 .Civilian employed, at work                    |
+|       |                                       | 2 .Civilian employed, with a job but not at work |
+|       |                                       | 3 .Unemployed                                    |
+|       |                                       | 4 .Armed forces, at work                         |
+|       |                                       | 5 .Armed forces, with a job but not at work      |
+|       |                                       | 6 .Not in labor force                            |
+| VEH   |  Number of vehicles                   | 0 .No vehicles                                   |
+|       |                                       | 1 .1 vehicle                                     |
+|       |                                       | 2 .2 vehicles                                    |
+|       |                                       | 3 .3 vehicles                                    |
+|       |                                       | 4 .4 vehicles                                    |
+|       |                                       | 5 .5 vehicles                                    |
+|       |                                       | 6 .6 or more vehicles                            |
+| hh\_id| Household ID                          |1 to max ID                                       |
+| HHINC2009| Household income in dollars (\$2009)  |-999 to max income                                |
+| AZONE   | lpha zone                            |1 to max zone number                              |
+
+
+### filename: spg2\_synthetic\_persons.csv
+
+|Field | Description |Values | 
+ |------|----------------------|---------------------------| 
+ | per\_num | Person ID |
+ | AGEP | Age | 00 .Under 1 year |
+ | | | 01..99 .1 to 99 years (Top-coded\*\*\*) |
+ | SEX | Gender | 1 .Male |
+ | | | 2 .Female |
+ | Hh\_id | Household ID | |
+ | ESR | Work status | 0 .N/A (less than 16 years old) |
+ | | | 1 .Civilian employed, at work |
+ | | | 2 .Civilian employed, with a job but not at work |
+ | | | 3 .Unemployed |
+ | | | 4 .Armed forces, at work |
+ | | | 5 .Armed forces, with a job but not at work |
+ | | | 6 .Not in labor force |
+ | SCH | School enrollment | b .N/A (less than 3 years old) |
+ | | | 1 .No, has not attended in the last 3 months |
+ | | | 2 .Yes, public school or public college |
+ | | | 3 .Yes, private school or college or home school |
+ | INDP | Census Industry code | Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
+ | OCCP | Census Occupation code | Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
+ | Occupation | PECAS Occupation ID | Occupation categories consistent with AA  |
+ | occupationLabel | PECAS Occupation label | Labels for occupation categories |
+ | split\_industry\_id | PECAS Split industry ID | Split industry codes consistent with AA |
+ | split\_industry | PECAS Split industry label | Labels for split industry codes |
+
+
+#### filename: SynPopH.csv
+
+ |Field | Description |Values |                                                                                                                                                                                         
+ |------|----------------------|---------------------------| 
+ | HHID    | Household ID                         |                                |
+ | Persons | Number of persons in household       |  0 to max persons              |
+ | UNITS1  | Number of units in structure         |  01 .Mobile home or trailer    |
+ |         |                                      |  02 .One-family house detached |
+ |         |                                      |  03 .One-family house attached |
+ |         |                                      |  04 .2 Apartments              |
+ |         |                                      |  05 .3-4 Apartments            |
+ |         |                                      |  06 .5-9 Apartments            |
+ |         |                                      |  07 .10-19 Apartments          |
+ |         |                                      |  08 .20-49 Apartments          |
+ |         |                                      |  09 .50 or more apartments     |
+ |         |                                      |  10 .Boat, RV, van, etc.       |
+ | AUTOS   | Number of autos owned                |  0 .No vehicles                |
+ |         |                                      |  1 .1 vehicle                  |
+ |         |                                      |  2 .2 vehicles                 |
+ |         |                                      |  3 .3 vehicles                 |
+ |         |                                      |  4 .4 vehicles                 |
+ |         |                                      |  5 .5 vehicles                 |
+ |         |                                      |  6 .6 or more vehicles         |
+ | RHHINC  | Household income in dollars (\$2009) |  -999 to max income            |
+ | AZONE   | Alpha zone                           |  1 to max zone number          |
+
+
+#### filename: SynPopP.csv
+
+|Field  | Description | Values                               |
+|-------|-------------|--------------------------------------|                                                                                                                                            
+|  HH\_ID           | Household ID        |  Household ID                                                                                                                                                 |
+|  PERS\_ID         | Person ID           |  Person ID                                                                                                                                                    |
+|  AGE              | Age                 |  00 .Under 1 year                                                                                                                                             |
+|                   |                     |  01..99 .1 to 99 years (Top-coded\*\*\*)                                                                                                                      |
+|  SEX              | Gender              |  1 .Male                                                                                                                                                      |
+|                   |                     |  2 .Female                                                                                                                                                    |
+|  RLABOR           | Worker status       |  0 .N/A (less than 16 years old)                                                                                                                              |
+|                   |                     |  1 .Civilian employed, at work                                                                                                                                |
+|                   |                     |  2 .Civilian employed, with a job but not at work                                                                                                             |
+|                   |                     |  3 .Unemployed                                                                                                                                                |
+|                   |                     |  4 .Armed forces, at work                                                                                                                                     |
+|                   |                     |  5 .Armed forces, with a job but not at work                                                                                                                  |
+|                   |                     |  6 .Not in labor force                                                                                                                                        |
+|  SCHOOL           | Student status      |  0 .N/A (less than 3 years old)                                                                                                                               |
+|                   |                     |  1 .No, has not attended in the last 3 months                                                                                                                 |
+|                   |                     |  2 .Yes, public school or public college                                                                                                                      |
+|                   |                     |  3 .Yes, private school or college or home school                                                                                                             |
+|  INDUSTRY         | Industry code       |  Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>   |
+|  OCCUP            | Occupation          |  Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
+|  SW\_UNSPLIT\_IND | Unsplit Industry ID |                                                                                                                                                               |
+|  SW\_OCCUP        | Split Occupation ID |                                                                                                                                                               |
+|  SW\_SPLIT\_IND   | Split Industry ID   |  |
+
+
 
 # Data Preparation
 
@@ -529,135 +660,4 @@ c.  The household category is collapsed and workers by occupation and alpha
 |  D2\_MaintConstRepair\_Specialists |AZONE | persons    |  10000 | D2-MaintConstRepair Specialists |
 |  D3\_ProtectTrans\_Specialists     |AZONE | persons    |  10000 | D3-ProtectTrans Specialists     |
 |  D4\_Blue\_Collar\_Unskilled       |AZONE | persons    |  10000 | D4-Blue Collar Unskilled        |
-
-# Inputs:
-
-![Inputs](images/PopulationSim_Inputs.png)
-
-# Outputs:
-
-![Outputs](images/PopulationSim_Outputs.png)
-
-## Output Files:
-
-This section contains the output files and defines the fields within
-them.
-
-### filename: spg2\_synthetic\_households.csv
-
- |Field  | Description | Values                               |
-|-------|-------------|--------------------------------------|
-| NP    |  Number of persons in household       | 0 to max number of persons                       |
-| BLD   |  Number of units in structure         | 01 .Mobile home or trailer                       |
-|       |                                       | 02 .One-family house detached                    |
-|       |                                       | 03 .One-family house attached                    |
-|       |                                       | 04 .2 Apartments                                 |
-|       |                                       | 05 .3-4 Apartments                               |
-|       |                                       | 06 .5-9 Apartments                               |
-|       |                                       | 07 .10-19 Apartments                             |
-|       |                                       | 08 .20-49 Apartments                             |
-|       |                                       | 09 .50 or more apartments                        |
-|       |                                       | 10 .Boat, RV, van, etc.                          |
-| NWESR |  Number of workers                    | 0 .N/A (less than 16 years old)                  |
-|       |                                       | 1 .Civilian employed, at work                    |
-|       |                                       | 2 .Civilian employed, with a job but not at work |
-|       |                                       | 3 .Unemployed                                    |
-|       |                                       | 4 .Armed forces, at work                         |
-|       |                                       | 5 .Armed forces, with a job but not at work      |
-|       |                                       | 6 .Not in labor force                            |
-| VEH   |  Number of vehicles                   | 0 .No vehicles                                   |
-|       |                                       | 1 .1 vehicle                                     |
-|       |                                       | 2 .2 vehicles                                    |
-|       |                                       | 3 .3 vehicles                                    |
-|       |                                       | 4 .4 vehicles                                    |
-|       |                                       | 5 .5 vehicles                                    |
-|       |                                       | 6 .6 or more vehicles                            |
-| hh\_id| Household ID                          |1 to max ID                                       |
-| HHINC2009| Household income in dollars (\$2009)  |-999 to max income                                |
-| AZONE   | lpha zone                            |1 to max zone number                              |
-
-
-### filename: spg2\_synthetic\_persons.csv
-
-|Field | Description |Values | 
- |------|----------------------|---------------------------| 
- | per\_num | Person ID |
- | AGEP | Age | 00 .Under 1 year |
- | | | 01..99 .1 to 99 years (Top-coded\*\*\*) |
- | SEX | Gender | 1 .Male |
- | | | 2 .Female |
- | Hh\_id | Household ID | |
- | ESR | Work status | 0 .N/A (less than 16 years old) |
- | | | 1 .Civilian employed, at work |
- | | | 2 .Civilian employed, with a job but not at work |
- | | | 3 .Unemployed |
- | | | 4 .Armed forces, at work |
- | | | 5 .Armed forces, with a job but not at work |
- | | | 6 .Not in labor force |
- | SCH | School enrollment | b .N/A (less than 3 years old) |
- | | | 1 .No, has not attended in the last 3 months |
- | | | 2 .Yes, public school or public college |
- | | | 3 .Yes, private school or college or home school |
- | INDP | Census Industry code | Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
- | OCCP | Census Occupation code | Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
- | Occupation | PECAS Occupation ID | Occupation categories consistent with AA  |
- | occupationLabel | PECAS Occupation label | Labels for occupation categories |
- | split\_industry\_id | PECAS Split industry ID | Split industry codes consistent with AA |
- | split\_industry | PECAS Split industry label | Labels for split industry codes |
-
-
-#### filename: SynPopH.csv
-
- |Field | Description |Values |                                                                                                                                                                                         
- |------|----------------------|---------------------------| 
- | HHID    | Household ID                         |                                |
- | Persons | Number of persons in household       |  0 to max persons              |
- | UNITS1  | Number of units in structure         |  01 .Mobile home or trailer    |
- |         |                                      |  02 .One-family house detached |
- |         |                                      |  03 .One-family house attached |
- |         |                                      |  04 .2 Apartments              |
- |         |                                      |  05 .3-4 Apartments            |
- |         |                                      |  06 .5-9 Apartments            |
- |         |                                      |  07 .10-19 Apartments          |
- |         |                                      |  08 .20-49 Apartments          |
- |         |                                      |  09 .50 or more apartments     |
- |         |                                      |  10 .Boat, RV, van, etc.       |
- | AUTOS   | Number of autos owned                |  0 .No vehicles                |
- |         |                                      |  1 .1 vehicle                  |
- |         |                                      |  2 .2 vehicles                 |
- |         |                                      |  3 .3 vehicles                 |
- |         |                                      |  4 .4 vehicles                 |
- |         |                                      |  5 .5 vehicles                 |
- |         |                                      |  6 .6 or more vehicles         |
- | RHHINC  | Household income in dollars (\$2009) |  -999 to max income            |
- | AZONE   | Alpha zone                           |  1 to max zone number          |
-
-
-#### filename: SynPopP.csv
-
-|Field  | Description | Values                               |
-|-------|-------------|--------------------------------------|                                                                                                                                            
-|  HH\_ID           | Household ID        |  Household ID                                                                                                                                                 |
-|  PERS\_ID         | Person ID           |  Person ID                                                                                                                                                    |
-|  AGE              | Age                 |  00 .Under 1 year                                                                                                                                             |
-|                   |                     |  01..99 .1 to 99 years (Top-coded\*\*\*)                                                                                                                      |
-|  SEX              | Gender              |  1 .Male                                                                                                                                                      |
-|                   |                     |  2 .Female                                                                                                                                                    |
-|  RLABOR           | Worker status       |  0 .N/A (less than 16 years old)                                                                                                                              |
-|                   |                     |  1 .Civilian employed, at work                                                                                                                                |
-|                   |                     |  2 .Civilian employed, with a job but not at work                                                                                                             |
-|                   |                     |  3 .Unemployed                                                                                                                                                |
-|                   |                     |  4 .Armed forces, at work                                                                                                                                     |
-|                   |                     |  5 .Armed forces, with a job but not at work                                                                                                                  |
-|                   |                     |  6 .Not in labor force                                                                                                                                        |
-|  SCHOOL           | Student status      |  0 .N/A (less than 3 years old)                                                                                                                               |
-|                   |                     |  1 .No, has not attended in the last 3 months                                                                                                                 |
-|                   |                     |  2 .Yes, public school or public college                                                                                                                      |
-|                   |                     |  3 .Yes, private school or college or home school                                                                                                             |
-|  INDUSTRY         | Industry code       |  Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt>   |
-|  OCCUP            | Occupation          |  Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
-|  SW\_UNSPLIT\_IND | Unsplit Industry ID |                                                                                                                                                               |
-|  SW\_OCCUP        | Split Occupation ID |                                                                                                                                                               |
-|  SW\_SPLIT\_IND   | Split Industry ID   |  |
-
 
