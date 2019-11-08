@@ -56,9 +56,11 @@ To manually run PopulationSim for SWIM do the following:
   -   Run build\_run.bat to build the SWIM POPSIMSPG1 or POPSIMSPG2 properties file
   -   Run the command above, for example:
 
+```bat
 E:/tlumip/_test/root/model/lib/swimpy/python.exe
 E:/tlumip/_test/root/scenario/model/code/populationsimspg.py
 E:/tlumip/_test/root/scenario/outputs/t20/popsimspg2.properties runSPG2
+```
 
 Each of the POPSIMSPG modules call multiple python functions to
 implement PopulationSim. The python functions for the two modules are as
@@ -76,8 +78,7 @@ follows –
     create SPG format outputs for SWIM.
 
 -   **createSeed** : This module creates the seed data for running
-    PopulationSim. This module is run for each year and the seeds are
-    copied over for each scenario year. The seed data is created using
+    PopulationSim. The seed data is created using
     the PUMS (Public Use Microdata Sample) household and person data for
     the states of Oregon, California and Washington. PUMAs within the
     SWIM halo are filtered from the complete data set to obtain seed
