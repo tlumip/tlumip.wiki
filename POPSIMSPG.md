@@ -169,20 +169,8 @@ them. Note that the PopulationSim software creates households.csv and persons.cs
 |-------|-------------|--------------------------------------|
 | NP    |  Number of persons in household       | 0 to max number of persons                       |
 | BLD   |  Number of units in structure         | 01 .Mobile home or trailer <br> 02 .One-family house detached <br> 03 .One-family house attached <br> 04 .2 Apartments <br> 05 .3-4 Apartments <br> 06 .5-9 Apartments <br> 07 .10-19 Apartments      <br> 08 .20-49 Apartments <br> 09 .50 or more apartments <br> 10 .Boat, RV, van, etc.             |
-| NWESR |  Number of workers                    | 0 .N/A (less than 16 years old)                  |
-|       |                                       | 1 .Civilian employed, at work                    |
-|       |                                       | 2 .Civilian employed, with a job but not at work |
-|       |                                       | 3 .Unemployed                                    |
-|       |                                       | 4 .Armed forces, at work                         |
-|       |                                       | 5 .Armed forces, with a job but not at work      |
-|       |                                       | 6 .Not in labor force                            |
-| VEH   |  Number of vehicles                   | 0 .No vehicles                                   |
-|       |                                       | 1 .1 vehicle                                     |
-|       |                                       | 2 .2 vehicles                                    |
-|       |                                       | 3 .3 vehicles                                    |
-|       |                                       | 4 .4 vehicles                                    |
-|       |                                       | 5 .5 vehicles                                    |
-|       |                                       | 6 .6 or more vehicles                            |
+| NWESR |  Number of workers                    | 0 .N/A (less than 16 years old) <br> 1 .Civilian employed, at work <br> 2 .Civilian employed, with a job but not at work <br> 3 .Unemployed <br> 4 .Armed forces, at work <br> 5 .Armed forces, with a job but not at work <br> 6 .Not in labor force                            |
+| VEH   |  Number of vehicles                   | 0 .No vehicles <br> 1 .1 vehicle <br> 2 .2 vehicles <br> 3 .3 vehicles <br> 4 .4 vehicles <br> 5 .5 vehicles <br> 6 .6 or more vehicles                            |
 | hh\_id| Household ID                          |1 to max ID                                       |
 | HHINC2009| Household income in dollars (\$2009)  |-999 to max income                                |
 | AZONE   | lpha zone                            |1 to max zone number                              |
