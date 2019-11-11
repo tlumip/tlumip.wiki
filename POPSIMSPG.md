@@ -131,7 +131,32 @@ The following tables describe PopulationSim inputs and outputs. Each table lists
 
 # Inputs:
 
-![Inputs](images/PopulationSim_Inputs.png)
+| Input File | Description | Address | Modules |
+|----------------|----------------------|-----------------------------|--------------------------|
+| Properties File	| Module-specific properties from current model run. All functions in the PopulationSim script use these files to retrieve file input/output file locations and other model properties.	| /outputs/tyear/popsimspg1.properties <br> /outputs/tyear/popsimspg2.properties	| createDirectories <br> createSeed <br> spg1Controls <br> run_spg1 <br> spg1PostProcess <br> spg2Controls <br> spg2PostProcess |
+| PUMS Household (h) and Person (p) data for Oregon (41), California (06) and Washington (53). | Input household and person data by PUMA downloaded from the American Community Survey website. | root/census/psam_h06.csv  <br> root/census/psam_h41.csv <br> root/census/psam_h53.csv <br> root/census/psam_p06.csv <br> root/census/psam_p41.csv <br> root/census/psam_p53.csv	| createSeed |
+| PUMA to Alpha-Beta xwalk | Xwalk file created by SWIM_VISUM_Main.py | outputs/t20/puma_beta_alpha_xwalk.csv | createSeed <br> spg2Controls <br> spg2PostProcess |
+| pums_to_split_industry xwalk | Correspondence between pums occupation and industry codes to split industries | inputs/parameters/pums_to_split_industry.csv | createSeed |
+| ACS occupation categories | Updated ACS occupation categories including missing codes | inputs/parameters/acs_occupation_2005_2009_forPopSim.csv | createSeed |
+| Jobs to Workers Factor | Jobs to workers factor file | inputs/parameters/JobsToWorkersFactor.csv | spg1Controls |
+| Workers per HH | Workers per household distribution file | inputs/parameters/workersPerHouseholdMarginalxYEAR.csv | spg1Controls |
+| HH by HH Size Distribution | Household Size distribution from the input PUMS data. | inputs/parameters/hh_dist.csv | spg1Controls |
+| NED Employment | Forecast of the total amounts of production by activity, used to update TechnologyOptionsW and ActivityTotalW (see [Working Files][Working Files]) | /outputs/tyear/activity_forecast.csv | spg1Controls |
+| NED Population | Population forecast from the NED module | /outputs/tyear/population_forecast.csv | spg1Controls |
+| Household Seed | Seed household file | inputs/parameters/PopulationSimBase/data/seed_households.csv | spg1Controls | run_spg1 <br> run_spg2 |
+| Controls Configuration | Control file for running populationsim, contains information about household and person level control variables for generating synthetic population | outputs/tyear/PopulationSim/SPG1/configs/controls.csv <br> outputs/tyear/PopulationSim/SPG2/configs/controls.csv | run_spg1 <br> run_spg2 |
+| PopulationSim Settings | Software settings for PopulationSim | outputs/tyear/PopulationSim/SPG1/configs/settings.yaml <br> outputs/ tyear/PopulationSim/SPG2/configs/settings.yaml | run_spg1 <br> run_spg2 |
+| PopulationSim Log | PopulationSim log file | outputs/ tyear/PopulationSim/SPG1/configs/logging.yaml <br> outputs/tyear/PopulationSim/SPG1/configs/logging.yaml | run_spg1 <br> run_spg2 |
+| SPG1 Synthetic Households | Synthetic Households file | outputs/tyear/PopulationSim/SPG1/output/synthetic_households.csv | spg1PostProcess | spg2Controls |
+| SPG1 Synthetic Households | Synthetic Households file | outputs/tyear/PopulationSim/SPG1/output/synthetic_households.csv | spg2Controls |
+| SPG1 Synthetic Persons | Synthetic Persons file	| outputs/tyear/PopulationSim/SPG1/output/synthetic_persons.csv | spg2Controls |
+| HH by HH Category | SPG1 modelwide summary of households by category | /outputs/tyear/HouseholdsByHHCategory.csv | spg2Controls |
+| Activity Locations2 | Activity quantities by TAZ (alpha zone) | /outputs/tyear/ActivityLocations2.csv | spg2Controls |
+| Labor Dollar Production | Total amount of each type of labor produced by each household category in each zone | /outputs/tyear/laborDollarProduction.csv | spg2Controls |
+| SPG1 Region Control | Region Level control for SPG1 | outputs/tyear/PopulationSim/SPG1/data/control_region.csv | spg2Controls |
+| SGP2 Synthetic Households | Synthetic Households file | outputs/tyear/PopulationSim/SPG2/output/synthetic_households.csv | spg2PostProcess |
+| SPG2 Synthetic Persons | Synthetic Persons file | outputs/tyear/PopulationSim/SPG2/output/synthetic_persons.csv | spg2PostProcess |
+
 
 A brief description of some important input files follows.
 
