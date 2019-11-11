@@ -168,16 +168,8 @@ them. Note that the PopulationSim software creates households.csv and persons.cs
  |Field  | Description | Values                               |
 |-------|-------------|--------------------------------------|
 | NP    |  Number of persons in household       | 0 to max number of persons                       |
-| BLD   |  Number of units in structure         | 01 .Mobile home or trailer 
-                                              <br>02 .One-family house detached 
-                                              <br>03 .One-family house attached 
-                                              <br>04 .2 Apartments              
-                                              <br>05 .3-4 Apartments            
-                                              <br>06 .5-9 Apartments            
-                                              <br>07 .10-19 Apartments          
-                                              <br>08 .20-49 Apartments          
-                                              <br>09 .50 or more apartments     
-                                              <br>10 .Boat, RV, van, etc.                          |
+| BLD   |  Number of units in structure         | 01 .Mobile home or trailer <br> 02 .One-family house detached <br> 03 .One-family house attached <br> 04 .2 Apartments <br> 05 .3-4 Apartments <br> 06 .5-9 Apartments <br> 07 .10-19 Apartments          
+ <br> 08 .20-49 Apartments <br> 09 .50 or more apartments <br> 10 .Boat, RV, van, etc.             |
 | NWESR |  Number of workers                    | 0 .N/A (less than 16 years old)                  |
 |       |                                       | 1 .Civilian employed, at work                    |
 |       |                                       | 2 .Civilian employed, with a job but not at work |
