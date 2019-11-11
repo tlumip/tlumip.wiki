@@ -181,7 +181,25 @@ workers in 5+ worker households).
 
 # Outputs:
 
-![Outputs](images/PopulationSim_Outputs.png)
+| Output File | Description | Address | Modules |
+|----------------|----------------------|-----------------------------|--------------------------|
+| Seed Households | Seed household file | outputs/tyear/PopulationSim/SPG/data/seed_households.csv | createSeed |
+| Seed Persons | Seed persons file | outputs/tyear/PopulationSim/SPG/data/seed_persons.csv | createSeed |
+| HH by HH Size Distribution | SPG1 modelwide summary of households by category | inputs/parameters/hh_dist.csv | createSeed |
+| SPG1 Subseed Control | Controls at the subseed (sub-PUMA) geography. PopulationSim requires at least one geography smaller than the seed geography to run. This geography is fake and has a value of 1 for all entries.	| outputs/tyear/PopulationSim/SPG1/data/control_subseed.csv | spg1Controls |
+| SPG1 Region Control | Region Level control for SPG1 | outputs/tyear/PopulationSim/SPG1/data/control_region.csv | spg1Controls |
+| SPG1 Geo xwalk | xwalk between various geographies in seed and control data | outputs/tyear/PopulationSim/SPG1/data/geo_cross_walk.csv | spg1Controls |
+| SGP1 Synthetic Households | Synthetic Households file | outputs/tyear/PopulationSim/SPG1/output/synthetic_households.csv | run_spg1 |
+| SPG1 Synthetic Persons | Synthetic Persons file | outputs/tyear/PopulationSim/SPG1/output/synthetic_persons.csv | run_spg1 |
+| HH by HH Category | SPG1 modelwide summary of households by category | /outputs/tyear/HouseholdsByHHCategory.csv | spg1PostProcess |
+| SPG2 Alpha Zone Control | Alpha zone level controls for SPG2 | outputs/tyear/PopulationSim/SPG2/data/control_alpha.csv | spg2Controls |
+| SPG2 Region Control | Region level controls for SPG2 | outputs/tyear/PopulationSim/SPG2/data/control_region.csv | spg2Controls |
+| SPG2 Geo xwalk | xwalk between various geographies in seed and control data | outputs/tyear/PopulationSim/SPG2/data/geo_cross_walk.csv | spg2Controls |
+| SGP2 Synthetic Households | Synthetic Households file  | outputs/tyear/PopulationSim/SPG2/output/synthetic_households.csv | run_spg2 |
+| SPG2 Synthetic Persons | Synthetic Persons file | outputs/tyear/PopulationSim/SPG2/output/synthetic_persons.csv | run_spg2 |
+| SGP2 SynPopH | SWIM format synthetic households | outputs/tyear/SynPopH.csv | spg2PostProcess |
+| SPG2 SynPopP | SWIM format synthetic persons	 | outputs/tyear/SynPopP.csv | spg2PostProcess |
+| SynPop TAZ Summary | SWIM format TAZ summary of synthetic population | outputs/tyear/SynPop_Taz_Summary.csv | spg2PostProcess |
 
 ## Output Files:
 
