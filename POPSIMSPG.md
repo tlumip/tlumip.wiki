@@ -289,7 +289,7 @@ assigned a split\_industry\_id based on their Industry and Occupation
 IDs. The creation of these variables is described in detail in following
 paragraphs.
 
-**Household ‘Category’ Variable:**
+### Household ‘Category’ Variable
 
 SPG2 uses households by household size and income as a control variable
 at the alpha zone level, hence the seed household data must contain this
@@ -301,7 +301,7 @@ noted that the HINCP field was multiplied with adjustment factors to
 convert all records (2013-2017) to 2017 dollars and later multiplied by
 another factor to convert 2017 dollars to 2009 dollars.
 
-**Table 1 HOUSEHOLD CATEGORY VARIABLE DEFINITIONS**
+#### Table 1 HOUSEHOLD CATEGORY VARIABLE DEFINITIONS
 
   |VARIABLE|HOUSEHOLD SIZE|HOUSEHOLD INCOME (\$)
  |------------------|--------------------|---------------------------|
@@ -324,7 +324,7 @@ another factor to convert 2017 dollars to 2009 dollars.
  | HH106kUp1to2     | 1 to 2             |  More than 106000|
  | HH106kUp3plus    | 3 or more          |  More than 106000 |
 
-**‘split industry ID’ variable**
+### ‘split industry ID’ variable
 
 In SWIM, the number of households generated in the region is driven by
 the demand for labor in any given simulation year. The model attempts to
@@ -358,7 +358,7 @@ of proportions and is denoted by the ‘prev\_cumprop’ field. The worker
 is assigned to the split industry whose range contains the random draw
 and is identified in the ‘select’ field in the table.
 
-## Table 2 Split Industry Assignment To Workers
+#### Table 2 Split Industry Assignment To Workers
 
  |INDP|OCCP|split\_ind\_id|split\_industry|proportion|draw|cumprop|prev\_cumprop|select|
  |-----|------|----------------|-----------------|--------|--------|---------|-------------|--------|
