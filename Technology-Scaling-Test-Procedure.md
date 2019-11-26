@@ -6,6 +6,6 @@ To confirm that the port was successful, we performed the following test:
 - We wrote a test case (using Python's unittest module) to confirm that the standard PECAS implementation of Technology Scaling replicated the spreadsheet when given the test files.
 - We ran the test case on the SWIM port to confirm that it also replicated the spreadsheet.
 
-The test program and test inputs are provided in [this folder](technology_scaling_test). To run the test, copy test_techscaling.py and the technology_scaling_test folder into the model/code folder of a SWIM scenario, and run test_techscaling.py using Python unittest. The command should look like `python -m unittest discover`, and be run with model/code as the current directory. The test will print "OK" at the end if it passes.
+The test program and test inputs are provided in [this zipped folder](../technology_scaling_test.zip). To run the test, copy test_techscaling.py and the technology_scaling_test folder into the model/code folder of a SWIM scenario, and run test_techscaling.py using Python unittest. The command should look like `python -m unittest discover`, and be run with model/code as the current directory. The test will print "OK" at the end if it passes.
 
 The spreadsheet used to replicate Technology Scaling with the test files is also included in the folder, under the name "Tech Scaling Example.xlsx".
