@@ -13,7 +13,6 @@
   1. [NED - New Economic Demographics](NED)
   1. [ALD - Aggregate Land Development](ALD)
   1. [AA - Activity Allocation](AA)
-  1. [SPG - Synthetic Population Generator](SPG)
   1. [POPSIMSPG - PopulationSim Synthetic Population Generator](POPSIMSPG)
   1. [PT - Person Transport](PT)
   1. [CT - Commercial Transport](CT)
