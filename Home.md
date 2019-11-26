@@ -30,6 +30,8 @@
   1. [Revising SWIM Zones](Process-of-Revising-SWIM-Zone-Structure)
   1. [Cost Inputs Overview](Costs-Overview)
   1. [Model Development Report](https://github.com/tlumip/model-dev-report)
+  1. [Technology Scaling Test Procedure](Technology-Scaling-Test-Procedure)
+  1. [September 2019 AA Code Deployment](September-2019-New-AA-Code-Deployment)
 
 # About SWIM TLUMIP
 Since the mid-1990s, ODOT has led the ground-breaking Transportation Land use Model Improvement Program (TLUMIP) with the help of a top notch consultant team and guidance from an internationally acclaimed Peer Review panel.  The forward-looking TLUMIP program has spun off two land use models (PECAS and UrbanSim) and exercised one of the first tour-based simulation models (first use at a statewide level), among other innovations. The evolving statewide model has been used on many key state and regional policy studies in Oregon, The program’s contributions to national research & practice were evident in five Symposia over the years which brought together leading experts to share integrated modeling experience.
