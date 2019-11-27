@@ -342,7 +342,7 @@ Next, run the "run_model.bat" to start a model run. Running either of the two ba
 
 AA does an iterative search for a set of commodity prices that will make the supply and demand of each commodity balance at each exchange location (referred to as *clearing the market*). At each iteration, it increases the price where the demand exceeds the supply (a shortage), and decreases the price where the supply exceeds the demand (a surplus). It then reruns the choice model to produce new supply and demand amounts. This continues until the difference between the supply and demand of each commodity in each zone is small enough.
 
-AA fails when it reaches its maximum number of iterations with the difference between supply and demand still too big. This can happen for several three main reasons:
+AA fails when it reaches its maximum number of iterations with the difference between supply and demand still too big. This can happen for three main reasons:
 
 1. Maybe it is impossible to clear the market while satisfying the constraints imposed on the model. AA notices that it cannot move the supply and demand for a commodity towards each other and gives up on that commodity, preventing it from ever reaching its target. This is an *inconsistency* problem.
 
@@ -408,6 +408,75 @@ If the overall balance is good, check the zones reported in the log file as havi
 
 - Check FloorspaceW.csv to confirm that there is enough floor space in the zone to support the needed producers (for "p" commodities) or consumers (for "c" commodities). It may be that space is too expensive for the needed activity to locate in that zone.
 
+# Preprocessing steps
+
+A few small programs run before AA starts, though the SWIM system considers them to be part of AA. They prepare input files for AA in the format that AA expects, and adjusts some of the values so that AA is more stable in later years.
+
+## Retail Exchange
+
+Retail Exchange is a Python program that adjusts the size terms for certain goods in proportion to the amount of retail and warehouse space in each zone. 
+
+## The Java Preprocessor
+
+The Java Preprocessor is a Java program, originally integrated into the main AA program, that does several small processing steps:
+
+- It puts the total region-wide activity amounts into ActivityTotalsW.csv. These amounts are derived from ActivityTotalsI, and modified by household counts from SPG, activity and government forecasts from NED, and office support amounts required for production activities according to TechnologyOptionsI.
+- It puts the amounts of floor space by zone into FloorspaceW.csv. These amounts are derived from FloorspaceI, modified with agricultural amounts from AgForestFloorspace.
+- It puts the zone constants and size terms into ActivitiesZonalValuesW.csv. These amounts are derived from ActivitiesZonalValuesI and the previous year's ActivityLocations, and modified by the amounts of construction activity reported in the Increments file as well as an optional decay of the zone constants over time.
+
+
+## Technology Scaling
+
+Technology Scaling is a Python program implemented using a SQLite database that it creates. Its purpose is to keep the economy balanced in future years, even if changing economic conditions produce a large shortage or surplus. For example, if the total quantity of industry in a region grows faster than the number of employable people, then at some point everyone will be employed and there will be a labor shortage. There are two possible responses to this situation:
+
+- More people who live outside the region start commuting across the border to work in the region (or fewer people commute out of the region);
+- Industry finds ways to produce other than hiring workers e.g. by investing in automation.
+
+Technology scaling applies both of these responses to the AA inputs each year. It adjusts the total amounts of importer and exporter activities in ActivityTotalsW.csv, and scales the technical coefficients in TechnologyOptionsI.csv (to produce TechnologyOptionsW.csv), in response to changes in the net production of each commodity.
+
+First, the total expected production of a commodity *p* in future year *y* is the sum of the amounts produced by each activity. Each production amount is the amount of activity (*S*) times the make coefficient (*a*) in the EV (expected value) option in TechnologyOptionsI.csv:
+
+<img src="images/techscaling_eq1.png" style="width: 800px;"/>
+
+Some of this production is consumed within the model region, but the rest has to be exported by AA's exporter activities. We assume that the outside world is large enough that it can absorb increases in production by buying more from the model region. So the amount of each exporter activity is scaled in proportion to the increase in production:
+
+<img src="images/techscaling_eq2.png" style="width: 800px;"/>
+
+The base year make is taken directly from the MakeUse.csv file in the base year, while the make in year *y* is estimated as above.
+
+A similar calculation is done for the importers. First the expected consumption of commodity *p* in year *y* is calculated as:
+
+<img src="images/techscaling_eq3.png" style="width: 800px;"/>
+
+Then the amount of each importer is scaled so that it can absorb increases in consumption by selling more to the model region:
+
+<img src="images/techscaling_eq4.png" style="width: 800px;"/>
+
+We also have to account for "exogenous supply" - supply that the model artificially adds to a zone to make up for a shortage (or removes to make up for a surplus). The net exogenous supply *ne* is found by subtracting the base year total use from the base year total make, all from MakeUse.csv.
+
+To balance each put, we calculate an adjustment factor *f* for each year that should be positive if there is too much consumption and negative if there is too much production. We scale the imports by a factor of (1 + *f*) and exports and use coefficients by a factor of (1 - *f*), so that the model will increase imports and limit exports and internal consumption if *f* is positive. After this adjustment, the total expected supply should equal the total expected demand:
+
+<img src="images/techscaling_eq6.png" style="width: 800px;"/>
+
+Solving for *f*:
+
+<img src="images/techscaling_eq7.png" style="width: 800px;"/>
+
+Now we scale the imports, exports, and use coefficients as described above:
+
+<img src="images/techscaling_eq8.png" style="width: 800px;"/>
+
+<img src="images/techscaling_eq9.png" style="width: 800px;"/>
+
+<img src="images/techscaling_eq10.png" style="width: 800px;"/>
+
+Note that imports and exports get scaled twice; first in proportion to the internal consumption and production, and then by the *f* factor.
+
+Technology Scaling replaces earlier partial implementations of both import/export scaling and use coefficient scaling, which were part of the Java Preprocessor. The original import/export scaling simply set the total importers equal to the expected production and the total exporters equal to the expected consumption. The original coefficient scaling applied only to the consumption of labor and was independent of import/export scaling. Technology Scaling unifies these treatments into one step, with imports, exports, and use coefficients scaled together by a common factor chosen to balance the expected production and consumption.
+
+When Technology Scaling is turned on (using the new aa.technologyScaling setting), the Java Preprocessor automatically turns off the replaced features.
+
+
 # Inputs
 
 ## Model Settings
@@ -451,7 +520,8 @@ If the overall balance is good, check the zones reported in the log file as havi
 |aa.reference.data|@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.INPUTS@/parameters/|Path for AA zone system inputs|
 |aa.splitOutputToFloorspaceZones|TRUE|Whether AA should write the ActivityLocations2 file detailing activities by alpha zone|
 |aa.stringsInZonalMakeUse|FALSE|Whether to include the commodity and activity names directly in the ZonalMakeUse file, rather than their ID numbers|
-|aa.updateImportsAndExports|FALSE (flips to TRUE after the bootstrap year)|Whether to read forecast trade amounts from NED to update imports and exports|
+|aa.updateImportsAndExports|FALSE (flips to TRUE after the bootstrap year)|Whether to read forecast trade amounts from NED to update imports and exports; ignored if aa.technologyScaling is TRUE|
+|aa.technologyScaling|TRUE|Whether to use Technology Scaling to adjust import/export amounts and use coefficients; disables the older import/export scaling feature controlled by aa.updateImportsAndExports|
 |aa.useFloorspaceZones|TRUE|Whether floor space zones (alpha zones) are distinct from PECAS zones (beta zones)|
 |aa.useLogitProduction|TRUE|Not used, can remove|
 |aa.useLogitTechnologyChoice|TRUE|Not used, can remove|
@@ -486,6 +556,7 @@ If the overall balance is good, check the zones reported in the log file as havi
 |spg.income.size.income.upper.bounds|8000,15000,23000,32000,46000,61000,76000,106000|the upper bounds for the SPG income categories|
 |spg.input.data|@ROOT.DIR@/@SCENARIO.NAME@/ @SCENARIO.OUTPUTS@/t@SPG1.LAST.RUN@/|Path for inputs to AA that are written by SPG|
 |zip.extension|.zmx|File extension that AA should use when it writes ZipMatrix files|
+
 
 ## Input Files
 
@@ -585,15 +656,15 @@ Conversely, when large changes to the inputs are made, the equilibrium prices mi
 
 ## Working Files
 
-These are generated by the AA pre-processor based on the input files. The pre-processor ensures that data from the other modules is in a format that AA understands.
+These are generated by the AA preprocessing steps based on the input files.
 
 |File|Description|
 |---|---|
-|ActivityTotalsW.csv|Derived from ActivityTotalsI, modified by: the household counts from SPG; the activity/government forecast from NED; the updated import and export amounts based on the previous year's total production and consumption; and the office support amounts required for production activities according to TechnologyOptionsI|
-|FloorspaceW.csv|Derived from FloorspaceI, modified by AgForestFloorspace|
-|TechnologyOptionsW.csv|Derived from TechnologyOptionsI, modified based on the average wages paid in the forecast year versus the base year according to the activity forecast from NED|
-|ActivitiesZonalValuesW.csv|Derived from ActivitiesZonalValuesI and the previous year's ActivityLocations, modified by the amounts of construction activity reported in the Increments file as well as an optional decay of the zone constants over time|
-|ExchangeImportExportI.csv|Derived from the input file ExchangeImportExportI, with exchange size terms for certain commodities modified by the retexchange.py script (found in the model/code directory) to reflect the location of retail and warehouse space|
+|ActivityTotalsW.csv|Created by the Java Preprocessor to include SPG households, NED activity/government forecasts, and production activities; imports and exports modified by Technology Scaling|
+|FloorspaceW.csv|Created by the Java Preprocessor to include agricultural land|
+|TechnologyOptionsW.csv|Created by Technology Scaling|
+|ActivitiesZonalValuesW.csv|Created by the Java Preprocessor to include construction activity and decaying zone constants|
+|ExchangeImportExportI.csv|Created by Retail Exchange|
 
 ## Output Files
 
