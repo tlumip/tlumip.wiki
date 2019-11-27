@@ -1,6 +1,6 @@
 # Activity Allocation Module
 By John Abraham, Geraldine Fuenmayor, Graham Hill and Shena Kaul 
-Last updated April 26, 2019
+Last updated November 25, 2019
 
 # Table of Contents
 * [PECAS theoretical foundations](#pecas-theoretical-foundations)
@@ -48,17 +48,13 @@ Last updated April 26, 2019
 
 PECAS, which stands for Production, Exchange, Consumption Allocation System, is a generalized approach for simulating spatial economic systems. It is designed to provide land use simulation of the land use-transport interactive models [^John Douglas Hunt and Abraham 2005], which are suitable for policy tests in practical applications.
 
-PECAS was developed in Calgary by John Douglas Hunt and John E. Abraham between 1999 and 2003. They started working on formal applications using the whole system in 2005. The name of the framework comes from the Latin word pecas, which has the same root as 'pecadillo' meaning small sin or small error [^John Douglas Hunt 2012], making reference to the desirable small error in the land use forecasting. 
+PECAS was developed in Calgary by [HBA Specto](http://www.hbaspecto.com) in Calgary, primarily by John Douglas Hunt and John E. Abraham. They started working on formal applications using the whole system in 2005. The name of the framework comes from the Latin word pecas, which has the same root as 'pecadillo' meaning small sin or small error [^John Douglas Hunt 2012], making reference to the desirable small error in the land use forecasting. 
 
 PECAS like other land use models, uses discrete choice theory, specifically the nested logit formulation to simulate the choice behaviour of groups of actors (e.g. firms, households, industries called "activities" in PECAS) selecting from a set of discrete alternatives (e.g. zones, commodities, lifestyles). 
 
-Discrete choice models have their theoretical roots in random utility theory developed by Domenich, Mc Fadden and others [^De la Barra 1989]. Individuals are assumed to make choices in the pursuit of maximizing their utility, with representative component that can be identified and a random component that cannot, and is associated with individual idiosyncrasies, preferences and perceptions.
-
+Discrete choice models have their theoretical roots in random utility theory developed by Domenich, Mc Fadden and others [^De la Barra 1989]. Actors are assumed to make choices in the pursuit of maximizing their utility, with a representative component that can be identified and a random component that cannot, and is associated with individual idiosyncrasies, preferences and perceptions.
 
 PECAS uses a modified form of the logit equation called the "Additive Logit Model" and the random term of the utility measure assumes to follow Gumbel distribution [^J.E. Abraham and Hunt 2007]. As an example, a general form of the probability of an activity choosing location in the model is [^J. D. Hunt and Abraham 2009]: 
-
-
-
 
 
 <img src="images/Equation1.png" style="width: 800px;"/>
@@ -75,8 +71,8 @@ With the logit model, when the probability of an activity to locate in a zone ha
 PECAS is a generalization of the spatial input-output modelling approach in frameworks developed previously such as MEPLAN and TRANUS. In addition, it also includes elements from DELTA. Under certain simplifying assumptions, PECAS reduces to these other modelling systems [^John Douglas Hunt and Abraham 2005]. It offers an integrated representation of spatially distinct markets for the full range of exchanges, with the transport system and space development represented in more detail with specific treatments. In PECAS choices by industries and households are represented using multinomial logit models. 
 
 
-
 ## System of modules
+
 PECAS is an open source software distributed under the Apache 2 license (The Apache Software Fundation. 2004). It works with 4 modules to represent the complete spatial economic system. Two of them are considered PECAS modules, called Activity Allocation (AA) and Space Development (SD). These modules interact with each other and are linked together with two external modules, called Transportation (TR) and Economics and Demographics (ED). A description of these modules is provided below [^J. D. Hunt and Abraham 2009]:
 
 Activity Allocation Module (AA Module): This module represents how activities (households, industries or business and government) locate within the space provided by developers and how these activities interact with each other at a given point in time. 
@@ -92,12 +88,13 @@ The AA module works through time in a series of discrete time steps from one poi
  
 
 
-Ideally, the TR module used to calculate the congested travel times and associated transport disutilities is run for each year, after the AA module has been run for that year. Based on the study case, if the overall model run times are too long and travel conditions are relatively stable, the TR module can be run less often to save computation time.
+Ideally, the TR module is used to calculate the congested travel times and associated transport disutilities is run for each year, after the AA module has been run for that year. Based on the study case, if the overall model run times are too long and travel conditions are relatively stable, the TR module can be run less often to save computation time.
 
 The Activity Allocation (AA) module considers the behaviour of the activities to locate in the spatial economic system. Activities are represented by industries (business or firms), households, and government. Government could be optional depending on the interest of the application.
 
 The AA module is an aggregate allocation system using a modified form of the nested logit representation of three types of choices made by activities: location choice; technology choice, which imply ways (rates) of consumption and production of commodities (goods, services, labour, and floorspace); and, exchange location choice, which involve to choose an exchange zone for buying or selling the commodities given location and quantities produced and consumed (Figure 2). 
 
+The PECAS Space Development (SD) module is not used in the TLUMIP project. It applies a parcel based microsimulation (deterministically, if desired) to represent development of land into new floorspace. TLUMIP's [ALD module](ald.md) takes the place of PECAS's SD. 
 
  **Figure 2 Three level nesting structure used in the Activity Allocation module**
 
@@ -127,6 +124,9 @@ The random components in the above formula are replaced by dispersion parameters
 
 
 Since the &lambda; is in the denominator the size term becomes a more important part of the utility of the group of alternatives when &lambda; is lower. This is because the standard deviation &sigma; of the random component's Gumbel distribution is equal to &sigma; = &pi;/&Sqrt;(6&lambda;), and random terms have more variety when &lambda; become smaller, making it more likely that an individual option in a large zone has the highest utility for a decision maker.
+
+Size terms are calculated by AA in each year, based on a [special algorithm](AA-SizeTerms.md).
+
 In addition to these three elements of choices shown in Figure 2 there are two other actions taking place in the AA module, imports and exports and the short term floorspace supply function. These five elements choices are summarized below: 
 
 ### Exchange location (buying and selling allocation):
