@@ -125,7 +125,7 @@ The random components in the above formula are replaced by dispersion parameters
 
 Since the &lambda; is in the denominator the size term becomes a more important part of the utility of the group of alternatives when &lambda; is lower. This is because the standard deviation &sigma; of the random component's Gumbel distribution is equal to &sigma; = &pi;/&Sqrt;(6&lambda;), and random terms have more variety when &lambda; become smaller, making it more likely that an individual option in a large zone has the highest utility for a decision maker.
 
-Size terms are calculated by AA in each year, based on a [special algorithm](AA-SizeTerms.md).
+Size terms are calculated by AA in each year, based on a [special algorithm](AA-SizeTerms).
 
 In addition to these three elements of choices shown in Figure 2 there are two other actions taking place in the AA module, imports and exports and the short term floorspace supply function. These five elements choices are summarized below: 
 
