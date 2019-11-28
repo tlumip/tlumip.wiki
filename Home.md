@@ -12,7 +12,7 @@
   1. [SI - SWIM Inputs](SI)
   1. [NED - New Economic Demographics](NED)
   1. [ALD - Aggregate Land Development](ALD)
-  1. [AA - Activity Allocation](AA.md)
+  1. [AA - Activity Allocation](AA)
   1. [POPSIMSPG - PopulationSim Synthetic Population Generator](POPSIMSPG)
   1. [PT - Person Transport](PT)
   1. [CT - Commercial Transport](CT)
@@ -29,7 +29,7 @@
   1. [Revising SWIM Zones](Process-of-Revising-SWIM-Zone-Structure)
   1. [Cost Inputs Overview](Costs-Overview)
   1. [Model Development Report](https://github.com/tlumip/model-dev-report)
-  1. [AA Size Terms](AA-SizeTerms.md)
+  1. [AA Size Terms](AA-SizeTerms)
   1. [Technology Scaling Test Procedure](Technology-Scaling-Test-Procedure)
   1. [September 2019 AA Code Deployment](September-2019-New-AA-Code-Deployment)
 
