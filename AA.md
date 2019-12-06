@@ -34,6 +34,7 @@ Last updated November 25, 2019
     * [Investigating a troublesome commodity](#investigating-a-troublesome-commodity)
         * [Checking overall balance](#checking-overall-balance)
         * [Checking specific zones](#checking-specific-zones)
+* [Preprocessing Steps](#preprocessing-steps) 
 * [Inputs](#inputs)
     * [Model settings](#model-settings)
     * [Input files](#input-files)
