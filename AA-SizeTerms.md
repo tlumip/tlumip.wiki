@@ -1,11 +1,12 @@
 Title: AA Size Terms
-HTML header: <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
 <!--
-    This document was written in MultiMarkdown, which does not get rendered properly in GitHub.  The view it properly, please view the .html version called AA-SizeTerms-html/index.html.  To edit it, please change the .mmd version, and then regenerate the .html version AA-SizeTerms-html/index.html using a MultiMarkdown processor.
+    This document was written in MultiMarkdown, which does not get rendered properly in GitHub.  The view it properly, please view the .html version called AA-SizeTerms.html.  To edit it, please change the .md version, and then regenerate the .html version AA-SizeTerms.html using a MultiMarkdown processor.
 -->
 
-(To edit this document on the wiki, change the [MultiMarkdown version](../AA-SizeTerms.mmd) and then regenerate the .html version inside AA-SizeTerms-html.)
+(To edit this document on the wiki, be sure to change the [MultiMarkdown version](AA-SizeTerms.md) and then regenerate the .html version.)
+
+(To view this document with proper math formatting, use the [.html version](AA-SizeTerms.html) locally (it doesn't render on github.com but if you save it locally as .html or clone the repository it will display.)
 
 # Size terms in the Activity Allocation Module
 
