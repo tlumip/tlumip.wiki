@@ -455,7 +455,9 @@ Then the amount of each importer is scaled so that it can absorb increases in co
 
 We also have to account for "exogenous supply" - supply that the model artificially adds to a zone to make up for a shortage (or removes to make up for a surplus). The net exogenous supply *ne* is found by subtracting the base year total use from the base year total make, all from MakeUse.csv.
 
-To balance each put, we calculate an adjustment factor *f* for each year that should be positive if there is too much consumption and negative if there is too much production. We scale the imports by a factor of (1 + *f*) and exports and use coefficients by a factor of (1 - *f*), so that the model will increase imports and limit exports and internal consumption if *f* is positive. After this adjustment, the total expected supply should equal the total expected demand:
+Now we balance each put, making the total expected supply equal the total expected demand. We do this by adjusting the import/export amounts a second time, and by adjusting the use coefficients so that industries use more or less of the put. Both of these adjustments are controlled by a single factor *f* that should be positive if there is too much consumption and negative if there is too much production. We scale the imports by a factor of (1 + *f*) and exports and use coefficients by a factor of (1 - *f*), so that the model will increase imports and limit exports and internal consumption if *f* is positive, and do the opposite if *f* is negative. For the example of a labor shortage, the import/export adjustment represents more people commuting across the border, and the use coefficient adjustment represents increasing automation so that fewer employees are needed.
+
+After this adjustment, the total expected supply should equal the total expected demand:
 
 <img src="images/techscaling_eq6.png" style="width: 800px;"/>
 
@@ -470,8 +472,6 @@ Now we scale the imports, exports, and use coefficients as described above:
 <img src="images/techscaling_eq9.png" style="width: 800px;"/>
 
 <img src="images/techscaling_eq10.png" style="width: 800px;"/>
-
-Note that imports and exports get scaled twice; first in proportion to the internal consumption and production, and then by the *f* factor.
 
 Technology Scaling replaces earlier partial implementations of both import/export scaling and use coefficient scaling, which were part of the Java Preprocessor. The original import/export scaling simply set the total importers equal to the expected production and the total exporters equal to the expected consumption. The original coefficient scaling applied only to the consumption of labor and was independent of import/export scaling. Technology Scaling unifies these treatments into one step, with imports, exports, and use coefficients scaled together by a common factor chosen to balance the expected production and consumption.
 
