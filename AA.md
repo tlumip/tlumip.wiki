@@ -477,6 +477,8 @@ Technology Scaling replaces earlier partial implementations of both import/expor
 
 When Technology Scaling is turned on (using the new aa.technologyScaling setting), the Java Preprocessor automatically turns off the replaced features.
 
+The testing procedure for Technology Scaling is described at [this page](Technology-Scaling-Test-Procedure).
+
 
 # Inputs
 
