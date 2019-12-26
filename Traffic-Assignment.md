@@ -36,19 +36,21 @@ The link impedances are also specified in the VISUM assignment procedure (par) f
 
 AUTO_COST and TRUCK_COST are calculated by the procedures as follows:
 
-1. TRUCK_COST = Floor(94.06*[TOLL_PRTSYS(D)]+11.29*[LENGTH])
-1. AUTO_COST (Peak) = Floor(190.36*[TOLL_PRTSYS(A)]+22.84*[LENGTH])
-1. AUTO_COST (Off Peak) = Floor(286.20*[TOLL_PRTSYS(A)]+34.34*[LENGTH])
+1. TRUCK_COST (Peak) = (3600/[NETWORK\VOT_TRUCK_PK]*[TOLL_PRTSYS(D)]) + (3600*[NETWORK\AOC_TRUCK]/[NETWORK\VOT_TRUCK_PK]*[LENGTH])
+1. TRUCK_COST (Off Peak) = (3600/[NETWORK\VOT_TRUCK_OP]*[TOLL_PRTSYS(D)]) + (3600*[NETWORK\AOC_TRUCK]/[NETWORK\VOT_TRUCK_OP]*[LENGTH])
+1. AUTO_COST (Peak) = (3600/[NETWORK\VOT_AUTO_PK]*[TOLL_PRTSYS(A)]) + (3600*[NETWORK\AOC_AUTO]/[NETWORK\VOT_AUTO_PK]*[LENGTH])
+1. AUTO_COST (Off Peak) = (3600/[NETWORK\VOT_AUTO_OP]*[TOLL_PRTSYS(A)]) + (3600*[NETWORK\AOC_AUTO]/[NETWORK\VOT_AUTO_OP]*[LENGTH])
 
 where:
- - 94.06 = 3600 (sec/hr) / 38.27 ($/hr)
- - 11.29 = 0.12 ($/mi) / 38.27 ($/hr) * 3600 (sec/hr)
- - 190.36 = 3600 (sec/hr) / 18.91 ($/hr)
- - 22.84 = 0.12 ($/mi) / 18.91 ($/hr) * 3600 (sec/hr)
- - 286.20 = 3600 (sec/hr) / 12.58 ($/hr)
- - 34.34 = 0.12 ($/mi) / 12.58 ($/hr) * 3600 (sec/hr) 
+ - AOC_AUTO = 0.12 ($/mi) Auto Operating Costs for the Auto Mode
+ - VOT_AUTO_PK = 18.91 ($/hr) Value of Time for the Auto Mode for Peak Periods 
+ - VOT_AUTO_OP = 12.58 ($/hr) Value of Time for the Auto Mode for Off-Peak Periods 
+ - AOC_TRUCK = 0.12 ($/mi) Auto Operating Costs for the Truck Mode
+ - VOT_TRUCK_PK = 38.27 ($/hr) Value of Time for the Truck Mode for Peak Periods 
+ - VOT_TRUCK_OP = 38.27 ($/hr) Value of Time for the Truck Mode for Off-Peak Periods (there is currently no research to suggest that Truck VOT varies by time of day, but the option exists in the code to change it, if new time-of-day VOT information for Trucks is found or desired to be tested)
+ - 3600 converts values in hours to seconds (sec/hr) - Visum uses the units of seconds in the impedance calculation.
 
-The above calculations use Metro VOT assumptions (2009 dollars): $38.27/hr for trucks, $18.91/hr for auto peak, and $12.58/hr for auto off-peak.
+The above calculations use Metro VOT assumptions (2009 dollars): $38.27/hr for trucks, $18.91/hr for auto peak, and $12.58/hr for auto off-peak.  **This is in the process of being changed to 2010 dollars exactly as provided from Metro - $39.00/hr for trucks, $19.27/hr for auto peak, and $12.82/hr for auto off-peak.  For AOC, Auto will use 0.18, same as the input in the properties file.  Truck AOC, likely still needs research but is initially being set at $1.00 ($/mi) based on some previously [identified work](https://www.dot.ny.gov/divisions/engineering/design/dqab/hdm/hdm-repository/Recommended%20Value%20of%20Time.pdf) from the [CT page](CT)**
 
 ## Time Period Capacity
 The link CapPrT field is used by VISUM for assignment period total link capacity.  The field is calculated in the procedure files as follows: |TimePeriod|_VOL_FACTOR * CAP_PER_HR * NUMLANES
