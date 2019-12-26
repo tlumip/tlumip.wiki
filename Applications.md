@@ -4,7 +4,7 @@
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
-  - Outcome: In 2019 SWIM helped provide this information for;  the Southern Oregon Model, Metro, and Salem-Keizer to-date.  
+  - Outcome: In 2019 SWIM helped provide this information for;  the Southern Oregon Model, Metro, and Salem-Keizer.  
 
 #### Truck Parking Study (2019)
   - Purpose: ODOT was investigating freight parking need, capacity, and logistics along the major highways in Oregon.  ODOT-TPAU was asked to provide truck specific growth rates for 18 identified highways segments across the state. 
