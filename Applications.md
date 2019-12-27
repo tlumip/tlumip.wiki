@@ -1,5 +1,11 @@
 ## 2019
 
+### Landslide Showcase (2019)
+
+  - Purpose: The purpose of this analysis was to prepare two case study examples quantifying the economic impacts landslides have on transportation system users.
+  - Analysis Approach: Highway closure due to landslides was simulated. Vehicles passing through the landslide locations were tagged using the select link process to identify the detour routes taken when the highway was closed. The travel time and distance for the two different routes were compared, distance and time costs monetized for cars and trucks. Commodities shipped via this route were reported as well. 
+  - Outcome: Technical memo written in a manner to be incorporated into a larger ODOT publication related to landslide risk.  
+
 #### Urban Model External Flow Information Provided (2019)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
