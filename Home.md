@@ -29,8 +29,6 @@
   1. [Revising SWIM Zones](Process-of-Revising-SWIM-Zone-Structure)
   1. [Cost Inputs Overview](Costs-Overview)
   1. [Model Development Report](https://github.com/tlumip/model-dev-report)
-  1. [AA Size Terms](AA-SizeTerms)
-  1. [Technology Scaling Test Procedure](Technology-Scaling-Test-Procedure)
   1. [September 2019 AA Code Deployment](September-2019-New-AA-Code-Deployment)
 
 # About SWIM TLUMIP

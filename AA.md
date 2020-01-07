@@ -10,11 +10,11 @@ Last updated November 25, 2019
     * [Technology Chioce](#technology-choice)
     * [Location choice](#location-choice)
     * [Imports and exports](#imports-and-exports)
-    * [Short-term floorspace supply based on landlord behaviour](#short-term-floorspace-supply-based-on-landlord-behaviour)
+    * [Short-term floorspace supply based on landlord behavior](#short-term-floorspace-supply-based-on-landlord-behavior)
 * [PECAS's vision of the spatial economic system](#pecass-vision-of-the-spatial-economic-system)
     * [Households and business](#households-and-business)
     * [Goods and services](#goods-and-services)
-    * [labor](#labor)
+    * [Labor](#labor)
     * [Floorspace](#floorspace)
     * [Transportation system, personal trips and goods movement](#transportation-system-personal-trips-and-goods-movement)
     * [Equilibrium prices](#equilibrium-prices)
@@ -51,7 +51,7 @@ PECAS, which stands for Production, Exchange, Consumption Allocation System, is 
 
 PECAS was developed in Calgary by [HBA Specto](http://www.hbaspecto.com) in Calgary, primarily by John Douglas Hunt and John E. Abraham. They started working on formal applications using the whole system in 2005. The name of the framework comes from the Latin word pecas, which has the same root as 'pecadillo' meaning small sin or small error [^John Douglas Hunt 2012], making reference to the desirable small error in the land use forecasting. 
 
-PECAS like other land use models, uses discrete choice theory, specifically the nested logit formulation to simulate the choice behaviour of groups of actors (e.g. firms, households, industries called "activities" in PECAS) selecting from a set of discrete alternatives (e.g. zones, commodities, lifestyles). 
+PECAS like other land use models, uses discrete choice theory, specifically the nested logit formulation to simulate the choice behavior of groups of actors (e.g. firms, households, industries called "activities" in PECAS) selecting from a set of discrete alternatives (e.g. zones, commodities, lifestyles). 
 
 Discrete choice models have their theoretical roots in random utility theory developed by Domenich, Mc Fadden and others [^De la Barra 1989]. Actors are assumed to make choices in the pursuit of maximizing their utility, with a representative component that can be identified and a random component that cannot, and is associated with individual idiosyncrasies, preferences and perceptions.
 
@@ -91,7 +91,7 @@ The AA module works through time in a series of discrete time steps from one poi
 
 Ideally, the TR module is used to calculate the congested travel times and associated transport disutilities is run for each year, after the AA module has been run for that year. Based on the study case, if the overall model run times are too long and travel conditions are relatively stable, the TR module can be run less often to save computation time.
 
-The Activity Allocation (AA) module considers the behaviour of the activities to locate in the spatial economic system. Activities are represented by industries (business or firms), households, and government. Government could be optional depending on the interest of the application.
+The Activity Allocation (AA) module considers the behavior of the activities to locate in the spatial economic system. Activities are represented by industries (business or firms), households, and government. Government could be optional depending on the interest of the application.
 
 The AA module is an aggregate allocation system using a modified form of the nested logit representation of three types of choices made by activities: location choice; technology choice, which imply ways (rates) of consumption and production of commodities (goods, services, labor, and floorspace); and, exchange location choice, which involve to choose an exchange zone for buying or selling the commodities given location and quantities produced and consumed (Figure 2). 
 
@@ -162,15 +162,15 @@ Imports (supply) and exports (demand) of commodities are normally included in PE
 
 TODO: Write separate imports and exports appendix. 
 
-### Short-term floorspace supply based on landlord behaviour:
+### Short-term floorspace supply based on landlord behavior:
 
-Floorspace supply functions are defined for each space type based on observed relationships between rent and floorspace supply. These curves simulate the landlord's behaviour regarding the decision to accept or not a specific rent based on the space supply function. They enable the model to operate in case of extreme scenarios [^John Douglas Hunt and Abraham 2005]. An example is shown in Figure 4.
+Floorspace supply functions are defined for each space type based on observed relationships between rent and floorspace supply. These curves simulate the landlord's behavior regarding the decision to accept or not a specific rent based on the space supply function. They enable the model to operate in case of extreme scenarios [^John Douglas Hunt and Abraham 2005]. An example is shown in Figure 4.
 
 
 
-**Figure 4 Landlord behaviour function for a space type**
+**Figure 4 Landlord behavior function for a space type**
  
-<img src="images/landlordfunction.png" alt="Figure 4 Landlord behaviour function for a space type" style="width: 800px;"/>
+<img src="images/landlordfunction.png" alt="Figure 4 Landlord behavior function for a space type" style="width: 800px;"/>
 
 
 
@@ -180,7 +180,8 @@ PECAS has a particular vision about the spatial economic system. Households and 
 
 ### Households and business
 
-In PECAS households are the social unit and are usually categorized by size and income, but other categorizations may be more appropriate depending on the case. They are the labor providers, and they consume goods, services and space. Businesses provide and consume goods, and services, and they are the consumers of labor and space.
+In PECAS households are the social unit and are usually categorized by size and income, but other categorizations may be more appropriate depending on the case. They are the labor providers, and they consume goods, services and space. Businesses provide and consume goods, and services, and they are the consumers of labor and space. 
+
 All of the current and future aggregate/average values for demographic and socioeconomic data are exogenous inputs. The allocation of money by industry to zones is calculated based on the industry's inputs and outputs, taking in account employment by place of work, space use rates, and any other data.
 
 
@@ -192,7 +193,8 @@ An example of how schools are treated in PECAS may be helpful to understand the 
 
 ### Labor
 
-labor is classified by occupation, produced by the households and consumed by the industries. Some industries are split in categories to express the difference between "production" space and "management" or office space. Jobs are normally represented in terms of dollar amount (wages).
+Labor is classified by occupation, produced by the households and consumed by the industries. Some industries are split in categories to express the difference between "production" space and "management" or office space. Jobs are normally represented in terms of dollar amount (wages).
+
 Commuting costs are calculated, and wages adjust spatially to match supply and demand in each location, for each occupation in each year.
 
 
@@ -209,13 +211,13 @@ A consistent estimation of the floorspace by space type (built form) could be es
 
 PECAS assumes that the transportation system is modelled exogenously, so transport costs among zones (skims) come from the travel model. The connectivity among the LUZ is based on the representation provided by the congested network of the transport model (time, cost, etc.), which is used to establish transport disutilities used in its consideration of the interactions (buying or selling commodities) between zones. Transport is one of the disutilities that arises from the choice of exchange location (bottom level of Figure 2).
 
+
 Trips are linked to economic flows through transport cost functions that calculate the money cost (or willingness-to-pay disutility) per unit of commodity (e.g. purchase of a dollar of retail goods, consumption of education services). These transport cost functions use the trip-based disutilities (mode choice logsums, distances, travel times etc.) and convert them into a commodity-based cost or willingness to pay.  Origins and destinations (exchange locations) of all these interactions are solved simultaneously in the annual equilibrium that also establishes rents, technology (for business), lifestyle (for households) and location.
 
 
 ### Equilibrium prices
 
 The sum of the space demand in a zone is compared with the space supply and the rent is adjusted to match demand and given the supply per year, and the activities and their rates of space use in their production functions are adjusted in response to these updated price signals until all the markets clear (supply matches demand for each space type) and the AA module is said to have 'converged'. The rents are determined in the same equilibrium with the prices and flows of goods, services and labor (wages), and result in a bid-rent allocation of space to the highest bidder [^HBA Specto Incorporated 2013a].
-
 
 ## Data requirement for AA
 
@@ -233,7 +235,7 @@ PECAS, as any other land use model, needs data of many different nature. Almost 
 
 -   Floorspace by parcel (or building) also called the Built Form, by space by type and by zone
 
--   Rents by space type and vacancy rates are needed to develop landlord's behaviour functions
+-   Rents by space type and vacancy rates are needed to develop landlord's behavior functions
 
 -   Data of population and Employment by place of residence (POR) are required to develop a household (HH) categorization, usually based on size and income, but a socioeconomic categorization is sometimes more appropriate. The employment is typically categorized by industry and occupation to include elasticities in labor
 
@@ -452,7 +454,9 @@ Then the amount of each importer is scaled so that it can absorb increases in co
 
 We also have to account for "exogenous supply" - supply that the model artificially adds to a zone to make up for a shortage (or removes to make up for a surplus). The net exogenous supply *ne* is found by subtracting the base year total use from the base year total make, all from MakeUse.csv.
 
-To balance each put, we calculate an adjustment factor *f* for each year that should be positive if there is too much consumption and negative if there is too much production. We scale the imports by a factor of (1 + *f*) and exports and use coefficients by a factor of (1 - *f*), so that the model will increase imports and limit exports and internal consumption if *f* is positive. After this adjustment, the total expected supply should equal the total expected demand:
+Now we balance each put, making the total expected supply equal the total expected demand. We do this by adjusting the import/export amounts a second time, and by adjusting the use coefficients so that industries use more or less of the put. Both of these adjustments are controlled by a single factor *f* that should be positive if there is too much consumption and negative if there is too much production. We scale the imports by a factor of (1 + *f*) and exports and use coefficients by a factor of (1 - *f*), so that the model will increase imports and limit exports and internal consumption if *f* is positive, and do the opposite if *f* is negative. For the example of a labor shortage, the import/export adjustment represents more people commuting across the border, and the use coefficient adjustment represents increasing automation so that fewer employees are needed.
+
+After this adjustment, the total expected supply should equal the total expected demand:
 
 <img src="images/techscaling_eq6.png" style="width: 800px;"/>
 
@@ -468,11 +472,11 @@ Now we scale the imports, exports, and use coefficients as described above:
 
 <img src="images/techscaling_eq10.png" style="width: 800px;"/>
 
-Note that imports and exports get scaled twice; first in proportion to the internal consumption and production, and then by the *f* factor.
-
 Technology Scaling replaces earlier partial implementations of both import/export scaling and use coefficient scaling, which were part of the Java Preprocessor. The original import/export scaling simply set the total importers equal to the expected production and the total exporters equal to the expected consumption. The original coefficient scaling applied only to the consumption of labor and was independent of import/export scaling. Technology Scaling unifies these treatments into one step, with imports, exports, and use coefficients scaled together by a common factor chosen to balance the expected production and consumption.
 
 When Technology Scaling is turned on (using the new aa.technologyScaling setting), the Java Preprocessor automatically turns off the replaced features.
+
+The testing procedure for Technology Scaling is described at [this page](Technology-Scaling-Test-Procedure).
 
 
 # Inputs
