@@ -14,7 +14,7 @@ Last updated November 25, 2019
 * [PECAS's vision of the spatial economic system](#pecass-vision-of-the-spatial-economic-system)
     * [Households and business](#households-and-business)
     * [Goods and services](#goods-and-services)
-    * [Labour](#labour)
+    * [labor](#labor)
     * [Floorspace](#floorspace)
     * [Transportation system, personal trips and goods movement](#transportation-system-personal-trips-and-goods-movement)
     * [Equilibrium prices](#equilibrium-prices)
@@ -93,9 +93,9 @@ Ideally, the TR module is used to calculate the congested travel times and assoc
 
 The Activity Allocation (AA) module considers the behaviour of the activities to locate in the spatial economic system. Activities are represented by industries (business or firms), households, and government. Government could be optional depending on the interest of the application.
 
-The AA module is an aggregate allocation system using a modified form of the nested logit representation of three types of choices made by activities: location choice; technology choice, which imply ways (rates) of consumption and production of commodities (goods, services, labour, and floorspace); and, exchange location choice, which involve to choose an exchange zone for buying or selling the commodities given location and quantities produced and consumed (Figure 2). 
+The AA module is an aggregate allocation system using a modified form of the nested logit representation of three types of choices made by activities: location choice; technology choice, which imply ways (rates) of consumption and production of commodities (goods, services, labor, and floorspace); and, exchange location choice, which involve to choose an exchange zone for buying or selling the commodities given location and quantities produced and consumed (Figure 2). 
 
-The PECAS Space Development (SD) module is not used in the TLUMIP project. It applies a parcel based microsimulation (deterministically, if desired) to represent development of land into new floorspace. TLUMIP's [ALD module](ald.md) takes the place of PECAS's SD. 
+The PECAS Space Development (SD) module is not used in the TLUMIP project. It applies a parcel based microsimulation (deterministically, if desired) to represent development of land into new floorspace. TLUMIP's [ALD module](ALD) takes the place of PECAS's SD. 
 
  **Figure 2 Three level nesting structure used in the Activity Allocation module**
 
@@ -132,7 +132,7 @@ In addition to these three elements of choices shown in Figure 2 there are two o
 
 ### Exchange location (buying and selling allocation):
 
-Flows travel from the production location to the consumption location through exchange location. This choice is about where to travel (exchange zones) in order to interact with other activities, buying or selling commodities that have been produced or consumed in other zones. Utilities are influenced by price, size, and transport cost associated with each commodities. When the production is allocated in exchange zones is called selling allocation, while the allocation of the consumption is termed selling allocation. Examples of this choice are: workers choosing jobs, which translate into choosing industry locations to sell their skills; or household choosing where to go shopping, where the buying allocation takes place where the retail is consumed and located (Figure 3).
+Flows travel from the production location to the consumption location through exchange location. This choice is about where to travel (exchange zones) in order to interact with other activities, buying inputs or selling outputs (called either "puts" or "commodities") that have been produced or consumed in other zones. Utilities are influenced by price, size, and transport cost associated with each commodity. Examples of this choice are: workers choosing jobs (industry locations to sell their skills); or household choosing where to go shopping (buying allocation to where the retail is consumed and located) (Figure 3).
 
 **Figure 3 Buying and Selling Allocation of commodity flows**
  
@@ -144,21 +144,23 @@ Flows travel from the production location to the consumption location through ex
 
 ### Technology choice:
 
-There is a production and consumption function defined for each activity in PECAS, where the variables are the rates (technical coefficients) at which commodities (goods, services, labour, capital and floorspace) are produced and/or consumed by the activities in different locations. The definition of technology options in a region recognize that there is different ways of production or consumption associated with each activity and also represents the elasticities in production and consumption in the economic system. These rates are calculated based on data from different sources, but mainly from a social-accounting matrix, the floor space inventory and Census data. 
+There is a production and consumption function defined for each activity in PECAS, where the variables are the rates (technical coefficients) at which commodities (goods, services, labor, capital and floorspace) are produced as outputs and/or consumed as inputs by the activities in different locations. The definition of technology options represent different ways of producing or consuming for each activity, and result in elasticities in production and consumption in the economic system. These technology options and associated rates are calculated based on data from different sources, but mainly from a social-accounting matrix, the floor space inventory and Census data. 
 
-Initially a technology option representing the average rates or the expected value of production and consumption is calculated, and then variations of this option are defined using smaller and bigger rates. These options are called the "less" options when using a rate less than the expected value; the other is called the "more" options when using a rate more than the expected value. 
+Initially a technology option representing the average rates or the expected value of production and consumption is calculated, and then variations of this option are defined using smaller and larger rates. These options are called the "less" options when using a rate less than the expected value; or a "more" option when using a rate more than the expected value. However for households, cluster analysis on census data was used to identify lifestyle options involving different occupations, labor force participation, dwelling type (structure) and dwelling size. 
 
-This technology choice is about splitting activities among their available technology options by location. For industries, this choice it is about choosing which commodities make (produce) and use (consume) and at which rate. For households, it is about choosing a lifestyle. Utilities for the range of technology options associated with each activity are influenced by the utility of buying and selling commodities being produced and consumed, and the proportion of space available for a particular activity. Examples of this choice are: retail industry choosing how much retail space consumes; and, household with 1 to 2 people living in poverty, working in sales choosing how much multifamily space consumes.
+This technology choice is about splitting activities among their available technology options by location. For industries, this choice it is about choosing which commodities make (produce) and use (consume) and at which rate. For households, it is about choosing a lifestyle depending on housing and labor market conditions. Utilities for the range of technology options associated with each activity are influenced by the utility of buying and selling commodities being produced and consumed, and the proportion of space available for a particular activity. Examples of this choice are: retail industry choosing how much retail space consumes; and, household with 1 to 2 people with a low income, working in sales, living in a larger-than-average multifamily dwelling.
 
 
 ### Location choice:
 
-The location of the activities is in the top level of the structure of the nested logit model. As a result, this choice is strongly influenced by the utility measures considered in the other two levels, exchange location and technology choice, plus the zonal constant. Examples of this choice are households with certain occupation (e.g. driver) choosing a home location (e.g. multifamily) or business (e.g. manufacturing) choosing a location (e.g. industrial) in a LUZ.
+The location of the activities is in the top level of the structure of the nested logit model. As a result, this choice is strongly influenced by the utility measures considered in the other two levels, exchange location and technology choice, plus the zonal constant. Examples of this choice are a 1 person high income household choosing to live in a particular neighbourhood;  or business in an industry (e.g. manufacturing) choosing a particular LUZ.
 
 
 ### Imports and exports: 
 
 Imports (supply) and exports (demand) of commodities are normally included in PECAS to tie and represent the choice of interaction of the spatial economic system with the rest of the country and with the world. These choices are represented defining external zones [^J.E. Abraham and Hunt 2007].
+
+TODO: Write separate imports and exports appendix. 
 
 ### Short-term floorspace supply based on landlord behaviour:
 
@@ -174,29 +176,29 @@ Floorspace supply functions are defined for each space type based on observed re
 
 ## PECAS's vision of the spatial economic system
 
-PECAS has a particular vision about the spatial economic system. Households and industries are activities which interact with the commodities of the system categorized as: goods, services, capital, labour and floorspace. They are all connected by the transport system. A summary of their interactions is presented below:
+PECAS has a particular vision about the spatial economic system. Households and industries are activities that interact through the puts (a.k.a. commodities) of the system categorized as: goods, services, capital, labor and floorspace. They are all connected by the transport system. A summary of their interactions is presented below:
 
 ### Households and business
 
-In PECAS households are the social unit and are usually categorized by size and income, but other categorizations may be more appropriate depending on the case. They are the labour providers, and they consume goods, services and space. Businesses provide and consume goods, and services, and they are the consumers of labour and space.
-All of the current and future values of demographic and socioeconomic data are exogenous inputs. The allocation of money by industry to zones is calculated based on the industry's inputs and outputs, taking in account employment by place of work, space use rates, and any other data.
+In PECAS households are the social unit and are usually categorized by size and income, but other categorizations may be more appropriate depending on the case. They are the labor providers, and they consume goods, services and space. Businesses provide and consume goods, and services, and they are the consumers of labor and space.
+All of the current and future aggregate/average values for demographic and socioeconomic data are exogenous inputs. The allocation of money by industry to zones is calculated based on the industry's inputs and outputs, taking in account employment by place of work, space use rates, and any other data.
 
 
 ### Goods and services
 
-The initial set of relationships in the AA module is based on a social-accounting matrix of the region, and so includes all of the ways activities interact through the production and consumption of goods and services (HBA Specto Incorporated 2013a).
+The initial set of relationships in the AA module is based on a social-accounting matrix of the region, and so includes all of the ways activities interact through the production and consumption of goods and services [^HBA Specto Incorporated 2013a].
 An example of how schools are treated in PECAS may be helpful to understand the treatment of other services. Schools are represented as the education industry consuming school buildings (floorspace). Money flowing in both directions are represented, the funding of schools (primarily by government, from input-output economic data) and the consumption of the education services by the households. Post-secondary education is treated separately from primary education. School location choice is modelled simultaneously with the service being consumed by the households (lifestyle choice and exchange location choice). These choices are modelled simultaneously because of the way choices are nested in the AA structure and due to the short-term equilibrium prices annually simulated. This same vision applies to other commodities included in any PECAS model. 
 
 
-### Labour
+### Labor
 
-Labour is classified by occupation, produced by the households and consumed by the industries. Some industries are split in categories to express the difference between "production" space and "management" or office space. Jobs are normally represented in terms of dollar amount (wages).
+labor is classified by occupation, produced by the households and consumed by the industries. Some industries are split in categories to express the difference between "production" space and "management" or office space. Jobs are normally represented in terms of dollar amount (wages).
 Commuting costs are calculated, and wages adjust spatially to match supply and demand in each location, for each occupation in each year.
 
 
 ### Floorspace
 
-The term floorspace in PECAS refers to the metrics related to the space. This includes measures of the space built or buildings in the city or region where the economic activities take place. In general, it is assumed that only includes floor space quantities, but it could also include dwelling, hectares or acres of agriculture, which is land area instead of space quantities. 
+The term floorspace in PECAS refers to the metrics related to the space. This includes measures of the space built or buildings in the city or region where the economic activities take place. For resource industries, space can represent quantities of land under cultivation, or quantities of fixed capital machinery used to extract the resource. 
 
 Floorspace quantities by space type are handled at the zonal level for AA and at the parcel level for SD. There is no specific limit of floorspace categories in PECAS, apart from practicality. Several categories of space are normally included during the design of the application. They correspond to the space consumed by the industries, – non-residential space –and by the households, residential space. 
 
@@ -207,22 +209,17 @@ A consistent estimation of the floorspace by space type (built form) could be es
 
 PECAS assumes that the transportation system is modelled exogenously, so transport costs among zones (skims) come from the travel model. The connectivity among the LUZ is based on the representation provided by the congested network of the transport model (time, cost, etc.), which is used to establish transport disutilities used in its consideration of the interactions (buying or selling commodities) between zones. Transport is one of the disutilities that arises from the choice of exchange location (bottom level of Figure 2).
 
-Trips are linked to economic flows through the calculation of transport coefficients reflecting the money cost per trip for each unit of commodity (e.g. purchase of retail goods, consumption of education services). Personal trip skims can be expressed as composite cost, while goods transport skims can be in time, distance and/or toll. Origins and destinations (exchange locations) of all these interactions are solved simultaneously in the annual equilibrium that also establishes rents, technology (for business), lifestyle (for households) and location.
-
-PECAS also allows working with more complex functions of interchange disutilities, including transport coefficients by socioeconomic categories for the trips made by the labour commodities. 
+Trips are linked to economic flows through transport cost functions that calculate the money cost (or willingness-to-pay disutility) per unit of commodity (e.g. purchase of a dollar of retail goods, consumption of education services). These transport cost functions use the trip-based disutilities (mode choice logsums, distances, travel times etc.) and convert them into a commodity-based cost or willingness to pay.  Origins and destinations (exchange locations) of all these interactions are solved simultaneously in the annual equilibrium that also establishes rents, technology (for business), lifestyle (for households) and location.
 
 
 ### Equilibrium prices
 
-The sum of the space demand in a zone is compared with the space supply and the rent is adjusted to match demand and given the supply per year, and the activities and their rates of space use in their production functions are adjusted in response to these updated price signals until all the markets clear (supply matches demand for each space type) and the AA module is said to have 'converged'. The rents are determined in the same equilibrium with the prices and flows of goods, services and labour (wages), and result in a bid-rent allocation of space to the highest bidder [^HBA Specto Incorporated 2013a].
-
-
-
+The sum of the space demand in a zone is compared with the space supply and the rent is adjusted to match demand and given the supply per year, and the activities and their rates of space use in their production functions are adjusted in response to these updated price signals until all the markets clear (supply matches demand for each space type) and the AA module is said to have 'converged'. The rents are determined in the same equilibrium with the prices and flows of goods, services and labor (wages), and result in a bid-rent allocation of space to the highest bidder [^HBA Specto Incorporated 2013a].
 
 
 ## Data requirement for AA
 
-PECAS, as any other land use model, needs data of different nature, but more precisely to develop an AA module using PECAS the following data components are required (Figure 5):
+PECAS, as any other land use model, needs data of many different nature. Almost any data can be relevant to a PECAS model, because it is a general purpose framework representing the entire spatial economic system.  However, the data that has commonly been used to develop an AA module using PECAS can be classified as follows (Figure 5):
 
 
 **Figure 5 Data componenets to run the AA module of PECAS**
@@ -238,7 +235,7 @@ PECAS, as any other land use model, needs data of different nature, but more pre
 
 -   Rents by space type and vacancy rates are needed to develop landlord's behaviour functions
 
--   Data of population and Employment by place of residence (POR) are required to develop a household (HH) categorization, usually based on size and income, but a socioeconomic categorization is sometimes more appropriate. The employment is typically categorized by industry and occupation to include elasticities in labour
+-   Data of population and Employment by place of residence (POR) are required to develop a household (HH) categorization, usually based on size and income, but a socioeconomic categorization is sometimes more appropriate. The employment is typically categorized by industry and occupation to include elasticities in labor
 
 -   Employment by place of work (POW) and space use rates could be useful to allocate activity amounts per industry by zone
 
@@ -269,7 +266,7 @@ Maps are the most common way to show changes in rents by space type by zone; cha
 
 ### Understanding changes in utility components: price, transport and size
 
-There are 3 components to the utility associated with buying or selling a given commodity in a given zone: transport, prices and size. When the commodity is labour, the term wages is used instead of prices. These three components drive decisions in the spatial economic system. They are the reasons why the households and industries behave in certain way in specific contexts. This is why the root of the policy investigation is centered on how the changes in these utility components are responsible for the changes in consumer surplus for a given amount of consumption of a particular commodity. These changes impact both the consumers and the producers of the commodity, whether they are households or industries.
+There are 3 components to the utility associated with buying or selling a given commodity in a given zone: transport, prices and size. When the commodity is labor, the term wages is used instead of prices. These three components drive decisions in the spatial economic system. They are the reasons why the households and industries behave in certain way in specific contexts. This is why the root of the policy investigation is centered on how the changes in these utility components are responsible for the changes in consumer surplus for a given amount of consumption of a particular commodity. These changes impact both the consumers and the producers of the commodity, whether they are households or industries.
 
 Activity categories are sensitive to the changes in the commodity utilities, and each utility component (transportation, price, and size) could have influence on the other components. For example, changes in transportation costs could affect the accessibility in different locations, which would bring about changes in prices and sizes across locations. The total accessibilities are calculated for a commodity in PECAS in the following way:
 
@@ -301,9 +298,9 @@ More generally, if more zones become an option for a commodity exchange (more op
 
 <img src="images/variationcomponent.png" style="width: 800px;"/>
 
-The separation of the size component or the "size effect" into two components (quantity and variation) is a function of how the zone boundaries are defined, and sometimes this separation is useful for analysis. Under the PECAS vision there are activities producing and consuming commodities exchanged in specific zones. For these commodities the quantities and the variation parts are added to calculate the size component, but the variation part becomes zero if only one zone is involved in the exchange. This is the case for the industries selling goods and services and buying labour. In both cases, the size effect is only associated to the quantity part, and not with the variation.  For households, this variation part measures the loss or gains in heterogeneity (optimality, diversity) when they consume goods, services and when they face a variety of job options in different zones.
+The separation of the size component or the "size effect" into two components (quantity and variation) is a function of how the zone boundaries are defined, and sometimes this separation is useful for analysis. Under the PECAS vision there are activities producing and consuming commodities exchanged in specific zones. For these commodities the quantities and the variation parts are added to calculate the size component, but the variation part becomes zero if only one zone is involved in the exchange. This is the case for the industries selling goods and services and buying labor. In both cases, the size effect is only associated to the quantity part, and not with the variation.  For households, this variation part measures the loss or gains in heterogeneity (optimality, diversity) when they consume goods, services and when they face a variety of job options in different zones.
 
-In general, it is expected that when the transport cost increases, for some zones the size component decreased for the consumer of the goods and services. All of the exchanges (zones and commodities) become less accessible for the consumers, meaning that the buyers obtain less variety in the product or service. For labour, it is expected that an increase in transport can decrease the average trip length going to work. Losses of benefits arise clearly due to the increase in transport disutility, but this also affects the size component, since households loss variety in job options making their size component decrease (due to the loss in variation). 
+In general, it is expected that when the transport cost increases, for some zones the size component decreased for the consumer of the goods and services. All of the exchanges (zones and commodities) become less accessible for the consumers, meaning that the buyers obtain less variety in the product or service. For labor, it is expected that an increase in transport can decrease the average trip length going to work. Losses of benefits arise clearly due to the increase in transport disutility, but this also affects the size component, since households loss variety in job options making their size component decrease (due to the loss in variation). 
 
 
 
