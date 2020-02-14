@@ -42,15 +42,15 @@ AUTO_COST and TRUCK_COST are calculated by the procedures as follows:
 1. AUTO_COST (Off Peak) = (3600 / [NETWORK\VOT_AUTO_OP] * [TOLL_PRTSYS(A)]) + (3600 * [NETWORK\AOC_AUTO] / [NETWORK\VOT_AUTO_OP] * [LENGTH])
 
 where:
- - AOC_AUTO = 0.12 ($/mi) Auto Operating Costs for the Auto Mode
- - VOT_AUTO_PK = 18.91 ($/hr) Value of Time for the Auto Mode for Peak Periods 
- - VOT_AUTO_OP = 12.58 ($/hr) Value of Time for the Auto Mode for Off-Peak Periods 
- - AOC_TRUCK = 0.12 ($/mi) Auto Operating Costs for the Truck Mode
- - VOT_TRUCK_PK = 38.27 ($/hr) Value of Time for the Truck Mode for Peak Periods 
- - VOT_TRUCK_OP = 38.27 ($/hr) Value of Time for the Truck Mode for Off-Peak Periods (there is currently no research to suggest that Truck VOT varies by time of day, but the option exists in the code to change it, if new time-of-day VOT information for Trucks is found or desired to be tested)
+ - AOC_AUTO = 0.18 ($/mi) Auto Operating Costs for the Auto Mode
+ - VOT_AUTO_PK = 19.27 ($/hr) Value of Time for the Auto Mode for Peak Periods 
+ - VOT_AUTO_OP = 12.82 ($/hr) Value of Time for the Auto Mode for Off-Peak Periods 
+ - AOC_TRUCK = 0.75 ($/mi) Operating Costs for the Truck Mode
+ - VOT_TRUCK_PK = 39.00 ($/hr) Value of Time for the Truck Mode for Peak Periods 
+ - VOT_TRUCK_OP = 39.00 ($/hr) Value of Time for the Truck Mode for Off-Peak Periods (there is currently no research to suggest that Truck VOT varies by time of day, but the option exists in the code to change it, if new time-of-day VOT information for Trucks is found or desired to be tested)
  - 3600 converts values in hours to seconds (sec/hr) - Visum uses the units of seconds in the impedance calculation.
 
-The above calculations use Metro VOT assumptions (2009 dollars): $38.27/hr for trucks, $18.91/hr for auto peak, and $12.58/hr for auto off-peak.  **This is in the process of being changed to 2010 dollars exactly as provided from Metro - $39.00/hr for trucks, $19.27/hr for auto peak, and $12.82/hr for auto off-peak.  For AOC, Auto will use 0.18, same as the input in the properties file.  Truck AOC is based on an annual survey conducted by ATRI and reported in "An Analysis of the Operation Costs of Trucking: 2019 Update." The averaged Truck AOC includes fuel, repair & maintenance, and tires - total cost of approximately $0.75/mile (adjusted to 2010 dollars).**
+The above calculations use Metro VOT assumptions (2010 dollars): $39.00/hr for trucks, $19.27/hr for auto peak, and $12.82/hr for auto off-peak.  For AOC, Auto uses 0.18, same as the input in the properties file.  Truck AOC is based on an annual survey conducted by ATRI and reported in "An Analysis of the Operation Costs of Trucking: 2019 Update." The averaged Truck AOC includes fuel, repair & maintenance, and tires - total cost of approximately $0.75/mile (adjusted to 2010 dollars).
 
 ## Time Period Capacity
 The link CapPrT field is used by VISUM for assignment period total link capacity.  The field is calculated in the procedure files as follows: |TimePeriod|_VOL_FACTOR * CAP_PER_HR * NUMLANES
