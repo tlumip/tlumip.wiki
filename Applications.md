@@ -1,3 +1,17 @@
+﻿## 2020
+
+#### Travel Time Growth Estimates for FedEx Routes (2020)
+
+  - Purpose: FedEx reached out to ODOT to request travel time growth projections for approximatly a dozen shipping routes that FedEx uses.  
+  - Analysis Approach: Routes were defined on the SWIM network using Visum's path search functionality.  Search paths allows the user to sequentially tag all link segments for a given selected path.  With a series of links selected [VolumePull.R](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#volumepullr) was used to analyze the series of links.  VolumePull.R was slightly modified to produce total VMT and travel time growth (by the four travel time periods) across all links for each identified path (VMT and travel time totalled across all links in the path). 
+  - Outcome: A memo was developed summarizing the growth for the requested routes along with a series of cavaets.  An important cavaet was around the potential for COVID-19 to impact traffic growth patterns over the next 5 years.  The memo advised FedEx to use the growth (VMT) assumptions per route along with the travel time growth projections so that it's not just assumed that travel times will increase into the future (over the next 5 years).  Travel times would only be assumed to increase if traffic volumes continue to increase, as they have over the last several years. 
+
+#### Commodity Flow Trends to Support OTP (2020)
+
+  - Purpose: ODOT has preparing to update the Oregon Transportation Plan (OTP).  Part of that preperation included developing several white papers, one of those white papers was focused on understanding demographic and economic trends into the future.  To support that analysis, SWIM was used to provide commodity flow trends into the future for various regions in Oregon.
+  - Analysis Approach: The current reference scenario was used to pull Buy Sell information output from AA.  The Buy Sell data was aggregrated to Oregon Counties and to 10 commodity categories for each year.  This was done for commodity production and consuption totals for each Oregon county.  The Buy Sell matrix is in units of value (dollars).  In addition to dollars (value) the production and consumption totals were also provided in Tons using the dollars per ton converstion rates that SWIM uses.   
+  - Outcome: A summary table of production and consumption commodotiy flow totals was provided for all 36 Oregon counties for each year into the future.  This was produced for both value and tons in support of development of information and trends towards the OTP. 
+
 ## 2019
 
 #### Landslide Showcase (2019)
