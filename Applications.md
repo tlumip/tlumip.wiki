@@ -1,5 +1,17 @@
 ﻿## 2020
 
+#### Urban Model External Flow Information Provided (2019)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
+  - Outcome: In 2020 SWIM helped provide this information for;  Newberg (bypass testing), CALM (I-5 expansion testing).  
+
+#### I-5 Expansion Testing (2020)
+
+  - Purpose: ODOT Region 2 was testing the potential to expand I-5 to 3 lanes in each direction from the Salem area (Delaney) to OR 34.  Both the SWIM model and the CALM model were used to evaluate the impacts of the potential expansion. SWIM was used to both inform on potential impacts (growth changes) to the external stations of the CALM model, as well as to provide future trend information for the sections of I-5 between the CALM boundary (Marion/Linn County Boundary) and the Salem area (Delaney).
+  - Analysis Approach: Two scenarios were modeled in SWIM setting the I-5 completion date at different points in the future (to test the sensitivity of the result to the project completion date).  The network for these two scenarios were identical; I-5 was expanded to 3 lanes in each direction from OR34 up to Delaney interchange.
+  - Outcome: The two test showed that the completion date did not seem to have a significant impact on the results, suggesting that there was not much landuse / development reaction.  However, these test only went out to 2040, perhaps a larger land use response would occur if the test was further into the future.  In the future year (2040) daily traffic along I-5 increased approximately 10% with the addition of a third lane in each direction.  This traffic was diverted from 99W and other North-South routes near to I-5.  
+
 #### Travel Time Growth Estimates for FedEx Routes (2020)
 
   - Purpose: FedEx reached out to ODOT to request travel time growth projections for approximatly a dozen shipping routes that FedEx uses.  
@@ -14,17 +26,17 @@
 
 ## 2019
 
-#### Landslide Showcase (2019)
-
-  - Purpose: The purpose of this analysis was to prepare two case study examples quantifying the economic impact landslides have on transportation system users.
-  - Analysis Approach: Highway closure due to landslides was simulated using SWIM. Vehicles passing through the landslide locations were tagged using the Select Link process to identify the detour routes taken when the highway was closed. The travel time and distance for the two different routes were compared, distance and time costs monetized for cars and trucks separately. Commodities shipped via this route were reported as well. Trucks are restricted from routes cars can use, so the detours costs were different for the two groups. 
-  - Outcome: Technical memo written in a manner to be incorporated into a larger ODOT publication related to landslide risk.  
-
 #### Urban Model External Flow Information Provided (2019)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.
   - Outcome: In 2019 SWIM helped provide this information for;  the Southern Oregon Model, Metro, and Salem-Keizer.  
+
+#### Landslide Showcase (2019)
+
+  - Purpose: The purpose of this analysis was to prepare two case study examples quantifying the economic impact landslides have on transportation system users.
+  - Analysis Approach: Highway closure due to landslides was simulated using SWIM. Vehicles passing through the landslide locations were tagged using the Select Link process to identify the detour routes taken when the highway was closed. The travel time and distance for the two different routes were compared, distance and time costs monetized for cars and trucks separately. Commodities shipped via this route were reported as well. Trucks are restricted from routes cars can use, so the detours costs were different for the two groups. 
+  - Outcome: Technical memo written in a manner to be incorporated into a larger ODOT publication related to landslide risk.  
 
 #### Truck Parking Study (2019)
   - Purpose: ODOT was investigating freight parking need, capacity, and logistics along the major highways in Oregon.  ODOT-TPAU was asked to provide truck specific growth rates for 18 identified highways segments across the state. 
