@@ -170,7 +170,8 @@ The SWIM repository has 58 alpha level skims in the [`t19 folder`](https://githu
 | MPOMODELEDZONES | The Local Urban Model that the Zone falls within  | Area Boundary |
 | MPOCALIBRATIONZONES | Legacy description field  | marked for deletion if possible |
 | PECASNAME | Descriptive Areas defined for PECAS  | marked for deletion if possible |
-| PUMA2000 | The PUMA from 2000 Census that the Zone falls within | Area Boundary |
+| PUMACE10 | The PUMA from 2000 Census that the Zone falls within | Area Boundary for PopSim |
+| PUMA2000 | The PUMA from 2000 Census that the Zone falls within | Area Boundary for SPG|
 | PUMA1990 | The PUMA from 1990 Census that the Zone falls within | marked for deletion if possible |
 | SERVICEAREA | The Transit Service area.  These areas need to align with the "losInfo.csv" file in inputs/parameters. | Used in Generalized Transit. The python code is hard coded to use this field. |
 | DAYPARK | Representative cost to park in the given zone for a day ($2009) | Input to PT |
