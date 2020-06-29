@@ -12,7 +12,7 @@
   - Analysis Approach: Highway closure due to landslides was simulated using SWIM. Vehicles passing through the landslide locations were tagged using the Select Link process to identify the detour routes taken when the highway was closed. The travel time and distance for the two different routes were compared, distance and time costs monetized for cars and trucks separately. Commodities shipped via this route were reported as well. Trucks are restricted from routes cars can use, so the detours cos-ts were different for the two groups.
   - Outcome: Matrices of commodity flows for each location and estimated user costs for time and travel distance for each closure location
 
-#### Urban Model External Flow Information Provided (2019)
+#### Urban Model External Flow Information Provided (2020)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
