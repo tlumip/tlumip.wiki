@@ -1,5 +1,17 @@
 ﻿## 2020
 
+### ODOT Grant Supporting Information
+
+- Purpose: The purpose of this analysis was to quantify truck freight by commodity passing by an I-5 interchange being redesigned to accomodate rising demand and truck accessing a major regional truck stop creating hazardous conditions and congestion. This location is also a freight bottleneck identified in a previous study.
+Analysis Approach: Data was used from a previous request by R1 for commodity flows on that highway segment. SWIM estimates are average weekday flows, which were transformed into an annual figure using ATR 03-011 (Wilsonville) to evalaute heavy truck days and average months to create a factor to annualize the daily flows.
+Outcome: deliverable was a table with total commodity flows in dollars and tons for year 2019.
+
+#### Landslide Locations (2020)
+
+ - Purpose: The purpose of this analysis was to provide commodity flow data for four locations in the Oregon Coast Range and provide information quantifying the economic impact landslides have on transportation system users. This information was requested to support an ODOT Research study related to landslide mitigation and prioritization. 
+  - Analysis Approach: Highway closure due to landslides was simulated using SWIM. Vehicles passing through the landslide locations were tagged using the Select Link process to identify the detour routes taken when the highway was closed. The travel time and distance for the two different routes were compared, distance and time costs monetized for cars and trucks separately. Commodities shipped via this route were reported as well. Trucks are restricted from routes cars can use, so the detours cos-ts were different for the two groups.
+  - Outcome: Matrices of commodity flows for each location and estimated user costs for time and travel distance for each closure location
+
 #### Urban Model External Flow Information Provided (2019)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
