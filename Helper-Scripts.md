@@ -8,7 +8,6 @@ This page briefly lists and describes the ["helper functions"](https://github.co
 * [t19FileCopy.R](#t19FileCopyr)
 * [check_SWIM_Skims.R](#check_swim_skimsr)
 * [zmx](#zmx)
-* [Average_Viz_DB.R](#average_viz_dbr)
 
 ## VolumePull.R
 This script is designed to quickly pull and summarize volume information from "selectLinks.csv" files. Select Link files are used to pull trip tables and external model information from SWIM, and this function lets a user quickly evaluate the traffic conditions on those pre-identified links though time.  The script pulls, summarizes and plots:
@@ -88,95 +87,4 @@ This folder, [`zmx`](https://github.com/tlumip/tlumip/tree/master/root/scenario/
   - omx.r  
 
 The long term plan is to move SWIM from ZMX to OMX.  [OMX](https://github.com/osplanning/omx) is a more universal format (in the cases where the SWIM skims need to be analyzed in additional software like VISUM), and so it can be helpful to convert SWIM ZMX matrices to OMX format in some cases for additional analysis.
-
-## Average_Viz_DB.R
-This script creates a single database with specified data fields averaged from multiple SWIM VIZ databases. The data fields to average are specified in a ".csv" file (input to the script). The script also provides an option to write a list of tables and fields from the databases, from which the above ".csv" file is created.
-
-The script works in two parts and at any given time only one part is run. The **first part** is run by setting `masterTable = T`, this  writes out the contents of the databases to a ".csv" file. Then the user would need to edit the file and specify the fields to query in "key_fld" column with values "KEYS", "FLDS" and "NULL" (the fields are described under [methodology](https://github.com/tlumip/tlumip/wiki/Helper-Scripts#methodology) section). The **second part** is run by setting `masterTable = F`, this outputs a database with averaged values of the data fields specified in the ".csv" file from the first part. The script also checks and compares the contents of the databases and writes out an indicator field with TRUE or FALSE indicating whether the structure of the tables and content of the fields are of the same dimensions between the databases.
-
-### Required Packages
-“RSQLite” libraries (3.11.1 or higher) are required to read SQL databases in R.  To install this package:
-
-* Open programs and then select R 
-* Enter >  utils:::menuInstallPkgs() , this will open a list of mirror sites from which libraries can be downloaded
-* Select a mirror site and click OK, this will open a list of packages to choose from
-* Select “RSQLite” package to install 
-
-### Script Settings
-The user needs to specify the path and file names for the following settings:
-
-* `dbFileNames`: List of all the input databases (full path) to be averaged 
-* `outputDbFileName`: Output averaged database file
-* `masterTable`:  A flag (T or F) to write out contents of the database (list of tables and fields)
-* `outMasterTable`: Output file for masterTable
-* `onlyCommonTstep`: A flag (T or F) to only compare common TSTEPs across databases
-* `outCheckFile`: Output file for the database checker
-
-![User Settings](images/user_options.png)
-
-### Methodology
-The script performs three tasks:
-
-1. Checker
-1. Master Table
-1. Average Databases
-
-**Checker**
-
-In this task, the script checks and compares the contents of the databases. It also writes out an indicator field with TRUE or FALSE indicating whether the structure of the tables and content of the fields are of the same dimensions between the databases. All of the databases are compared with the first database specified in the dbFileNames list. The contents of the checker file are as shown below. 
-
-![Checker File](images/checker_file.png)
-
-The fields in the output checker file are described in table below.
-
-|Field Name|	Description|	Example|
-|:-----------|:-----------|:----------------|
-|dbname_\<n>|	nth database file name|	SCEN_ned_test_t20.db|
-|tnum_\<n>|	table number in the nth database|	1
-|tname_\<n>|	table name in the nth database|	ALLZONES
-|fnum_\<n>|	field number in the nth database|	1
-|fname_\<n>|	field name in the nth database|	AZONE
-|records_\<n>|	length of fields of fname_\<n> in table tname_\<n> of the nth database|	2966
-|id_\<n>|	tnum + fnum; a concatenated index number for the field|	1-1
-|flgTname_\<n>|	table nth database matches the table in the first database|	 TRUE
-|flgFrecords_\<n>|	field contents nth database matches the field contents in the first database|	 TRUE
-
-If the number of tables is different between the databases then the script stops here and prints out the following statement:
-
-` [1] "Database files 1 C:\\projects\\Tlumip\\swimviz\\SCEN_2006to2036FrtPlanHiCost.db  and 2 C:\\projects\\Tlumip\\swimviz\\SCEN_2006to2036FrtPlanHiCost.db have different tables"`
-
-**Master Table**
-
-This step is run only when the user specifies the option `masterTable = T`. During this step, the script outputs the structure and contents of the first database in `dbFileNames` to the user specified `outMasterTable.csv` file. A field called “key_fld” with value “NULL” is also written out the the output. The user needs to edit the output file to specify data fields to  average by editing the “key_fld" column to be one of the following:
-
-1. KEYS: Fields that are unique to the table and that will be used to select fields to average
-2. FLDS: Value fields to average
-3. NULL: Fields not used in the averaging process
-
-An example setup is shown below, where the ActivityLocations fields QUANTITY, LABORUSEQTY, and EMPLOYMENT are averaged by BZONE, ACTIVITY, and TSTEP.  When this option, masterTable = T, is selected the script ends here after writing the outMasterTable.csv file. 
-
-![Master Table](images/master_table.png)
-
-Description of the fields in the master file are provided below:
-
-|Field Name|	Description|	Example
-|:-------|:------------|:--------------|
-|tnum|	table number in the first database|	1
-|tname|	table name in the first database|	ALLZONES
-|fnum|	field number in the first database|	1
-|fname|	field name in the first database|	AZONE
-|KEYS_FLDS|	Key fields and value fields to use in the averaging process|	KEYS, FLDS, or NULL
-
-**Average Databases**
-
-After the user has specified the data fields in the output master table produced by the script, the script can be run by setting `masterTable = F`. The script reads the user specified master table to query the data tables according to the key fields. Some example queries for averaging are shown below. 
-
-![Example Average Queries](images/example_average_queries.png)
-
-The script loops through each query and collects the data to a temporary file. As the scripts loops through the list of queries, the temporary file is constantly updated with the corresponding table and field values from the other databases. Once all of the listed databases have been read, the temporary file contains all the required fields and values to average.  
-
-The script then averages the values and writes the output database as below.
-
-![Averaging Databases](images/averaging_databases.png)
-
 
