@@ -65,7 +65,7 @@
   - Outcome: The information was used to calculate linear growth rates for each segment, which in turn were used to estimate future growth along each highway section to assess future trucking and freight demand for parking facilities. 
 
 #### Cascade Locks (2019)
-  - Purpose: Port of Cascade Locks is evaluating options to reconfigure traffic flow at key locations near the port. They requested volumes and annual traffic growth rates for 3 locations - Bridge of the GOds, Wa-Na-Pa Street, Frontage Road/Exit 44 ramp. 
+  - Purpose: Port of Cascade Locks is evaluating options to reconfigure traffic flow at key locations near the port. They requested volumes and annual traffic growth rates for 3 locations - Bridge of the Gods, Wa-Na-Pa Street, Frontage Road/Exit 44 ramp. 
   - Analysis Approach: select link process was used to pull information from SWIM network, validated against nearby ATR, future volume was used to estimate an average annual growth rate.
   - Outcome: For each location AADT was provided for year 2020, truck share of AADT and the forecast average annual growth rate out to year 2040.
 
