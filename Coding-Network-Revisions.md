@@ -21,7 +21,7 @@ Almost all of the required highway network edits can be done on links.
     6. `Plan no.` - functional class [(see below)](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#functional-class)
     7. `Toll_PrTSys(A)` - a class toll in dollars
     8. `Toll_PrTSys(D)` - d class toll in dollars
-    8. `CAP_PER_LANE` - hourly link capacity per lane; used to calculated CapacityPrT
+    8. `CAP_PER_HR` - hourly link capacity per lane; used to calculated CapacityPrT
     9. `TypeNo` - link VDF code [(see below)](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#vdfs).  Also TypeNo references the max speed by mode from the link types table.
     10. `LRS` - (Linear Referencing System) needs to be considered whenever link edits / additions are made.  If there is no LRS number for the link being edited, this field and the MP, and HWY fields below can be ignored. 
     11. `MIN_MP` - Represents the minimum mile point for the link.  This would typically be considered the "BEG_MP", but it's referred to as min just to clarify that this field is always the minimum value regardless of the direction of travel.
