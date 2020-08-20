@@ -6,7 +6,19 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2020 SWIM helped provide this information for;  Newberg (bypass testing), CALM (I-5 expansion testing).  
 
-#### SWIM Statewide VMT Analysis
+#### SWIM Select Link Analysis (2020)
+
+  - Purpose: For several reasons it was desired to pull select link data from SWIM, partially for OD checking and understanding, and partially to pull traveler characteristics for specific links to compare to other sources of information like streetlight.  
+  - Analysis Approach: SWIM select links were conducted with produce trip table subsets that only include trips that use a given link.  Since users/travelers are identified in the trip table, traveler profiles could be built for select links as well as the more standard output of understanding O-D patterns.  This allows for profiles around income, employment status, household size, trip purpose, can be built for specific links / corridors.
+  - Outcome: In 2020 this approach was used multiple times to; compare SWIM results to Streetlight for the value pricing work, to review user characteristics for other corridors in R1, and to review OD patterns for OR22 for the Grand Ronde analysis.
+
+#### Boone Bridge SB Aux Lane (2020)  
+
+  - Purpose: During planning for a potential SB auxiliary lane for the Boone Bridge replacement, ODOT desired to understand potential impacts to land use and travel shifts.  SWIM was desired for this analysis, specifically because of SWIM's ability to have land use respond to the new bridge auxiliary lane.
+  - Analysis Approach: A build scenario where a SB aux lane was added to the Boone Bridge to compare to the reference run without the aux lane.  Land use, volume, and VMT data was then pulled from both scenarios and then compared and difference reported.
+  - Outcome: The analysis found that the addition of the SB aux lane resulted in very minor (less than 5-10%) increases on the Bridge and surrounding roadways.  Regional VMT grew at near zero (<1%), and land use growth patterns were not impacted in any measurable way, both for the larger region, but also the immediate area.
+
+#### SWIM Statewide VMT Analysis (2020)
 
  - Purpose: There was an internal (ODOT) desire to understand statewide VMT trends from SWIM and compare those to other sources (projections) of VMT, specifically VisionEval and GreenSTEP.
  - Analysis Approach: A previous script was written to answer a similar question of comparing SWIM VMT to the VMT estimated from urban models within Oregon.  That script pulled SWIM VMT by specific regions in three ways;
@@ -15,7 +27,7 @@
     3. Tabulating VMT from the trip table records based on the two end points of the trip being inside a given region (this is II VMT comparable to how VMT is sometimes calculated in urban models).  
  - Outcome: VMT was tabulated from SWIM results at a statewide level (as well as for the MPOs in Oregon) to compare to VisionEval, GreenSTEP, and other VMT sources.
 
-#### ODOT Grant Supporting Information
+#### ODOT Grant Supporting Information (2020)
 
  - Purpose: The purpose of this analysis was to quantify truck freight by commodity passing by an I-5 interchange being redesigned to accommodate rising demand and truck accessing a major regional truck stop creating hazardous conditions and congestion. This location is also a freight bottleneck identified in a previous study.
  - Analysis Approach: Data was used from a previous request by R1 for commodity flows on that highway segment. SWIM estimates are average weekday flows, which were transformed into an annual figure using ATR 03-011 (Wilsonville) to evaluate heavy truck days and average months to create a factor to annualize the daily flows.
