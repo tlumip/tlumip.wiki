@@ -25,7 +25,7 @@
   1. [Swim Applications](Applications)
   1. [Helper Scripts](Helper-Scripts)
   1. [SWIM small](Swim-Small)
-  1. [Building TLUMIP.jar](build)
+  1. [Building TLUMIP Java Programs](build)
   1. [Revising SWIM Zones](Process-of-Revising-SWIM-Zone-Structure)
   1. [Cost Inputs Overview](Costs-Overview)
   1. [Model Development Report](https://github.com/tlumip/model-dev-report)
