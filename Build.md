@@ -7,10 +7,10 @@ is included in the `root/model/lib/` directory.  All required third-party packag
 
 ## How To Build TLUMIP's Java programs
 The core TLUMIP modules are written in Java and compiled into a series of jars:
-  - tlumip.jar - [source](https://github.com/tlumip/tlumip/tree/master/src), [built version](https:github.com/tlumip/tlumip/tree/root/scenario/model/code/tlumip.jar)
-  - pasaat.jar (the PT model) - [source](https://github.com/tlumip/pasaat_swim), built version included within tlumip.jar
-  - synpop.jar - [source](https://github.com/tlumip/synpop), built version included within tlumip.jar
-  - pecas<XXXXX>.jar (the AA model) - [source](https://github.com/tlumip/AA), [built version](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code/aa)
+  - tlumip.jar - [source](https://github.com/tlumip/tlumip/tree/master/src); [built version](https:github.com/tlumip/tlumip/tree/root/scenario/model/code/tlumip.jar)
+  - pasaat.jar (the PT model) - [source](https://github.com/tlumip/pasaat_swim); built version included within tlumip.jar
+  - synpop.jar - [source](https://github.com/tlumip/synpop); built version included within tlumip.jar
+  - pecas<XXXXX>.jar (the AA model) - [source](https://github.com/tlumip/AA); [built version](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code/aa)
 
 ### Build Instructions
 1. Build with [Eclipse](https://www.eclipse.org/)
