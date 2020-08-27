@@ -25,10 +25,15 @@ The instructions for building common-base, synpop, pasaat, and tlumip are essent
   2. Go to the Targets tab and check "release"
   3. Click Run to build 
 6. The output jar, such as tlumip.jar, will be in the release folder
-7. Copy tlumip.jar to tlumip\root\scenario\model\code before running the model
+7. Copy tlumip.jar to the [tlumip code folder][tlumip\root\scenario\model\code] before running the model
 2. If changes to [cmf](https://github.com/tlumip/cmf) are required, then modify and build common-base.jar and copy it to dependent project src folder(s)
 2. If changes to [synpop](https://github.com/tlumip/synpop) are required, then modify and build synpop.jar and copy it to dependent project src folder(s)
 2. If changes to [pasaat (PT)](https://github.com/tlumip/pasaat_swim) are required, then modify and build pasaat.jar and copy it to dependent project src folder(s)
+
+The instructions for building pecas<XXXXX>.jar are:
+1. Load the files into an Eclipse project
+2. Export JARs (File -> Export -> JAR file, then uncheck everything except src/java)
+3. Copy output jars to the [AA code folder](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code/aa) before running the model
 
 ### Java Version
 SWIM uses Java Runtime Environment 7 release 4 build 22. Make sure to compile the source code with Java 7.
