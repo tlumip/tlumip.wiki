@@ -9,21 +9,26 @@ is included in the `root/model/lib/` directory.  All required third-party packag
 The core TLUMIP modules are written in Java and compiled into a series of jars:
   - tlumip.jar - [source](https://github.com/tlumip/tlumip/tree/master/src); [built version](https:github.com/tlumip/tlumip/tree/root/scenario/model/code/tlumip.jar)
   - pasaat.jar (the PT model) - [source](https://github.com/tlumip/pasaat_swim); built version included within tlumip.jar
-  - synpop.jar - [source](https://github.com/tlumip/synpop); built version included within tlumip.jar
+  - synpop.jar (the old SPG model) - [source](https://github.com/tlumip/synpop); built version included within tlumip.jar
+  - common-base.jar - [source](https://github.com/tlumip/cmf); built version included within tlumip.jar
   - pecas<XXXXX>.jar (the AA model) - [source](https://github.com/tlumip/AA); [built version](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code/aa)
 
 ### Build Instructions
+The instructions for building common-base, synpop, pasaat, and tlumip are essentially the same.  The only difference is that common-base needs to be built first since it is used by the others, synpop built second, pasaat built third, and tlumip built last.  
+
 1. Build with [Eclipse](https://www.eclipse.org/)
-2. If changes to PT are required, then modify and build [passat_swim](https://github.com/pbsag/pasaat_swim) and copy pasaat.jar to the tlumip project's src folder
-3. Import tlumip as an Eclipse project
-4. Update .classpath references to the external required jars stored in the src folder
+3. Download the code repository and import the project into Eclipse via File + Import
+4. As needed, update the project setup .classpath file references for required jar to those stored in the src folder
 5. Build with Ant
   1. Right click on build.xml and select Run As and then Ant Build.  This should fail, but will setup a default Ant Build configuration
   2. Right click on build.xml and select Run As and then External tools configurations
   2. Go to the Targets tab and check "release"
   3. Click Run to build 
-6. tlumip.jar in the release folder is the release version
+6. The output jar, such as tlumip.jar, will be in the release folder
 7. Copy tlumip.jar to tlumip\root\scenario\model\code before running the model
+2. If changes to [cmf](https://github.com/tlumip/cmf) are required, then modify and build common-base.jar and copy it to dependent project src folder(s)
+2. If changes to [synpop](https://github.com/tlumip/synpop) are required, then modify and build synpop.jar and copy it to dependent project src folder(s)
+2. If changes to [pasaat (PT)](https://github.com/tlumip/pasaat_swim) are required, then modify and build pasaat.jar and copy it to dependent project src folder(s)
 
 ### Java Version
 SWIM uses Java Runtime Environment 7 release 4 build 22. Make sure to compile the source code with Java 7.
