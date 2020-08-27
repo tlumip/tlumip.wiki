@@ -1,34 +1,19 @@
-# Building TLUMIP.jar
+# Building TLUMIP's Java Programs
 
 TLUMIP makes use of Java, R, and Python software.  The required Java, R, and Python distribution used by TLUMIP 
 is included in the `root/model/lib/` directory.  All required third-party packages are included as well 
-(i.e. have already been installed in the distribution).  The three libraries are zipped together in the 
+(i.e. have already been installed in the included distribution).  The three dependent software bundles are zipped together in the 
 `root/model/lib/dependencies_64.zip` to save space in the repository.
 
-## How To Build tlumip.jar
-The core TLUMIP modules are written in Java and compiled into 
-[`tlumip.jar`](https:github.com/tlumip/tlumip/tree/root/scenario/model/code/tlumip.jar).
-This bundle of Java programs depends on multiple third-party libraries, including 
-[passat_swim](https://github.com/pbsag/pasaat_swim), which includes the PT (person transport) module.
-
-### Dependencies
-The TLUMIP dependencies are:
-
-  - [pasaat_swim](https://github.com/pbsag/pasaat_swim)
-  - [CMF (common base)](https://github.com/pbsag/cmf) (this is a private repo)
-  - [censusdata](https://github.com/pbsag/censusdata) (this is a private repo)
-  - [pecas](https://github.com/pbsag/pecas) (this is a private repo, and is old required code that is separate from AA*)
-  - [reference](https://github.com/pbsag/reference) (this is a private repo)
-  - [synpop](https://github.com/pbsag/synpop) (this is a private repo)
-  - [utils](https://github.com/pbsag/utils) (this is a private repo)
-  - log4j
-  
-Both pasaat_swim and tlumip include copies of the dependent jars since the souce code is private.  
-
-*Note that the AA model uses its own pecas jar that is stored [here](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code/aa)
+## How To Build TLUMIP's Java programs
+The core TLUMIP modules are written in Java and compiled into a series of jars:
+  - tlumip.jar - [source](https://github.com/tlumip/tlumip/tree/master/src), [built version](https:github.com/tlumip/tlumip/tree/root/scenario/model/code/tlumip.jar)
+  - pasaat.jar (the PT model) - [source](https://github.com/tlumip/pasaat_swim), built version included within tlumip.jar
+  - synpop.jar - [source](https://github.com/tlumip/synpop), built version included within tlumip.jar
+  - pecas<XXXXX>.jar (the AA model) - [source](https://github.com/tlumip/AA), [built version](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code/aa)
 
 ### Build Instructions
-1. Download Eclipse Luna
+1. Build with [Eclipse](https://www.eclipse.org/)
 2. If changes to PT are required, then modify and build [passat_swim](https://github.com/pbsag/pasaat_swim) and copy pasaat.jar to the tlumip project's src folder
 3. Import tlumip as an Eclipse project
 4. Update .classpath references to the external required jars stored in the src folder
