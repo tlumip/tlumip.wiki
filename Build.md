@@ -31,7 +31,7 @@ The instructions for building common-base, synpop, pasaat, and tlumip are essent
 2. If changes to [pasaat (PT)](https://github.com/tlumip/pasaat_swim) are required, then modify and build pasaat.jar and copy it to dependent project src folder(s)
 
 The (DRAFT) instructions for building pecas<XXXXX>.jar are:
-1. Load the files into Eclipse projects
+1. Download the code repository and import the projects into Eclipse via File + Import
 2. Export JARs (File -> Export -> JAR file, then uncheck everything except src/java)
 3. Copy output jars to the [AA code folder](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/code/aa) before running the model
 
