@@ -1,5 +1,11 @@
 ﻿## 2020
 
+#### Commodity Flow Data for the 2020 Region 1 Transportation Performance Report (2020)
+
+  - Purpose: ODOT Region 1 requested commodity flow data at 26 locations by direction for the Region 1 Transportation Performance Report.
+  - Analysis Approach: The work built off of (followed) their previous [commodity flow analysis](Applications#commodity-flow-data-for-the-2018-region-1-transportation-performance-report) using SWIM.
+  - Outcome: The information provided by SWIM illustrates the amount of freight moving on the freeway system in the Portland region.
+
 #### Urban Model External Flow Information Provided (2020)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
@@ -80,7 +86,6 @@
   - Purpose: Port of Cascade Locks is evaluating options to reconfigure traffic flow at key locations near the port. They requested volumes and annual traffic growth rates for 3 locations - Bridge of the Gods, Wa-Na-Pa Street, Frontage Road/Exit 44 ramp. 
   - Analysis Approach: select link process was used to pull information from SWIM network, validated against nearby ATR, future volume was used to estimate an average annual growth rate.
   - Outcome: For each location AADT was provided for year 2020, truck share of AADT and the forecast average annual growth rate out to year 2040.
-
 
 #### OR 18 at Fort Hill Road Analysis (2019)
 
