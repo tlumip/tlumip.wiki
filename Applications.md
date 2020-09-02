@@ -3,7 +3,7 @@
 #### Commodity Flow Data for the 2020 Region 1 Transportation Performance Report (2020)
 
   - Purpose: ODOT Region 1 requested commodity flow data at 26 locations by direction for the Region 1 Transportation Performance Report.
-  - Analysis Approach: The work built off of (followed) their previous [commodity flow analysis](Applications#commodity-flow-data-for-the-2018-region-1-transportation-performance-report) using SWIM.
+  - Analysis Approach: The work built off of their previous [commodity flow analysis](Applications#commodity-flow-data-for-the-2018-region-1-transportation-performance-report-2018) using SWIM.
   - Outcome: The information provided by SWIM illustrates the amount of freight moving on the freeway system in the Portland region.
 
 #### Urban Model External Flow Information Provided (2020)
