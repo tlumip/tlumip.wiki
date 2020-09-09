@@ -50,10 +50,61 @@ The CT module uses data produced by the AA module and skim matrices produced by 
 
 The model also requires inputs from the FHWA Freight Analysis Framework (FAF). The most recent regional flow database from the [FAF website](https://www.bts.gov/faf) can used be substituted for the version included in the delivered model system. The remaining files are used to generate truckload equivalencies from commodity flows, following a process [developed for FHWA](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) by an Oak Ridge National Laboratory contractor. Their report describes the contents of the truck allocation, truck equivalency, and empty truck factors used in those calculations.
 
-+ `scenario_name\inputs\parameters\`:[`faf45_csv.zip`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-oregon.csv) The FAF regional database contains data on freight flows between FAF region (and foreign market area, if applicable) by mode of transport and commodity are used to represent inter-regional commodity flows.
-+ `scenario_name\inputs\parameters\`:[`faf35-empty-truck-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-empty-truck-factors.csv) Factors defining the proportion of empty inter-regional trucks, by flow type (domestic versus cross-border) and commodity.
-+ `scenario_name\inputs\parameters\`:[`faf35-truck-allocation-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-truck-allocation-factors.csv) Factors defining the type of trucks used in inter-regional freight distribution.
-+ `scenario_name\inputs\parameters\`:[`faf35-truck-equivalency-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-truck-equivalency-factors.csv) Factors defining the relationship between tonnage and truckload equivalents.
++ `scenario_name\inputs\parameters\`:[`FAF4.5.1_csv.zip`](https://www.bts.gov/sites/bts.dot.gov/files/legacy/AdditionalAttachmentFiles/FAF4.5.1_csv.zip) The FAF regional database contains data on freight flows between FAF region (and foreign market area, if applicable) by mode of transport and commodity are used to represent inter-regional commodity flows. The fields<a href="https://faf.ornl.gov/fafweb/data/FAF4%20User%20Guide.pdf" id="faf4userguide"><sup>1</sup></a> expected by the model are listed below. Updates to future FAF data can be made by ensuring that following fields exist in the data.
+
+  | Field      | Description                 | Comment                                                      |
+  | ---------- | --------------------------- | ------------------------------------------------------------ |
+  | fr_orig    | Foreign region origin       | Imports: Foreign origin                                      |
+  | dms_org    | Domestic region origin      | Domestic: Origin Zone, Imports: Zone of entry, Exports: Origin Zone |
+  | dms_dest   | Domestic region destination | Domestic: Destination Zone, Imports: Destination Zone, Exports: Zone of  exit |
+  | fr_dest    | Foreign region destination  | Exports: Foreign destination                                 |
+  | fr_inmode  | Foreign inbound mode        | Imports: Mode from foreign origin to zone of entry           |
+  | dms_mode   | Domestic mode               | Domestic: Mode, Imports: Mode from Zone of entry to destination, Exports:  Mode from origin to zone of exit |
+  | fr_outmode | Foreign outbound mode       | Exports: Mode from zone of exit to foreign destination       |
+  | sctg2      | Commodity                   | --                                                           |
+  | trade_type | Type of trade               | --                                                           |
+  | value_2012 | Value in $million           | Value in 2012 nominal dollars                                |
+  | tons_2012  | Weight in thousand tons     | --                                                           |
+  | value_XXXX | Value in $million           | Value for year XXXX in 2012 nominal dollars                  |
+  | tons_XXXX  | Weight in thousand tons     | --                                                           |
+
++ `scenario_name\inputs\parameters\`:[`faf45-empty-truck-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-empty-truck-factors.csv) Factors defining the proportion of empty inter-regional trucks, by flow type (domestic versus cross-border) and commodity. These factors can be found in `Table 3-5` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
+
+  | crossing_type | body_type | SU   | TT   | CS   | DBL  | TPT  |
+  | ------------- | --------- | ---- | ---- | ---- | ---- | ---- |
+  | domestic      | auto      | 0    | 0    | 0.14 | 0    | 0    |
+  | domestic      | livestock | 0    | 0    | 0.2  | 0.16 | 0    |
+  | ⋮             | ⋮         | ⋮    | ⋮    | ⋮    | ⋮    | ⋮    |
+  | border        | logging   | 0.48 | 0.42 | 0.4  | 0.26 | 0    |
+  | border        | other     | 0.2  | 0.12 | 0.5  | 0    | 0    |
+
++ `scenario_name\inputs\parameters\`:[`faf45-truck-allocation-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-truck-allocation-factors.csv) Factors defining the type of trucks used in inter-regional freight distribution. These factors can be found in `Table 3-3` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
+
+  | minimum_range | maximum_range | vehicle_type | allocation_factor |
+  | ------------- | ------------- | ------------ | ----------------- |
+  | 0             | 50            | SU           | 0.793201          |
+  | 0             | 50            | TT           | 0.070139          |
+  | 0             | 50            | CS           | 0.130465          |
+  | 0             | 50            | DBL          | 0.006179          |
+  | 0             | 50            | TPT          | 1.67E-05          |
+  | ⋮             | ⋮             | ⋮            | ⋮                 |
+  | 501           | 10000         | SU           | 0.06466           |
+  | 501           | 10000         | TT           | 0.0149            |
+  | 501           | 10000         | CS           | 0.879727          |
+  | 501           | 10000         | DBL          | 0.034143          |
+  | 501           | 10000         | TPT          | 0.004225          |
+
++ `scenario_name\inputs\parameters\`:[`faf45-truck-equivalency-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-truck-equivalency-factors.csv) Factors defining the relationship between tonnage and truckload equivalents. These factors can be found in `Table 3-3` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
+
+  | vehicle_type | sctg2 | auto | livestock | bulk    | flatbed | tank    | dry_van | reefer  | logging | other   |
+  | ------------ | ----- | ---- | --------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+  | SU           | 1     | 0    | 0         | 0.0066  | 0.04922 | 0.00111 | 0.00419 | 0.00173 | 0       | 0       |
+  | SU           | 2     | 0    | 0         | 0.02675 | 0.0086  | 0.00103 | 0.00032 | 0.00003 | 0       | 0.00003 |
+  | SU           | 3     | 0    | 0         | 0.01069 | 0.01981 | 0.00102 | 0.00996 | 0.00942 | 0       | 0.00147 |
+  | ⋮            | ⋮     | ⋮    | ⋮         | ⋮       | ⋮       | ⋮       | ⋮       | ⋮       | ⋮       | ⋮       |
+  | TPT          | 41    | 0    | 0         | 0       | 0       | 0       | 0       | 0       | 0       | 0       |
+  | TPT          | 42    | 0    | 0         | 0       | 0       | 0       | 0       | 0       | 0       | 0       |
+  | TPT          | 43    | 0    | 0         | 0       | 0       | 0       | 0.02557 | 0       | 0       | 0       |
 
 ### CT outputs
 
@@ -75,6 +126,9 @@ The output of the CT model is a single truck tour file with the following attrib
 | distance      | The trip distance obtained from the PT skim matrix for internal trips and the FAF flow data for long-distance trips. Note that in the latter case the distance includes the portion of the trip to or from points beyond the halo.                                                                                                                                                                                                                       |
 | dataset       | String denoting the dataset the trip was originally generated from (CT for internal trips, FAF for long-distance trips)                                                                                                                                                                                                                                                                                                                                  |
 
+### CT Run
+
+The CT model is run in R using [swimctr](https://github.com/tlumip/swimctr) package. More to come here:
 
 ### Observations on truck value of time (VOT)
 
