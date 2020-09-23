@@ -86,7 +86,7 @@ The model also requires inputs from the FHWA Freight Analysis Framework (FAF). T
 | faf.empty.truck.factors         | path to  [`faf45-empty-truck-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-empty-truck-factors.csv) |
 | faf.truck.allocation.factors    | path to  [`faf45-truck-allocation-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-truck-allocation-factors.csv) |
 | faf.truck.equivalency.factors   | path to  [`faf45-truck-equivalency-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-truck-equivalency-factors.csv) |
-| faf.value.deflator              | A value deflator to convert FAF  values from FAF base year to model reporting year. e.g. A value of 0.938 to  convert from 2012 nominal dollars to 2008 nominal dollars (i.e. reporting year) |
+| faf.value.deflator              | A value deflator to convert FAF  values from FAF base year to model reporting year. e.g. A value of 0.938 to  convert from 2012 nominal dollars to 2009 nominal dollars (i.e. reporting year) |
 | faf.external.scaling.factor     | Asserted or estimating factor to  account for FAF commodity flows that grouped into single truck movements for  e.g. a value of 1.0 assumes no scaling. |
 | ct.random.seed                  | Seed for random sampling                                     |
 | ct.extended.trace               | A logical value (TRUE or  FALSE)                             |
