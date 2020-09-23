@@ -157,7 +157,7 @@ The steps listed below should be followed to update the FAF inputs:
    | border        | other     | 0.2  | 0.12 | 0.5  | 0    | 0    |
 
    Here's a snapshot of FAF empty truck factors found in `Table 3-5` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document.
-   ![faf_empty_truck_factors](.\images\faf_empty_truck_factors.png)
+   ![[images/faf_empty_truck_factors.png]]
 
 6. Update the FAF truck allocation factors in the input file [`faf45-truck-allocation-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-truck-allocation-factors.csv) with the values found in the `Table 3-3` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
 
@@ -176,7 +176,7 @@ The steps listed below should be followed to update the FAF inputs:
    | 501           | 10000         | TPT          | 0.004225          |
 
    Here's a snapshot of FAF truck allocation factors found in the `Table 3-3` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document.
-   ![faf_allocation_factors](.\images\faf_allocation_factors.png)
+   ![[images/faf_allocation_factors.png]]
 
 7. Update the FAF truck equivalency factors in the input file [`faf45-truck-equivalency-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-truck-equivalency-factors.csv) with values found in `Appendix - A` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
 
@@ -191,9 +191,8 @@ The steps listed below should be followed to update the FAF inputs:
    | TPT          | 43    | 0    | 0         | 0       | 0       | 0       | 0.02557 | 0       | 0       | 0       |
 
    Here's a snapshot of FAF truck equivalency factors for single unit (SU) vehicle type found in `Appendix - A` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document.
-   ![faf_truck_equivalency_factors](.\images\faf_truck_equivalency_factors.png)
+   ![[images/faf_truck_equivalency_factors.png]]
 
-8.  
 
 The CT model is run in R using [swimctr](https://github.com/tlumip/swimctr) package. Please refer to the package documentation to learn the various functionality it offers.
 
