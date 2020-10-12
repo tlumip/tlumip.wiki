@@ -1,4 +1,9 @@
 # Running SWIM Scenarios
+This section contains the following sub-sections:
+* [Creating a New Scenario](https://github.com/tlumip/tlumip/wiki/running-scenarios#creating-a-new-scenario)
+* [Start a Scenario from Mid Year](https://github.com/tlumip/tlumip/wiki/running-scenarios#start-from-mid-year)
+* [Restarting a Failed Model Run](https://github.com/tlumip/tlumip/wiki/running-scenarios#restarting-a-failed-model-run)
+* [Adjusting Scenario Attributes](https://github.com/tlumip/tlumip/wiki/running-scenarios#adjusting-scenario-attributes)
 
 ## Creating a New Scenario
 
@@ -12,19 +17,19 @@ To create a new model scenario:
   6. Build the run_model files by running [`build_run.bat`](https://github.com/tlumip/tlumip/blob/master/root/scenario/build_run.bat), this creates `run_model.bat`
   7. Run the model using the `run_model.bat` that the `build_run.bat` creates
 
-Those steps allow a user to setup a new model scenario and those steps assume that the model will run from current calibration start year(s), which is 2009-10.  Given how historic time (years) now exists (between 2009 and the present), a new run type has been developed allowing scenarios to pivot off of a historic run series (2009 to the current year).  A handful of various tsteps files now exist in the [model\config folder](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/config).  These tsteps files provide examples of how a user can do a; 
-  - full run (tsteps_All.csv, 2009 through the future)
-  - historic run (tsteps.csv and tsteps_Historic.csv, 2009 through 2019)
-  - future run (tsteps_Mid.csv, meaning starting at a mid point, 2019 through the to the future)
+Those steps allow a user to setup a new model scenario and those steps assume that the model will run from current calibration start year(s), which is 2009-10.  
 
-There is a helper file called [t29FileCopy.R](Helper-Scripts#t29FileCopyr) that helps the user copy the contents of a historic run to the t29 (2019) folder to kick off a "mid" year run for future scenarios.  This is tweak to steps 1-5 above for setting up a new model scenario.
+## Start  a Scenario from Mid Year
+Given how historic time (years) now exists (between 2009 and the present), a new run type has been developed allowing scenarios to pivot off of a historic run series (2009 to the current year). A tsteps file now exist in the [model\config folder\tsteps_Historic.csv](https://github.com/tlumip/tlumip/blob/working-version-26/root/scenario/model/config/tsteps_Historic.csv) to do a historic run (2009 through 2019). Before startng future scenarios from a mid year, the user should have a historic run completed to have outputs till the  validation year. 
 
-This more typical setup involves:
-  - Creating a new folder with a new scenario folder name.
-  - Copying the input, model, and build_run.bat file from a successful scenario run to be built off of in that new scenario folder.
-  - Running [t29FileCopy.R](Helper-Scripts#t29FileCopyr) to populate the new scenarios output folder with the required historic files to kick off the future years (currently 2020 and beyond).
-  - Using tsteps_Mid.csv by copying and renaming it as model\config\tsteps.csv and altering as needed.
-  - And lastly picking up with steps 6 and 7 above to build the run and then run the scenario for the current and future years. 
+Next, the user would follow these sequential steps:
+
+1. Create a new scenario using steps 1-6 in [Creating a New Scenario](https://github.com/tlumip/tlumip/wiki/running-scenarios#creating-a-new-scenario)
+1. Copy [`t29FileCopy.R`](Helper-Scripts#t29FileCopyr) to [`root\scenario`](https://github.com/tlumip/tlumip/tree/master/root/scenario) and update the script for "dataDir" (historic runs with outputs up to the validation year) and "validationYear" (ex. 29)
+1. Open a command prompt in the scenario folder and run the following command: `"..\model\lib\R-3.3.2\bin\x64\Rscript.exe" "t29FileCopy.R"`. This will populate the new scenarios output folder with the required historic files to kick off the future years (currently 2020 and beyond).
+1. Copy [`RunFuture.R`](Helper-Scripts#RunFuturer) to [`root\scenario`](https://github.com/tlumip/tlumip/tree/master/root/scenario) and update the script for "StartPoint" (the year following the validation year, ex. "Starting SI in year 30" if validationYear is 29)
+1. Open a command prompt in the scenario folder and run the following command: `"..\model\lib\R-3.3.2\bin\x64\Rscript.exe" "RunFuture.R"`
+1. Run `run_model_Future.bat`
 
 ## Restarting a failed model run
 
