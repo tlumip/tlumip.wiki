@@ -63,9 +63,9 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
   2. Enter the Line name and TSys.  
 6. Add the line route
   1. Switch to Line Route and click on the map.  Select the just created Line and name this sequence of stops.  The name is often "Inbound" or "Outbound".  You can ignore the Direction attribute.
-  2. Edit course - specify the sequence of stops and links used between stops.  To specify the line route course, click and drag from the first stop to the next stop.  VISUM will shortest path route the line route through the network links open to the TSys.  Continue to click and drag from the last stop point to the next one until the line is complete.  Click ok to accept the line routing.  
+  2. Edit course - specify the sequence of stops and links used between stops.  To specify the line route course, click and drag from the first stop to the next stop.  VISUM will shortest path route the line route through the network links open to the TSys.  Continue to click and drag from the last stop point to the next one until the line is complete.  Click ok to accept the line routing.  Remember that the opposite direction also needs to be created.  A good way to complete this quickly is to finish one direction and then right click on the line route and choose to create the opposite direction line route.
   3. Click on the Items and time profiles tab and check the StopTime and RunTime fields.  These are the times the line takes to stop at the stops and traverse the links between stops.  These need to be set using the Set Run and Dwell Times dialog (the little Clock icon).
-  4. Set the Run and Dwell Times as follows:
+  4. Set the Run and Dwell Times (for each route/direction) as follows:
      1.  Check update travel times and from link attribute, then use a multiplier on link length.  Make sure to set Round to 1 second.  
      2.  Check update dwell times and from time profile item attribute, set `120 * prelength` (i.e. 2 min per previous miles since last stop).
   5.  Set the headways for peak and offpeak under User-defined attributes: Time profiles.  The headways are in seconds.  
