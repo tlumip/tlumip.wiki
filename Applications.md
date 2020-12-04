@@ -6,7 +6,7 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2020 SWIM helped provide this information for;  Newberg (bypass testing), CALM (I-5 expansion testing).  
 
-#### Traffic Impact Assessment (TIA) Request for Pruner Road (2018)
+#### Brooklake IAMP (2020)
 
   - Purpose: ODOT Region was conducting an IAMP at Brooklake [Exit 263](https://www.google.com/maps/d/edit?mid=12-9DqfWJnifgWP70bB3PpKoXrr7bFhD4&usp=sharing).  Future Volume Table data was obtained for the interchange, but that did not include PM peak hour growth rate, or information on Brooklake.  Similar to [previous work](Applications#growth-rate-projections-for-the-i-5-aurora-donald-interchange-2017) SWIM was used as the only available model to help provide information on future growth information for Pruner Road and the adjacent interchange on I-5.
   - Analysis Approach: SWIM growth trends for several SWIM scenarios were pulled and plotted and tabulated.
