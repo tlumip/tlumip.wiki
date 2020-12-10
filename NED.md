@@ -99,6 +99,18 @@ The feedback elasticity measures how responsive NED's representation of the econ
 
 If 1.0 is found to make NED's representation of the regional economy too responsive or not responsive enough, revise the assumption by increments of 0.05. If NED's representation of the economy is too responsive to changes in utilities, start reducing the assumed elasticity from 1.0, to 0.95, then 0.90, then 0.85 and so on, until the desired level of responsiveness is reached. If NED's representation of the economy is not responsive enough to changes in composite utilities, revise the elasticity up to 1.05, then 1.10 and so on, until the desired level of responsiveness is reached.
 
+As of Dec 2020, the initial testing approach described above was tested.  The test was completed on the most extreme scenario under the "Rough Roads Ahead" work conducted by ODOT.  In that work, prior to NED feedback being a feature in SWIM, SWIM was used to estimate an economic impact of roughly 100,000 jobs in Oregon and a loss of state gross product of roughly $200B over 20 years of highway disinvestment.  Five feedback scenarios were tested; 0.5, 0.75, 1.0, 1.2, and 7.0.  The 7.0 was an early extreme test, and it caused the model to crash within a few years (due to extreme economic shifting/changes).  So 7.0 was discard from the overall review and comparison.  Similarly, a factor of 
+
+|              | Feedback 1.2 | Feedback 1.0 | Feedback 0.75 | Feedback 0.5 |
+|--------------|--------------|--------------|---------------|--------------|
+| CoastTotal   | -54,114      | -52,151      | -50,814       | -48,764      |
+| Metro        | -57,932      | -45,464      | -29,593       | -9,947       |
+| MWV          | -46,252      | -36,462      | -24,783       | -14,985      |
+| SV           | -24,789      | -19,649      | -13,045       | -6,948       |
+| Central      | -19,301      | -14,924      | -9,808        | -4,857       |
+| Eastern      | -20,576      | -18,532      | -15,601       | -13,518      |
+| Oregon Total | -222,964     | -187,182     | -143,644      | -99,019      |
+
 ## Reference Scenario Components
 
 The reference scenario is built from external data and forecasts. It starts with IMPLAN data for the model region for base year output, employment, imports, exports, and population. IMPLAN populations are subdivided into five-year age groups using Census data. The IMPLAN model region used includes exactly the same counties as the SWIM2 model region (all 36 Oregon Counties plus halo counties).
