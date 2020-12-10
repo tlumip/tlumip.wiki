@@ -99,7 +99,9 @@ The feedback elasticity measures how responsive NED's representation of the econ
 
 If 1.0 is found to make NED's representation of the regional economy too responsive or not responsive enough, revise the assumption by increments of 0.05. If NED's representation of the economy is too responsive to changes in utilities, start reducing the assumed elasticity from 1.0, to 0.95, then 0.90, then 0.85 and so on, until the desired level of responsiveness is reached. If NED's representation of the economy is not responsive enough to changes in composite utilities, revise the elasticity up to 1.05, then 1.10 and so on, until the desired level of responsiveness is reached.
 
-As of Dec 2020, the initial testing approach described above was tested.  The test was completed on the most extreme scenario under the "Rough Roads Ahead" work conducted by ODOT.  In that work, prior to NED feedback being a feature in SWIM, SWIM was used to estimate an economic impact of roughly 100,000 jobs in Oregon and a loss of state gross product of roughly $200B over 20 years of highway disinvestment.  Five feedback scenarios were tested; 0.5, 0.75, 1.0, 1.2, and 7.0.  The 7.0 was an early extreme test, and it caused the model to crash within a few years (due to extreme economic shifting/changes).  So 7.0 was discard from the overall review and comparison.  Similarly, a factor of 
+As of Dec 2020, the initial testing approach described above was tested.  The test was completed on the most extreme scenario under the "Rough Roads Ahead" (RRA) work conducted by ODOT.  In that work, prior to NED feedback being a feature in SWIM, SWIM was used to estimate an economic impact of roughly 100,000 jobs in Oregon and a loss of state gross product of roughly $200B over 20 years of highway disinvestment.  Five feedback scenarios were tested; 0.5, 0.75, 1.0, 1.2, and 7.0.  The 7.0 was an early extreme test, and it caused the model to crash within a few years (due to extreme economic shifting/changes).  So 7.0 was discard from the overall review and comparison.  Similarly, the factor of 1.2 also created run issues, but not until further out years (past 2040), so a factor of 1.2 might work in some cases, but it should be known that in more extreme scenarios 1.2 might not run all the way through time.
+
+The table below shows the regional and statewide impact to loss of jobs after 20 years under the RRA scenario under 4 feedback settings.  The table shows that the feedback setting of 0.5 was the closest to past work and published findings.
 
 |              | Feedback 1.2 | Feedback 1.0 | Feedback 0.75 | Feedback 0.5 |
 |--------------|--------------|--------------|---------------|--------------|
@@ -110,6 +112,20 @@ As of Dec 2020, the initial testing approach described above was tested.  The te
 | Central      | -19,301      | -14,924      | -9,808        | -4,857       |
 | Eastern      | -20,576      | -18,532      | -15,601       | -13,518      |
 | Oregon Total | -222,964     | -187,182     | -143,644      | -99,019      |
+
+However, when review the loss to statewide GDP over the 20 years choosing 0.5 is not as clear.  Under the feedback setting of 0.5 The state see a loss of $120B, but both the Metro and the Central Oregon region see positive growth, even though these areas have disinvestment in the network.  This is likely because Metro and Central Oregon have relatively mild disinvestment when compared to the rest of the state, and while they are impacted the model has the potential to see these areas as relatively pretty well off when compared to other regions (zones) in the state). As the feedback setting is increased to 0.75 and 1.0 the overall impact and the regional impact is better aligned with the expectations for how RRA would impact the state (all regions would see a decrease, some worse than others).  
+
+|              | Feedback 1.2 | Feedback 1.0 | Feedback 0.75 | Feedback 0.5 |
+|--------------|--------------|--------------|---------------|--------------|
+| CoastTotal   | $-112B       | $-110B       | $-108B        | $-106B       |
+| Metro        | $-81B        | $-53B        | $-22B         | $6B          |
+| MWV          | $-54B        | $-39B        | $-21B         | $-5B         |
+| SV           | $-25B        | $-18B        | $-9B          | $-1B         |
+| Central      | $-18B        | $-11B        | $-5B          | $2B          |
+| Eastern      | $-27B        | $-24B        | $-19B         | $-16B        |
+| Oregon Total | $-317B       | $-255B       | $-184B        | $-120B       |
+
+Based on these runs for RRA a setting of 0.5 seems a little too light, 1.0 seems a little too strong, and 0.75 seems just right.  However, this is just initial guidance on setting feedback as of December 2020.  The team plans to continue to test how feedback performs, under additional scenarios and considering and evaluating a wider array of model outputs.  Planned scenarios at this time are to review feedback under different land use scenarios as well as different pricing and tolling scenarios.  As that work is completed, this wiki and feedback guidance in general is expected to be improved.  As of this date the guidance is to either set feedback at 0.75 for scenarios where feedback is desired to be used.  Or, better yet, to run feedback scenarios at both 0.5 and 1.0 and report the range of impacts.  Providing a range is the recommended best practice moving into the future.
 
 ## Reference Scenario Components
 
