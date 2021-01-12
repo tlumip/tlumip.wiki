@@ -6,11 +6,67 @@ SWIM has had a long standing issue of with assigning trucks, this is more fully 
 
 The following bullets are summaries of the main concepts that were shared from the TMIP community on how to better approach Truck Assignment. 
 
-  - Acquiring additional data (example GPS vehicle traces) and re-estimating assignment to better account for penalties.
+  - Acquiring additional data (example GPS vehicle traces) and re-estimating assignment to better account for penalties.  
+  - Local streets might have different terms and penalties than the national highway system (as an example).  Overall support for the idea proposed in the question to the group, where roadways off the national highway system might get a different impedance multiplier than higher functional class roads (like the national highway system).
+  - Multiple parties suggested moving away from an equilibrium assignment and instead using a discrete route choice model / multinomial logit choice (having similar benefits to a stochastic approach, where multiple paths are represented for each O-D pair).
+  - Pre-loading trucks (any vehicle class) seems generally to be discouraged, although a number of peers identify that it can be a very practical solution (simple representation) of behavior that is very difficult to fully enumerate.
+  - Custom treatments (extra time penalties) are sometimes added to segments known to be problematic (areas with high curvature, or other geometric or highly specific situations).
+  - Assign a different posted or free-flow speed for trucks versus cars (which Oregon / SWIM has), specific advice is to use this to consider speed adjustments for geometric items like grade,  curvature, railroad crossings, neighborhood roads / number of access points.
+
+Here is a list of all the different terms that were provided that could potentially be included in representing path decisions (assignment):
+  - distance, 
+  - free-flow time, 
+  - congested travel time, 
+  - road hierarchy, 
+  - legal restrictions
+  - smaller lane widths, 
+  - driveways/access interference, 
+  - inappropriate turn radii, 
+  - pedestrians
+
+All trucks/shippers are not created equal.  Here is a list of items on consider if vehicles can be broken up into different classes:
+  - Potential split between articulated and rigid vehicles. 
+  - Possible range of different size categories. 
+  - Potential split between loaded and unloaded vehicles.
+  - Are drivers following navigation software?  Maybe the alternative route is better, but navigation software is programmed to look at different characteristics? If a lot of drivers are using technology, can you find out what the navigation software is considering and use this to support your solution?  Market penetration of navigation assistance could be important.  
+  - How many drivers are personally paying the toll or feel like the toll cuts into their income?
 
 ## Specific Guidance
 
 The following topics and subsections are specific ideas from the TMIP community that Oregon should consider as they think about new ways to approach Truck assignment (and assignment overall).
+
+### Specific Route Weighting Factors to Consider (Scott Smith, Volpe)
+
+In our Freight and Fuel Transportation Optimization Tool (FTOT), which routes over the national FAF network, we use an impedance penalty for the higher functional classes (e.g., 1.0 for Interstate, 1.3 for a local road).   Since it is a national network, it does not include all links.  
+
+We have a public release of FTOT, 
+https://github.com/VolpeUSDOT/FTOT-public  
+
+The documentation is buried in a 141MB zip file (which also contains scenarios).  Key sentences: 
+
+“Weights are used to encourage flows on lower functional class roadways (e.g. interstates and highways). Truck_Interstate includes FAF Function Class 1. Truck_Principal_Arterial includes FAF Function Classes 2 and 3. Truck_Minor_Arterial includes FAF Function Class 4. Truck_Local includes all other FAF Functions Classes (excluding those above). More information on functional classes and the FAF road network is available at the following URL: https://ops.fhwa.dot.gov/freight/freight_analysis/faf/faf4/netwkdbflow/index.htm “
+
+“The impedances apply a scaling factor to the base dollar cost. For example, FTOT is designed to prefer faster/larger links on the road network. Therefore, a multiplier of 1 is used for interstate highways, versus a multiplier of 1.3 for local roadways, …”
+
+From the configuration xml file:
+<Truck_Interstate_Weight>1.0</Truck_Interstate_Weight>
+            <Truck_Principal_Arterial_Weight>1.1</Truck_Principal_Arterial_Weight>
+            <Truck_Minor_Arterial_Weight>1.2</Truck_Minor_Arterial_Weight>
+            <Truck_Local_Weight>1.3</Truck_Local_Weight>
+ 
+
+### Consider Treating External Trips Differently than Internal
+
+First do the following as a simple test: 
+  1. Separate the Truck trip-tables into E-E, E-I, I-E, I-I . Assign the E-E truck trip-table to a specific E-E network, essentially the freeway network ( you determine that) 
+  2. For the E-I trip-table, basically comprised of mostly long trips, assign to the entire network where trucks are allowed on, BUT factor the local roadways’ impedance by a factor greater than 1.0 
+  3. I would separate the I-I Trucks into several tables based on predetermined internal trip-lengths, for example: 
+    - less than 1 to 5 mile trips will be allowed to use only the non-freeway limited-access  network              (you have to use some method to determine these trips) use impedance factors as necessary 
+    - trips greater than 5 and to 10 miles to use access/egress links to minor/major arterials and no freeway.  Links (you have to use some method to determine these trips) use impedance factors as necessary 
+    - trips greater than 10 miles to use access/egress links to minor/major arterials and freeway links (you have to use some method to determine these trips) use impedance factors as necessary)
+  4. Try testing various loading strategies, eg: loading E-E the E-I, I-E then I-I truck trips first, in the same order, then the auto trips.  
+
+These are all trial-and- error tests. Remember, that regional and statewide models shown only strive to get reasonable results at the freeway link level.  Anything expected on lower level links will lead to frustration. 
 
 ## Original Question to TMIP Community
 
