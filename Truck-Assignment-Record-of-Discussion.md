@@ -8,21 +8,24 @@ The following bullets are summaries of the main concepts that were shared from t
 
   - Acquiring additional data (example GPS vehicle traces) and re-estimating assignment to better account for penalties.  
   - Local streets might have different terms and penalties than the national highway system (as an example).  Overall support for the idea proposed in the question to the group, where roadways off the national highway system might get a different impedance multiplier than higher functional class roads (like the national highway system).
-  - Multiple parties suggested moving away from an equilibrium assignment and instead using a discrete route choice model / multinomial logit choice (having similar benefits to a stochastic approach, where multiple paths are represented for each O-D pair).
+  - Multiple parties suggested moving away from an equilibrium assignment and instead using a discrete route choice model / multinomial logit choice (having similar benefits to a stochastic approach, where multiple paths are represented for each O-D pair).  Some related and provided research - https://www.caliper.com/pdfs/traffic-assignment-and-feedback-research-to-support-improved-travel-forecasting.pdf
   - Pre-loading trucks (any vehicle class) seems generally to be discouraged, although a number of peers identify that it can be a very practical solution (simple representation) of behavior that is very difficult to fully enumerate.
-  - Custom treatments (extra time penalties) are sometimes added to segments known to be problematic (areas with high curvature, or other geometric or highly specific situations).
-  - Assign a different posted or free-flow speed for trucks versus cars (which Oregon / SWIM has), specific advice is to use this to consider speed adjustments for geometric items like grade,  curvature, railroad crossings, neighborhood roads / number of access points.
+  - Custom treatments (extra time penalties) are sometimes added to segments known to be problematic (areas with high curvature, or other geometric or highly specific situations). "Many highway networks, particularly as to local streets, are not very well suited for getting the accurate impedances for trucks.  Tweaks may be necessary."
+  - Assign a different posted or free-flow speed for trucks versus cars (which Oregon / SWIM has), specific advice is to use this to consider speed adjustments for geometric items like grade,  curvature, railroad crossings, neighborhood roads / number of access points (some documented examples of this were shared).
+  - "There is no substitute for a high-level of spatial precision." 
+  - A “truck” model is a big simplification of a “freight” model.  “Truck” models can be quite useful, but their limitations need to be recognized. 
 
 Here is a list of all the different terms that were provided that could potentially be included in representing path decisions (assignment):
   - distance, 
   - free-flow time, 
   - congested travel time, 
+  - reliability of travel time,
   - road hierarchy, 
   - legal restrictions
   - smaller lane widths, 
   - driveways/access interference, 
   - inappropriate turn radii, 
-  - pedestrians
+  - pedestrian conflicts.
 
 All trucks/shippers are not created equal.  Here is a list of items on consider if vehicles can be broken up into different classes:
   - Potential split between articulated and rigid vehicles. 
@@ -30,6 +33,7 @@ All trucks/shippers are not created equal.  Here is a list of items on consider 
   - Potential split between loaded and unloaded vehicles.
   - Are drivers following navigation software?  Maybe the alternative route is better, but navigation software is programmed to look at different characteristics? If a lot of drivers are using technology, can you find out what the navigation software is considering and use this to support your solution?  Market penetration of navigation assistance could be important.  
   - How many drivers are personally paying the toll or feel like the toll cuts into their income?
+  - Many trucks travel directly from the point of production to the point of consumption, but many others do not. 
 
 ## Specific Guidance
 
@@ -67,6 +71,19 @@ First do the following as a simple test:
   4. Try testing various loading strategies, eg: loading E-E the E-I, I-E then I-I truck trips first, in the same order, then the auto trips.  
 
 These are all trial-and- error tests. Remember, that regional and statewide models shown only strive to get reasonable results at the freeway link level.  Anything expected on lower level links will lead to frustration. 
+
+### It's really important to get correct truck values of time (Alan Horowitz)
+
+The link below should get you to the preprint of a TRR article on the subject.  We eventually concluded that the values of time in the bottom half of table 3 worked best for the most part, but we were pretty sure of the range.  The point of the paper is that truckers are fairly rational in their route selection in order to minimize cost of haul.  The full citation of the paper is:
+
+Qinfen Mei, Mazen I. Hussein, Alan J. Horowitz, “Establishing Values of Time for Freight Trucks in Order to Better Understand the Impact of Toll Policies”, Transportation Research Record, Journal of the Transportation Research Board, Number 2344, 2013, pp 135–143.
+
+Microsoft Word - EstablishingValuesOfTimeForTrucks_v21.docx [wpmucdn.com](https://cpb-us-w2.wpmucdn.com/sites.uwm.edu/dist/1/411/files/2016/12/EstablishingValuesOfTimeForTrucksMeiHorowitzHussein-vyhfgn.pdf)
+
+Related comment from a different professional - 
+My teams always try to use a variety of VOTTs (for travelers as a whole, rather than trucking specifically). If you have just one, you’ll have big shifts in truckers using a tolled link (0% jumping to 100% or the reverse, for many OD pairs). In reality, everyone’s VOTT changes from day to day & trip to trip, and truckers are similar. Their loads & drop off times change. So it’s truly a continuous distribution that we just approximate with 3+ VOTTs.
+
+I wouldn’t want to use tolling results if a single VOTT is used for that class of user (truckers in this case), but I realize many people use a single VOTT for trucks (since having multiple classes is time-consuming in network loading, and they should already have at least 3 for passenger vehicles).
 
 ## Original Question to TMIP Community
 
