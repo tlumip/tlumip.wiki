@@ -12,6 +12,7 @@ The following bullets are summaries of the main concepts that were shared from t
   - Pre-loading trucks (any vehicle class) seems generally to be discouraged, although a number of peers identify that it can be a very practical solution (simple representation) of behavior that is very difficult to fully enumerate.
   - Custom treatments (extra time penalties) are sometimes added to segments known to be problematic (areas with high curvature, or other geometric or highly specific situations). "Many highway networks, particularly as to local streets, are not very well suited for getting the accurate impedances for trucks.  Tweaks may be necessary."
   - Assign a different posted or free-flow speed for trucks versus cars (which Oregon / SWIM has), specific advice is to use this to consider speed adjustments for geometric items like grade,  curvature, railroad crossings, neighborhood roads / number of access points (some documented examples of this were shared).
+  - When considering truck versus car travel speeds, the performance management (NPMRDS) data is a great and standard source for the differences between car and truck speeds. Data sources available to each agency will naturally vary, but the NPMRDS data is the one that’s available for free to all DOTs and MPOs in the US. 
   - "There is no substitute for a high-level of spatial precision." 
   - A “truck” model is a big simplification of a “freight” model.  “Truck” models can be quite useful, but their limitations need to be recognized. 
 
