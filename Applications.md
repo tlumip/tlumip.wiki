@@ -1,4 +1,12 @@
-﻿## 2020
+﻿## 2021
+
+#### Information Provided for Requested Douglas County TSP Locations (2021)﻿
+
+  - Purpose: Roseburg County was completing a TSP effort and was trying to assess a handful of transportation issues.  Forecasted traffic conditions at 31 locations were requested.  21 of these were covered by the local Roseburg Travel Model.  10 of the locations were outside of the Roseburg model and were informed by SWIM.
+  - Analysis Approach: Volume trend information was pulled from SWIM for the locations, summarized and reported.
+  - Outcome: The request was completed for all locations requested.  21 locations were informed by the Roseburg model and 10 locations were informed by SWIM.  In the past these 10 locations would have likely had to rely solely on historic information, but SWIM now provides another source for roadways in Oregon not covered by local travel demand models.
+
+## 2020
 
 #### Urban Model External Flow Information Provided (2020)
 
