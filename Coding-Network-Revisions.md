@@ -46,7 +46,7 @@ Almost all of the required highway network edits can be done on links.
 
 # Transit
 SWIM does not explicitly model the local bus system.  Only "premium" transit service such as LRT, BRT, Amtrak, and Greyhound are modeled on the network.  The definition of transit lines is split across multiple network objects in VISUM.  The objects are stop points, lines, line routes, and time profiles.  These network objects are briefly described as follows:
- 1. Stop point – the actual physical point where the line stops (Stop Areas and Stops are also used as described below)
+ 1. Stop point – the actual physical point where the line stops (Stop Areas and Stops are also used as described below.  Additional note, in SWIM stops must be coded at nodes, not at mid-points along a link).
  2. Line – a simple name or label for a line such as the “#5”
  3. Line route – the node sequence for a line
  4. Time profile – the time it takes to traverse the line, including run time, dwell time, is boarding possible, is alighting possible, and headway.
@@ -57,7 +57,7 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
 2. Load the version file into VISUM and start editing the network.
 3. Add network links for the line to traverse if new right-of-way needs to be coded
   1. Set the TSysSet to include the transit mode being coded
-4. Add the transit stop points at every stop location.  Stop points should snap to network nodes. When creating a stop point, VISUM also creates the stop area and stop.  There are actually three types of stops in VISUM – stop points, stop areas, and stops – that are used to model complex intermodal transit centers.  In SWIM, every transit stop node consists of all three.  Make sure to delete all three if you want to delete a stop point.
+4. Add the transit stop points at every stop location.  Stop points should snap to network nodes (**note Visum has an option to code stops at link mid-points, but SWIM is not setup to use these stops.  SWIM will crash if mid-point stops are coded.  Stops must be coded at nodes.  If a mid link point is the best location to represent a transit stop, consider splitting the link and adding a node at that point**). When creating a stop point, VISUM also creates the stop area and stop.  There are actually three types of stops in VISUM – stop points, stop areas, and stops – that are used to model complex intermodal transit centers.  In SWIM, every transit stop node consists of all three.  Make sure to delete all three if you want to delete a stop point.
 5. Add the line
   1. Switch to Line, switch to Add mode, then select Line and click on the map
   2. Enter the Line name and TSys.  
