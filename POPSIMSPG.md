@@ -23,7 +23,7 @@ persons.
 
 -   Initial Seed Balancing
 
--   Meta Control Factoring
+-   Meta Control Factoring (step is parallelized for POPSIMSPG2)
 
 -   Final Seed Balancing
 
@@ -98,10 +98,8 @@ follows –
     and *output*. These directories contain the standard inputs and
     outputs for PopulationSim. These outputs are then post-processed to
     create SPG format outputs for SWIM.
-
 -   **copySeeds** : This module copies the seeds created for the first
     scenario year to subsequent years.
-
 -   **spg2Controls** : This module creates the control data for
     POPSIMSPG2. This module utilizes multiple inputs including SPG1
     outputs such as *synthetic\_households.csv*,
@@ -112,10 +110,11 @@ follows –
     *puma\_beta\_alpha\_xwalk.csv* file to combine data from different
     geographies. The locations of input and output files of each module
     are listed in the tables below.
-
+-   **spg2Settings** : This module updates the values of two settings in the *settings.yaml* file in the *configs* folder. 
+    -   *num_processes*: This setting defines the number of processors to use when running the module in parallel mode. The value for this setting is updated based on *spg2.num.processes* defined in *globalTemplate.properties* file.
+    -   *MAX_BALANCE_ITERATIONS_SIMULTANEOUS*: This setting defines the maximum number of iterations used by the sub_balancer component of the module to reach the optimal solution. The value for this settings is updated based on *spg2.max.iterations* defined in *globalTemplate.properties* file.
 -   **run\_spg2** : This module executes the PopulationSim program with
     the seed and control created above.
-
 -   **spg2PostProcess** : This module processes the standard
     PopulationSim outputs and generates SPG format outputs for use by
     downstream SWIM modules. The standard PopulationSim output includes
@@ -133,7 +132,7 @@ The following tables describe PopulationSim inputs and outputs. Each table lists
 
 | Input File | Description | Address | Modules |
 |----------------|----------------------|-----------------------------|--------------------------|
-| Properties File	| Module-specific properties from current model run. All functions in the PopulationSim script use these files to retrieve file input/output file locations and other model properties.	| /outputs/tyear/popsimspg1.properties <br> /outputs/tyear/popsimspg2.properties	| createDirectories <br> createSeed <br> spg1Controls <br> run_spg1 <br> spg1PostProcess <br> spg2Controls <br> spg2PostProcess |
+| Properties File	| Module-specific properties from current model run. All functions in the PopulationSim script use these files to retrieve file input/output file locations and other model properties.	| /outputs/tyear/popsimspg1.properties <br> /outputs/tyear/popsimspg2.properties	| createDirectories <br> createSeed <br> spg1Controls <br> run_spg1 <br> spg1PostProcess <br> spg2Controls <br> spg2Settings <br/>spg2PostProcess |
 | PUMS Household (h) and Person (p) data for Oregon (41), California (06) and Washington (53). | Input household and person data by PUMA downloaded from the American Community Survey website. | root/census/psam_h06.csv  <br> root/census/psam_h41.csv <br> root/census/psam_h53.csv <br> root/census/psam_p06.csv <br> root/census/psam_p41.csv <br> root/census/psam_p53.csv	| createSeed |
 | PUMA to Alpha-Beta xwalk | Xwalk file created by SWIM_VISUM_Main.py | outputs/t20/puma_beta_alpha_xwalk.csv | createSeed <br> spg2Controls <br> spg2PostProcess |
 | pums_to_split_industry xwalk | Correspondence between pums occupation and industry codes to split industries | inputs/parameters/pums_to_split_industry.csv | createSeed |
@@ -143,11 +142,11 @@ The following tables describe PopulationSim inputs and outputs. Each table lists
 | HH by HH Size Distribution | Household Size distribution from the input PUMS data. | inputs/parameters/hh_dist.csv | spg1Controls |
 | NED Employment | Forecast of the total amounts of production by activity, used to update TechnologyOptionsW and ActivityTotalW (see [Working Files][Working Files]) | /outputs/tyear/activity_forecast.csv | spg1Controls |
 | NED Population | Population forecast from the NED module | /outputs/tyear/population_forecast.csv | spg1Controls |
-| Household Seed | Seed household file | inputs/parameters/PopulationSimBase/data/seed_households.csv | spg1Controls | run_spg1 <br> run_spg2 |
+| Household Seed | Seed household file | inputs/parameters/PopulationSimBase/data/seed_households.csv | spg1Controls |
 | Controls Configuration | Control file for running populationsim, contains information about household and person level control variables for generating synthetic population | outputs/tyear/PopulationSim/SPG1/configs/controls.csv <br> outputs/tyear/PopulationSim/SPG2/configs/controls.csv | run_spg1 <br> run_spg2 |
-| PopulationSim Settings | Software settings for PopulationSim | outputs/tyear/PopulationSim/SPG1/configs/settings.yaml <br> outputs/ tyear/PopulationSim/SPG2/configs/settings.yaml | run_spg1 <br> run_spg2 |
+| PopulationSim Settings | Software settings for PopulationSim | outputs/tyear/PopulationSim/SPG1/configs/settings.yaml <br> outputs/ tyear/PopulationSim/SPG2/configs/settings.yaml | run_spg1 <br>spg2Settings <br/>run_spg2 |
 | PopulationSim Log | PopulationSim log file | outputs/ tyear/PopulationSim/SPG1/configs/logging.yaml <br> outputs/tyear/PopulationSim/SPG1/configs/logging.yaml | run_spg1 <br> run_spg2 |
-| SPG1 Synthetic Households | Synthetic Households file | outputs/tyear/PopulationSim/SPG1/output/synthetic_households.csv | spg1PostProcess | spg2Controls |
+| SPG1 Synthetic Households | Synthetic Households file | outputs/tyear/PopulationSim/SPG1/output/synthetic_households.csv | spg1PostProcess |
 | SPG1 Synthetic Households | Synthetic Households file | outputs/tyear/PopulationSim/SPG1/output/synthetic_households.csv | spg2Controls |
 | SPG1 Synthetic Persons | Synthetic Persons file	| outputs/tyear/PopulationSim/SPG1/output/synthetic_persons.csv | spg2Controls |
 | HH by HH Category | SPG1 modelwide summary of households by category | /outputs/tyear/HouseholdsByHHCategory.csv | spg2Controls |
@@ -195,6 +194,7 @@ workers in 5+ worker households).
 | SPG2 Alpha Zone Control | Alpha zone level controls for SPG2 | outputs/tyear/PopulationSim/SPG2/data/control_alpha.csv | spg2Controls |
 | SPG2 Region Control | Region level controls for SPG2 | outputs/tyear/PopulationSim/SPG2/data/control_region.csv | spg2Controls |
 | SPG2 Geo xwalk | xwalk between various geographies in seed and control data | outputs/tyear/PopulationSim/SPG2/data/geo_cross_walk.csv | spg2Controls |
+| SPG2 settings | Setting file for SPG2 module | outputs/tyear/PopulationSim/SPG2/configs/settings.yaml | spg2Settings |
 | SGP2 Synthetic Households | Synthetic Households file  | outputs/tyear/PopulationSim/SPG2/output/synthetic_households.csv | run_spg2 |
 | SPG2 Synthetic Persons | Synthetic Persons file | outputs/tyear/PopulationSim/SPG2/output/synthetic_persons.csv | run_spg2 |
 | SGP2 SynPopH | SWIM format synthetic households | outputs/tyear/SynPopH.csv | spg2PostProcess |
@@ -208,7 +208,7 @@ them. Note that the PopulationSim software creates households.csv and persons.cs
 
 ### filename: spg2\_synthetic\_households.csv
 
- |Field  | Description | Values                               |
+|Field  | Description | Values                               |
 |-------|-------------|--------------------------------------|
 | NP    |  Number of persons in household       | 0 to max number of persons                       |
 | BLD   |  Number of units in structure         | 01 .Mobile home or trailer <br> 02 .One-family house detached <br> 03 .One-family house attached <br> 04 .2 Apartments <br> 05 .3-4 Apartments <br> 06 .5-9 Apartments <br> 07 .10-19 Apartments      <br> 08 .20-49 Apartments <br> 09 .50 or more apartments <br> 10 .Boat, RV, van, etc.             |
@@ -221,39 +221,39 @@ them. Note that the PopulationSim software creates households.csv and persons.cs
 
 ### filename: spg2\_synthetic\_persons.csv
 
-|Field | Description |Values | 
- |------|----------------------|---------------------------| 
- | per\_num | Person ID |
- | AGEP | Age | 00 .Under 1 year |
- | | | 01..99 .1 to 99 years (Top-coded\*\*\*) |
- | SEX | Gender | 1 .Male <br> 2 .Female |
- | Hh\_id | Household ID | |
- | ESR | Work status | 0 .N/A (less than 16 years old) <br> 1 .Civilian employed, at work <br> 2 .Civilian employed, with a job but not at work <br> 3 .Unemployed <br> 4 .Armed forces, at work <br> 5 .Armed forces, with a job but not at work <br> 6 .Not in labor force |
- | SCH | School enrollment | b .N/A (less than 3 years old) <br> 1 .No, has not attended in the last 3 months <br> 2 .Yes, public school or public college <br> 3 .Yes, private school or college or home school |
- | INDP | Census Industry code | Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
- | OCCP | Census Occupation code | Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
- | Occupation | PECAS Occupation ID | Occupation categories consistent with AA  |
- | occupationLabel | PECAS Occupation label | Labels for occupation categories |
- | split\_industry\_id | PECAS Split industry ID | Split industry codes consistent with AA |
- | split\_industry | PECAS Split industry label | Labels for split industry codes |
+|Field | Description |Values |
+|------|----------------------|---------------------------|
+| per\_num | Person ID |
+| AGEP | Age | 00 .Under 1 year |
+| | | 01..99 .1 to 99 years (Top-coded\*\*\*) |
+| SEX | Gender | 1 .Male <br> 2 .Female |
+| Hh\_id | Household ID | |
+| ESR | Work status | 0 .N/A (less than 16 years old) <br> 1 .Civilian employed, at work <br> 2 .Civilian employed, with a job but not at work <br> 3 .Unemployed <br> 4 .Armed forces, at work <br> 5 .Armed forces, with a job but not at work <br> 6 .Not in labor force |
+| SCH | School enrollment | b .N/A (less than 3 years old) <br> 1 .No, has not attended in the last 3 months <br> 2 .Yes, public school or public college <br> 3 .Yes, private school or college or home school |
+| INDP | Census Industry code | Industry recode for 2013 and later based on 2012 IND codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
+| OCCP | Census Occupation code | Occupation recode for 2012 and later based on 2010 OCC codes, see <https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMSDataDict13.txt> |
+| Occupation | PECAS Occupation ID | Occupation categories consistent with AA  |
+| occupationLabel | PECAS Occupation label | Labels for occupation categories |
+| split\_industry\_id | PECAS Split industry ID | Split industry codes consistent with AA |
+| split\_industry | PECAS Split industry label | Labels for split industry codes |
 
 
 #### filename: SynPopH.csv
 
- |Field | Description |Values |                                                                                                                                                                                         
- |------|----------------------|---------------------------| 
- | HHID    | Household ID                         |                                |
- | Persons | Number of persons in household       |  0 to max persons              |
- | UNITS1  | Number of units in structure         |  01 .Mobile home or trailer <br> 02 .One-family house detached <br>  03 .One-family house attached <br> 04 .2 Apartments <br> 05 .3-4 Apartments <br> 06 .5-9 Apartments <br> 07 .10-19 Apartments <br> 08 .20-49 Apartments <br> 09 .50 or more apartments <br> 10 .Boat, RV, van, etc.       |
- | AUTOS   | Number of autos owned                |  0 .No vehicles <br> 1 .1 vehicle <br> 2 .2 vehicles <br> 3 .3 vehicles <br> 4 .4 vehicles <br> 5 .5 vehicles <br> 6 .6 or more vehicles         |
- | RHHINC  | Household income in dollars (\$2009) |  -999 to max income            |
- | AZONE   | Alpha zone                           |  1 to max zone number          |
+|Field | Description |Values |
+|------|----------------------|---------------------------|
+| HHID    | Household ID                         |                                |
+| Persons | Number of persons in household       |  0 to max persons              |
+| UNITS1  | Number of units in structure         |  01 .Mobile home or trailer <br> 02 .One-family house detached <br>  03 .One-family house attached <br> 04 .2 Apartments <br> 05 .3-4 Apartments <br> 06 .5-9 Apartments <br> 07 .10-19 Apartments <br> 08 .20-49 Apartments <br> 09 .50 or more apartments <br> 10 .Boat, RV, van, etc.       |
+| AUTOS   | Number of autos owned                |  0 .No vehicles <br> 1 .1 vehicle <br> 2 .2 vehicles <br> 3 .3 vehicles <br> 4 .4 vehicles <br> 5 .5 vehicles <br> 6 .6 or more vehicles         |
+| RHHINC  | Household income in dollars (\$2009) |  -999 to max income            |
+| AZONE   | Alpha zone                           |  1 to max zone number          |
 
 
 #### filename: SynPopP.csv
 
 |Field  | Description | Values                               |
-|-------|-------------|--------------------------------------|                                                                                                                                            
+|-------|-------------|--------------------------------------|
 |  HH\_ID           | Household ID        |  Household ID                                                                                                                                                 |
 |  PERS\_ID         | Person ID           |  Person ID                                                                                                                                                    |
 |  AGE              | Age                 |  00 .Under 1 year <br> 01..99 .1 to 99 years (Top-coded\*\*\*)                                                                                                                      |
@@ -303,26 +303,26 @@ another factor to convert 2017 dollars to 2009 dollars.
 
 #### Table 1 HOUSEHOLD CATEGORY VARIABLE DEFINITIONS
 
-  |VARIABLE|HOUSEHOLD SIZE|HOUSEHOLD INCOME (\$)
- |------------------|--------------------|---------------------------|
- | HH0to8k1to2      | 1 to 2             |  0 to 8000|
- | HH0to8k3plus     | 3 or more          |  0 to 8000|
- | HH8to15k1to2     | 1 to 2             |  8000 to 15000|
- | HH8to15k3plus    | 3 or more          |  8000 to 15000|
- | HH15to23k1to2    | 1 to 2             |  15000 to 23000|
- | HH15to23k3plus   | 3 or more          |  15000 to 23000|
- | HH23to32k1to2    | 1 to 2             |  23000 to 32000|
- | HH23to8k32plus   | 3 or more          |  23000 to 32000|
- | HH32to46k1to2    | 1 to 2             |  32000 to 46000|
- | HH32to46k3plus   | 3 or more          |  32000 to 46000|
- | HH46to61k1to2    | 1 to 2             |  46000 to 61000|
- | HH46to61k3plus   | 3 or more          |  46000 to 61000|
- | HH61to76k1to2    | 1 to 2             |  61000 to 76000|
- | HH61to76k3plus   | 3 or more          |  61000 to 76000|
- | HH76to106k1to2   | 1 to 2             |  76000 to 106000|
- | HH76to106k3plus  | 3 or more          |  76000 to 106000|
- | HH106kUp1to2     | 1 to 2             |  More than 106000|
- | HH106kUp3plus    | 3 or more          |  More than 106000 |
+| VARIABLE        | HOUSEHOLD SIZE | HOUSEHOLD INCOME ($) |
+| --------------- | -------------- | -------------------- |
+| HH0to8k1to2     | 1 to 2         | 0 to 8000            |
+| HH0to8k3plus    | 3 or more      | 0 to 8000            |
+| HH8to15k1to2    | 1 to 2         | 8000 to 15000        |
+| HH8to15k3plus   | 3 or more      | 8000 to 15000        |
+| HH15to23k1to2   | 1 to 2         | 15000 to 23000       |
+| HH15to23k3plus  | 3 or more      | 15000 to 23000       |
+| HH23to32k1to2   | 1 to 2         | 23000 to 32000       |
+| HH23to8k32plus  | 3 or more      | 23000 to 32000       |
+| HH32to46k1to2   | 1 to 2         | 32000 to 46000       |
+| HH32to46k3plus  | 3 or more      | 32000 to 46000       |
+| HH46to61k1to2   | 1 to 2         | 46000 to 61000       |
+| HH46to61k3plus  | 3 or more      | 46000 to 61000       |
+| HH61to76k1to2   | 1 to 2         | 61000 to 76000       |
+| HH61to76k3plus  | 3 or more      | 61000 to 76000       |
+| HH76to106k1to2  | 1 to 2         | 76000 to 106000      |
+| HH76to106k3plus | 3 or more      | 76000 to 106000      |
+| HH106kUp1to2    | 1 to 2         | More than 106000     |
+| HH106kUp3plus   | 3 or more      | More than 106000     |
 
 ### ‘split industry ID’ variable
 
@@ -360,12 +360,12 @@ and is identified in the ‘select’ field in the table.
 
 #### Table 2 Split Industry Assignment To Workers
 
- |INDP|OCCP|split\_ind\_id|split\_industry|proportion|draw|cumprop|prev\_cumprop|select|
- |-----|------|----------------|-----------------|--------|--------|---------|-------------|--------|
- |770|   6600|  8|      CNST\_main\_xxx|   0.1176|       0.0773|   0.1176|    0.0000|          1|
- |770|   6600|  9|      CNST\_nres\_xxx|   0.2941|       0.0773|   0.4118|    0.1176|          0|
- |770|   6600|  10|     CNST\_othr\_xxx|   0.4705|       0.0773|   0.8824|    0.4118|          0|
- |770|   6600|  11|     CNST\_res\_xxx |   0.1176|       0.0773|   1.0000|    0.8824|          0|
+|INDP|OCCP|split\_ind\_id|split\_industry|proportion|draw|cumprop|prev\_cumprop|select|
+|-----|------|----------------|-----------------|--------|--------|---------|-------------|--------|
+|770|   6600|  8|      CNST\_main\_xxx|   0.1176|       0.0773|   0.1176|    0.0000|          1|
+|770|   6600|  9|      CNST\_nres\_xxx|   0.2941|       0.0773|   0.4118|    0.1176|          0|
+|770|   6600|  10|     CNST\_othr\_xxx|   0.4705|       0.0773|   0.8824|    0.4118|          0|
+|770|   6600|  11|     CNST\_res\_xxx |   0.1176|       0.0773|   1.0000|    0.8824|          0|
 
 The modified seed data contains these new fields, ‘Category’ in the
 household seed and ‘split\_industry\_id’ in the person seed.
@@ -425,10 +425,10 @@ household size controls.
 
 |Target|Geography|Household or Person Control|Importance|Control Field|
 |---------------|---------------|-----------------|----------------|------------------|
-  |hh_size_1| SUBSEED| households| 5000| HH_SIZE1 |
+|hh_size_1| SUBSEED| households| 5000| HH_SIZE1 |
 |hh_size_2| SUBSEED| households| 5000| HH_SIZE2 |
-  |hh_size_3| SUBSEED| households| 5000| HH_SIZE3 |
-  |hh_size_4| SUBSEED| households| 5000| HH_SIZE4M |
+|hh_size_3| SUBSEED| households| 5000| HH_SIZE3 |
+|hh_size_4| SUBSEED| households| 5000| HH_SIZE4M |
 
 #### Households by number of workers
 
@@ -438,12 +438,12 @@ households.
 
 |Target|Geography|Household or Person Control|Importance|Control Field|
 |---------------|---------------|-----------------|----------------|------------------|
- |hh_wrks_0| SUBSEED| households| 5000| HH_WRKR0 |
- |hh_wrks_1| SUBSEED| households| 5000| HH_WRKR1 |
- |hh_wrks_2| SUBSEED| households| 5000| HH_WRKR2 |
- |hh_wrks_3| SUBSEED| households| 5000| HH_WRKR3 |
- |hh_wrks_4| SUBSEED| households| 5000| HH_WRKR4 |
- |hh_wrks_5m| SUBSEED| households| 5000| HH_WRKR5M |
+|hh_wrks_0| SUBSEED| households| 5000| HH_WRKR0 |
+|hh_wrks_1| SUBSEED| households| 5000| HH_WRKR1 |
+|hh_wrks_2| SUBSEED| households| 5000| HH_WRKR2 |
+|hh_wrks_3| SUBSEED| households| 5000| HH_WRKR3 |
+|hh_wrks_4| SUBSEED| households| 5000| HH_WRKR4 |
+|hh_wrks_5m| SUBSEED| households| 5000| HH_WRKR5M |
 
 #### Population by age group
 
@@ -529,7 +529,7 @@ and scaled up/down to match the total population calculated above.
 |WHSL\_whsl\_ware| SUBSEED| persons| 100000| WHSL\_whsl\_ware |
 |MFG\_food\_hi| SUBSEED| persons| 100000| MFG\_food\_hi |
 |CNST\_nres\_xxx| SUBSEED| persons| 100000| CNST\_nres\_xxx |
- 
+
 
 ### SPG2 Controls
 
@@ -563,24 +563,24 @@ controls are consistent across SPG1 and SPG2.
 
 | Target | Geography | Seed Table | Importance | Control Field |
 |------------------------------------|------|------------|--------|---------------------------------|
- |  HH0to8k1to2                       |AZONE | households |  5000  | HH0to8k1to2                     |
- |  HH0to8k3plus                      |AZONE | households |  5000  | HH0to8k3plus                    |
- |  HH106kUp1to2                      |AZONE | households |  5000  | HH106kUp1to2                    |
- |  HH106kUp3plus                     |AZONE | households |  5000  | HH106kUp3plus                   |
- |  HH15to23k1to2                     |AZONE | households |  5000  | HH15to23k1to2                   |
- |  HH15to23k3plus                    |AZONE | households |  5000  | HH15to23k3plus                  |
- |  HH23to32k1to2                     |AZONE | households |  5000  | HH23to32k1to2                   |
- |  HH23to32k3plus                    |AZONE | households |  5000  | HH23to32k3plus                  |
- |  HH32to46k1to2                     |AZONE | households |  5000  | HH32to46k1to2                   |
- |  HH32to46k3plus                    |AZONE | households |  5000  | HH32to46k3plus                  |
- |  HH46to61k1to2                     |AZONE | households |  5000  | HH46to61k1to2                   |
- |  HH46to61k3plus                    |AZONE | households |  5000  | HH46to61k3plus                  |
- |  HH61to76k1to2                     |AZONE | households |  5000  | HH61to76k1to2                   |
- |  HH61to76k3plus                    |AZONE | households |  5000  | HH61to76k3plus                  |
- |  HH76to106k1to2                    |AZONE | households |  5000  | HH76to106k1to2                  |
- |  HH76to106k3plus                   |AZONE | households |  5000  | HH76to106k3plus                 |
- |  HH8to15k1to2                      |AZONE | households |  5000  | HH8to15k1to2                    |
- |  HH8to15k3plus                     |AZONE | households |  5000  | HH8to15k3plus                   |
+|  HH0to8k1to2                       |AZONE | households |  5000  | HH0to8k1to2                     |
+|  HH0to8k3plus                      |AZONE | households |  5000  | HH0to8k3plus                    |
+|  HH106kUp1to2                      |AZONE | households |  5000  | HH106kUp1to2                    |
+|  HH106kUp3plus                     |AZONE | households |  5000  | HH106kUp3plus                   |
+|  HH15to23k1to2                     |AZONE | households |  5000  | HH15to23k1to2                   |
+|  HH15to23k3plus                    |AZONE | households |  5000  | HH15to23k3plus                  |
+|  HH23to32k1to2                     |AZONE | households |  5000  | HH23to32k1to2                   |
+|  HH23to32k3plus                    |AZONE | households |  5000  | HH23to32k3plus                  |
+|  HH32to46k1to2                     |AZONE | households |  5000  | HH32to46k1to2                   |
+|  HH32to46k3plus                    |AZONE | households |  5000  | HH32to46k3plus                  |
+|  HH46to61k1to2                     |AZONE | households |  5000  | HH46to61k1to2                   |
+|  HH46to61k3plus                    |AZONE | households |  5000  | HH46to61k3plus                  |
+|  HH61to76k1to2                     |AZONE | households |  5000  | HH61to76k1to2                   |
+|  HH61to76k3plus                    |AZONE | households |  5000  | HH61to76k3plus                  |
+|  HH76to106k1to2                    |AZONE | households |  5000  | HH76to106k1to2                  |
+|  HH76to106k3plus                   |AZONE | households |  5000  | HH76to106k3plus                 |
+|  HH8to15k1to2                      |AZONE | households |  5000  | HH8to15k1to2                    |
+|  HH8to15k3plus                     |AZONE | households |  5000  | HH8to15k3plus                   |
 
 #### Workers by Occupation (Alpha)
 
