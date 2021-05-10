@@ -89,5 +89,4 @@ This process can be repeated for as many select link locations as desired.  If m
 | SCTG39    | Furniture, mattresses and mattress supports, lamps, lighting fittings,   and illuminated signs | Other/Misc                               |
 | SCTG40    | Miscellaneous manufactured products                                                            | Other/Misc                               |
 | SCTG41    | Waste and scrap                                                                                | Other/Misc                               |
-| SCTG42    | Unknown Commodity (also coded as 99)                                                           | Other/Misc                               |
 | SCTG43    | Mixed Freight                                                                                  | Other/Misc                               |
