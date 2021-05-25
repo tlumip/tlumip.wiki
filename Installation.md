@@ -1,11 +1,11 @@
 ## Installation
   1. Clone this repository to your computer.  This repository contains a template setup of swim.
-    2. Download the [SWIM specific setups of Java, R, Python and other tools](https://github.com/tlumip/tlumip_dependencies/archive/master.zip) and unzip into the `root/model/lib/` folder.
-    3. Create a PopulationSim specific `swimpy` environment by calling `build_swimpy.bat` script from `Anaconda prompt (Anaconda3)`.
-    4. Download ACS PUMS data into `root/model/census`, using the `download_acs.R` script provided in the folder.
-    5. Download FAF v4.5.1 data into `root/model/faf`, using the `download.bash` script provided in the folder. If that script fails then manually download the FAF v4.5.1 zipped csv file from [www.bts.dot.gov/faf/faf4](https://www.bts.dot.gov/sites/bts.dot.gov/files/legacy/AdditionalAttachmentFiles/FAF4.5.1_csv_2013-2018.zip) and unzip it into `root/model/faf` folder.
-    6. To ensure external users contact ODOT staff when running SWIM for analysis, an input network and zone Visum version file must be obtained from ODOT.  This step is part of our modeling QA/QC policy.  For those wanting to use this repository as a starting point for setting up a scenario for their own region, ODOT staff can provide examples and instruction on the file requirements to make the model operational for development purposes.
-    7. Copy into the `root/scenario/inputs/t0` folder the Visum network and zone version file.  The filename is referenced in the `globalTemplate.properties` as the `ta.base.version.file` token.
+  2. Download the [SWIM specific setups of Java, R, Python and other tools](https://github.com/tlumip/tlumip_dependencies/archive/master.zip) and unzip into the `root/model/lib/` folder.
+  3. Create a PopulationSim specific `swimpy` environment by calling `build_swimpy.bat` script from `Anaconda prompt (Anaconda3)`.
+  4. Download ACS PUMS data into `root/model/census`, using the `download_acs.R` script provided in the folder.
+  5. Download FAF v4.5.1 data into `root/model/faf`, using the `download.bash` script provided in the folder. If that script fails then manually download the FAF v4.5.1 zipped csv file from [www.bts.dot.gov/faf/faf4](https://www.bts.dot.gov/sites/bts.dot.gov/files/legacy/AdditionalAttachmentFiles/FAF4.5.1_csv_2013-2018.zip) and unzip it into `root/model/faf` folder.
+  6. To ensure external users contact ODOT staff when running SWIM for analysis, an input network and zone Visum version file must be obtained from ODOT.  This step is part of our modeling QA/QC policy.  For those wanting to use this repository as a starting point for setting up a scenario for their own region, ODOT staff can provide examples and instruction on the file requirements to make the model operational for development purposes.
+  7. Copy into the `root/scenario/inputs/t0` folder the Visum network and zone version file.  The filename is referenced in the `globalTemplate.properties` as the `ta.base.version.file` token.
 
 SWIM uses [Visum](http://vision-traffic.ptvgroup.com/en-us/products/ptv-visum) to manage network data and run highway assignments. The user will need to install a licensed version of this software prior to running SWIM.  
 
