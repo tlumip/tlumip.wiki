@@ -1,6 +1,6 @@
 ## Installation
   1. Clone this repository to your computer.  This repository contains a template setup of swim.
-  2. Download the [SWIM specific setups of Java, R, Python and other tools](https://github.com/tlumip/tlumip_dependencies/archive/master.zip) and unzip into the `root/model/lib/` folder.
+    2. Download the [SWIM specific setups of Java, R, Python and other tools](https://github.com/tlumip/tlumip_dependencies/archive/master.zip) and unzip into the `root/model/lib/` folder.
     3. Create a PopulationSim specific `swimpy` environment by calling `build_swimpy.bat` script from `Anaconda prompt (Anaconda3)`.
     4. Download ACS PUMS data into `root/model/census`, using the `download_acs.R` script provided in the folder.
     5. Download FAF v4.5.1 data into `root/model/faf`, using the `download.bash` script provided in the folder. If that script fails then manually download the FAF v4.5.1 zipped csv file from [www.bts.dot.gov/faf/faf4](https://www.bts.dot.gov/sites/bts.dot.gov/files/legacy/AdditionalAttachmentFiles/FAF4.5.1_csv_2013-2018.zip) and unzip it into `root/model/faf` folder.
