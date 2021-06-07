@@ -1,5 +1,17 @@
 ﻿## 2021
 
+#### I-5 Expansion from Kuebler to Delaney (2021)﻿
+
+  - Purpose: Planning and design was being conducted to expand I-5 to 3 lanes in each direction from Kuebler to Delaney interchange.  This project was right on the boarder of the Salem-Keizer model area (travel models are not as good at providing future forecast information at their boundaries), so SWIM information was requested for the project.
+  - Analysis Approach: Volume trend information was pulled from SWIM for the locations, summarized and reported.
+  - Outcome: The request was completed and traffic growth information was provided for the project area.
+
+#### OR 126 Expansion to Veneta (2021)﻿
+
+  - Purpose: Planning and design was being conducted for OR 126 West of Eugene out to Veneta (expanding the 4 lane cross section west).  No urban model covered this project area, so SWIM information was requested for the project.
+  - Analysis Approach: Volume trend information was pulled from SWIM for the locations, summarized and reported.
+  - Outcome: The request was completed and traffic growth information was provided for the project area.
+
 #### Information Provided for Requested Douglas County TSP Locations (2021)﻿
 
   - Purpose: Roseburg County was completing a TSP effort and was trying to assess a handful of transportation issues.  Forecasted traffic conditions at 31 locations were requested.  21 of these were covered by the local Roseburg Travel Model.  10 of the locations were outside of the Roseburg model and were informed by SWIM.
