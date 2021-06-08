@@ -1,10 +1,28 @@
 ﻿## 2021
 
-#### Information Provided for Requested Douglas County TSP Locations (2021)﻿
+#### I-5 Expansion from Kuebler to Delaney (2021)﻿
 
-  - Purpose: Roseburg County was completing a TSP effort and was trying to assess a handful of transportation issues.  Forecasted traffic conditions at 31 locations were requested.  21 of these were covered by the local Roseburg Travel Model.  10 of the locations were outside of the Roseburg model and were informed by SWIM.
+  - Purpose: Planning and design was being conducted to expand I-5 to 3 lanes in each direction from Kuebler to Delaney interchange.  This project was right on the boarder of the Salem-Keizer model area (travel models are not as good at providing future forecast information at their boundaries), so SWIM information was requested for the project.
   - Analysis Approach: Volume trend information was pulled from SWIM for the locations, summarized and reported.
-  - Outcome: The request was completed for all locations requested.  21 locations were informed by the Roseburg model and 10 locations were informed by SWIM.  In the past these 10 locations would have likely had to rely solely on historic information, but SWIM now provides another source for roadways in Oregon not covered by local travel demand models.
+  - Outcome: The request was completed and traffic growth information was provided for the project area.
+
+#### OR 126 Expansion to Veneta (2021)﻿
+
+  - Purpose: Planning and design was being conducted for OR 126 West of Eugene out to Veneta (expanding the 4 lane cross section west).  No urban model covered this project area, so SWIM information was requested for the project.
+  - Analysis Approach: Volume trend information was pulled from SWIM for the locations, summarized and reported.
+  - Outcome: The request was completed and traffic growth information was provided for the project area.
+
+#### OR 126 Expansion to Veneta (2021)﻿
+
+  - Purpose: Planning and design was being conducted for OR 126 West of Eugene out to Veneta (expanding the 4 lane cross section west).  No urban model covered this project area, so SWIM information was requested for the project.
+  - Analysis Approach: Volume trend information was pulled from SWIM for the locations, summarized and reported.
+  - Outcome: The request was completed and traffic growth information was provided for the project area.
+
+#### VMT Area Analysis (2021)﻿
+
+  - Purpose: Various conversations were occurring between ODOT, DLCD and other partners on how to establish and set target rules regarding GHG and other metrics.  ODOT used SWIM to help provide information on how different VMT measures can produce different information.  The point being to help inform how measures are defined and set in working to ensure that the chosen measure would help guide and inform the desired outcome (in this case around GHG goals).
+  - Analysis Approach: Two pricing scenarios were run (a high and a low).  These two scenarios were meant to represent the bookends of pricing policy from the STS (Statewide Transportation Strategy) work.  Three types of VMT were pulled from SWIM for each MPO area for these two scenarios and a reference (no change in operating cost / price - cost assumed to rise with inflation).  The three types of VMT were; II - internal personal auto VMT (meant to approximate the current TPR definition), household VMT (meant to approximate the STS VMT calculation where VMT is tabulated at the household level and unbound by a given region - like MPO boundary - can be thought of like Odometer VMT for the household), and Area roadway VMT where all roadway VMT within an MPO boundary is tabulated (can be thought of as the most traditional way of thinking of VMT).
+  - Outcome: All three VMT definitions were tabulated and compared across the three scenarios.  II-VMT showed that the smaller the regional boundary the less sensitive the measure was to pricing change.  II VMT should be used for understanding the potential for small/local projects (parking pricing, new routes, bike/walk lanes...), but is a poor measure for any larger scale project or policy.  STS VMT (odometer) was very consistent across all MPOs and showed high sensitivity to the pricing policy tested and is anticipated to show good project/policy sensitivity across a wide array of projects. Area/Roadway VMT is very sensitive to whether or not a large regional roadway (like I-5 or US 97) travels through the region (MPO) with heavy through volumes (not stopping in the region).  Because of this, Area/Roadway VMT is not a consistent measure to use across regions. 
 
 ## 2020
 
