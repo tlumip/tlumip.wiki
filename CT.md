@@ -52,7 +52,7 @@ The CT module uses data produced by the AA module and skim matrices produced by 
 
 The model also requires inputs from the FHWA Freight Analysis Framework (FAF). The most recent regional flow database from the [FAF website](https://www.bts.gov/faf) can used be substituted for the version included in the delivered model system. The remaining files are used to generate truckload equivalencies from commodity flows, following a process [developed for FHWA](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) by an Oak Ridge National Laboratory contractor. Their report describes the contents of the truck allocation, truck equivalency, and empty truck factors used in those calculations. More details on how to update the FAF files can be found [here](#updating-faf-inputs-to-ct-model).
 
-+ `model\faf\`:[`FAF4.5.1_csv`](https://www.bts.gov/sites/bts.dot.gov/files/legacy/AdditionalAttachmentFiles/FAF4.5.1_csv.zip) The FAF regional database contains data on freight flows between FAF region (and foreign market area, if applicable) by mode of transport and commodity are used to represent inter-regional commodity flows.
++ `model\faf\`:[`FAF4.5.1_csv`](https://www.bts.gov/sites/bts.dot.gov/files/legacy/AdditionalAttachmentFiles/FAF4.5.1_csv.zip) The FAF regional database contains data on freight flows between FAF region (and foreign market area, if applicable) by mode of transport and commodity are used to represent inter-regional commodity flows. Please visit [Installation](https://github.com/tlumip/tlumip/wiki/Installation) to gather more information on downloading FAF data.
 + `scenario_name\inputs\parameters\`:[`faf45-empty-truck-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-empty-truck-factors.csv) Factors defining the proportion of empty inter-regional trucks, by flow type (domestic versus cross-border) and commodity.
 + `scenario_name\inputs\parameters\`:[`faf45-truck-allocation-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-truck-allocation-factors.csv) Factors defining the type of trucks used in inter-regional freight distribution.
 + `scenario_name\inputs\parameters\`:[`faf45-truck-equivalency-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-truck-equivalency-factors.csv) Factors defining the relationship between tonnage and truckload equivalents.
@@ -160,7 +160,7 @@ The steps listed below should be followed to update the FAF inputs:
    | border        | other     | 0.2  | 0.12 | 0.5  | 0    | 0    |
 
    Here's a snapshot of FAF empty truck factors found in `Table 3-5` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document.
-   ![[images/faf_empty_truck_factors.png]]
+   ![](images/faf_empty_truck_factors.png)
 
 7. Update the FAF truck allocation factors in the input file [`faf45-truck-allocation-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-truck-allocation-factors.csv) with the values found in the `Table 3-3` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
 
@@ -179,7 +179,7 @@ The steps listed below should be followed to update the FAF inputs:
    | 501           | 10000         | TPT          | 0.004225          |
 
    Here's a snapshot of FAF truck allocation factors found in the `Table 3-3` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document.
-   ![[images/faf_allocation_factors.png]]
+   ![](images/faf_allocation_factors.png)
 
 8. Update the FAF truck equivalency factors in the input file [`faf45-truck-equivalency-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-truck-equivalency-factors.csv) with values found in `Appendix - A` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
 
@@ -194,7 +194,7 @@ The steps listed below should be followed to update the FAF inputs:
    | TPT          | 43    | 0    | 0         | 0       | 0       | 0       | 0.02557 | 0       | 0       | 0       |
 
    Here's a snapshot of FAF truck equivalency factors for single unit (SU) vehicle type found in `Appendix - A` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document.
-   ![[images/faf_truck_equivalency_factors.png]]
+   ![](images/faf_truck_equivalency_factors.png)
 
 
 The CT model is run in R using [swimctr](https://github.com/tlumip/swimctr) package. Please refer to the package documentation to learn the various functionality it offers.

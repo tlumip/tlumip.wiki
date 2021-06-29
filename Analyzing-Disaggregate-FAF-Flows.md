@@ -42,7 +42,7 @@ From the "Trips_CTTruck" select link copies (should be named as followed by the 
     tons.sctg <- tapply(ct..$tons, ct..$sctg2, sum)
 ```
 
-Once the data has been summed by commodity, those values can either be reported by the 42~43 commodity catogories, or aggregated into commodity groupings.  For SWIM work, the commodity categories are currently being summarized into 7 groups as defined in the table below.
+Once the data has been summed by commodity, those values can either be reported by the 42~43 commodity categories, or aggregated into commodity groupings.  For SWIM work, the commodity categories are currently being summarized into 7 groups as defined in the table below.
 
 This process can be repeated for as many select link locations as desired.  If more than a handful of locations, it is advised that a series of automation scripts be setup to automated this list of relatively simple steps.
 

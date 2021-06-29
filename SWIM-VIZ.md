@@ -14,7 +14,7 @@ In addition, the AllZones.csv file is required and defines the ALLZONES table, w
 
 
 # Executing the Scripts
-The SWIMVIZ databases are built by running the VIZ and MICROVIZ modules in the tSteps config file.  
+The SWIMVIZ databases are built by running the VIZ and MICROVIZ modules in the tSteps config file. The VIZ column in the config file should have a vlue of 1 for the year that needs to be compiled into a SWIMVIZ database and left blank for the years that should be excluded. The VIZ module for all years except for final year is run in parallel by calling the module in a independent command prompt.
 
 To manually run the scripts do the following:
   - Copy the R scripts and the additional input file (AllZones.csv) to a folder such as Z:/viz.

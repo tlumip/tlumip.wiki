@@ -11,7 +11,7 @@ To create a new model scenario:
 
   1. Pull recent changes from the git repository.
   2. Make a copy of the `scenario` folder, and name it something meaningful to the Scenario, for example `scenario_name`.
-  3. Ensure the model files in [`tlumip/root/model/`](https://github.com/tlumip/tlumip/tree/master/root/model) are unpacked. See the `tlumip/root/model/` README file for instructions.
+  3. Ensure the model files in [`tlumip/root/model/`](https://github.com/tlumip/tlumip/tree/master/root/model) are unpacked. See the README file in `census`, `faf`, and `lib` folder within `tlumip/root/model/` for further instructions.
   4. Make all scenario specific changes (editing network and land use in Visum, ALD and AA inputs in `parameters`,...)
   5. Ensure the [`tsteps.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/config/tsteps.csv) file is configured to run the modules and years that are intended for the new scenario.
   6. Build the run_model files by running [`build_run.bat`](https://github.com/tlumip/tlumip/blob/master/root/scenario/build_run.bat), this creates `run_model.bat`
@@ -54,6 +54,7 @@ cmd /C ""E:\tlumip\root\transit_fix\model\code\report.bat" Starting TA in year 2
 IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
 ```
 **NOTE:** If the run fails using the edited `model_runner_batch.bat` then you should restart the run using the default method. Here are the steps: 
+
 1. Edit [`tsteps.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/config/tsteps.csv) by removing '1' from the steps that were already run until the failed stage
 1. Build a run using [`build_run.bat`](https://github.com/tlumip/tlumip/blob/master/root/scenario/build_run.bat)
 1. Restart the run using `run_model.bat`
@@ -99,7 +100,7 @@ And finally, year t21 (2011) and beyond use `globalTemplate.properties`, plus ch
 #Only copy t19 skims to t18 (so turn it off for all other years)
 ald.copyToPreviousYear = false
 ```
- 
+
 Another example of an input the user will likely want to update in a scenario is the zoning attribution or network configuration housed in the Visum version file `/inputs/t0`. As an example, the git repository will soon have a 2016 highway projects network to be used for years 2016 and beyond.  When this is added the repo will get a t25 folder, and a new `swimNetworkAttributes.ver` file will be added to that folder, which will contain the 2016 network.  In this case, because the pointer for this version file is defined in the `inputs/globalTemplate.properties` as:
 
 ```py
@@ -136,6 +137,7 @@ Also in the scenario’s /inputs/ directory are properties files which are used 
   - @PT.LOGSUMS@ - if PT logsums will be calculated, then this will detemplify to “true”; otherwise it will detemplify to “false”
   - @PT.LDT@ - if PT LDT will be calculated, then this will detemplify to “true”; otherwise it will detemplify to “false”
   - @PT.SDT@ - if PT SDT will be calculated, then this will detemplify to “true”; otherwise it will detemplify to “false”
+  - @VIZ_FINAL_YEAR@ - All the VIZ databases compiled before this year including the final year will be combined.
 
 The available module names are:
    - SI – Swim Inputs
