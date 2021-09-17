@@ -19,6 +19,8 @@ To create a new model scenario:
 
 Those steps allow a user to setup a new model scenario and those steps assume that the model will run from current calibration start year(s), which is 2009-10.  
 
+**Important Setup Note** - tXX, where XX is a two digit year from t0 (t0 is 1990, t20 = 2010), is a hard coded naming scheme in SWIM.  SWIM sets up a number of folders and makes assumptions around where to store information based on tXX.  There are run issues (run fails) when a scenario is setup with tXX in the scenario.  Example, recently the scenario name "Ref26_Sept21" was used.  This name meant that we were doing a test of the Reference 2.6 repo in September 2021.  However, Ref26_Sep**t21** has a **t21** in it.  So the model run crashed.  The solution - name the scenario "Ref_Sep21".  This error can be hard to track and can cause a lot of spinning and down time - please read and remember this note.
+
 ## Start  a Scenario from Mid Year
 Given how historic time (years) now exists (between 2009 and the present), a new run type has been developed allowing scenarios to pivot off of a historic run series (2009 to the current year). A tsteps file now exist in the [model\config folder\tsteps_Historic.csv](https://github.com/tlumip/tlumip/blob/working-version-26/root/scenario/model/config/tsteps_Historic.csv) to do a historic run (2009 through 2019). Before startng future scenarios from a mid year, the user should have a historic run completed to have outputs till the  validation year. 
 
