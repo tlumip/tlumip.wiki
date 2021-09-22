@@ -1,5 +1,11 @@
 ﻿## 2021
 
+#### Urban Model External Flow Information Provided (2021)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
+  - Outcome: In 2021 SWIM helped provide this information for; the Bend-Redmond Model (BRM)
+
 #### County Level VMT projections (2021)﻿
 
   - Purpose: DEQ was working with UC-Davis to estimate emissions under different fuel scenarios.  To help with that request, ODOT provided the project with VMT estimates using both published HPMS data along with trends from SWIM.
