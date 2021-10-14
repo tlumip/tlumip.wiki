@@ -39,23 +39,30 @@ The user must specify several input files and run-time properties, which are dis
 
 The CT module uses data produced by the AA module and skim matrices produced by the VISUM modeling platform, as well as data unique to the CT module defined by the user. The first three files listed are produced by other SWIM components, and only require mapping to their location in a given scenario run. The remaining input files contain calibrated or synthesized inputs that the CT models either sample from or use as constraints at runtime. They typically would not be changed by the user. Their contents are described in the _Model Development and Delivery Report_.
 
-+ `scenario_name\inputs\outputs\t19\`:[`opautodist.zmx`](https://github.com/tlumip/tlumip/blob/master/root/scenario/outputs/t19/opautodist.zmx) Off-peak skim matrices at the alpha zone level, created by the traffic assignment module in the bootstrap (t0) or previous period (year) the model was run in, are used to specify interzonal distances. It is thought that businesses are less likely to relocate simply because of increased congestion, making distance a more temporally stable measure of separation than travel time. Indeed, many firms prefer to be close to "where the traffic is" rather than avoiding it.
-+ `scenario_name\inputs\outputs\tXX\`:`MakeUse.csv` The production-consumption flows and input-output coefficients by industry, created by AA earlier in the same simulation year (XX), are used in location choice models.
-+ `scenario_name\inputs\outputs\tXX\`:`alpha2beta.csv` Correspondence between the TAZs (alpha zones) and LUZs (beta zones) in the same simulation year (XX) as created by SI module.
++ ~~`scenario_name\inputs\outputs\t19\`:[`opautodist.zmx`](https://github.com/tlumip/tlumip/blob/master/root/scenario/outputs/t19/opautodist.zmx) Off-peak skim matrices at the alpha zone level, created by the traffic assignment module in the bootstrap (t0) or previous period (year) the model was run in, are used to specify interzonal distances. It is thought that businesses are less likely to relocate simply because of increased congestion, making distance a more temporally stable measure of separation than travel time. Indeed, many firms prefer to be close to "where the traffic is" rather than avoiding it.~~
++ `scenario_name\outputs\tXX\:pktrk1dist.zmx` Distance skims
++ `scenario_name\outputs\tXX\:pktrk1time.zmx` Time skims
++ `scenario_name\outputs\tXX\`:`MakeUse.csv` The production-consumption flows and input-output coefficients by industry, created by AA earlier in the same simulation year (XX), are used in location choice models.
++ `scenario_name\outputs\tXX\`:`alpha2beta.csv` Correspondence between the TAZs (alpha zones) and LUZs (beta zones) in the same simulation year (XX) as created by SI module.
 + `scenario_name\outputs\t19\`:[`Employment.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/outputs/t19/Employment.csv) Socioeconomic activity levels by SWIM industry sector by alpha zone are used as size variables in several models.
 + `scenario_name\inputs\parameters\`:[`ct_destination_utilities.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_destination_utilities.csv) A set if calibrated coefficient describing the relative weights place on density of activity at each candidate destination versus difference between interzonal distance and sampled target trip distance for any given trip. The coefficients are used to sample eligible destinations based upon the product of interzonal distance and attractions, however defined. The distances are typically limited to a certain distance (120-180 miles), beyond which are considered the realm of long-distance trips. Different weights for distance (alpha1) and attractors (alpha2) are defined for each truck type (and can be all set to unity to eliminate such scaling), otherwise known as utility parameters. In a typical gravity model formulation we divide the product of attractions and interzonal impedance by the sum of them for all zones.
 + `scenario_name\inputs\parameters\`:[`ct_external_station_equivalencies.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_external_station_equivalencies.csv) A table of SWIM2 external stations that are associated with FAF regions outside of Oregon. All flows between Oregon FAF regions and each external FAF region is assumed to flow through the external station(s) specified.
 + `scenario_name\inputs\parameters\`:[`ct_trip_length_targets.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_trip_length_targets.csv) A table of observed or asserted trip distance frequency distributions by truck type is sampled to determine the desired trip length for each internal truck trip.
 + `scenario_name\inputs\parameters\`:[`ct_local_generation_probabilities.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_local_generation_probabilities.csv) A table of observed or asserted trip rates by industry used to constrain the number of daily truck tours created by the model.
++ `scenario_name\inputs\parameters\`:[`ct_intermodal_connectors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_intermodal_connectors.csv) 
++ `scenario_name\inputs\parameters\`:[`ct_sector_categories.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_sector_categories.csv) 
 + `scenario_name\inputs\parameters\`:[`ct_truck_temporal_distributions.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_truck_temporal_distributions.csv) A table of observed or asserted truck trips by tour type (local versus inter-regional) and truck type, by hour of the day.
-+ `scenario_name\inputs\parameters\`:[`ct_or_outer_regions.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_or_outer_regions.csv) A table of pair of FAF regions whose flows pass through the model region.
++ `scenario_name\inputs\parameters\`:[`ct_trip_length_targets.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_trip_length_targets.csv) 
++ `scenario_name\inputs\parameters\`:[`cvs_payload_weight_distributions.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/cvs_payload_weight_distributions.csv) 
++ `scenario_name\inputs\parameters\`:[`cvs_stop_pattern_frequencies.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/cvs_stop_pattern_frequencies.csv) 
++ `scenario_name\inputs\parameters\`:[`ct_external_regions.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_external_regions.csv) A table of pair of FAF regions whose flows pass through the model region.
 
 The model also requires inputs from the FHWA Freight Analysis Framework (FAF). The most recent regional flow database from the [FAF website](https://www.bts.gov/faf) can used be substituted for the version included in the delivered model system. The remaining files are used to generate truckload equivalencies from commodity flows, following a process [developed for FHWA](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) by an Oak Ridge National Laboratory contractor. Their report describes the contents of the truck allocation, truck equivalency, and empty truck factors used in those calculations. More details on how to update the FAF files can be found [here](#updating-faf-inputs-to-ct-model).
 
 + `model\faf\`:[`FAF4.5.1_csv`](https://www.bts.gov/sites/bts.dot.gov/files/legacy/AdditionalAttachmentFiles/FAF4.5.1_csv.zip) The FAF regional database contains data on freight flows between FAF region (and foreign market area, if applicable) by mode of transport and commodity are used to represent inter-regional commodity flows. Please visit [Installation](https://github.com/tlumip/tlumip/wiki/Installation) to gather more information on downloading FAF data.
-+ `scenario_name\inputs\parameters\`:[`faf45-empty-truck-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-empty-truck-factors.csv) Factors defining the proportion of empty inter-regional trucks, by flow type (domestic versus cross-border) and commodity.
-+ `scenario_name\inputs\parameters\`:[`faf45-truck-allocation-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-truck-allocation-factors.csv) Factors defining the type of trucks used in inter-regional freight distribution.
-+ `scenario_name\inputs\parameters\`:[`faf45-truck-equivalency-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-truck-equivalency-factors.csv) Factors defining the relationship between tonnage and truckload equivalents.
++ `scenario_name\inputs\parameters\`:[`faf4_empty_truck_factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf4_empty_truck_factors.csv) Factors defining the proportion of empty inter-regional trucks, by flow type (domestic versus cross-border) and commodity.
++ `scenario_name\inputs\parameters\`:[`faf4_truck_allocation_factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf4_truck_allocation_factors.csv) Factors defining the type of trucks used in inter-regional freight distribution.
++ `scenario_name\inputs\parameters\`:[`faf4_truck_equivalency_factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf4_truck_equivalency_factors.csv) Factors defining the relationship between tonnage and truckload equivalents.
 
 ### CT Properties / Parameters
 
@@ -77,25 +84,27 @@ The model also requires inputs from the FHWA Freight Analysis Framework (FAF). T
 | ct.synthetic.population         | path to [`SynPop_Taz_Summary.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/SynPop_Taz_Summary.csv) |
 | faf.flow.data                   | path to raw FAF data [`FAF4.5.1_csv`](https://www.bts.gov/sites/bts.dot.gov/files/legacy/AdditionalAttachmentFiles/FAF4.5.1_csv.zip) |
 | ct.destination.utilities        | path to  [`ct_destination_utilities.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_destination_utilities.csv) |
-| ct.oregon.outer.regions         | path to  [`ct_or_outer_regions.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_or_outer_regions.csv) |
+| ct.oregon.outer.regions         | path to  [`ct_external_regions.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_external_regions.csv) |
 | ct.external.gateways            | path to  [`ct_external_station_equivalencies.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_external_station_equivalencies.csv) |
 | ct.generation.probabilities     | path to  [`ct_local_generation_probabilities.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_local_generation_probabilities.csv) |
 | ct.intermodal.connectors        | path to  [`ct_intermodal_connectors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_intermodal_connectors.csv) |
 | ct.sector.equivalencies         | path to  [`ct_sector_categories.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_sector_categories.csv) |
 | ct.temporal.factors             | path to  [`ct_truck_temporal_distributions.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_truck_temporal_distributions.csv) |
 | ct.trip.length.targets          | path to  [`ct_trip_length_targets.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/ct_trip_length_targets.csv) |
-| faf.empty.truck.factors         | path to  [`faf45-empty-truck-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-empty-truck-factors.csv) |
-| faf.truck.allocation.factors    | path to  [`faf45-truck-allocation-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-truck-allocation-factors.csv) |
-| faf.truck.equivalency.factors   | path to  [`faf45-truck-equivalency-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf45-truck-equivalency-factors.csv) |
-| faf.value.deflator              | A value deflator to convert FAF  values from FAF base year to model reporting year. e.g. A value of 0.938 to  convert from 2012 nominal dollars to 2009 nominal dollars (i.e. reporting year). FAF4 contains forecast value in constant dollar (base year 2012) as referenced [here](https://ops.fhwa.dot.gov/publications/fhwahop16043/index.htm#forecastmethodology4). |
+| ct.cvs.payload.wt.dist          | path to [`cvs_payload_weight_distributions.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/cvs_payload_weight_distributions.csv) |
+| ct.cvs.stop.pattern.freq        | path to [`cvs_stop_pattern_frequencies.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/cvs_stop_pattern_frequencies.csv) |
+| faf.empty.truck.factors         | path to  [`faf4_empty_truck_factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf4_empty_truck_factors.csv) |
+| faf.truck.allocation.factors    | path to  [`faf4_truck_allocation_factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf4_truck_allocation_factors.csv) |
+| faf.truck.equivalency.factors   | path to  [`faf4_truck_equivalency_factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf4_truck_equivalency_factors.csv) |
+| ~~faf.value.deflator~~          | ~~A value deflator to convert FAF  values from FAF base year to model reporting year. e.g. A value of 0.938 to  convert from 2012 nominal dollars to 2009 nominal dollars (i.e. reporting year). FAF4 contains forecast value in constant dollar (base year 2012) as referenced [here](https://ops.fhwa.dot.gov/publications/fhwahop16043/index.htm#forecastmethodology4).~~ |
 | faf.external.scaling.factor     | Asserted or estimating factor to  account for FAF commodity flows that grouped into single truck movements for  e.g. a value of 1.0 assumes no scaling. |
 | ct.random.seed                  | Seed for random sampling                                     |
 | ct.extended.trace               | A logical value (TRUE or  FALSE)                             |
-| ct.target.week                  | Not used currently. Defaults to 17.                          |
-| ct.target.day                   | Not used currently. Defaults to 4.                           |
-| ct.weeks.per.year               | Not used currently. Defaults to 50.                          |
+| ~~ct.target.week~~              | ~~Not used currently. Defaults to 17.~~                      |
+| ~~ct.target.day~~               | ~~Not used currently. Defaults to 4.~~                       |
+| ~~ct.weeks.per.year~~           | ~~Not used currently. Defaults to 50.~~                      |
 | ct.oregon.regions               | FAF code for model regions for  e.g. 411, 419                |
-| ct.external.scaling.factor      | Not used currently                                           |
+| ~~ct.external.scaling.factor~~  | ~~Not used currently~~                                       |
 | ct.maximum.resampling.attempts  | Integer value that controls the  number of times the generation sampling will repeat if it does not finish  with same number of trips calculated in aggregate for the entire study area.  For e.g. 100 |
 | ct.maximum.resampling.threshold | Floating point number defining how  close the simulation must match aggregate number of trips for the entire  modeled area. For e.g. 1.0 |
 
@@ -147,9 +156,9 @@ The steps listed below should be followed to update the FAF inputs:
 
 4. Update the path for FAF data (`faf.flow.data`) in `globalTemplate.properties` to point to the new file.
 
-5. Update the `faf.value.deflator` parameter in the `globalTemplate.properties` file to convert value from FAF base year (2012 for FAF4 and 2017 for FAF5) to model reporting year (for e.g. 2009).
+5. ~~Update the `faf.value.deflator` parameter in the `globalTemplate.properties` file to convert value from FAF base year (2012 for FAF4 and 2017 for FAF5) to model reporting year (for e.g. 2009).~~
 
-6. Update the FAF empty truck factors in the input file [`faf45-empty-truck-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-empty-truck-factors.csv) with the values found in `Table 3-5` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
+6. Update the FAF empty truck factors in the input file [`faf4_empty_truck_factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf4_empty_truck_factors.csv) with the values found in `Table 3-5` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
 
    | crossing_type | body_type | SU   | TT   | CS   | DBL  | TPT  |
    | ------------- | --------- | ---- | ---- | ---- | ---- | ---- |
@@ -162,7 +171,7 @@ The steps listed below should be followed to update the FAF inputs:
    Here's a snapshot of FAF empty truck factors found in `Table 3-5` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document.
    ![](images/faf_empty_truck_factors.png)
 
-7. Update the FAF truck allocation factors in the input file [`faf45-truck-allocation-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-truck-allocation-factors.csv) with the values found in the `Table 3-3` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
+7. Update the FAF truck allocation factors in the input file [`faf4_truck_allocation_factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf4_truck_allocation_factors.csv) with the values found in the `Table 3-3` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
 
    | minimum_range | maximum_range | vehicle_type | allocation_factor |
    | ------------- | ------------- | ------------ | ----------------- |
@@ -181,7 +190,7 @@ The steps listed below should be followed to update the FAF inputs:
    Here's a snapshot of FAF truck allocation factors found in the `Table 3-3` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document.
    ![](images/faf_allocation_factors.png)
 
-8. Update the FAF truck equivalency factors in the input file [`faf45-truck-equivalency-factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf35-truck-equivalency-factors.csv) with values found in `Appendix - A` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
+8. Update the FAF truck equivalency factors in the input file [`faf4_truck_equivalency_factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf4_truck_equivalency_factors.csv) with values found in `Appendix - A` of [FAF<sup>4</sup> Freight Traffic Assignment](https://faf.ornl.gov/fafweb/data/Final%20Report_FAF4_August_2016_BP.pdf) document. The format expected by the model:
 
    | vehicle_type | sctg2 | auto | livestock | bulk    | flatbed | tank    | dry_van | reefer  | logging | other   |
    | ------------ | ----- | ---- | --------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
