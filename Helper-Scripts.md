@@ -8,6 +8,7 @@ This page briefly lists and describes the ["helper functions"](https://github.co
 * [t29FileCopy.R](#t29FileCopyr)
 * [t19FileCopy.R](#t19FileCopyr)
 * [check_SWIM_Skims.R](#check_swim_skimsr)
+* [VizBuild.R](#vizbuildr)
 * [zmx](#zmx)
 
 ## VolumePull.R
@@ -83,6 +84,11 @@ This script was written to copy over only required t19 starting matrices.  There
 
 ## check_SWIM_Skims.R
 This script provide R functions and examples for how to read in swim skims and pull out skim specific data for analyzing and understanding the trends and detail inside the many SWIM skims that are produced by a given run.  This script is not a "drag and run" like the examples "helpers" above.  This script serves as an example.  The user is meant to open the script, modify based on the needs of the specific question or analysis and operate likely in a line-by-line, or command prompt type of fashion.
+
+## VizBuild.R
+In 2021 SWIM was improved such that VIZ databases now build throughout the SWIM run and the database builds no longer wait until the end step - greatly speeding up the last Viz build step.  However, the current implementation fails for any situation that trips up the SWIM run.  So if SWIM doesn't run cleanly through to the end, this script is needed to finalize the SWIM database
+
+This script must be run in the scenario folder where the viz is desired.  Additionally, it's important to remember that a common case where this script is needed is that SWIM was run with the old tsteps file where VIZ is only marked with a "1" in the last year.  In that case, the user needs to re-run "build_run.bat" with tsteps file that has "VIZ" marked with a "1" for year 19 through the end.  Then with that new run build, this script will properly re-run just the viz elements to build the viz database.  If the user keeps SWIMr elements in the tsteps configuration file - this viz build process will finalize by running swimr visuals after the completion of the viz database build.
 
 ## zmx
 This folder, [`zmx`](https://github.com/tlumip/tlumip/tree/master/root/scenario/model/helper_scripts/zmx), contains four scripts all related to reading and writing SWIM matrix files, which are in ZMX.  
