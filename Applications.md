@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2021 SWIM helped provide this information for; the Bend-Redmond Model (BRM) and Roseburg.
 
+#### Traffic Impact Assessment (TIA) Request along 99W (2021)
+
+  - Purpose: Development of Chehalem Winery was being considered which would enter onto 99W - [Approximate Location](https://goo.gl/maps/h2XXCUp4zExNpjpN9).  This location was near the county boundary and was right inbetween the Newberg and Metro area model areas, such that neither model would be well suited to inform the growth for the project.  It was determined that SWIM should be used to provide additional information on the growth rates for 99W.
+  - Analysis Approach: SWIM growth trends for several SWIM scenarios were pulled and plotted.
+  - Outcome: The SWIM growth trends were utilized (along with engineering judgment and project context) to better estimate future background volume information to inform the TIA for Chehalem Winery.
+
 #### County Level VMT projections (2021)﻿
 
   - Purpose: DEQ was working with UC-Davis to estimate emissions under different fuel scenarios.  To help with that request, ODOT provided the project with VMT estimates using both published HPMS data along with trends from SWIM.
