@@ -161,14 +161,13 @@ The SWIM repository has 58 alpha level skims in the [`t19 folder`](https://githu
 | Name| Description       | Comment |
 |------------------|-------------------|----------|
 | NO | The Alpha Zone Number  | Zone Identifier |
-| BZONE | The Beta Zone Number  | Beta Zone Identifier |
+| BZONE | The Beta Zone Number  | In Visum this is stored as "MainZoneNo"  |
 | ACT | The Area Commission on Transportation Area  | Area Boundary |
-| ALDREGION | The Model is divided into 15 Regions with ALD opperates (distributes construction dollars)  | Area Boundary |
+| ALDREGION | The Model is divided into 15 Regions with ALD operates (distributes construction dollars)  | Area Boundary |
 | COUNTY | The County that the Zone falls within | Area Boundary |
 | STATE | The State that the Zone falls within | Area Boundary |
 | MPO | The MPO that the Zone falls within | Area Boundary |
 | MPOMODELEDZONES | The Local Urban Model that the Zone falls within  | Area Boundary |
-| MPOCALIBRATIONZONES | Legacy description field  | marked for deletion if possible |
 | PECASNAME | Descriptive Areas defined for PECAS  | marked for deletion if possible |
 | PUMACE10 | The PUMA from 2000 Census that the Zone falls within | Area Boundary for PopSim |
 | PUMA2000 | The PUMA from 2000 Census that the Zone falls within | Area Boundary for SPG|
@@ -177,14 +176,8 @@ The SWIM repository has 58 alpha level skims in the [`t19 folder`](https://githu
 | DAYPARK | Representative cost to park in the given zone for a day ($2009) | Input to PT |
 | HOURPARK | Representative cost to park in the given zone for an hour ($2009) | Input to PT |
 | FARE | Transit Fare Zones | Input to PT; used to create transit fare matrix |
-| AREASQFT | The amount of total sqft in a zone  | marked for deletion if easily calculated by python process |
-| GRIDACRES | The amount of acres in a zone, Legacy input | marked for deletion if possible |
-| AREATYPE | A value of 1-4 where 4 represents a dense CBD and 1 is a rural area  | marked for deletion if possible |
-| COUNTYFIPS | Numeric County Identifier  | marked for deletion if possible |
-| HPMS | HPMS Region Identifier, Legacy  | marked for deletion if possible |
-| LUINTENSITYCODE | Land Use Intensity field, not sure how it might be used  | marked for deletion if possible |
-| NORTHCOLUMBIA | A Field to identify Metro zones in RTC (north of the Columbia), Legacy | marked for deletion if possible |
-| STATEFIPS | Numeric State Identifier  | marked for deletion if possible |
+| AREASQFT | The amount of total sqft in a zone  | Legacy zone variable that is now auto calculated off of "AREAMI2" (a Visum internal field) and is no longer maintained by the user. |
+| GRIDACRES | The amount of acres in a zone, Legacy input | A variable that is now auto calculated off of "AREAMI2" (a Visum internal field) and is no longer maintained by the user |
 | HH0to8k1to2     | Number of Households in 0 - $7,590 ($2009)   HH size 1-2       | 1 of 18 HH Categories  |
 | HH0to8k3plus    | Number of Households in 0 - $7,590 ($2009) HH size 3+          | 2 of 18 HH Categories  |
 | HH106kUp1to2    | Number of Households in $106,260+ ($2009) HH size 1-2          | 3 of 18 HH Categories  |
