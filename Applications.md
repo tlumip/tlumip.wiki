@@ -30,12 +30,6 @@
   - Analysis Approach: Volume trend information was pulled from SWIM for the locations, summarized and reported.
   - Outcome: The request was completed and traffic growth information was provided for the project area.
 
-#### OR 126 Expansion to Veneta (2021)﻿
-
-  - Purpose: Planning and design was being conducted for OR 126 West of Eugene out to Veneta (expanding the 4 lane cross section west).  No urban model covered this project area, so SWIM information was requested for the project.
-  - Analysis Approach: Volume trend information was pulled from SWIM for the locations, summarized and reported.
-  - Outcome: The request was completed and traffic growth information was provided for the project area.
-
 #### VMT Area Analysis (2021)﻿
 
   - Purpose: Various conversations were occurring between ODOT, DLCD and other partners on how to establish and set target rules regarding GHG and other metrics.  ODOT used SWIM to help provide information on how different VMT measures can produce different information.  The point being to help inform how measures are defined and set in working to ensure that the chosen measure would help guide and inform the desired outcome (in this case around GHG goals).
