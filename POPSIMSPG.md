@@ -111,7 +111,7 @@ follows –
     geographies. The locations of input and output files of each module
     are listed in the tables below.
 -   **spg2Settings** : This module updates the values of two settings in the *settings.yaml* file in the *configs* folder. 
-    -   *num_processes*: This setting defines the number of processors to use when running the module in parallel mode. The value for this setting is updated based on *spg2.num.processes* defined in *globalTemplate.properties* file.
+    -   *num_processes*: This setting defines the number of processors to use when running the module in parallel mode. The value for this setting is updated based on *spg2.num.processors* defined in *globalTemplate.properties* file.
     -   *MAX_BALANCE_ITERATIONS_SIMULTANEOUS*: This setting defines the maximum number of iterations used by the sub_balancer component of the module to reach the optimal solution. The value for this settings is updated based on *spg2.max.iterations* defined in *globalTemplate.properties* file.
 -   **run\_spg2** : This module executes the PopulationSim program with
     the seed and control created above.
@@ -125,6 +125,14 @@ follows –
     post-processing step. The post-processing step also creates the
     *SynPopTAZSummary.csv* file which summarizes the synthetic
     population by TAZ.
+
+**The above text somewhat hides these two important properties in *globalTemplate.properites* that should be reviewed and updated each time SWIM is moved onto a new machine.  These features were added as PopulationSim was threaded to speed up processing:**
+
+``` 
+## SPG2 related properties
+spg2.num.processors = 2
+spg2.max.iterations = 1000
+```
 
 The following tables describe PopulationSim inputs and outputs. Each table lists the input or output file, describes the file, indicate the location of the file, and lists the SWIM modules that are responsible for its creation (inputs) or consumption (outputs). A few key files are described in more detail. For more information on the data used to set up PopulationSim and how the software works, see the following sections.
 
