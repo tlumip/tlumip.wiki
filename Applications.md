@@ -1,4 +1,12 @@
-﻿## 2021
+﻿## 2022
+
+#### Urban Model External Flow Information Provided (2022)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
+  - Outcome: In 2022 SWIM helped provide this information for; Metro and .﻿
+
+## 2021
 
 #### Urban Model External Flow Information Provided (2021)
 
