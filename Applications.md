@@ -1,5 +1,29 @@
 ﻿## 2022
 
+#### Economic Impacts of Permanent Highway Closures due to Landslides on the Oregon Coast Highway (2022)
+
+  - Purpose: ODOT Research Project SPR 843 “US-101 Coastal Hazard Vulnerability and Risk Assessment for Mitigation Priorities” requested economic impact analysis of permanent closure for 5 locations on US-101. 
+  - Analytical Approach: SWIM 10-year scenario runs were prepared for each location with the highway open and closed. 
+  - Outcome: Economic metrics related to changes in population, employment and other metrics were compared with and without closure side-by-side.
+
+#### Cost Estimates of ODOT Detours to Road Users Due to ODOT Construction (2022)
+
+  - Purpose: ODOT Region 4 (Deschutes County) requested estimates of the impacts to travelers detouring around 6 separate project locations.
+  - Analysis Approach: SWIM Select Link process was used to simulate travel time and distance for highway users at each project location in order to measure the travel costs associated for each location closure. 
+  - Outcome: Travel costs were monetized and provided for staff to effectively manage the construction project scheduling and contracting.
+
+#### Cost of Landslide Closures for ODOT Research Project SPR 843 (2022)
+
+  - Purpose: ODOT Research Project SPR 843 “US-101 Coastal Hazard Vulnerability and Risk Assessment for Mitigation Priorities” requested estimates of the impacts to travelers detouring around 5 potential landslide locations. 
+  - Analysis Approach: SWIM Select Link process was used to simulate travel time and distance for highway users at each project location in order to measure the travel costs associated for each location when closed.
+  - Outcome: Additional travel time and out-of-direction distance were monetized and provided to the research team to assist in developing recommendations in prioritizing mitigation investments over time. 
+
+#### Cost Estimates of ODOT Detours to Road Users (2022)
+
+  - Purpose: ODOT Region 4 (Deschutes County) requested estimates of the impacts to travelers detouring around 4 project location closures.
+  - Analysis Approach: SWIM Select Link process was used to simulate travel time and distance for highway users at each project location in order to measure the travel costs associated for each location closure. 
+  - Outcome: Travel costs were monetized and provided for staff to effectively manage the construction project scheduling and contracting.
+
 #### Urban Model External Flow Information Provided (2022)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
@@ -7,6 +31,12 @@
   - Outcome: In 2022 SWIM helped provide this information for; Metro and .﻿
 
 ## 2021
+
+#### Commodity Flow Data for ODOT Research Project SPR 843 (2021)
+
+  - Purpose: ODOT Research Project SPR 843 “US-101 Coastal Hazard Vulnerability and Risk Assessment for Mitigation Priorities” requested commodity flow data for 72 locations on US-101.
+  - Analysis Approach: This analysis utilized the Select Link process designed to pull commodity flow data from SWIM.
+  - Outcome: deliverable was a table with total commodity flows in dollars and tons for year 2019 at all locations by direction.
 
 #### Urban Model External Flow Information Provided (2021)
 
