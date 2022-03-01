@@ -1,5 +1,11 @@
 ﻿## 2022
 
+#### Urban Model External Flow Information Provided (2022)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
+  - Outcome: In 2022 SWIM helped provide this information for; Metro and .﻿
+
 #### Economic Impacts of Permanent Highway Closures due to Landslides on the Oregon Coast Highway (2022)
 
   - Purpose: ODOT Research Project SPR 843 “US-101 Coastal Hazard Vulnerability and Risk Assessment for Mitigation Priorities” requested economic impact analysis of permanent closure for 5 locations on US-101. 
@@ -23,12 +29,6 @@
   - Purpose: ODOT Region 4 (Deschutes County) requested estimates of the impacts to travelers detouring around 4 project location closures.
   - Analysis Approach: SWIM Select Link process was used to simulate travel time and distance for highway users at each project location in order to measure the travel costs associated for each location closure. 
   - Outcome: Travel costs were monetized and provided for staff to effectively manage the construction project scheduling and contracting.
-
-#### Urban Model External Flow Information Provided (2022)
-
-  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
-  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
-  - Outcome: In 2022 SWIM helped provide this information for; Metro and .﻿
 
 ## 2021
 
