@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2022 SWIM helped provide this information for; Metro and .﻿
 
+#### Future Growth Rate Projections for Sample Highway Segments (2022)
+
+  - Purpose: ODOT's RICS Unit (Roadway Inventory and Classification Services) is responsible for reporting current and future projected counts and VMT estimates. RICS utilizes travel demand models to better estimate (project) future volumes / VMTs.  For roadway segments not covered by a travel demand model, the methodology had room for improvement.  TPAU was asked to provide county and city VMT growth estimates that could be used to project future traffic volumes for areas not covered by local travel demand models. Note, TPAU provided this data in 2018 as well.  This 2022 data pull was a refresh of that work.
+  - Analysis Approach: SWIM growth trends were tabulated by area and aggregated to city and county totals (for model links, roadways outside of areas with local travel demand models).  These summarized VMT growth rates by county and city were provided to the RICS unit.
+  - Outcome: The RICS unit gained another source of information to add to the methodology for projecting (growing) existing traffic volumes / VMT to future years for FHWA reporting.  Additionally, this work compared the trends to the previous work provided in 2018 and found that across the SWIM improvements/updates the trends were stable.
+
 #### Economic Impacts of Permanent Highway Closures due to Landslides on the Oregon Coast Highway (2022)
 
   - Purpose: ODOT Research Project SPR 843 “US-101 Coastal Hazard Vulnerability and Risk Assessment for Mitigation Priorities” requested economic impact analysis of permanent closure for 5 locations on US-101. 
