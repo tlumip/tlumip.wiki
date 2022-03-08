@@ -44,17 +44,23 @@
 
 ## 2021
 
+#### Urban Model External Flow Information Provided (2021)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
+  - Outcome: In 2021 SWIM helped provide this information for; the Bend-Redmond Model (BRM) and Roseburg.
+
 #### Commodity Flow Data for ODOT Research Project SPR 843 (2021)
 
   - Purpose: ODOT Research Project SPR 843 “US-101 Coastal Hazard Vulnerability and Risk Assessment for Mitigation Priorities” requested commodity flow data for 72 locations on US-101.
   - Analysis Approach: This analysis utilized the Select Link process designed to pull commodity flow data from SWIM.
   - Outcome: deliverable was a table with total commodity flows in dollars and tons for year 2019 at all locations by direction.
 
-#### Urban Model External Flow Information Provided (2021)
+#### Commodity Flow Data for ODOT Research Project SPR 843 (2021)
 
-  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
-  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
-  - Outcome: In 2021 SWIM helped provide this information for; the Bend-Redmond Model (BRM) and Roseburg.
+  - Purpose: An outside group [STEER](https://us.steergroup.com/en-us) was conducting a project for Amtrak and desiring SWIM network and trip information.
+  - Analysis Approach: Existing SWIM network and trip information was provided.
+  - Outcome: STEER received the information they requested and were able to continue their analysis.
 
 #### Traffic Impact Assessment (TIA) Request along 99W (2021)
 
