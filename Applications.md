@@ -9,8 +9,8 @@
 #### Providing Freight Flow Analysis for the Oregon Freight Plan (2022)
 
   - Purpose: The ODOT Freight Unit was updating the Oregon Freight Plan (OFP). The SWIM request was to help update multiple figures and analysis from the past [OFP](https://github.com/tlumip/tlumip/wiki/Applications#oregon-freight-plan-modeling-analysis-2010). 
-  - Analytical Approach: . 
-  - Outcome: .
+  - Analytical Approach: The request was to use the latest SWIM and FAF data (5.2) to provide the same tables and figures that were in the past OFP.  A new SWIM scenario with FAF 5.2 input was run and then the previously provided information was provided using the latest SWIM run. 
+  - Outcome: Updates to the requested tables and figures were provided.
 
 #### Future Growth Rate Projections for Sample Highway Segments (2022)
 
