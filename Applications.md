@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2022 SWIM helped provide this information for; Metro and Roseburg.﻿
 
+#### Identifying Potential EV Corridors for Highway Electrification (2022)
+
+  - Purpose: ODOT was working to identify where the best locations for EV charging stations would be on the highway system. 
+  - Analytical Approach: Originally, a site by site select link analysis was proposed to look at the travel patterns and percentage of long distance trips at a variety of locations, but the project brainstormed a quicker way to provide this information would be to segment the trip table into long trips (greater than 50 miles) and short trips and then assign long and short tagged trips to the network.  This allows the entire state to be reviewed in one data product and each sight can be reviewed for how many long distance trips pass that spot.
+  - Outcome: A shapefile for the state where long and short distance trips are tabulated on each link separately was provided to inform EV charging station placement.
+
 #### Providing Freight Flow Analysis for the Oregon Freight Plan (2022)
 
   - Purpose: The ODOT Freight Unit was updating the Oregon Freight Plan (OFP). The SWIM request was to help update multiple figures and analysis from the past [OFP](https://github.com/tlumip/tlumip/wiki/Applications#oregon-freight-plan-modeling-analysis-2010). 
