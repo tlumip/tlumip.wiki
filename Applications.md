@@ -1,5 +1,11 @@
 ﻿## 2022
 
+#### US26 Commodity Flows (2022)
+
+  - Purpose: SWIM was used to provide commodity flow data for US26 east of Portland, including Cornelius Pass Rd
+  - Analysis Approach: This analysis utilized the Select Link process designed to pull commodity flow data from SWIM.
+  - Outcome: deliverable was a table with total commodity flows in dollars and tons for year 2019 at 8 locations by direction.
+
 #### Urban Model External Flow Information Provided (2022)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
