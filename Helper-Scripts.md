@@ -2,6 +2,7 @@ This page briefly lists and describes the ["helper functions"](https://github.co
 
 * [VolumePull.R](#volumePullr)
 * [PopEmpPull.R](#PopEmpPullr)
+* [EconPull.R](#PopEmpPullr)
 * [AA_Converge_Check.R](#aa_converge_checkr)
 * [RunRestart.R](#runrestartr)
 * [RunFuture.R](#RunFuturer)
@@ -62,6 +63,25 @@ The example also has the "AggField" of "None".  If "None" is called the code wil
 After the user provides descriptions of the scenarios / databases in the header of the script, and has populated the selectedRegions.csv file, then the script is ready to run.  The script should run in a few seconds; when complete two files will be output into the working directory:
 * CompletePopEmpData.csv - a table copy of all the population and employment data pulled from all scenarios for all the regions used in the plots, and
 * PopEmp_Growth.pdf - a plot of the population and employment growth over time for each scenario for each region identified in selectedRegions.csv
+
+## EconPull.R
+This script is designed to quickly pull activity location information from AA and total change in total economic activity (GDP proxy) from a user defined file ["BetaZoneAggregation.csv"](https://github.com/tlumip/tlumip/blob/master/root/scenario/model/helper_scripts/BetaZoneAggregation.csv). 
+
+The user updates the head of the script to point to the pre-run SWIM scenario databases of interest;
+* The reference scenario to compare back to,
+* Names the scenarios, with a short easily read names, and
+* The years to sum economic activity over (if the user codes "All" then all years with non NA data will be summed, NA's crop up if scenarios with different configurations (more years into the future) are compared).
+
+In addition to editing the the header of the script, the user will also need to populate the 'BetaZoneAggregation.csv' file.  The link above provides an example of what this might look like. The first field in this input is "BETA", all betazone numbers that are desired to be reviewed should be included.  The example has all beta zones in the model, but the user doesn't need to include all beta zones in the file if a subset of the model is all that's desired.
+
+The columns (fields) that come after "BETA" are fully user configurable.  The user is advised to use GIS or similar to aggerate the beta zones into the economic regions they would like to review the economic data at.  It can commonly be useful to view this data at multiple levels (ODOT regions, County...), therefore, the user can specify (create) as many aggregation fields as is helpful (1 to n).  Not all the fields in BetaZoneAggregration.csv need to be used.  In the header of the script the user can change "AggFields" to identify how many and which of the aggregation fields should be used.
+
+It can also be common to want all the beta zones for some of the aggerate levels, and only some beta zones for others.  One way to get at this would be to run this tool multiple times, but another feature built in is to flag beta zones that are not desired at a certain level of aggregation is an "Ignore" value.  The code will allow the user to specify any "Ignore" value they would like.  In the provided example the "Ignore" value is "Ignore", but it can be anything (like, "dontUseThisValue").  In the provided example, there's a field "StAgg".  In that field, all Oregon zones are marked "Oregon" so that all of those zones get totaled up to see the impact across Oregon.  In a prior aggegration the halo states were already totalled up, so there's no reason to do it again, so all non-Oregon beta zones are marked with "Ignore" in the "StAgg" field.  
+
+Again, the name of the fields, the tagging (values) used in each field, and the "Ignore" value is fully user configurable. 
+
+After the user provides descriptions of the scenarios / databases in the header of the script, and has populated the BetaZoneAggregration.csv file, then the script is ready to run.  The script should run in a few seconds; when complete an output file will be output into the working directory:
+* _GDPRegionalResults.csv - a summed change in ~GDP from the reference scenario for each compare scenario listed for each region identified in BetaZoneAggregration.csv (the summed value is over the year span identify by the user, or for all years with available data if the user leaves the "Yrs" input equal to "All".
 
 ## AA_Converge_Check.R 
 This is a short set of lines that helps a user determine if any AA years in a given run did not converge.  For several years, SWIM was having an issue with final SWIM years not converging.  This script was developed to quickly point to an "main_event.log" file and pull out any "FATAL" errors that identified a flag from AA where it did not converge.  To operate simply drag into an open R window and point to the "main_event.log" file in the root directory of the scenario of interest.  The script will report the time stamp of any AA runs that failed to converge.  More than one time-stamp means that AA failed more than one time.  To figure out specifically which years failed, compare the time-stamp reported by R to the time-stamps in the scenarios "model_report.txt" record.  This quick manual step will allow the user to determine which AA years failed to converge.
