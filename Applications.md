@@ -1,16 +1,16 @@
 ﻿## 2022
 
-#### US26 Commodity Flows (2022)
-
-  - Purpose: SWIM was used to provide commodity flow data for US26 east of Portland, including Cornelius Pass Rd
-  - Analysis Approach: This analysis utilized the Select Link process designed to pull commodity flow data from SWIM.
-  - Outcome: deliverable was a table with total commodity flows in dollars and tons for year 2019 at 8 locations by direction.
-
 #### Urban Model External Flow Information Provided (2022)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2022 SWIM helped provide this information for; Metro and Roseburg.﻿
+
+#### US26 Commodity Flows (2022)
+
+  - Purpose: SWIM was used to provide commodity flow data for US26 east of Portland, including Cornelius Pass Rd
+  - Analysis Approach: This analysis utilized the Select Link process designed to pull commodity flow data from SWIM.
+  - Outcome: deliverable was a table with total commodity flows in dollars and tons for year 2019 at 8 locations by direction.
 
 #### Identifying Potential EV Corridors for Highway Electrification (2022)
 
