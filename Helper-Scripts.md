@@ -2,7 +2,7 @@ This page briefly lists and describes the ["helper functions"](https://github.co
 
 * [VolumePull.R](#volumePullr)
 * [PopEmpPull.R](#PopEmpPullr)
-* [EconPull.R](#PopEmpPullr)
+* [EconPull.R](#EconPullr)
 * [AA_Converge_Check.R](#aa_converge_checkr)
 * [RunRestart.R](#runrestartr)
 * [RunFuture.R](#RunFuturer)
