@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2022 SWIM helped provide this information for; Metro and Roseburg.﻿
 
+#### Truck VMT from States East of the West Coast (2022)
+
+  - Purpose: Different vehicle and fleet rules were anticipated to apply to freight traffic/trucks from the West Coast vs States to the East of the West Coast.  ODOT’s climate office needed to understand the percentage of truck traffic on Oregon roadways that originate (the trucks are registered) from States East of the West Coast.  SWIM doesn’t track where the vehicles are registered, but SWIM can be used to calculate VMT by O-D pairs or users.  SWIM was used to calculate VMT for Trucks crossing the Eastern border to Oregon. 
+  - Analysis Approach: This analysis utilized the Select Link process for I-84 and US95 links on the Oregon boundary.  These two major Eastern boundary routes were identified as locations in SWIM that could best approximate the Trucks on Oregon roadways that would likely be registered to States East of the West Coast
+  - Outcome: The select link analysis was used to identify the amount of VMT entering Oregon from the East versus all other daily truck VMT on Oregon roads.
+
 #### US26 Commodity Flows (2022)
 
   - Purpose: SWIM was used to provide commodity flow data for US26 east of Portland, including Cornelius Pass Rd
