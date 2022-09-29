@@ -52,6 +52,8 @@ where:
 
 The above calculations use Metro VOT assumptions (2010 dollars): $39.00/hr for trucks, $19.27/hr for auto peak, and $12.82/hr for auto off-peak.  For AOC, Auto uses 0.18, same as the input in the properties file.  Truck AOC is based on an annual survey conducted by ATRI and reported in "An Analysis of the Operation Costs of Trucking: 2019 Update." The averaged Truck AOC includes fuel, repair & maintenance, and tires - total cost of approximately $0.75/mile (adjusted to 2010 dollars).
 
+On Truck Value of time, reviewers should also be aware that the project conducted a fairly detailed literature review of what the value of time should be.  That review is [here](https://github.com/tlumip/tlumip/wiki/CT#observations-on-truck-value-of-time-vot).  That literature review provided a wide range of truck values of time.  While the review did return a slightly lower average value (noting that $39.25/hr is reported in 2018 dollars not the model 2010 dollars), the $39/hr value that has been developed for Metro model work is extremely close to the average value and is well within the reasonable range of values and makes for a very reasonable assumed VOT average value for truck traffic.  In summary, the team opted for consistency in modeling VOT assumptions over choosing the precise average VOT value obtained from the literature review.  The literature review was used to provide a reasonable range of possible values as opposed to providing the exact average to use. 
+
 ## Time Period Capacity
 The link CapPrT field is used by VISUM for assignment period total link capacity.  The field is calculated in the procedure files as follows: |TimePeriod|_VOL_FACTOR * CAP_PER_HR * NUMLANES
 
