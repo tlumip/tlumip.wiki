@@ -1,6 +1,6 @@
 # Labor Classification Process
 
-There is a full document describing this located at this link, but this is a summary.
+There is a full document describing this process [at this link](https://github.com/tlumip/tlumip/files/9925818/Tech.Memo.02.-.Enhanced.classification.06.-.draft.final.pdf), but this is a summary.
 
 ---
 ## What It Is
@@ -107,4 +107,5 @@ For diagnostic and other use, the following files are also produced:
 ---
 
 ## Where To Learn More
-There is a detailed document available at this link. 
+There is a detailed document available here: 
+[Tech Memo 02 - Enhanced classification 06 - draft final.pdf](https://github.com/tlumip/tlumip/files/9925818/Tech.Memo.02.-.Enhanced.classification.06.-.draft.final.pdf)
