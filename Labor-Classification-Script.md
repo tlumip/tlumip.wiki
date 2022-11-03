@@ -83,10 +83,10 @@ PUMS adds and changes industry codes through time, both as NAICS changes and bas
 ---
 
 ## What To Do
-Start by downloading the national PUMS data; that'll take a while. 
+Start by [downloading the national PUMS data](https://www.census.gov/programs-surveys/acs/microdata/access.html); that'll take a while. 
 The following are the input files:
 * occ_settings.yml -- this contains the majority of the settings, including the paths for the input and output files, and how to split occ codes and industies. It's well commented; more details in the full documentation
-* psam_pusa.csv through psam_pusd.csv – PUMS person files (the names are specifiable in occ_settings.yml)
+* psam_pusa.csv through psam_pusd.csv – national PUMS person files from above (the names are specifiable in occ_settings.yml)
 * key_SCHL.csv – crosswalk file showing how many years of education are assumed for each level of educational attainment; this should be checked against the PUMS data dictionary to verify it's still correct
 * soc2_to_occ_code.csv – crosswalk file categorizing workers into ‘base’ occupation codes by two-digit SOC code --unlikely to change through time
 * occ_code_to_commodity.csv – crosswalk file recoding the occupation groups with letters into PECAS commodities --unlikely to change through time
