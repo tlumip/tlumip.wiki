@@ -4,7 +4,7 @@ There is a full document describing this process [at this link](https://github.c
 * [What It Is](#what-it-is)
   + [13 occupation types](#13-occupation-types)
   + [Education splits](#education-splits)
-* [Industry splits](#industry-splits)
+  + [Industry splits](#industry-splits)
 * [What To Do](#what-to-do)
 * [What You Get](#what-you-get)
 * [Where To Learn More](#where-to-learn-more)
@@ -71,7 +71,7 @@ Some of the occupation definitions involve splitting workers by education into h
 A Bayesian averaging (also called Laplace smoothing) method is used to pull in all national occupation education information to use as a prior for the education levels; if there are a lot of observations in the model region, then the education levels in the model region will dominate, but for occ codes with few observations in the model region, the national average will be weighed more heavily. This reduces year-to-year variance as some occupations only have a few records in the model region.
   
 
-## Industry splits
+### Industry splits
 The workers are allocated to industries, which are in most cases split into office support and "production" (which can be manufacturing production space, but is also in other industries a classroom, a store, a farm, a forest, etc.). The above 13 occupation types are used for these splits. 
 
 In most cases (see the documentation) the split is supertype D workers to production and others to office support; for retail and wholesale activities, C and D are production workers, and for K12 education B2, B4 and D workers are production.
