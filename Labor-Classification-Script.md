@@ -2,6 +2,17 @@
 
 There is a full document describing this process [at this link](https://github.com/tlumip/tlumip/files/9925818/Tech.Memo.02.-.Enhanced.classification.06.-.draft.final.pdf), but this is a summary.
 
+- [Labor Classification Process](#labor-classification-process)
+  * [What It Is](#what-it-is)
+    + [13 occupation types](#13-occupation-types)
+    + [Education splits](#education-splits)
+  * [Industry splits](#industry-splits)
+  * [What To Do](#what-to-do)
+  * [What You Get](#what-you-get)
+  * [Where To Learn More](#where-to-learn-more)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 ---
 ## What It Is
 The labor classification script is a Python script, available in both Jupyter notebook and plain Python code that processes the national PUMS person file and classifies workers into their PECAS occupation and industry/space type codes.  The tasks it accomplishes are:
