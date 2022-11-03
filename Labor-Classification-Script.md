@@ -1,17 +1,13 @@
-# Labor Classification Process
-
 There is a full document describing this process [at this link](https://github.com/tlumip/tlumip/files/9925818/Tech.Memo.02.-.Enhanced.classification.06.-.draft.final.pdf), but this is a summary.
 
-- [Labor Classification Process](#labor-classification-process)
-  * [What It Is](#what-it-is)
-    + [13 occupation types](#13-occupation-types)
-    + [Education splits](#education-splits)
-  * [Industry splits](#industry-splits)
-  * [What To Do](#what-to-do)
-  * [What You Get](#what-you-get)
-  * [Where To Learn More](#where-to-learn-more)
-
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+**Table Of Contents**
+* [What It Is](#what-it-is)
+  + [13 occupation types](#13-occupation-types)
+  + [Education splits](#education-splits)
+* [Industry splits](#industry-splits)
+* [What To Do](#what-to-do)
+* [What You Get](#what-you-get)
+* [Where To Learn More](#where-to-learn-more)
 
 ---
 ## What It Is
