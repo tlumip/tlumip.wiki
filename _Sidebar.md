@@ -27,3 +27,5 @@
   1. [Revising SWIM Zones](Process-of-Revising-SWIM-Zone-Structure)
   1. [Cost Inputs Overview](Costs-Overview)
   1. [Model Development Report](https://github.com/tlumip/model-dev-report)
+  1. [September 2019 AA Code Deployment](September-2019-New-AA-Code-Deployment)
+  1. [Labor Classification Script](Labor-Classification-Script)
