@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2022 SWIM helped provide this information for; Metro, Salem-Keizer and Roseburg.﻿
 
+#### Hood River Bridge Sub-Model (2022)
+
+  - Purpose: The Hood River Bridge across the Columbia is a toll bridge.  The bridge authority hired the consulting firm WSP to conduct a toll analysis for the bridge rehab work required.  SWIM was identified as the best source of information for that study.
+  - Analysis Approach: WSP contacted ODOT to obtain base and future year land use and travel patterns for the community of Hood River and surrounding area (a large enough area to capture the significant user base of the bridge).  WSP used that 2019 and 2040 data from SWIM to create a focused model based on more recent land use data and traffic counts.
+  - Outcome: The team was successful in creating a focused model for Hood River largely based on the data provided from SWIM and complete the bridge analysis.
+
 #### Truck VMT from States East of the West Coast (2022)
 
   - Purpose: Different vehicle and fleet rules were anticipated to apply to freight traffic/trucks from the West Coast vs States to the East of the West Coast.  ODOT’s climate office needed to understand the percentage of truck traffic on Oregon roadways that originate (the trucks are registered) from States East of the West Coast.  SWIM doesn’t track where the vehicles are registered, but SWIM can be used to calculate VMT by O-D pairs or users.  SWIM was used to calculate VMT for Trucks crossing the Eastern border to Oregon. 
