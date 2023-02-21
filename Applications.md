@@ -1,4 +1,18 @@
-﻿## 2022
+﻿## 2023
+
+#### Urban Model External Flow Information Provided (2023)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
+  - Outcome: In 2023 SWIM helped provide this information for; .﻿
+
+#### Curry County TSP (2023)
+
+  - Purpose: Curry County was developing a County Level TSP.  This largely focused on US 101 (a major statewide highway).  It was determined that SWIM growth rates could for US101, along with other sources of information to help develop the future year volume estimates for US 101 through Curry Co.
+  - Analysis Approach: The reference SWIM scenario existing and future year volumes were used to develop linear annual growth estimates for the US 101 sections in Curry Co.  
+  - Outcome: The linear annual growth rates for each segment of US 101 calculated from SWIM were provided for use in the Curry Co TSP.  Additionally, the Future Volume Table that TPAU develops which creates and provides future growth on Oregon state highways was provided to the project, so that the Curry County TSP could consider both SWIM (modeled) and historic trends in developing a range or sensitivity of what the future growth on US101 will look like.  That additional historic trend information (Future Volume Table) is found on the web here - https://www.oregon.gov/odot/Planning/Pages/APM.aspx. 
+
+## 2022
 
 #### Urban Model External Flow Information Provided (2022)
 
