@@ -1,5 +1,15 @@
 ﻿## 2023
 
+#### Interstate-5 Bridge Commodity Flow Analaysis by Legislative District
+ - Purpose:
+ - Analysis Approach:
+ - Outcome: 
+
+#### Greater Idaho Truck VMT 
+ - Purpose: 
+ - Analysis Approach:
+ - Outcome: 
+
 #### Urban Model External Flow Information Provided (2023)
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
@@ -15,9 +25,19 @@
 ## 2022
 
 #### Climate Risk Impact Analysis (2022)
- - Purpose:The purpose of this application is to create a case study to explore the range of potential economic impacts of climate-related events across Oregon over time. The hazards explored relate to coastal sea level rise, flooding, erosion, non-coastal locations relate to increased rainfall, flooding and landslides, wildfire risk, and snow/ice events.  
- - Analysis Approach: Eleven locations across the state were identified as at-risk locations. For each location, 3 scenarios were developed: one day closure forcing users to detour, increasing incidence of disruptions over 20 years, and worst case scenario with closure when mitigation is beyond agency resources.  
+ - Purpose: The purpose of this application is to create a case study exploring the range of potential economic impacts of climate-related events across Oregon over time. The hazards explored relate to coastal sea level rise, flooding, erosion, increased rainfall, landslides, wildfire risk, and snow/ice events.  
+ - Analysis Approach: 11 locations across the state were identified as at-risk locations. For each location, 3 scenarios were developed: one day closure forcing users to detour, increasing incidence of disruptions over 20 years, and worst case scenario with closure when mitigation is beyond agency resources.  
  - Outcome: Impacts under each scenario produced monetized user detour costs, followed by forecast impacts to population, employment, VMT, and GDP in the county with the hazard location, as well as other counties impacted by the disruption indirectly.
+
+#### Statewide Traffic Volumes to Support STIP GHG Analysis
+ - Purpose:
+ - Analysis Approach:
+ - Outcome: 
+
+#### Oregon Highway 8 Commodity Flows
+ - Purpose: 
+ - Analysis Approach:
+ - Outcome: 
 
 #### ODOT Research Project SPR843 Coastal Climate Hazards Economic Impacts
  - Purpose: SPR 843 objective is to develop a investment prioritization framework for ODOT to mitigate locations with high risk of climate impacts related to rising sea levels, flooding, and landslides. 
