@@ -34,7 +34,7 @@
  - Analysis Approach: VMT estimates are placed into the HPMS NHS data set, run through the HERS-Or model followed by a post-processor to estimate GHG.
  - Outcome: SWIM provided VMT estimates for all NHS highways. 
 
-#### ODOT Research Project SPR843 Coastal Climate Hazards Economic Impacts
+#### ODOT Research Project SPR843 Coastal Climate Hazards Economic Impacts (2022)
  - Purpose: SPR 843 objective is to develop a investment prioritization framework for ODOT to mitigate locations with high risk of climate impacts related to rising sea levels, flooding, and landslides. 
   - Analysis Approach: SWIM scenarios were run to estimate the economic impacts to five locations with respect to immediate impacts to user cost of closure detours and long term impacts of repeated closures/permenant closures, reporting results for changes in population, employment, traffic patterns, and commodoity flows.
   - Outcome: User (autos & trucks) detour costs for one day of closure were provided along with 20 year forecasts of population, employment, traffic flows, and commodoity flows. 
