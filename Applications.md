@@ -1,14 +1,14 @@
 ﻿## 2023
 
-#### Interstate-5 Bridge Commodity Flow Analaysis by Legislative District
- - Purpose:
- - Analysis Approach:
- - Outcome: 
+#### Interstate-5 Bridge Commodity Flow Analaysis by Legislative District (2023)
+ - Purpose: The purpose of this application was to identify commodities flowing across the Interstate-5 bridge over the Columbia River originating from Oregon Senate and House Districts to demonstrate the freight/economic role this bridge plays across the entire state. 
+ - Analysis Approach: SWIM relies on national FAF data for Oregon commodity flows, which are disagregated within SWIM into analysis zones, which were translated into legislative district flows: 30 Senate Districts and 60 House Districts. 
+ - Outcome: Commodity flows were reported for each district, but included results for the Interstate-205 bridge because the two bridges serve as route alternatives and trucks switch between bridges when necessary. This is an essential aspect of the role of bridge crossings over the Columbia River and how freight moves under real-world conditions.  
 
-#### Greater Idaho Truck VMT 
- - Purpose: 
- - Analysis Approach:
- - Outcome: 
+#### Greater Idaho Truck VMT (2023)
+ - Purpose: The purpose of this application is to report 2020 VMT estimates by Oregon County for FHWA vehicle classifications in order to provide heavy truck share of total statewide VMT in Eastern Oregon. 
+ - Analysis Approach: The Oregon Department of Environmental Quality requests VMT estimates by county annually, so this data was used and enhanced by splitting VMT out by vehicle class. 
+ - Outcome: A table of 2020 VMT by vehicle class for each county was prepared. 
 
 #### Urban Model External Flow Information Provided (2023)
 
