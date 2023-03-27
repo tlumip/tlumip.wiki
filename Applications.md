@@ -12,6 +12,11 @@
   - Analysis Approach: The reference SWIM scenario existing and future year volumes were used to develop linear annual growth estimates for the US 101 sections in Curry Co.  
   - Outcome: The linear annual growth rates for each segment of US 101 calculated from SWIM were provided for use in the Curry Co TSP.  Additionally, the Future Volume Table that TPAU develops which creates and provides future growth on Oregon state highways was provided to the project, so that the Curry County TSP could consider both SWIM (modeled) and historic trends in developing a range or sensitivity of what the future growth on US101 will look like.  That additional historic trend information (Future Volume Table) is found on the web here - https://www.oregon.gov/odot/Planning/Pages/APM.aspx. 
 
+#### ODOT Research Project SPR843 Coastal Climate Hazards Economic Impacts
+Purpose: SPR 843 objective is to develop a investment prioritization framework for ODOT to mitigate locations with high risk of climate impacts related to rising sea levels, flooding, and landslides. 
+  - Analysis Approach: SWIM scenarios were run to estimate the economic impacts to five locations with respect to immediate impacts to user cost of closure detours and long term impacts of repeated closures/permenant closures, reporting results for changes in population, employment, traffic patterns, and commodoity flows.
+  - Outcome: User (autos & trucks) detour costs for one day of closure were provided along with 20 year forecasts of population, employment, traffic flows, and commodoity flows. 
+
 ## 2022
 
 #### Urban Model External Flow Information Provided (2022)
