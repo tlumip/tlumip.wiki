@@ -1,6 +1,6 @@
 ﻿## 2023
 
-#### Interstate-5 Bridge Commodity Flow Analaysis by Legislative District (2023)
+#### Interstate-5 Bridge Commodity Flow Analysis by Legislative District (2023)
  - Purpose: The purpose of this application was to identify commodities flowing across the Interstate-5 bridge over the Columbia River originating from Oregon Senate and House Districts to demonstrate the freight/economic role this bridge plays across the entire state. 
  - Analysis Approach: SWIM relies on national FAF data for Oregon commodity flows, which are disagregated within SWIM into analysis zones, which were translated into legislative district flows: 30 Senate Districts and 60 House Districts. 
  - Outcome: Commodity flows were reported for each district, but included results for the Interstate-205 bridge because the two bridges serve as route alternatives and trucks switch between bridges when necessary. This is an essential aspect of the role of bridge crossings over the Columbia River and how freight moves under real-world conditions.  
@@ -29,15 +29,10 @@
  - Analysis Approach: 11 locations across the state were identified as at-risk locations. For each location, 3 scenarios were developed: one day closure forcing users to detour, increasing incidence of disruptions over 20 years, and worst case scenario with closure when mitigation is beyond agency resources.  
  - Outcome: Impacts under each scenario produced monetized user detour costs, followed by forecast impacts to population, employment, VMT, and GDP in the county with the hazard location, as well as other counties impacted by the disruption indirectly.
 
-#### Statewide Traffic Volumes to Support STIP GHG Analysis
- - Purpose:
- - Analysis Approach:
- - Outcome: 
-
-#### Oregon Highway 8 Commodity Flows
- - Purpose: 
- - Analysis Approach:
- - Outcome: 
+#### Statewide Traffic Volumes to Support STIP GHG Analysis (2022)
+ - Purpose: The purpose of this application is to represent the STIP projects on the SWIM network and estimate impact to VMT. VMT estimates are placed into the HPMS NHS data set, run through the HERS-Or model and a post-processor to estimate GHG.
+ - Analysis Approach: VMT estimates are placed into the HPMS NHS data set, run through the HERS-Or model followed by a post-processor to estimate GHG.
+ - Outcome: SWIM provided VMT estimates for all NHS highways. 
 
 #### ODOT Research Project SPR843 Coastal Climate Hazards Economic Impacts
  - Purpose: SPR 843 objective is to develop a investment prioritization framework for ODOT to mitigate locations with high risk of climate impacts related to rising sea levels, flooding, and landslides. 
