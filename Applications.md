@@ -1,5 +1,16 @@
 ﻿## 2023
 
+#### Urban Model External Flow Information Provided (2023)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
+  - Outcome: In 2023 SWIM helped provide this information for; Prineville.﻿
+
+#### Reedsport Rail Crossing Study (2023)
+ - Purpose: The Rail Crossing in Reedsport was reviewed, and SWIM data was requested to provide future growth information for US 101 and OR 38 in Reedsport to support the review of the rail crossing.
+ - Analysis Approach: Reference scenario growth rate information was provided for the requested area in Reedsport. 
+ - Outcome: Annual linear growth rates calculated from reference scenario future and base year volumes from SWIM were provided for US 101 and OR 38 in Reedsport. 
+
 #### Interstate-5 Bridge Commodity Flow Analysis by Legislative District (2023)
  - Purpose: The purpose of this application was to identify commodities flowing across the Interstate-5 bridge over the Columbia River originating from Oregon Senate and House Districts to demonstrate the freight/economic role this bridge plays across the entire state. 
  - Analysis Approach: SWIM relies on national FAF data for Oregon commodity flows, which are disagregated within SWIM into analysis zones, which were translated into legislative district flows: 30 Senate Districts and 60 House Districts. 
@@ -10,12 +21,6 @@
  - Analysis Approach: The Oregon Department of Environmental Quality requests VMT estimates by county annually, so this data was used and enhanced by splitting VMT out by vehicle class. 
  - Outcome: A table of 2020 VMT by vehicle class for each county was prepared. 
 
-#### Urban Model External Flow Information Provided (2023)
-
-  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
-  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
-  - Outcome: In 2023 SWIM helped provide this information for; .﻿
-
 #### Curry County TSP (2023)
 
   - Purpose: Curry County was developing a County Level TSP.  This largely focused on US 101 (a major statewide highway).  It was determined that SWIM growth rates could for US101, along with other sources of information to help develop the future year volume estimates for US 101 through Curry Co.
@@ -23,6 +28,12 @@
   - Outcome: The linear annual growth rates for each segment of US 101 calculated from SWIM were provided for use in the Curry Co TSP.  Additionally, the Future Volume Table that TPAU develops which creates and provides future growth on Oregon state highways was provided to the project, so that the Curry County TSP could consider both SWIM (modeled) and historic trends in developing a range or sensitivity of what the future growth on US101 will look like.  That additional historic trend information (Future Volume Table) is found on the web here - https://www.oregon.gov/odot/Planning/Pages/APM.aspx. 
 
 ## 2022
+
+#### Urban Model External Flow Information Provided (2022)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
+  - Outcome: In 2022 SWIM helped provide this information for; Metro, Salem-Keizer and Roseburg.﻿
 
 #### Climate Risk Impact Analysis (2022)
  - Purpose: The purpose of this application is to create a case study exploring the range of potential economic impacts of climate-related events across Oregon over time. The hazards explored relate to coastal sea level rise, flooding, erosion, increased rainfall, landslides, wildfire risk, and snow/ice events.  
@@ -36,8 +47,8 @@
 
 #### ODOT Research Project SPR843 Coastal Climate Hazards Economic Impacts (2022)
  - Purpose: SPR 843 objective is to develop a investment prioritization framework for ODOT to mitigate locations with high risk of climate impacts related to rising sea levels, flooding, and landslides. 
-  - Analysis Approach: SWIM scenarios were run to estimate the economic impacts to five locations with respect to immediate impacts to user cost of closure detours and long term impacts of repeated closures/permenant closures, reporting results for changes in population, employment, traffic patterns, and commodoity flows.
-  - Outcome: User (autos & trucks) detour costs for one day of closure were provided along with 20 year forecasts of population, employment, traffic flows, and commodoity flows. 
+  - Analysis Approach: SWIM scenarios were run to estimate the economic impacts to five locations with respect to immediate impacts to user cost of closure detours and long term impacts of repeated closures/permanent closures, reporting results for changes in population, employment, traffic patterns, and commodity flows.
+  - Outcome: User (autos & trucks) detour costs for one day of closure were provided along with 20 year forecasts of population, employment, traffic flows, and commodity flows. 
 
 #### Urban Model External Flow Information Provided (2022)
 
@@ -99,11 +110,6 @@
   - Analysis Approach: SWIM Select Link process was used to simulate travel time and distance for highway users at each project location in order to measure the travel costs associated for each location when closed.
   - Outcome: Additional travel time and out-of-direction distance were monetized and provided to the research team to assist in developing recommendations in prioritizing mitigation investments over time. 
 
-#### Cost Estimates of ODOT Detours to Road Users (2022)
-
-  - Purpose: ODOT Region 4 (Deschutes County) requested estimates of the impacts to travelers detouring around 4 project location closures.
-  - Analysis Approach: SWIM Select Link process was used to simulate travel time and distance for highway users at each project location in order to measure the travel costs associated for each location closure. 
-  - Outcome: Travel costs were monetized and provided for staff to effectively manage the construction project scheduling and contracting.
 
 ## 2021
 
