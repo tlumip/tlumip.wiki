@@ -6,6 +6,11 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2023 SWIM helped provide this information for; Prineville.﻿
 
+#### Truck EV Grant Proposal (2023)
+ - Purpose: ODOT's climate office was developing a grant proposal to help establish additional freight charging capabilities on I-84 and I-5.  Current information was available, but SWIM was needed to understand future truck growth on the interstates to properly describe the potential value of the project for the grant proposal.
+ - Analysis Approach: The existing SWIM reference scenario was used to provide an estimate for expected Truck VMT growth on I-5 and I-84.
+ - Outcome: 10 year growth estimates for I-5 and I-84 were provided to the climate office for their grant proposal.
+
 #### Reedsport Rail Crossing Study (2023)
  - Purpose: The Rail Crossing in Reedsport was reviewed, and SWIM data was requested to provide future growth information for US 101 and OR 38 in Reedsport to support the review of the rail crossing.
  - Analysis Approach: Reference scenario growth rate information was provided for the requested area in Reedsport. 
