@@ -1,6 +1,6 @@
 The SWIM reporting and visualization database provides a consistent and central approach to SWIM outputs.  The SWIM visualization database is a subset of common model outputs for each  scenario.  It consists of the significant and most often used outputs in various summary forms.  
 
-The SWIM microsimulation reporting and visualization database is an extension to the SWIM VIZ DB.  It consists of microsimulated records for households, persons, tours, trip, and truck trips.
+The SWIM microsimulation reporting and visualization database is an extension to the SWIM VIZ DB.  It consists of microsimulated records for households, persons, tours, trip, and truck trips. **MicroViz never worked and has been moth balled.  The content has been kept on this wiki page for historic purposes incase it is ever brought to life, but note that none of the references to MicroViz work.**
 
 # Technology
 The SWIM VIZ database is implemented in [SQLite](https://www.sqlite.org/).  SQLite was chosen as the database platform since it is easy to use, open source, fast, familiar to ODOT, and has both an R and Adobe Flex interface.
