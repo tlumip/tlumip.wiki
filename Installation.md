@@ -2,6 +2,7 @@
   1. Clone this repository to your computer.  This repository contains a template setup of swim.
   2. Download the [SWIM specific setups of Java, R, Python and other tools](https://github.com/tlumip/tlumip_dependencies/archive/master.zip) and unzip into the `root/model/lib/` folder.
   3. Create a PopulationSim specific `swimpy` environment in `root/model/lib` folder by calling (with double-click) `extract_swimpy.bat` script.
+  4. Create a java17 install in `root/model/lib` folder by calling (with double-click) `download_java17.bat` script.
   6. Open command prompt and navigate to `root/model/census` directory. Download ACS PUMS data by running `downolad_census.bat` script within the command prompt.
   7. Open command prompt and navigate to `root/model/faf` directory. Download FAF v4.5.1 data by running `download_faf.bat` script within the command prompt. If that script fails then manually download the FAF v4.5.1 zipped csv file from [www.bts.dot.gov/faf/faf4](https://www.bts.dot.gov/sites/bts.dot.gov/files/legacy/AdditionalAttachmentFiles/FAF4.5.1_csv_2013-2018.zip) and unzip it into `root/model/faf` folder.
   8. To ensure external users contact ODOT staff when running SWIM for analysis, an input network and zone Visum version file must be obtained from ODOT.  This step is part of our modeling QA/QC policy.  For those wanting to use this repository as a starting point for setting up a scenario for their own region, ODOT staff can provide examples and instruction on the file requirements to make the model operational for development purposes.
