@@ -14,9 +14,9 @@
 
 #### OR22 Project Growth (2023)
 
-  - Purpose: Project Analysis was occurring along OR22 at the intersection with OR51 in West Salem.  This location was outside the bounds of 
-  - Analysis Approach: The reference SWIM scenario existing and future year volumes were used to develop linear annual growth estimates for the main roads going through Monmouth.  
-  - Outcome: The linear annual growth rates for major route were calculated from SWIM were provided for use in the TSP.  Additionally, the Future Volume Table that TPAU develops which creates and provides future growth on Oregon state highways was provided to the project, so that the TSP could consider both SWIM (modeled) and historic trends in developing a range or sensitivity of what the future growth will look like.  That additional historic trend information (Future Volume Table) is found on the web here - https://www.oregon.gov/odot/Planning/Pages/APM.aspx. 
+  - Purpose: Project Analysis was occurring along OR22 at the intersection with OR51 in West Salem.  This location was outside the bounds of the Salem travel demand model.  So SWIM provided the best available source of future forecast information.
+  - Analysis Approach: The reference SWIM scenario existing and future year volumes were used to develop linear annual growth estimates for the intersection of OR22 and OR51.  
+  - Outcome: The linear annual growth rates for major route were calculated from SWIM were provided for use in the project.  Additionally, the Future Volume Table that TPAU develops which creates and provides future growth on Oregon state highways was provided to the project, so that the project could consider both SWIM (modeled) and historic trends in developing a range or sensitivity of what the future growth will look like.  That additional historic trend information (Future Volume Table) is found on the web here - https://www.oregon.gov/odot/Planning/Pages/APM.aspx. 
 
 #### Truck EV Grant Proposals (2023)
  - Purpose: ODOT's climate office was developing two grant proposals to help establish additional freight charging capabilities on I-84 and I-5.  Some current information was available, but SWIM was needed to understand future truck growth on the interstates to properly describe the potential value of the project for the grant proposal.  SWIM also was used to provide how trucks were using a handful of key shipping regions in Oregon (PDX, The Dalles, Boardman, Baker City, Pendleton).
