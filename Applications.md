@@ -6,6 +6,18 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2023 SWIM helped provide this information for; Prineville.﻿
 
+#### Monmouth TSP (2023)
+
+  - Purpose: Monmouth was developing a TSP.  It was determined that SWIM growth rates would add helpful information, along with other sources of information to help develop the future year volume estimates for the city.
+  - Analysis Approach: The reference SWIM scenario existing and future year volumes were used to develop linear annual growth estimates for the main roads going through Monmouth.  
+  - Outcome: The linear annual growth rates for major route were calculated from SWIM were provided for use in the TSP.  Additionally, the Future Volume Table that TPAU develops which creates and provides future growth on Oregon state highways was provided to the project, so that the TSP could consider both SWIM (modeled) and historic trends in developing a range or sensitivity of what the future growth will look like.  That additional historic trend information (Future Volume Table) is found on the web here - https://www.oregon.gov/odot/Planning/Pages/APM.aspx. 
+
+#### OR22 Project Growth (2023)
+
+  - Purpose: Project Analysis was occurring along OR22 at the intersection with OR51 in West Salem.  This location was outside the bounds of 
+  - Analysis Approach: The reference SWIM scenario existing and future year volumes were used to develop linear annual growth estimates for the main roads going through Monmouth.  
+  - Outcome: The linear annual growth rates for major route were calculated from SWIM were provided for use in the TSP.  Additionally, the Future Volume Table that TPAU develops which creates and provides future growth on Oregon state highways was provided to the project, so that the TSP could consider both SWIM (modeled) and historic trends in developing a range or sensitivity of what the future growth will look like.  That additional historic trend information (Future Volume Table) is found on the web here - https://www.oregon.gov/odot/Planning/Pages/APM.aspx. 
+
 #### Truck EV Grant Proposals (2023)
  - Purpose: ODOT's climate office was developing two grant proposals to help establish additional freight charging capabilities on I-84 and I-5.  Some current information was available, but SWIM was needed to understand future truck growth on the interstates to properly describe the potential value of the project for the grant proposal.  SWIM also was used to provide how trucks were using a handful of key shipping regions in Oregon (PDX, The Dalles, Boardman, Baker City, Pendleton).
  - Analysis Approach: The existing SWIM reference scenario was used to provide an estimate for expected Truck VMT growth on I-5 and I-84, along with flow maps for the 5 key areas of interest.
@@ -28,7 +40,7 @@
 
 #### Curry County TSP (2023)
 
-  - Purpose: Curry County was developing a County Level TSP.  This largely focused on US 101 (a major statewide highway).  It was determined that SWIM growth rates could for US101, along with other sources of information to help develop the future year volume estimates for US 101 through Curry Co.
+  - Purpose: Curry County was developing a County Level TSP.  This largely focused on US 101 (a major statewide highway).  It was determined that SWIM growth rates could be used for US101, along with other sources of information to help develop the future year volume estimates for US 101 through Curry Co.
   - Analysis Approach: The reference SWIM scenario existing and future year volumes were used to develop linear annual growth estimates for the US 101 sections in Curry Co.  
   - Outcome: The linear annual growth rates for each segment of US 101 calculated from SWIM were provided for use in the Curry Co TSP.  Additionally, the Future Volume Table that TPAU develops which creates and provides future growth on Oregon state highways was provided to the project, so that the Curry County TSP could consider both SWIM (modeled) and historic trends in developing a range or sensitivity of what the future growth on US101 will look like.  That additional historic trend information (Future Volume Table) is found on the web here - https://www.oregon.gov/odot/Planning/Pages/APM.aspx. 
 
