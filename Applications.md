@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2023 SWIM helped provide this information for; Prineville.﻿
 
+#### County Level VMT projections (2023)﻿
+
+  - Purpose: DEQ was working with UC-Davis to estimate emissions under different fuel scenarios.  To help with that request, ODOT provided the project with VMT estimates using both published HPMS data along with trends from SWIM (a special note that this same basic request (with some small differences) was performed for two different requests for DEQ during 2021 (once in June and once in December).
+  - Analysis Approach: 
+  - Outcome: 
+
 #### Monmouth TSP (2023)
 
   - Purpose: Monmouth was developing a TSP.  It was determined that SWIM growth rates would add helpful information, along with other sources of information to help develop the future year volume estimates for the city.
