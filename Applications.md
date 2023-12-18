@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2023 SWIM helped provide this information for; Prineville.﻿
 
+#### City Level VMT Assessment for CFEC Analysis (2023)﻿
+
+  - Purpose: The new Transportation Planning Rule (TPR), CFEC - Climate Friendly and Equitable Communities, laid out new rules for determining and reducing the impacts of GHG.  Part of that new rule is revising the historic definition of Vehicle Miles Traveled (VMT) and considering how a city can take action to reduce their contribution to VMT and overall GHG.  The new definition looks at all the VMT produced by a given city - not just the VMT that is within the city, but the entire amount of VMT produced by city residence.  Under the new definition, it's important to understand how the proportion of VMT produced by different cities varies, in respect to how much city residence VMT stays within the city, vs within the larger regional metropolitan area vs in the larger (more complete geography), in this case the boundaries of Oregon's statewide model.  Therefore, this analysis, was an investigation to the proportions of VMT that stay within the city vs the larger region (the state).
+  - Analysis Approach:  The analysis builds on [prior investigations using SWIM](https://github.com/tlumip/tlumip/wiki/Applications#vmt-area-analysis-2021).  This furthers past work, by looking at area (city) VMT both by the city that creates the VMT, but also where the VMT (trip) is destine.  This extra detail, allows the VMT to be broken up into the VMT that stays within a region and that leaves the region (model area)
+  - Outcome: A table of all city jurisdictions, by the model regions the VMT is associated with.
+
 #### County Level VMT projections (2023)﻿
 
   - Purpose: DEQ needed to update their emission rates for the state.  To support that work, ODOT provided the project with VMT estimates using both published HPMS data along with trends from SWIM.
@@ -72,12 +78,6 @@
  - Purpose: SPR 843 objective is to develop a investment prioritization framework for ODOT to mitigate locations with high risk of climate impacts related to rising sea levels, flooding, and landslides. 
   - Analysis Approach: SWIM scenarios were run to estimate the economic impacts to five locations with respect to immediate impacts to user cost of closure detours and long term impacts of repeated closures/permanent closures, reporting results for changes in population, employment, traffic patterns, and commodity flows.
   - Outcome: User (autos & trucks) detour costs for one day of closure were provided along with 20 year forecasts of population, employment, traffic flows, and commodity flows. 
-
-#### Urban Model External Flow Information Provided (2022)
-
-  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
-  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
-  - Outcome: In 2022 SWIM helped provide this information for; Metro, Salem-Keizer and Roseburg.﻿
 
 #### Hood River Bridge Sub-Model (2022)
 
