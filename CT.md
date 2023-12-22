@@ -104,9 +104,9 @@ The following runtime parameters are defined in the code that runs the CT module
 | pecas.makeuse | Path to [`MakeUse.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/MakeUse.csv) |
 | pecas.zonal.employment | Path to [`Employment.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/Employment.csv) |
 
-### CT outputs
+### CT outputs - Trips_CTTruck.csv
 
-The output of the CT model is a single truck tour segment (trip) file with the following attributes:
+The output of the CT model is a single truck tour segment (trip) file (Trips_CTTruck.csv) with the following attributes:
 
 | Field | Description |
 |---|---|
