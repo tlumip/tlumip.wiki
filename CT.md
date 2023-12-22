@@ -4,6 +4,7 @@ The commercial travel (CT) module simulates freight and non-freight truck flows 
   - input and output data, and 
   - a discussion of how trucker values of time (VOT) might be considered when using the SWIM models.
 
+#### CT Module Schematic
 ![CT module schematic](images/ct-schematic.png)
 
 ### Conceptual basis and history
