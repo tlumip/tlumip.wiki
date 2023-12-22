@@ -110,12 +110,12 @@ The output of the CT model is a single truck tour segment (trip) file (Trips_CTT
 
 | Field | Description |
 |---|---|
-| truckID | An identifier created within `swimctr` used for debugging purposes, as the state of specific synthetic trucks can be traced through several intermediate files |
 | origin | SWIM2 zone the trip originated in | 
 | destination | SWIM2 zone the trip was destined to |
 | tripStartTime | Trip start time expressed in decimals hours (e.g., 6.5 corresponds to 0630) for trips originating within Oregon. A value is coded for trips originating outside of the halo, but the values are based upon observed Oregon distributions. |
 | tourMode | String describing the primary mode used for the tour this trip is part of |
 | tripMode | String denoting the mode of travel used for this trip, should be the same as `tourMode` for truck trips, but can be truck for this trip on tour by other mode (e.g., truck drayage to or from a rail node when the primary mode is rail) |
+| truckID | An identifier created within `swimctr` used for debugging purposes, as the state of specific synthetic trucks can be traced through several intermediate files |
 | truckType | String denoting type of truck, currently the five categories used in the FAF: single-unit (SU), truck-trailer (TT, consisting of SU with trailer), combination semi (CS, corresponds to typical tractor-trailer configuration), double-trailer (DBL), and triple-trailer (TPT) |
 | sctg2 | Two-digit [Standard Classification of Transported Goods](https://www.bts.gov/archive/publications/commodity_flow_survey/hierarchical_features) (SCTG) code of the primary cargo carried on the truck. This is derived from the FAF interregional flow database for long-distance trips. The value is derived from AA make-use coefficients for internal trips (i.e., those with both trip ends within Oregon). A value of zero signifies an empty truck. |
 | value | Value (in dollars), daily,  of the shipment for long-distance trucks, unknown for internal truck flows - see [issue 129](https://github.com/tlumip/tlumip/issues/129) |
