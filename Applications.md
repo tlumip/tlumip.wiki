@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2023 SWIM helped provide this information for; Prineville.﻿
 
+#### Providing information for Statewide GHG Performance Measures  (2023)﻿
+
+  - Purpose: ODOT needed to pull together GHG PMs for the state based on the latest FHWA direction.  
+  - Analysis Approach:  Both OHAS data and SWIM data were used to provide context into setting those GHG targets.  OHAS was used as a snap shot of Oregon driving metrics.  SWIM was used to understand if high level state metrics like; VMT, Work related VMT, and work mode share were shifting over time, or if they are static.
+  - Outcome: Requested travel information was provided.  SWIM trends did show movement in VMT and trip make up over the 20 year planning horizon, but the performance metric work was only looking out 4 years and there were no significant changes found over a 4 year interval.
+
 #### City Level VMT Assessment for CFEC Analysis (2023)﻿
 
   - Purpose: The new Transportation Planning Rule (TPR), CFEC - Climate Friendly and Equitable Communities, laid out new rules for determining and reducing the impacts of GHG.  Part of that new rule is revising the historic definition of Vehicle Miles Traveled (VMT) and considering how a city can take action to reduce their contribution to VMT and overall GHG.  The new definition looks at all the VMT produced by a given city - not just the VMT that is within the city, but the entire amount of VMT produced by city residence.  Under the new definition, it's important to understand how the proportion of VMT produced by different cities varies, in respect to how much city residence VMT stays within the city, vs within the larger regional metropolitan area vs in the larger (more complete geography), in this case the boundaries of Oregon's statewide model.  Therefore, this analysis, was an investigation to the proportions of VMT that stay within the city vs the larger region (the state).
