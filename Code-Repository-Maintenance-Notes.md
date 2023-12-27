@@ -41,7 +41,9 @@ If you are doing this in order of this wiki and still have a Git Bash window ope
 
 This should ensure that your local copy has all the latest changes.  Note that you also need to know what branch you are working in.  Typically you want the master or main branch (both terms mean the same thing, "master" is just legacy naming).  If your team is working on a different branch, you will need to "checkout" that branch, as follows:
 
-```git checkout branch name```
+  - Make sure the master branch is clean and there are no uncommited changes
+  - Use the command ```git fetch``` to pull the latest commits from Github.
+  - Use the command ```git checkout branchname``` to checkout the branch you want to work on.
 
 To return to the master, when the team pulls the branch back to the master, you would update your local pointer back to the master (or main) as follows:
 
