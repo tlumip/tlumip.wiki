@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2023 SWIM helped provide this information for; Prineville.﻿
 
+#### Boone Bridge Work Zone Analysis  (2023)﻿
+
+  - Purpose: ODOT needed to perform maintenance on the Boone Bridge.  Three options were being considered.  In the three construction options, there were night closures that would result in less impact to the traveling public but would result in bridge "fix" that would only last several years.  Or the project could fully close off the NB direction of the Boone Bridge, allowing for a bridge fix that would last dozens of years, but would also cost the traveling public significantly (closing a heavily used, 4-lane section of I-5 for several weeks).  SWIM was used to provide information about what the cost/delay impacts would be to the traveling public under each construction scenario.
+  - Analysis Approach:  SWIM's select link analysis was performed to identify users of the Boone Bridge and then do before and after analysis of how the bridge is being used "today" (2025) vs how users would have to detour under the three different closure scenarios.  
+  - Outcome: Delay costs under each of the closure scenarios were provided to the project team.  Additionally, rerouting maps and impacts were shared and provided as well.
+
 #### Providing information for Statewide GHG Performance Measures  (2023)﻿
 
   - Purpose: ODOT needed to pull together GHG PMs for the state based on the latest FHWA direction.  
