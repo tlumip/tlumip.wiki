@@ -1,5 +1,5 @@
 ## Installation
-  1. Clone this repository to your computer.  This repository contains a template setup of swim.
+  1. [Clone this repository](Code-Repository-Maintenance-Notes) to your computer.  This repository contains a template setup of swim.
   2. Download the [SWIM specific setups of Java, R, Python and other tools](https://github.com/tlumip/tlumip_dependencies/archive/master.zip) and unzip into the `root/model/lib/` folder.
   3. Create a PopulationSim specific `swimpy` environment in `root/model/lib` folder by calling (with double-click) `extract_swimpy.bat` script.
   4. Create a java17 install in `root/model/lib` folder by calling (with double-click) `download_java17.bat` script.
