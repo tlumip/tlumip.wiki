@@ -15,10 +15,10 @@ Note, while you are here cloning things, you might also want to clone some of th
 
 But you might also be interested in some of the other repos that make up the full body of work within SWIM (note - you don't need to clone these to run SWIM, this is more developer level - if you are going to work on these sub-components of SWIM specifically):
 
-```git clone https://github.com/tlumip/tlumip_dependencies```
-```git clone https://github.com/tlumip/swimctr```
-```git clone https://github.com/tlumip/swimr```
-```git clone https://github.com/tlumip/model-dev-report```
+```git clone https://github.com/tlumip/tlumip_dependencies```  
+```git clone https://github.com/tlumip/swimctr```  
+```git clone https://github.com/tlumip/swimr```  
+```git clone https://github.com/tlumip/model-dev-report```  
 
 Hopefully you are seeing that pattern that cloning a Github code repository is as simple as knowing the web-address of that repo and typing git clone [web-address] in Git Bash.  With the repo cloned, you now have a local copy and can make changes and maintain (contribute to) the code base.
 
