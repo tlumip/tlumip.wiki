@@ -52,7 +52,7 @@ Now that you are sure you have the latest copy in the code repo and you are work
 
 Then in Git Bash (re-open in the root directory of the repo, example C:\Work\tlumip, if you don't have Git Bash open) type:
 
-```git add -A``` (where -A means all, there are other options here too, but if you keep a clean folder structure, you can just say all for everything you changed).
+```git add -A``` (where -A means all, there are other options here too, but if you keep a clean folder structure, you can just say all for everything you changed).  
 ```git commit```
 
 Once in git commit you need to type a note about what you changed.  Hopefully the change is related to an open issue in Github. Assuming so use # and then the issue number (like #177) in the comment, to link the code change with the issue being worked on.  To add a comment/note, line (cursor) down in Git Bash to the first text line (~ line).  
