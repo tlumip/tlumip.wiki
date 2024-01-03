@@ -59,6 +59,7 @@ Then in Git Bash (re-open in the root directory of the repo, example C:\Work\tlu
 
 Once in git commit you need to type a note about what you changed.  Hopefully the change is related to an open issue in Github. Assuming so use # and then the issue number (like #177) in the comment, to link the code change with the issue being worked on.  To add a comment/note, line (cursor) down in Git Bash to the first text line (~ line).  
   - Type ```i``` to enter "insert mode".  
+  - cursor down to the last hashtag (#) comment line and hit return to start a new line where you will insert your comment.
   - Type your comment, something like, "#177 - Updated properties file to use the latest version of Visum"
   - Use the esc key to exit insert mode
   - Then type ```:x!``` and hit enter to save and exit
