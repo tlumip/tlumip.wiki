@@ -101,6 +101,7 @@ The following runtime parameters are defined in the code that runs the CT module
 | faf.flow.data | Path to preprocessed FAF regional database [`prebuilt_faf_multiyear.csv.xz`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/prebuilt_faf_multiyear.csv.xz) |
 | faf.through.equivalencies | Path to [`faf_through_equivalencies.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf_through_equivalencies.csv) |
 | faf.truck.allocation.factors | Path to [`faf4_truck_allocation_factors.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/faf4_truck_allocation_factors.csv) |
+| faf.value.deflator | A numeric value deflator to convert the dollar values from FAF nominal dollar years (2017 USD in FAF v5.4) to model base year (2009) |
 | pecas.makeuse | Path to [`MakeUse.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/MakeUse.csv) |
 | pecas.zonal.employment | Path to [`Employment.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/Employment.csv) |
 
