@@ -1,3 +1,14 @@
+﻿## 2024
+
+#### US97 High Bridge User Analysis (2024)
+
+  - Purpose: R4 identified they were studying High Bridge on US 97 (MP 97.3 - 115).  SWIM was identified as an extra source of information for the study.  
+  - Analysis Approach: The following information was identified to be provided from SWIM for the study:
+    - The percentage of freight traffic and how it is projected to change into the future (along with basic volume growth rate estimates)
+    - A commodity flow analysis of the types of freight commodities using that section of US97 and the amount of ton and value that travel that section of US97 each day (extra context to the value of US97 to the state)
+    - Additional context on how the use of US97 is projected to change into the future – how users of this section of US97 change into the future (are they traveling further, different commercial users/customers…)
+  - Outcome: Using SWIM select link analysis tool, the information above was isolated and reported on for the project area.﻿
+
 ﻿## 2023
 
 #### Urban Model External Flow Information Provided (2023)
