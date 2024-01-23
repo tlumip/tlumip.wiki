@@ -9,7 +9,7 @@
     - Additional context on how the use of US97 is projected to change into the future – how users of this section of US97 change into the future (are they traveling further, different commercial users/customers…)
   - Outcome: Using SWIM select link analysis tool, the information above was isolated and reported on for the project area.﻿
 
-﻿## 2023
+## 2023
 
 #### Urban Model External Flow Information Provided (2023)
 
