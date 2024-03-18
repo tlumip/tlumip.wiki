@@ -1,5 +1,11 @@
 ﻿## 2024
 
+#### Urban Model External Flow Information Provided (2024)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
+  - Outcome: In 2023 SWIM helped provide this information for; Bend-Redmond, Southern Oregon Model, Salem-Keizer.﻿
+
 #### US97 High Bridge User Analysis (2024)
 
   - Purpose: R4 identified they were studying High Bridge on US 97 (MP 97.3 - 115).  SWIM was identified as an extra source of information for the study.  
