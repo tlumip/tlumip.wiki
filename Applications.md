@@ -4,7 +4,18 @@
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
-  - Outcome: In 2024 SWIM helped provide this information for; Bend-Redmond, Southern Oregon Model, Salem-Keizer.﻿
+  - Outcome: In 2024 SWIM helped provide this information for; Bend-Redmond, Southern Oregon Model, Salem-Keizer, McMinnville.﻿
+
+#### Future Growth Rate Projections for Sample Highway Segments (2024)
+
+  - Purpose: ODOT's RICS Unit (Roadway Inventory and Classification Services) is responsible for reporting current and future projected counts and VMT estimates. RICS utilizes travel demand models to better estimate (project) future volumes / VMTs.  For roadway segments not covered by a travel demand model, the methodology had room for improvement.  TPAU was asked to provide county and city VMT growth estimates that could be used to project future traffic volumes for areas not covered by local travel demand models. Note, TPAU provided this data in 2018 and 2022 as well.  This 2024 data pull was a refresh of that work.
+  - Analysis Approach: SWIM growth trends were tabulated by area and aggregated to city and county totals (for model links, roadways outside of areas with local travel demand models).  These summarized VMT growth rates by county and city were provided to the RICS unit.
+  - Outcome: The RICS unit gained another source of information to add to the methodology for projecting (growing) existing traffic volumes / VMT to future years for FHWA reporting.  Additionally, this work compared the trends to the previous work provided in 2018 and 2022 and found that across the SWIM improvements/updates the trends were stable.
+
+#### US 101 Beverly Beach Closure Detour User Cost Estimates (2024)
+ - Purpose: The purpose of this analysis is to provide estimated user costs associated with a complete closure on US-101 at the location of Beverly Beach, approximately between MP 133 and 135. 
+  - Analysis Approach: SWIM analysis was run to estimate the user cost of closure detours.
+  - Outcome: User (autos & trucks) detour costs for one day of closure were provided, along with rerouting maps and volumes due to the closure / detour. 
 
 #### US97 High Bridge User Analysis (2024)
 
