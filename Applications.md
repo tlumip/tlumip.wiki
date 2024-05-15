@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2024 SWIM helped provide this information for; Bend-Redmond, Southern Oregon Model, Salem-Keizer, McMinnville.﻿
 
+#### Growth Information for Animal Crossings (2024)
+
+  - Purpose: ODOT research has been supporting research around the selection of animal crossing locations.  SWIM information was requested to ensure that any locations being consider have the additional information about how land development and traffic growth are forecasted to change into the future (not building an animal crossing where people are in 20 years).  
+  - Analysis Approach: The land use and traffic growth information was pulled for the entire state from SWIM and provided in shapefiles.  For land use, both population growth and economic development were considered with a composite growth metric of population + 2 * employment.  Any zone/area with significant land development was flagged.  Additionally, Oregon's current Urban Growth Boundary (UGB) layer was provided with a 1 mile buffer.  Any crossing being considered within 1 mile of an existing UGB should think twice and really ensure the location makes sense. 
+  - Outcome: Multiple shapefiles and plots of the state were provided to help improve animal crossing location choices.
+
 #### Future Growth Rate Projections for Sample Highway Segments (2024)
 
   - Purpose: ODOT's RICS Unit (Roadway Inventory and Classification Services) is responsible for reporting current and future projected counts and VMT estimates. RICS utilizes travel demand models to better estimate (project) future volumes / VMTs.  For roadway segments not covered by a travel demand model, the methodology had room for improvement.  TPAU was asked to provide county and city VMT growth estimates that could be used to project future traffic volumes for areas not covered by local travel demand models. Note, TPAU provided this data in 2018 and 2022 as well.  This 2024 data pull was a refresh of that work.
