@@ -157,6 +157,7 @@ Total impedance = congested travel time + (1 * free flow travel time) + any truc
 | 52   | 2 |     Conical(4,1.21)     | Max Truck speed 18mph (speed limit 30-35) |
 | 62   | 2 |     Conical(4,1.21)     | Max Truck speed 23mph (speed limit 40-45) |
 
+
 Travel the link thrice for trucks.
 For links where tkpth = 2:
 Trucks see an additional delay of 2 * free flow travel time on the link 
@@ -164,6 +165,7 @@ Total impedance = congested travel time + (2 * free flow travel time) + any truc
 
 
 | Link Type        | VDF Field Code       | VDF Settings |  Truck Max Speed |
+|-------------------|-------------------|----------|------------|
 | 71   | 1 |     Conical(7,0.98)     | Max Truck speed 17mph (speed limit 50) |
 | 72   | 2 |     Conical(4,1.21)     | Max Truck speed 8mph (speed limit 20-25) |
 | 81   | 1 |     Conical(7,0.98)     | Max Truck speed 18mph (speed limit 55) |
