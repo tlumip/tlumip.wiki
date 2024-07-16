@@ -6,6 +6,11 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2024 SWIM helped provide this information for; Bend-Redmond, Southern Oregon Model, Salem-Keizer, McMinnville, Woodburn.﻿
 
+#### Truck EV Grant Proposals (2024)
+ - Purpose: ODOT's climate office was developing a grant proposal to help establish additional freight charging capabilities along 2 segments of I-5.  Some current information was available, but SWIM was needed to understand future truck growth on the interstates to properly describe the potential value of the project for the grant proposal. 
+ - Analysis Approach: The existing SWIM reference scenario was used to provide an estimate for expected Truck VMT growth on I-5.
+ - Outcome: 10 year growth estimates and flow maps for I-5 were provided to the climate office for their grant proposals.
+
 #### Growth Information for Animal Crossings (2024)
 
   - Purpose: ODOT research has been supporting research around the selection of animal crossing locations.  SWIM information was requested to ensure that any locations being consider have the additional information about how land development and traffic growth are forecasted to change into the future (not building an animal crossing where people are in 20 years).  
