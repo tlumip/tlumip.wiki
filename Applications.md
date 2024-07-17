@@ -9,13 +9,19 @@
 #### Boone Bridge SB Aux Lane (2024)  
 
   - Purpose: During planning for a potential SB auxiliary lane for the Boone Bridge replacement, ODOT desired to understand potential impacts to land use and travel shifts.  SWIM was desired for this analysis, specifically because of SWIM's ability to have land use respond to the new bridge auxiliary lane, additionally because the Boone Bridge is located on the edge of Metro's travel demand model.  Boundary locations can be hard for a model to properly represent so it was valuable to have an assessment from a second model in this case.
-  - Analysis Approach: A build scenario where a SB aux lane was added to the Boone Bridge to compare to the reference run without the aux lane.  Land use, volume, and VMT data was then pulled from both scenarios and then compared and difference reported.
-  - Outcome: The analysis found that the addition of the SB aux lane resulted in very minor (less than 5%) increases on the Bridge and surrounding roadways.  Regional VMT grew at near zero (<<1%), project area VMT only increased by approximately 0.5%,  and land use growth patterns were not impacted in any measurable way, both for the larger region, but also the immediate area.
+  - Analysis Approach: SWIM's select link analysis was performed to identify users of the going through the project area and then do before and after analysis of how the bridge is being used "today" (2025) vs how users would have to detour under several closure scenarios.  
+  - Outcome: Delay costs under each of the closure scenarios were provided to the project team.  Additionally, rerouting trends and impacts were shared and provided as well.
 
 #### Truck EV Grant Proposals (2024)
  - Purpose: ODOT's climate office was developing a grant proposal to help establish additional freight charging capabilities along 2 segments of I-5.  Some current information was available, but SWIM was needed to understand future truck growth on the interstates to properly describe the potential value of the project for the grant proposal. 
  - Analysis Approach: The existing SWIM reference scenario was used to provide an estimate for expected Truck VMT growth on I-5.
  - Outcome: 10 year growth estimates and flow maps for I-5 were provided to the climate office for their grant proposals.
+
+#### OR18 Work Zone Impacts (2024)
+
+  - Purpose: Construction is planned along OR 18 between McMinnville and Dayton.  Reroutes were expected to be significant and therefore the project was looking for modeled reroute behavior / analysis to inform the construction / detour plans.
+  - Analysis Approach: The reference SWIM scenario existing and future year volumes were used to develop linear annual growth estimates for the intersection of OR22 and OR51.  
+  - Outcome: The linear annual growth rates for major route were calculated from SWIM were provided for use in the project.  Additionally, the Future Volume Table that TPAU develops which creates and provides future growth on Oregon state highways was provided to the project, so that the project could consider both SWIM (modeled) and historic trends in developing a range or sensitivity of what the future growth will look like.  That additional historic trend information (Future Volume Table) is found on the web here - https://www.oregon.gov/odot/Planning/Pages/APM.aspx. 
 
 #### Growth Information for Animal Crossings (2024)
 
