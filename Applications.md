@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2024 SWIM helped provide this information for; Bend-Redmond, Southern Oregon Model, Salem-Keizer, McMinnville, Woodburn.﻿
 
+#### Boone Bridge SB Aux Lane (2024)  
+
+  - Purpose: During planning for a potential SB auxiliary lane for the Boone Bridge replacement, ODOT desired to understand potential impacts to land use and travel shifts.  SWIM was desired for this analysis, specifically because of SWIM's ability to have land use respond to the new bridge auxiliary lane, additionally because the Boone Bridge is located on the edge of Metro's travel demand model.  Boundary locations can be hard for a model to properly represent so it was valuable to have an assessment from a second model in this case.
+  - Analysis Approach: A build scenario where a SB aux lane was added to the Boone Bridge to compare to the reference run without the aux lane.  Land use, volume, and VMT data was then pulled from both scenarios and then compared and difference reported.
+  - Outcome: The analysis found that the addition of the SB aux lane resulted in very minor (less than 5%) increases on the Bridge and surrounding roadways.  Regional VMT grew at near zero (<<1%), project area VMT only increased by approximately 0.5%,  and land use growth patterns were not impacted in any measurable way, both for the larger region, but also the immediate area.
+
 #### Truck EV Grant Proposals (2024)
  - Purpose: ODOT's climate office was developing a grant proposal to help establish additional freight charging capabilities along 2 segments of I-5.  Some current information was available, but SWIM was needed to understand future truck growth on the interstates to properly describe the potential value of the project for the grant proposal. 
  - Analysis Approach: The existing SWIM reference scenario was used to provide an estimate for expected Truck VMT growth on I-5.
