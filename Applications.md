@@ -6,6 +6,18 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2024 SWIM helped provide this information for; Bend-Redmond, Southern Oregon Model, Salem-Keizer, McMinnville, Woodburn.﻿
 
+#### County Level VMT projections (2024)﻿
+
+  - Purpose: DEQ needed to update their emission rates for the state.  To support that work, ODOT provided the project with VMT estimates using both published HPMS data along with trends from SWIM.
+  - Analysis Approach:  The approach was to use reported 2023 VMT data at the State level.  For the State system (state maintained roadways), published traffic flow data was used as the VMT by county by class.  Of the state roadway system, county level aggregations VMT by class were used and then grown up to 100% of off state system VMT using the SWIM off state trends for the system.  (ODOT's off state system VMT is only on sample sections of roadway, not the VMT for the entire system, like we have for the stated owned/maintained system).  This analysis approach follows on the approach taken in the [2023 Request](https://github.com/tlumip/tlumip/wiki/Applications#county-level-vmt-projections-2023).
+  - Outcome: Using a mix of published VMT and SWIM 2023 trends, a table of VMT by county and the 13 vehicle classes was delivered to DEQ.
+
+#### Providing Segment Growth Trends for FVT (2024)
+
+  - Purpose: Every year TPAU produces the [Future Volume Table (FVT)](https://www.oregon.gov/odot/Planning/Documents/Future-Highway-Volume-Table.xlsx).  Up to this point it has been based on historic count history.  This request was to pull an additional piece of information to understanding potential growth on the State highway system in Oregon - using SWIM growth information as an additional piece of information along side historic count history.  
+  - Analysis Approach: Link volumes were pulled for the entire system for base and future years (2022 and 2045).  Linear growth rates were then calculated for each link from these two points.  Then LRM and mile point linkages between the SWIM network and the state network were used to provide SWIM's growth trends for every state maintained link/segment.
+  - Outcome: Linear growth rates (calculated from 2022 to 2045) were pulled from SWIM and provided for all State Highways in Oregon.﻿
+
 #### Boone Bridge SB Aux Lane (2024)  
 
   - Purpose: During planning for a potential SB auxiliary lane for the Boone Bridge replacement, ODOT desired to understand potential impacts to land use and travel shifts.  SWIM was desired for this analysis, specifically because of SWIM's ability to have land use respond to the new bridge auxiliary lane, additionally because the Boone Bridge is located on the edge of Metro's travel demand model.  Boundary locations can be hard for a model to properly represent so it was valuable to have an assessment from a second model in this case.
